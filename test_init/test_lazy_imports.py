@@ -14,7 +14,7 @@ def test_lazy_imports():
 
     # Check that submodules are not auto-imported, but can be accessed using
     # attribute syntax
-    submodules = ["graph_objs", "io"]
+    submodules = ["graph_objs", "io", "types"]
     for m in submodules:
         module_str = "plotly." + m
         assert module_str not in sys.modules
