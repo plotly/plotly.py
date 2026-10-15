@@ -8,6 +8,8 @@ if TYPE_CHECKING:
     from ._lonaxis import Lonaxis
     from ._projection import Projection
     from . import projection
+
+    __all__ = ["projection", "Center", "Domain", "Lataxis", "Lonaxis", "Projection"]
 else:
     from _plotly_utils.importers import relative_import
 

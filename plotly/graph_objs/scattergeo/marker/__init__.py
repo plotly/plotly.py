@@ -6,6 +6,8 @@ if TYPE_CHECKING:
     from ._gradient import Gradient
     from ._line import Line
     from . import colorbar
+
+    __all__ = ["colorbar", "ColorBar", "Gradient", "Line"]
 else:
     from _plotly_utils.importers import relative_import
 

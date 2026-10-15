@@ -5,6 +5,8 @@ if TYPE_CHECKING:
     from ._button import Button
     from ._font import Font
     from ._pad import Pad
+
+    __all__ = ["Button", "Font", "Pad"]
 else:
     from _plotly_utils.importers import relative_import
 

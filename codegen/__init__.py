@@ -21,6 +21,7 @@ from codegen.utils import (
     ElementDefaultsNode,
     build_from_imports_py,
 )
+from codegen.types import write_types_py
 from codegen.validators import (
     get_data_validator_params,
     get_validator_params,
@@ -93,7 +94,8 @@ def make_paths(outdir):
     validators_dir = opath.join(outdir, "validators")
     graph_objs_dir = opath.join(outdir, "graph_objs")
     graph_objects_path = opath.join(outdir, "graph_objects", "__init__.py")
-    return validators_dir, graph_objs_dir, graph_objects_path
+    types_generated_path = opath.join(outdir, "types", "_generated.py")
+    return validators_dir, graph_objs_dir, graph_objects_path, types_generated_path
 
 
 def lint_code(outdir):
@@ -112,13 +114,17 @@ def perform_codegen(outdir, noformat=False):
     """Generate code (and possibly reformat)."""
 
     # Get paths
-    validators_dir, graph_objs_dir, graph_objects_path = make_paths(outdir)
+    validators_dir, graph_objs_dir, graph_objects_path, types_generated_path = (
+        make_paths(outdir)
+    )
 
     # Delete prior codegen output
     if opath.exists(validators_dir):
         shutil.rmtree(validators_dir)
     if opath.exists(graph_objs_dir):
         shutil.rmtree(graph_objs_dir)
+    if opath.exists(types_generated_path):
+        os.remove(types_generated_path)
 
     # Load plotly schema
     project_root = opath.dirname(outdir)
@@ -172,6 +178,9 @@ def perform_codegen(outdir, noformat=False):
         for node in all_datatype_nodes
         if node.is_compound and not isinstance(node, ElementDefaultsNode)
     ]
+
+    # Write the schema-derived half of plotly.types
+    write_types_py(outdir, plotly_schema, base_traces_node, all_datatype_nodes)
 
     # Write out validators
     validator_params = {}
@@ -253,6 +262,7 @@ def perform_codegen(outdir, noformat=False):
         root_datatype_imports.append(f"._deprecations.{dep_clas}")
 
     optional_figure_widget_import = """
+__all__.append("FigureWidget")
 if sys.version_info < (3, 7) or TYPE_CHECKING:
     try:
         import ipywidgets as _ipywidgets
@@ -264,7 +274,6 @@ if sys.version_info < (3, 7) or TYPE_CHECKING:
     except Exception:
         from ..missing_anywidget import FigureWidget
 else:
-    __all__.append("FigureWidget")
     orig_getattr = __getattr__
     def __getattr__(import_name):
         if import_name == "FigureWidget":

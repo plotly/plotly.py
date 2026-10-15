@@ -11,6 +11,18 @@ if TYPE_CHECKING:
     from . import header
     from . import hoverlabel
     from . import legendgrouptitle
+
+    __all__ = [
+        "cells",
+        "header",
+        "hoverlabel",
+        "legendgrouptitle",
+        "Cells",
+        "Domain",
+        "Header",
+        "Hoverlabel",
+        "Legendgrouptitle",
+    ]
 else:
     from _plotly_utils.importers import relative_import
 

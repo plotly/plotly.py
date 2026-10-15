@@ -5,6 +5,8 @@ if TYPE_CHECKING:
     from ._data import Data
     from ._layout import Layout
     from . import data
+
+    __all__ = ["data", "Data", "Layout"]
 else:
     from _plotly_utils.importers import relative_import
 

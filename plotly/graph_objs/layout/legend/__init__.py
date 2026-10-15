@@ -6,6 +6,8 @@ if TYPE_CHECKING:
     from ._grouptitlefont import Grouptitlefont
     from ._title import Title
     from . import title
+
+    __all__ = ["title", "Font", "Grouptitlefont", "Title"]
 else:
     from _plotly_utils.importers import relative_import
 

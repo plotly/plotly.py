@@ -6,6 +6,8 @@ if TYPE_CHECKING:
     from ._line import Line
     from ._pattern import Pattern
     from . import colorbar
+
+    __all__ = ["colorbar", "ColorBar", "Line", "Pattern"]
 else:
     from _plotly_utils.importers import relative_import
 

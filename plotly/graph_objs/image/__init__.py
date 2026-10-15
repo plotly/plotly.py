@@ -6,6 +6,8 @@ if TYPE_CHECKING:
     from ._legendgrouptitle import Legendgrouptitle
     from . import hoverlabel
     from . import legendgrouptitle
+
+    __all__ = ["hoverlabel", "legendgrouptitle", "Hoverlabel", "Legendgrouptitle"]
 else:
     from _plotly_utils.importers import relative_import
 

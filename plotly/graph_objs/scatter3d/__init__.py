@@ -16,6 +16,23 @@ if TYPE_CHECKING:
     from . import line
     from . import marker
     from . import projection
+
+    __all__ = [
+        "hoverlabel",
+        "legendgrouptitle",
+        "line",
+        "marker",
+        "projection",
+        "ErrorX",
+        "ErrorY",
+        "ErrorZ",
+        "Hoverlabel",
+        "Legendgrouptitle",
+        "Line",
+        "Marker",
+        "Projection",
+        "Textfont",
+    ]
 else:
     from _plotly_utils.importers import relative_import
 

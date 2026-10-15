@@ -13,6 +13,20 @@ if TYPE_CHECKING:
     from . import legendgrouptitle
     from . import number
     from . import title
+
+    __all__ = [
+        "delta",
+        "gauge",
+        "legendgrouptitle",
+        "number",
+        "title",
+        "Delta",
+        "Domain",
+        "Gauge",
+        "Legendgrouptitle",
+        "Number",
+        "Title",
+    ]
 else:
     from _plotly_utils.importers import relative_import
 

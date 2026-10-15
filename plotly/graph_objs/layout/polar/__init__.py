@@ -7,6 +7,8 @@ if TYPE_CHECKING:
     from ._radialaxis import RadialAxis
     from . import angularaxis
     from . import radialaxis
+
+    __all__ = ["angularaxis", "radialaxis", "AngularAxis", "Domain", "RadialAxis"]
 else:
     from _plotly_utils.importers import relative_import
 

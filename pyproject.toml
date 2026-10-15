@@ -130,6 +130,7 @@ markers = [
 python_version = "3.10"
 follow_imports = "silent"
 files = [
+    "plotly/colors",
     "plotly/types",
     "tests/test_typing/positive",
 ]
@@ -140,6 +141,7 @@ typeCheckingMode = "standard"
 venvPath = "."
 venv = ".venv"
 include = [
+    "plotly/colors",
     "plotly/types",
     "tests/test_typing/positive",
 ]

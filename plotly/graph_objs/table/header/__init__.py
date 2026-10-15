@@ -5,6 +5,8 @@ if TYPE_CHECKING:
     from ._fill import Fill
     from ._font import Font
     from ._line import Line
+
+    __all__ = ["Fill", "Font", "Line"]
 else:
     from _plotly_utils.importers import relative_import
 

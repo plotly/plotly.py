@@ -11,6 +11,18 @@ if TYPE_CHECKING:
     from . import colorbar
     from . import hoverlabel
     from . import legendgrouptitle
+
+    __all__ = [
+        "colorbar",
+        "hoverlabel",
+        "legendgrouptitle",
+        "ColorBar",
+        "Contour",
+        "Hoverlabel",
+        "Legendgrouptitle",
+        "Lighting",
+        "Lightposition",
+    ]
 else:
     from _plotly_utils.importers import relative_import
 

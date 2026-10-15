@@ -8,6 +8,8 @@ if TYPE_CHECKING:
     from ._step import Step
     from ._transition import Transition
     from . import currentvalue
+
+    __all__ = ["currentvalue", "Currentvalue", "Font", "Pad", "Step", "Transition"]
 else:
     from _plotly_utils.importers import relative_import
 

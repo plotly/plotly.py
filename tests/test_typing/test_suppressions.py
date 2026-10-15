@@ -3,7 +3,9 @@ from __future__ import annotations
 from .harness import REPO_ROOT
 
 TYPED_SURFACE = [
+    "plotly/colors",
     "plotly/types",
+    "tests/test_typing/installed",
     "tests/test_typing/positive",
     "tests/test_typing/negative",
 ]

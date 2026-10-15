@@ -6,6 +6,8 @@ if TYPE_CHECKING:
     from ._hoverlabel import Hoverlabel
     from ._line import Line
     from . import hoverlabel
+
+    __all__ = ["hoverlabel", "Colorscale", "Hoverlabel", "Line"]
 else:
     from _plotly_utils.importers import relative_import
 

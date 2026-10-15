@@ -1,11 +1,24 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+def venv_scripts(venv: Path) -> Path:
+    return venv / ("Scripts" if os.name == "nt" else "bin")
+
+
+def activated(venv: Path) -> dict[str, str]:
+    return {
+        **os.environ,
+        "VIRTUAL_ENV": str(venv),
+        "PATH": os.pathsep.join([str(venv_scripts(venv)), os.environ["PATH"]]),
+    }
 
 
 def mypy_error_lines(files: list[Path]) -> dict[Path, set[int]]:

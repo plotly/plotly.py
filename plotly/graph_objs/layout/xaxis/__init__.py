@@ -14,6 +14,21 @@ if TYPE_CHECKING:
     from . import rangeselector
     from . import rangeslider
     from . import title
+
+    __all__ = [
+        "rangeselector",
+        "rangeslider",
+        "title",
+        "Autorangeoptions",
+        "Minor",
+        "Rangebreak",
+        "Rangeselector",
+        "Rangeslider",
+        "Tickfont",
+        "Tickformatstop",
+        "Title",
+        "Unifiedhovertitle",
+    ]
 else:
     from _plotly_utils.importers import relative_import
 

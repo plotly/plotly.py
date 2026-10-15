@@ -3,6 +3,8 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from ._yaxis import YAxis
+
+    __all__ = ["YAxis"]
 else:
     from _plotly_utils.importers import relative_import
 

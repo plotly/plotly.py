@@ -3,6 +3,8 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from ._font import Font
+
+    __all__ = ["Font"]
 else:
     from _plotly_utils.importers import relative_import
 

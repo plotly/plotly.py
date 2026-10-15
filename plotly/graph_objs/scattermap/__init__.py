@@ -15,6 +15,22 @@ if TYPE_CHECKING:
     from . import marker
     from . import selected
     from . import unselected
+
+    __all__ = [
+        "hoverlabel",
+        "legendgrouptitle",
+        "marker",
+        "selected",
+        "unselected",
+        "Cluster",
+        "Hoverlabel",
+        "Legendgrouptitle",
+        "Line",
+        "Marker",
+        "Selected",
+        "Textfont",
+        "Unselected",
+    ]
 else:
     from _plotly_utils.importers import relative_import
 
