@@ -4,7 +4,12 @@ structure, such as temporal data (hour of day, day of week, day of year, seasons
 complex numbers or other phase data.
 """
 
+from typing import TYPE_CHECKING as _TYPE_CHECKING
+
 from ._swatches import _swatches, _swatches_continuous, _swatches_cyclical
+
+if _TYPE_CHECKING:
+    from plotly.types import Color
 
 
 def swatches(template=None):
@@ -28,7 +33,7 @@ def swatches_cyclical(template=None):
 swatches_cyclical.__doc__ = _swatches_cyclical.__doc__
 
 
-Twilight = [
+Twilight: "list[Color]" = [
     "#e2d9e2",
     "#9ebbc9",
     "#6785be",
@@ -40,7 +45,7 @@ Twilight = [
     "#ceac94",
     "#e2d9e2",
 ]
-IceFire = [
+IceFire: "list[Color]" = [
     "#000000",
     "#001f4d",
     "#003786",
@@ -59,7 +64,7 @@ IceFire = [
     "#4c0000",
     "#000000",
 ]
-Edge = [
+Edge: "list[Color]" = [
     "#313131",
     "#3d019d",
     "#3810dc",
@@ -78,7 +83,7 @@ Edge = [
     "#97023d",
     "#313131",
 ]
-Phase = [
+Phase: "list[Color]" = [
     "rgb(167, 119, 12)",
     "rgb(197, 96, 51)",
     "rgb(217, 67, 96)",
@@ -92,7 +97,7 @@ Phase = [
     "rgb(119, 141, 17)",
     "rgb(167, 119, 12)",
 ]
-HSV = [
+HSV: "list[Color]" = [
     "#ff0000",
     "#ffa700",
     "#afff00",
@@ -104,7 +109,7 @@ HSV = [
     "#ff00bf",
     "#ff0000",
 ]
-mrybm = [
+mrybm: "list[Color]" = [
     "#f884f7",
     "#f968c4",
     "#ea4388",
@@ -123,7 +128,7 @@ mrybm = [
     "#cd7dfe",
     "#f884f7",
 ]
-mygbm = [
+mygbm: "list[Color]" = [
     "#ef55f1",
     "#fb84ce",
     "#fbafa1",

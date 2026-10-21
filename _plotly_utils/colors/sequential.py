@@ -5,7 +5,12 @@ can be helpful to use a `plotly.colors.diverging` or \
 mostly meant to be passed in as the `color_continuous_scale` argument to various functions.
 """
 
+from typing import TYPE_CHECKING as _TYPE_CHECKING
+
 from ._swatches import _swatches, _swatches_continuous
+
+if _TYPE_CHECKING:
+    from plotly.types import Color
 
 
 def swatches(template=None):
@@ -21,7 +26,7 @@ def swatches_continuous(template=None):
 
 swatches_continuous.__doc__ = _swatches_continuous.__doc__
 
-Plotly3 = [
+Plotly3: "list[Color]" = [
     "#0508b8",
     "#1910d8",
     "#3c19f0",
@@ -37,7 +42,7 @@ Plotly3 = [
     "#fec3fe",
 ]
 
-Viridis = [
+Viridis: "list[Color]" = [
     "#440154",
     "#482878",
     "#3e4989",
@@ -49,7 +54,7 @@ Viridis = [
     "#b5de2b",
     "#fde725",
 ]
-Cividis = [
+Cividis: "list[Color]" = [
     "#00224e",
     "#123570",
     "#3b496c",
@@ -62,7 +67,7 @@ Cividis = [
     "#fee838",
 ]
 
-Inferno = [
+Inferno: "list[Color]" = [
     "#000004",
     "#1b0c41",
     "#4a0c6b",
@@ -74,7 +79,7 @@ Inferno = [
     "#f7d13d",
     "#fcffa4",
 ]
-Magma = [
+Magma: "list[Color]" = [
     "#000004",
     "#180f3d",
     "#440f76",
@@ -86,7 +91,7 @@ Magma = [
     "#feca8d",
     "#fcfdbf",
 ]
-Plasma = [
+Plasma: "list[Color]" = [
     "#0d0887",
     "#46039f",
     "#7201a8",
@@ -98,7 +103,7 @@ Plasma = [
     "#fdca26",
     "#f0f921",
 ]
-Turbo = [
+Turbo: "list[Color]" = [
     "#30123b",
     "#4145ab",
     "#4675ed",

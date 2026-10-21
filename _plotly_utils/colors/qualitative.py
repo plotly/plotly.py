@@ -4,7 +4,12 @@ as categories, colors, names, countries etc. The color sequences in this module 
 mostly meant to be passed in as the `color_discrete_sequence` argument to various functions.
 """
 
+from typing import TYPE_CHECKING as _TYPE_CHECKING
+
 from ._swatches import _swatches
+
+if _TYPE_CHECKING:
+    from plotly.types import Color
 
 
 def swatches(template=None):
@@ -13,7 +18,7 @@ def swatches(template=None):
 
 swatches.__doc__ = _swatches.__doc__
 
-Plotly = [
+Plotly: "list[Color]" = [
     "#636EFA",
     "#EF553B",
     "#00CC96",
@@ -26,7 +31,7 @@ Plotly = [
     "#FECB52",
 ]
 
-D3 = [
+D3: "list[Color]" = [
     "#1F77B4",
     "#FF7F0E",
     "#2CA02C",
@@ -38,7 +43,7 @@ D3 = [
     "#BCBD22",
     "#17BECF",
 ]
-G10 = [
+G10: "list[Color]" = [
     "#3366CC",
     "#DC3912",
     "#FF9900",
@@ -50,7 +55,7 @@ G10 = [
     "#B82E2E",
     "#316395",
 ]
-T10 = [
+T10: "list[Color]" = [
     "#4C78A8",
     "#F58518",
     "#E45756",
@@ -62,7 +67,7 @@ T10 = [
     "#9D755D",
     "#BAB0AC",
 ]
-Alphabet = [
+Alphabet: "list[Color]" = [
     "#AA0DFE",
     "#3283FE",
     "#85660D",
@@ -90,7 +95,7 @@ Alphabet = [
     "#FBE426",
     "#FA0087",
 ]
-Dark24 = [
+Dark24: "list[Color]" = [
     "#2E91E5",
     "#E15F99",
     "#1CA71C",
@@ -116,7 +121,7 @@ Dark24 = [
     "#0D2A63",
     "#AF0038",
 ]
-Light24 = [
+Light24: "list[Color]" = [
     "#FD3216",
     "#00FE35",
     "#6A76FC",
