@@ -1,1 +1,1 @@
-from _plotly_utils.optional_imports import get_module  # noqa: F401
+from _plotly_utils.optional_imports import get_module as get_module

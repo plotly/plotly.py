@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ViolinSelectedDict
 
 
-class Selected(_BaseTraceHierarchyType):
+class Selected(_BaseTraceHierarchyType["ViolinSelectedDict"]):
     _parent_path_str = "violin"
     _path_str = "violin.selected"
     _valid_props = {"marker"}

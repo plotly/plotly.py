@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutLegendDict
 
 
-class Legend(_BaseLayoutHierarchyType):
+class Legend(_BaseLayoutHierarchyType["LayoutLegendDict"]):
     _parent_path_str = "layout"
     _path_str = "layout.legend"
     _valid_props = {

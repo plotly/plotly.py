@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import OhlcIncreasingDict
 
 
-class Increasing(_BaseTraceHierarchyType):
+class Increasing(_BaseTraceHierarchyType["OhlcIncreasingDict"]):
     _parent_path_str = "ohlc"
     _path_str = "ohlc.increasing"
     _valid_props = {"line"}

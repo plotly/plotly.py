@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceType as _BaseTraceType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import IsosurfaceDict
 
 
-class Isosurface(_BaseTraceType):
+class Isosurface(_BaseTraceType["IsosurfaceDict"]):
     _parent_path_str = ""
     _path_str = "isosurface"
     _valid_props = {

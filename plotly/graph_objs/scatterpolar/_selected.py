@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ScatterpolarSelectedDict
 
 
-class Selected(_BaseTraceHierarchyType):
+class Selected(_BaseTraceHierarchyType["ScatterpolarSelectedDict"]):
     _parent_path_str = "scatterpolar"
     _path_str = "scatterpolar.selected"
     _valid_props = {"marker", "textfont"}

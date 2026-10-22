@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ScattercarpetLineDict
 
 
-class Line(_BaseTraceHierarchyType):
+class Line(_BaseTraceHierarchyType["ScattercarpetLineDict"]):
     _parent_path_str = "scattercarpet"
     _path_str = "scattercarpet.line"
     _valid_props = {"backoff", "color", "dash", "shape", "smoothing", "width"}

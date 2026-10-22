@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ScattercarpetMarkerGradientDict
 
 
-class Gradient(_BaseTraceHierarchyType):
+class Gradient(_BaseTraceHierarchyType["ScattercarpetMarkerGradientDict"]):
     _parent_path_str = "scattercarpet.marker"
     _path_str = "scattercarpet.marker.gradient"
     _valid_props = {"color", "type"}

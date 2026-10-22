@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import IndicatorGaugeBarDict
 
 
-class Bar(_BaseTraceHierarchyType):
+class Bar(_BaseTraceHierarchyType["IndicatorGaugeBarDict"]):
     _parent_path_str = "indicator.gauge"
     _path_str = "indicator.gauge.bar"
     _valid_props = {"color", "line", "thickness"}

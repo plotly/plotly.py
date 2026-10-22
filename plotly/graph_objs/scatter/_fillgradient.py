@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ScatterFillgradientDict
 
 
-class Fillgradient(_BaseTraceHierarchyType):
+class Fillgradient(_BaseTraceHierarchyType["ScatterFillgradientDict"]):
     _parent_path_str = "scatter"
     _path_str = "scatter.fillgradient"
     _valid_props = {"colorscale", "start", "stop", "type"}

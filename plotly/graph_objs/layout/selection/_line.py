@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutSelectionLineDict
 
 
-class Line(_BaseLayoutHierarchyType):
+class Line(_BaseLayoutHierarchyType["LayoutSelectionLineDict"]):
     _parent_path_str = "layout.selection"
     _path_str = "layout.selection.line"
     _valid_props = {"color", "dash", "width"}

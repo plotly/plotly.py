@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import Histogram2dColorBarTitleDict
 
 
-class Title(_BaseTraceHierarchyType):
+class Title(_BaseTraceHierarchyType["Histogram2dColorBarTitleDict"]):
     _parent_path_str = "histogram2d.colorbar"
     _path_str = "histogram2d.colorbar.title"
     _valid_props = {"font", "side", "text"}

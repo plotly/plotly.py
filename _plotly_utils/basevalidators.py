@@ -1,3 +1,10 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
 import base64
 import numbers
 import textwrap
@@ -368,7 +375,7 @@ class BaseValidator(object):
         """
         raise NotImplementedError()
 
-    def present(self, v):
+    def present(self, v: Any) -> Any:
         """
         Convert output value of a previous call to `validate_coerce` into a
         form suitable to be returned to the user on upon property
@@ -2442,7 +2449,7 @@ class CompoundValidator(BaseValidator):
         return module_str
 
     @property
-    def data_class(self):
+    def data_class(self) -> Callable[..., Any]:
         if self._data_class is None:
             module = import_module(self.module_str)
             self._data_class = getattr(module, self.data_class_str)
@@ -2465,7 +2472,9 @@ class CompoundValidator(BaseValidator):
 
         return desc
 
-    def validate_coerce(self, v, skip_invalid=False, _validate=True):
+    def validate_coerce(
+        self, v: Any, skip_invalid: bool = False, _validate: bool = True
+    ) -> Any:
         if v is None:
             v = self.data_class()
 
@@ -2544,14 +2553,14 @@ class CompoundArrayValidator(BaseValidator):
         return desc
 
     @property
-    def data_class(self):
+    def data_class(self) -> Callable[..., Any]:
         if self._data_class is None:
             module = import_module(self.module_str)
             self._data_class = getattr(module, self.data_class_str)
 
         return self._data_class
 
-    def validate_coerce(self, v, skip_invalid=False):
+    def validate_coerce(self, v: Any, skip_invalid: bool = False) -> Any:
         if v is None:
             v = []
 
@@ -2582,12 +2591,14 @@ class CompoundArrayValidator(BaseValidator):
 
         return v
 
-    def present(self, v):
+    def present(self, v: Any) -> Any:
         # Return compound object as tuple
         return tuple(v)
 
 
 class BaseDataValidator(BaseValidator):
+    data_class: Callable[..., Any]
+
     def __init__(
         self, class_strs_map, plotly_name, parent_name, set_uid=False, **kwargs
     ):
@@ -2643,7 +2654,9 @@ class BaseDataValidator(BaseValidator):
 
         return self._class_map[trace_name]
 
-    def validate_coerce(self, v, skip_invalid=False, _validate=True):
+    def validate_coerce(
+        self, v: Any, skip_invalid: bool = False, _validate: bool = True
+    ) -> Any:
         from plotly.basedatatypes import BaseTraceType
 
         # Import Histogram2dcontour, this is the deprecated name of the

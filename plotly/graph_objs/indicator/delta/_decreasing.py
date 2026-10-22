@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import IndicatorDeltaDecreasingDict
 
 
-class Decreasing(_BaseTraceHierarchyType):
+class Decreasing(_BaseTraceHierarchyType["IndicatorDeltaDecreasingDict"]):
     _parent_path_str = "indicator.delta"
     _path_str = "indicator.delta.decreasing"
     _valid_props = {"color", "symbol"}

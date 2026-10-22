@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import IndicatorGaugeStepLineDict
 
 
-class Line(_BaseTraceHierarchyType):
+class Line(_BaseTraceHierarchyType["IndicatorGaugeStepLineDict"]):
     _parent_path_str = "indicator.gauge.step"
     _path_str = "indicator.gauge.step.line"
     _valid_props = {"color", "width"}

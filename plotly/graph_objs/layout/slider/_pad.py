@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutSliderPadDict
 
 
-class Pad(_BaseLayoutHierarchyType):
+class Pad(_BaseLayoutHierarchyType["LayoutSliderPadDict"]):
     _parent_path_str = "layout.slider"
     _path_str = "layout.slider.pad"
     _valid_props = {"b", "l", "r", "t"}

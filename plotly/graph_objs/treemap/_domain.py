@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import TreemapDomainDict
 
 
-class Domain(_BaseTraceHierarchyType):
+class Domain(_BaseTraceHierarchyType["TreemapDomainDict"]):
     _parent_path_str = "treemap"
     _path_str = "treemap.domain"
     _valid_props = {"column", "row", "x", "y"}

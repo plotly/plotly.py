@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceType as _BaseTraceType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import StreamtubeDict
 
 
-class Streamtube(_BaseTraceType):
+class Streamtube(_BaseTraceType["StreamtubeDict"]):
     _parent_path_str = ""
     _path_str = "streamtube"
     _valid_props = {

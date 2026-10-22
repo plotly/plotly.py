@@ -1,8 +1,15 @@
+from __future__ import annotations
+
 from _plotly_utils.basevalidators import EnumeratedValidator, NumberValidator
 
 
 class EasingValidator(EnumeratedValidator):
-    def __init__(self, plotly_name="easing", parent_name="batch_animate", **_):
+    def __init__(
+        self,
+        plotly_name: str = "easing",
+        parent_name: str = "batch_animate",
+        **_: object,
+    ) -> None:
         super(EasingValidator, self).__init__(
             plotly_name=plotly_name,
             parent_name=parent_name,
@@ -48,7 +55,7 @@ class EasingValidator(EnumeratedValidator):
 
 
 class DurationValidator(NumberValidator):
-    def __init__(self, plotly_name="duration"):
+    def __init__(self, plotly_name: str = "duration") -> None:
         super(DurationValidator, self).__init__(
             plotly_name=plotly_name, parent_name="batch_animate", min=0
         )

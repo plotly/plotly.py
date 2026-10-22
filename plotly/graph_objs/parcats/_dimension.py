@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ParcatsDimensionDict
 
 
-class Dimension(_BaseTraceHierarchyType):
+class Dimension(_BaseTraceHierarchyType["ParcatsDimensionDict"]):
     _parent_path_str = "parcats"
     _path_str = "parcats.dimension"
     _valid_props = {

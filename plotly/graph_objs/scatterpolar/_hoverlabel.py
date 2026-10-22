@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ScatterpolarHoverlabelDict
 
 
-class Hoverlabel(_BaseTraceHierarchyType):
+class Hoverlabel(_BaseTraceHierarchyType["ScatterpolarHoverlabelDict"]):
     _parent_path_str = "scatterpolar"
     _path_str = "scatterpolar.hoverlabel"
     _valid_props = {

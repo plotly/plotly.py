@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutTernaryBaxisTickfontDict
 
 
-class Tickfont(_BaseLayoutHierarchyType):
+class Tickfont(_BaseLayoutHierarchyType["LayoutTernaryBaxisTickfontDict"]):
     _parent_path_str = "layout.ternary.baxis"
     _path_str = "layout.ternary.baxis.tickfont"
     _valid_props = {

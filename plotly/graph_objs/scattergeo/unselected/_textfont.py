@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ScattergeoUnselectedTextfontDict
 
 
-class Textfont(_BaseTraceHierarchyType):
+class Textfont(_BaseTraceHierarchyType["ScattergeoUnselectedTextfontDict"]):
     _parent_path_str = "scattergeo.unselected"
     _path_str = "scattergeo.unselected.textfont"
     _valid_props = {"color"}

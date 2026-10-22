@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import QuiverHoverlabelFontDict
 
 
-class Font(_BaseTraceHierarchyType):
+class Font(_BaseTraceHierarchyType["QuiverHoverlabelFontDict"]):
     _parent_path_str = "quiver.hoverlabel"
     _path_str = "quiver.hoverlabel.font"
     _valid_props = {

@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceType as _BaseTraceType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ImageDict
 
 
-class Image(_BaseTraceType):
+class Image(_BaseTraceType["ImageDict"]):
     _parent_path_str = ""
     _path_str = "image"
     _valid_props = {

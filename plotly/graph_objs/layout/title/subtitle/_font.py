@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutTitleSubtitleFontDict
 
 
-class Font(_BaseLayoutHierarchyType):
+class Font(_BaseLayoutHierarchyType["LayoutTitleSubtitleFontDict"]):
     _parent_path_str = "layout.title.subtitle"
     _path_str = "layout.title.subtitle.font"
     _valid_props = {

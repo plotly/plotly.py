@@ -1,9 +1,12 @@
+from __future__ import annotations
+
 import base64
 import decimal
 import json as _json
 import sys
 import re
 from functools import reduce
+from typing import TYPE_CHECKING
 
 from _plotly_utils.optional_imports import get_module
 from _plotly_utils.basevalidators import (
@@ -11,6 +14,9 @@ from _plotly_utils.basevalidators import (
     copy_to_readonly_numpy_array,
     is_homogeneous_array,
 )
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable, Sequence
 
 
 int8min = -128
@@ -100,7 +106,7 @@ def is_skipped_key(key):
     return any(skipped_key == key for skipped_key in skipped_keys)
 
 
-def convert_to_base64(obj):
+def convert_to_base64(obj: object) -> None:
     if isinstance(obj, dict):
         for key, value in obj.items():
             if is_skipped_key(key):
@@ -367,7 +373,7 @@ def template_doc(**names):
     return _decorator
 
 
-def _natural_sort_strings(vals, reverse=False):
+def _natural_sort_strings(vals: Iterable[str], reverse: bool = False) -> list[str]:
     def key(v):
         v_parts = re.split(r"(\d+)", v)
         for i in range(len(v_parts)):
@@ -381,7 +387,7 @@ def _natural_sort_strings(vals, reverse=False):
     return sorted(vals, key=key, reverse=reverse)
 
 
-def _get_int_type():
+def _get_int_type() -> tuple[type, ...]:
     np = get_module("numpy", should_load=False)
     if np:
         int_type = (int, np.integer)
@@ -390,7 +396,7 @@ def _get_int_type():
     return int_type
 
 
-def split_multichar(ss, chars):
+def split_multichar(ss: list[str], chars: list[str]) -> list[str]:
     """
     Split all the strings in ss at any of the characters in chars.
     Example:
@@ -410,7 +416,7 @@ def split_multichar(ss, chars):
     return split_multichar(ss, chars)
 
 
-def split_string_positions(ss):
+def split_string_positions(ss: list[str]) -> list[int]:
     """
     Given a list of strings split using split_multichar, return a list of
     integers representing the indices of the first character of every string in
@@ -435,7 +441,14 @@ def split_string_positions(ss):
     )
 
 
-def display_string_positions(p, i=None, offset=0, length=1, char="^", trim=True):
+def display_string_positions(
+    p: Sequence[int],
+    i: int | None = None,
+    offset: int = 0,
+    length: int = 1,
+    char: str = "^",
+    trim: bool = True,
+) -> str:
     """
     Return a string that is whitespace except at p[i] which is replaced with char.
     If i is None then all the indices of the string in p are replaced with char.
@@ -481,7 +494,7 @@ def display_string_positions(p, i=None, offset=0, length=1, char="^", trim=True)
     return ret
 
 
-def chomp_empty_strings(strings, c, reverse=False):
+def chomp_empty_strings(strings: list[str], c: str, reverse: bool = False) -> list[str]:
     """
     Given a list of strings, some of which are the empty string "", replace the
     empty strings with c and combine them with the closest non-empty string on
@@ -548,7 +561,7 @@ def levenshtein(s1, s2):
     return previous_row[-1]
 
 
-def find_closest_string(string, strings):
+def find_closest_string(string: str, strings: Iterable[str]) -> str:
     def _key(s):
         # sort by levenshtein distance and lexographically to maintain a stable
         # sort for different keys with the same levenshtein distance

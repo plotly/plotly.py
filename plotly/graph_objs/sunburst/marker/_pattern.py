@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import SunburstMarkerPatternDict
 
 
-class Pattern(_BaseTraceHierarchyType):
+class Pattern(_BaseTraceHierarchyType["SunburstMarkerPatternDict"]):
     _parent_path_str = "sunburst.marker"
     _path_str = "sunburst.marker.pattern"
     _valid_props = {

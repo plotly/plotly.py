@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutNewshapeLegendgrouptitleDict
 
 
-class Legendgrouptitle(_BaseLayoutHierarchyType):
+class Legendgrouptitle(_BaseLayoutHierarchyType["LayoutNewshapeLegendgrouptitleDict"]):
     _parent_path_str = "layout.newshape"
     _path_str = "layout.newshape.legendgrouptitle"
     _valid_props = {"font", "text"}

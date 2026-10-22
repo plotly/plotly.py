@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutHoverlabelGrouptitlefontDict
 
 
-class Grouptitlefont(_BaseLayoutHierarchyType):
+class Grouptitlefont(_BaseLayoutHierarchyType["LayoutHoverlabelGrouptitlefontDict"]):
     _parent_path_str = "layout.hoverlabel"
     _path_str = "layout.hoverlabel.grouptitlefont"
     _valid_props = {

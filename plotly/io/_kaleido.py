@@ -1,7 +1,9 @@
+from __future__ import annotations
+
 import os
 import json
 from pathlib import Path
-from typing import Union, List
+from typing import TYPE_CHECKING, Union, List
 import importlib.metadata as importlib_metadata
 from packaging.version import Version
 import warnings
@@ -10,6 +12,10 @@ import plotly
 from plotly.io._utils import validate_coerce_fig_to_dict, broadcast_args_to_dicts
 from plotly.io._defaults import defaults
 from _plotly_utils.optional_imports import get_module
+
+if TYPE_CHECKING:
+    from plotly.graph_objects import Figure
+    from plotly.types import FigureDict, FigureLike
 
 kaleido = get_module("kaleido", should_load=True)
 
@@ -116,7 +122,7 @@ def _resolve_width_height(
 
 
 def to_image(
-    fig: Union[dict, plotly.graph_objects.Figure],
+    fig: FigureLike,
     format: Union[str, None] = None,
     width: Union[int, None] = None,
     height: Union[int, None] = None,
@@ -208,14 +214,14 @@ def to_image(
 
 
 def write_image(
-    fig: Union[dict, plotly.graph_objects.Figure],
+    fig: FigureLike,
     file: Union[str, Path],
     format: Union[str, None] = None,
     scale: Union[int, float, None] = None,
     width: Union[int, None] = None,
     height: Union[int, None] = None,
     validate: bool = True,
-):
+) -> None:
     """
     Convert a figure to a static image and write it to a file or writeable
     object
@@ -450,10 +456,10 @@ def write_images(
 
 
 def full_figure_for_development(
-    fig: Union[dict, plotly.graph_objects.Figure],
+    fig: FigureLike,
     warn: bool = True,
     as_dict: bool = False,
-) -> Union[plotly.graph_objects.Figure, dict]:
+) -> Union[Figure, FigureDict]:
     """
     Compute default values for all attributes not specified in the input figure and
     returns the output as a "full" figure. This function calls Plotly.js via Kaleido

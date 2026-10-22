@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import SplomDimensionDict
 
 
-class Dimension(_BaseTraceHierarchyType):
+class Dimension(_BaseTraceHierarchyType["SplomDimensionDict"]):
     _parent_path_str = "splom"
     _path_str = "splom.dimension"
     _valid_props = {"axis", "label", "name", "templateitemname", "values", "visible"}

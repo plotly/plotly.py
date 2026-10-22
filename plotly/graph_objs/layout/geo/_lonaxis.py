@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutGeoLonaxisDict
 
 
-class Lonaxis(_BaseLayoutHierarchyType):
+class Lonaxis(_BaseLayoutHierarchyType["LayoutGeoLonaxisDict"]):
     _parent_path_str = "layout.geo"
     _path_str = "layout.geo.lonaxis"
     _valid_props = {

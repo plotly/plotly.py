@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import BarMarkerColorBarTitleDict
 
 
-class Title(_BaseTraceHierarchyType):
+class Title(_BaseTraceHierarchyType["BarMarkerColorBarTitleDict"]):
     _parent_path_str = "bar.marker.colorbar"
     _path_str = "bar.marker.colorbar.title"
     _valid_props = {"font", "side", "text"}

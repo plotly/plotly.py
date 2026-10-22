@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceType as _BaseTraceType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import SplomDict
 
 
-class Splom(_BaseTraceType):
+class Splom(_BaseTraceType["SplomDict"]):
     _parent_path_str = ""
     _path_str = "splom"
     _valid_props = {

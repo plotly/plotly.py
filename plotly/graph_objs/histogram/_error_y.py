@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import HistogramErrorYDict
 
 
-class ErrorY(_BaseTraceHierarchyType):
+class ErrorY(_BaseTraceHierarchyType["HistogramErrorYDict"]):
     _parent_path_str = "histogram"
     _path_str = "histogram.error_y"
     _valid_props = {

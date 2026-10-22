@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutType as _BaseLayoutType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutDict
 
 
-class Layout(_BaseLayoutType):
+class Layout(_BaseLayoutType["LayoutDict"]):
     _subplotid_prop_names = [
         "coloraxis",
         "geo",

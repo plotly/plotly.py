@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceType as _BaseTraceType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import IcicleDict
 
 
-class Icicle(_BaseTraceType):
+class Icicle(_BaseTraceType["IcicleDict"]):
     _parent_path_str = ""
     _path_str = "icicle"
     _valid_props = {

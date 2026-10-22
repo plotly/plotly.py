@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutTernaryDict
 
 
-class Ternary(_BaseLayoutHierarchyType):
+class Ternary(_BaseLayoutHierarchyType["LayoutTernaryDict"]):
     _parent_path_str = "layout"
     _path_str = "layout.ternary"
     _valid_props = {"aaxis", "baxis", "bgcolor", "caxis", "domain", "sum", "uirevision"}

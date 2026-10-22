@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import HistogramYBinsDict
 
 
-class YBins(_BaseTraceHierarchyType):
+class YBins(_BaseTraceHierarchyType["HistogramYBinsDict"]):
     _parent_path_str = "histogram"
     _path_str = "histogram.ybins"
     _valid_props = {"end", "size", "start"}

@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutSceneXAxisDict
 
 
-class XAxis(_BaseLayoutHierarchyType):
+class XAxis(_BaseLayoutHierarchyType["LayoutSceneXAxisDict"]):
     _parent_path_str = "layout.scene"
     _path_str = "layout.scene.xaxis"
     _valid_props = {
