@@ -17,7 +17,7 @@ CAVEAT = """
 
 # Source code utilities
 # =====================
-def write_source_py(py_source, filepath, leading_newlines=0):
+def write_source_py(py_source: str, filepath: str, leading_newlines: int = 0) -> None:
     """
     Format Python source code and write to a file, creating parent
     directories as needed.

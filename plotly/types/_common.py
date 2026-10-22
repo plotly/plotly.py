@@ -6,14 +6,22 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from datetime import datetime
-from typing import TYPE_CHECKING, Protocol, TypeVar, Union
+from typing import TYPE_CHECKING, IO, Protocol, TypeVar, Union
 
-from typing_extensions import TypeAlias
+from typing_extensions import NotRequired, TypeAlias, TypedDict
 
 if TYPE_CHECKING:
     from narwhals.typing import IntoDataFrame
 
-__all__ = ["ArrayLike", "Color", "Colorscale", "DataFrame", "Datum"]
+__all__ = [
+    "ArrayLike",
+    "Color",
+    "Colorscale",
+    "DataFrame",
+    "Datum",
+    "ImageLike",
+    "TypedArraySpec",
+]
 
 Color: TypeAlias = str
 """
@@ -62,3 +70,26 @@ ArrayLike: TypeAlias = Union[Sequence[T], ArrayObject[T]]
 """
 A list, a tuple, a range, or an array from a library such as numpy, pandas or polars.
 """
+
+
+class TypedArraySpec(TypedDict):
+    """
+    A numeric array encoded as base64 binary data, which plotly.js decodes
+    into a typed array: its dtype (such as "f8" or "i1"), the data, and an
+    optional shape.
+    """
+
+    dtype: str
+    bdata: str
+    shape: NotRequired[str | Sequence[int]]
+
+
+class ImageLike(Protocol):
+    """
+    A PIL image, or anything else that can be saved in PNG format. Plotly
+    converts it to a data URI.
+    """
+
+    def save(
+        self, fp: IO[bytes], format: str | None = None, **params: object
+    ) -> None: ...

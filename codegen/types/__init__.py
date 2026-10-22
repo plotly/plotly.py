@@ -4,21 +4,35 @@ Writes plotly/types/_generated: the named types that plotly.types exports, built
 
 import os.path as opath
 import re
+from collections.abc import Callable, Sequence
 
+from typing_extensions import TypeAlias
+
+from codegen.typedicts import (
+    FIGURE_DICT,
+    SchemaNode,
+    build_trace_dict,
+    build_typeddict,
+    dict_name,
+)
 from codegen.utils import CAVEAT, write_source_py
 
+Anchor: TypeAlias = "Callable[[str, str, Sequence[str]], bool]"
 
 # Named types for lists of allowed values that are used throughout the codebase.
 # Each entry is a type name and a function that selects the schema attributes it covers.
 # Copied by hand from COMMON_TYPE_ANCHORS in plotly.js tasks/generate_schema_types.mjs.
 # Nothing keeps the two lists in sync.
-COMMON_TYPE_ANCHORS = [
-    ("Calendar", lambda key, path, values: re.fullmatch(r"[xyz]?calendar", key)),
+COMMON_TYPE_ANCHORS: list[tuple[str, Anchor]] = [
+    (
+        "Calendar",
+        lambda key, path, values: re.fullmatch(r"[xyz]?calendar", key) is not None,
+    ),
     ("Dash", lambda key, path, values: key == "dash"),
     (
         "AxisType",
         lambda key, path, values: key == "type"
-        and re.search(r"[xyz]axis\.type$", path),
+        and re.search(r"[xyz]axis\.type$", path) is not None,
     ),
     (
         "XRef",
@@ -40,24 +54,28 @@ COMMON_TYPE_ANCHORS = [
 ]
 
 
-def discover_common_types(nodes):
+def discover_common_types(nodes: Sequence[SchemaNode]) -> dict[str, list[str]]:
     """
     Find the list of allowed values for each type named in COMMON_TYPE_ANCHORS.
 
     When several attributes match one type, the longest list is used, as in plotly.js.
     """
-    candidates = {name: [] for name, _ in COMMON_TYPE_ANCHORS}
+    candidates: dict[str, list[list[str]]] = {
+        name: [] for name, _ in COMMON_TYPE_ANCHORS
+    }
     for node in nodes:
         if node.datatype != "enumerated":
             continue
         values = node.node_data["values"]
-        if not all(isinstance(value, str) for value in values):
+        assert isinstance(values, list), values
+        strings = [value for value in values if isinstance(value, str)]
+        if len(strings) != len(values):
             continue
         for name, matches in COMMON_TYPE_ANCHORS:
-            if matches(node.plotly_name, node.path_str, values):
-                candidates[name].append(list(values))
+            if matches(node.plotly_name, node.path_str, strings):
+                candidates[name].append(strings)
 
-    found = {}
+    found: dict[str, list[str]] = {}
     for name, _ in COMMON_TYPE_ANCHORS:
         if not candidates[name]:
             raise ValueError(
@@ -67,15 +85,17 @@ def discover_common_types(nodes):
     return found
 
 
-def build_types_py(plotly_schema, base_traces_node, all_datatype_nodes):
+def build_types_py(
+    trace_names: Sequence[str],
+    trace_nodes: Sequence[SchemaNode],
+    all_datatype_nodes: Sequence[SchemaNode],
+) -> str:
     """
     Builds the source code in plotly/types/_generated/_vocabulary.py
     """
     common_types = discover_common_types(all_datatype_nodes)
-    common_types["TraceType"] = sorted(plotly_schema["traces"])
-    trace_classes = sorted(
-        node.name_datatype_class for node in base_traces_node.child_compound_datatypes
-    )
+    common_types["TraceType"] = sorted(trace_names)
+    trace_classes = sorted(node.name_datatype_class for node in trace_nodes)
 
     aliases = "\n".join(
         f"{name}: TypeAlias = Literal[{', '.join(map(repr, values))}]"
@@ -99,16 +119,57 @@ Trace: TypeAlias = "{" | ".join(trace_classes)}"
 '''
 
 
+def build_dicts_py(
+    trace_nodes: Sequence[SchemaNode], compound_nodes: Sequence[SchemaNode]
+) -> str:
+    """
+    Builds the source code in plotly/types/_generated/_dicts.py
+    """
+    trace_types = {dict_name(node): node.name_property for node in trace_nodes}
+    dict_names = sorted(dict_name(node) for node in compound_nodes)
+    typeddicts = "\n\n\n".join(
+        build_typeddict(node, trace_types.get(dict_name(node)))
+        for node in sorted(compound_nodes, key=dict_name)
+    )
+    return f"""{CAVEAT}\
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Literal
+
+from typing_extensions import TypeAlias, TypedDict
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
+    from typing import Any, SupportsFloat
+
+    from plotly import graph_objs as _go
+
+    from .._common import ArrayLike, Color, Colorscale, Datum, ImageLike, TypedArraySpec
+    from ._vocabulary import Trace
+
+__all__ = {["TraceDict", "FigureDict", *dict_names]!r}
+
+{build_trace_dict(trace_nodes)}
+
+
+{typeddicts}
+
+
+{FIGURE_DICT}
+"""
+
+
 GENERATED_INIT = """\
 import importlib as _importlib
 import typing as _typing
 
 if _typing.TYPE_CHECKING:
+    from ._dicts import *  # noqa: F403
     from ._vocabulary import *  # noqa: F403
 else:
 
     def __getattr__(name):
-        for module_name in ("._vocabulary",):
+        for module_name in ("._vocabulary", "._dicts"):
             module = _importlib.import_module(module_name, __name__)
             if name in module.__all__:
                 return getattr(module, name)
@@ -116,11 +177,21 @@ else:
 """
 
 
-def write_types_py(outdir, plotly_schema, base_traces_node, all_datatype_nodes):
+def write_types_py(
+    outdir: str,
+    trace_names: Sequence[str],
+    trace_nodes: Sequence[SchemaNode],
+    all_datatype_nodes: Sequence[SchemaNode],
+    compound_nodes: Sequence[SchemaNode],
+) -> None:
     """Write the plotly/types/_generated package"""
     generated_dir = opath.join(outdir, "types", "_generated")
     write_source_py(
-        build_types_py(plotly_schema, base_traces_node, all_datatype_nodes),
+        build_types_py(trace_names, trace_nodes, all_datatype_nodes),
         opath.join(generated_dir, "_vocabulary.py"),
+    )
+    write_source_py(
+        build_dicts_py(trace_nodes, compound_nodes),
+        opath.join(generated_dir, "_dicts.py"),
     )
     write_source_py(GENERATED_INIT, opath.join(generated_dir, "__init__.py"))
