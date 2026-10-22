@@ -228,7 +228,13 @@ def perform_codegen(outdir, noformat=False):
     )
 
     # Write the schema-derived half of plotly.types
-    write_types_py(outdir, plotly_schema, base_traces_node, all_datatype_nodes)
+    write_types_py(
+        outdir,
+        list(plotly_schema["traces"]),
+        base_traces_node.child_compound_datatypes,
+        all_datatype_nodes,
+        all_compound_nodes,
+    )
 
     # Write datatype __init__.py files
     datatype_rel_class_imports = {}
