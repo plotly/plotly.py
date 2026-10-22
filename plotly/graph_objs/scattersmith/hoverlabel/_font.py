@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ScattersmithHoverlabelFontDict
 
 
-class Font(_BaseTraceHierarchyType):
+class Font(_BaseTraceHierarchyType["ScattersmithHoverlabelFontDict"]):
     _parent_path_str = "scattersmith.hoverlabel"
     _path_str = "scattersmith.hoverlabel.font"
     _valid_props = {

@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import VolumeSlicesZDict
 
 
-class Z(_BaseTraceHierarchyType):
+class Z(_BaseTraceHierarchyType["VolumeSlicesZDict"]):
     _parent_path_str = "volume.slices"
     _path_str = "volume.slices.z"
     _valid_props = {"fill", "locations", "show"}

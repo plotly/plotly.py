@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ScatterpolarglLegendgrouptitleFontDict
 
 
-class Font(_BaseTraceHierarchyType):
+class Font(_BaseTraceHierarchyType["ScatterpolarglLegendgrouptitleFontDict"]):
     _parent_path_str = "scatterpolargl.legendgrouptitle"
     _path_str = "scatterpolargl.legendgrouptitle.font"
     _valid_props = {

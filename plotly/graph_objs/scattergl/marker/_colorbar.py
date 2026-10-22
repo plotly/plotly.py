@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ScatterglMarkerColorBarDict
 
 
-class ColorBar(_BaseTraceHierarchyType):
+class ColorBar(_BaseTraceHierarchyType["ScatterglMarkerColorBarDict"]):
     _parent_path_str = "scattergl.marker"
     _path_str = "scattergl.marker.colorbar"
     _valid_props = {

@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import TreemapMarkerPadDict
 
 
-class Pad(_BaseTraceHierarchyType):
+class Pad(_BaseTraceHierarchyType["TreemapMarkerPadDict"]):
     _parent_path_str = "treemap.marker"
     _path_str = "treemap.marker.pad"
     _valid_props = {"b", "l", "r", "t"}

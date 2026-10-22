@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import SankeyLinkLineDict
 
 
-class Line(_BaseTraceHierarchyType):
+class Line(_BaseTraceHierarchyType["SankeyLinkLineDict"]):
     _parent_path_str = "sankey.link"
     _path_str = "sankey.link.line"
     _valid_props = {"color", "width"}

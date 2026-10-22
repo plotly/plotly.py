@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutSceneCameraCenterDict
 
 
-class Center(_BaseLayoutHierarchyType):
+class Center(_BaseLayoutHierarchyType["LayoutSceneCameraCenterDict"]):
     _parent_path_str = "layout.scene.camera"
     _path_str = "layout.scene.camera.center"
     _valid_props = {"x", "y", "z"}

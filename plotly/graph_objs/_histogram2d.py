@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceType as _BaseTraceType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import Histogram2dDict
 
 
-class Histogram2d(_BaseTraceType):
+class Histogram2d(_BaseTraceType["Histogram2dDict"]):
     _parent_path_str = ""
     _path_str = "histogram2d"
     _valid_props = {

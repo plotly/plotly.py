@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import CarpetBaxisDict
 
 
-class Baxis(_BaseTraceHierarchyType):
+class Baxis(_BaseTraceHierarchyType["CarpetBaxisDict"]):
     _parent_path_str = "carpet"
     _path_str = "carpet.baxis"
     _valid_props = {

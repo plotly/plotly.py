@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutUpdatemenuPadDict
 
 
-class Pad(_BaseLayoutHierarchyType):
+class Pad(_BaseLayoutHierarchyType["LayoutUpdatemenuPadDict"]):
     _parent_path_str = "layout.updatemenu"
     _path_str = "layout.updatemenu.pad"
     _valid_props = {"b", "l", "r", "t"}

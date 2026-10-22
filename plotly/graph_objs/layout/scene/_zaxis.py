@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutSceneZAxisDict
 
 
-class ZAxis(_BaseLayoutHierarchyType):
+class ZAxis(_BaseLayoutHierarchyType["LayoutSceneZAxisDict"]):
     _parent_path_str = "layout.scene"
     _path_str = "layout.scene.zaxis"
     _valid_props = {

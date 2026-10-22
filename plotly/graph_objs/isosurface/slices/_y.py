@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import IsosurfaceSlicesYDict
 
 
-class Y(_BaseTraceHierarchyType):
+class Y(_BaseTraceHierarchyType["IsosurfaceSlicesYDict"]):
     _parent_path_str = "isosurface.slices"
     _path_str = "isosurface.slices.y"
     _valid_props = {"fill", "locations", "show"}

@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ChoroplethmapUnselectedMarkerDict
 
 
-class Marker(_BaseTraceHierarchyType):
+class Marker(_BaseTraceHierarchyType["ChoroplethmapUnselectedMarkerDict"]):
     _parent_path_str = "choroplethmap.unselected"
     _path_str = "choroplethmap.unselected.marker"
     _valid_props = {"opacity"}

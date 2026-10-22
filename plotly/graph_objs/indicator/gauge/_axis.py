@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import IndicatorGaugeAxisDict
 
 
-class Axis(_BaseTraceHierarchyType):
+class Axis(_BaseTraceHierarchyType["IndicatorGaugeAxisDict"]):
     _parent_path_str = "indicator.gauge"
     _path_str = "indicator.gauge.axis"
     _valid_props = {

@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ContourContoursDict
 
 
-class Contours(_BaseTraceHierarchyType):
+class Contours(_BaseTraceHierarchyType["ContourContoursDict"]):
     _parent_path_str = "contour"
     _path_str = "contour.contours"
     _valid_props = {

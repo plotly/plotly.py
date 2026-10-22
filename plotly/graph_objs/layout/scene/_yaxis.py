@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutSceneYAxisDict
 
 
-class YAxis(_BaseLayoutHierarchyType):
+class YAxis(_BaseLayoutHierarchyType["LayoutSceneYAxisDict"]):
     _parent_path_str = "layout.scene"
     _path_str = "layout.scene.yaxis"
     _valid_props = {

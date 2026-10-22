@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutUniformtextDict
 
 
-class Uniformtext(_BaseLayoutHierarchyType):
+class Uniformtext(_BaseLayoutHierarchyType["LayoutUniformtextDict"]):
     _parent_path_str = "layout"
     _path_str = "layout.uniformtext"
     _valid_props = {"minsize", "mode"}

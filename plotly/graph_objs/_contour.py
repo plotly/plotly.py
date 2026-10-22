@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceType as _BaseTraceType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ContourDict
 
 
-class Contour(_BaseTraceType):
+class Contour(_BaseTraceType["ContourDict"]):
     _parent_path_str = ""
     _path_str = "contour"
     _valid_props = {

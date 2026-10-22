@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutTemplateDataDict
 
 
-class Data(_BaseLayoutHierarchyType):
+class Data(_BaseLayoutHierarchyType["LayoutTemplateDataDict"]):
     _parent_path_str = "layout.template"
     _path_str = "layout.template.data"
     _valid_props = {

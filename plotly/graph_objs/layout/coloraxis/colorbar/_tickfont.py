@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutColoraxisColorBarTickfontDict
 
 
-class Tickfont(_BaseLayoutHierarchyType):
+class Tickfont(_BaseLayoutHierarchyType["LayoutColoraxisColorBarTickfontDict"]):
     _parent_path_str = "layout.coloraxis.colorbar"
     _path_str = "layout.coloraxis.colorbar.tickfont"
     _valid_props = {

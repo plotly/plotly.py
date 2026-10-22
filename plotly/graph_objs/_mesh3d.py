@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceType as _BaseTraceType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import Mesh3dDict
 
 
-class Mesh3d(_BaseTraceType):
+class Mesh3d(_BaseTraceType["Mesh3dDict"]):
     _parent_path_str = ""
     _path_str = "mesh3d"
     _valid_props = {

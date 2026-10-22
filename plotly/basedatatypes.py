@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import collections
 from collections import OrderedDict
 import re
@@ -5,7 +7,19 @@ import warnings
 from contextlib import contextmanager
 from copy import deepcopy, copy
 import itertools
-from functools import reduce
+from functools import reduce as _functools_reduce
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Generic,
+    Literal,
+    NoReturn,
+    SupportsFloat,
+    TypeVar,
+    overload,
+)
+
+from typing_extensions import Self, TypeAlias
 
 from _plotly_utils.utils import (
     _natural_sort_strings,
@@ -23,13 +37,51 @@ from .optional_imports import get_module
 from . import shapeannotation
 from . import _subplots
 
+if TYPE_CHECKING:
+    from datetime import datetime
+
+    from plotly.callbacks import BoxSelector, InputDeviceState, LassoSelector, Points
+    from plotly.graph_objs import Frame, Layout
+
+    from plotly.types import (
+        FigureDict,
+        LayoutDict,
+        Trace,
+        TraceDict,
+        TransitionEasing,
+    )
+    from collections.abc import (
+        Callable,
+        Generator,
+        Iterable,
+        Iterator,
+        Mapping,
+        Sequence,
+    )
+
+T = TypeVar("T")
+DictT = TypeVar("DictT")
+
+# functools.reduce, typed for the untyped property trees that every call here folds over
+reduce: Callable[
+    [Callable[[Any, Any], Any], Iterable[Any], Any],
+    Any,
+] = _functools_reduce
+PropTree: TypeAlias = "dict[str, Any]"
+PropPath: TypeAlias = "tuple[str | int, ...]"
+Selector: TypeAlias = "Mapping[str, Any] | Callable[[Any], bool] | int | str | None"
+GridIndex: TypeAlias = "int | list[int] | Literal['all']"
+TraceIndexes: TypeAlias = "int | list[int] | tuple[int, ...] | None"
+AxisValue: TypeAlias = "SupportsFloat | str | datetime"
+DispatchPlan: TypeAlias = "dict[tuple[Any, ...], set[tuple[Any, ...]]]"
+
 # Create Undefined sentinel value
 #   - Setting a property to None removes any existing value
 #   - Setting a property to Undefined leaves existing value unmodified
 Undefined = object()
 
 
-def _len_dict_item(item):
+def _len_dict_item(item: Any) -> int:
     """
     Because a parsed dict path is a tuple containings strings or integers, to
     know the length of the resulting string when printing we might need to
@@ -47,7 +99,9 @@ def _len_dict_item(item):
     return temp
 
 
-def _str_to_dict_path_full(key_path_str):
+def _str_to_dict_path_full(
+    key_path_str: str,
+) -> tuple[tuple[Any, ...], list[int]]:
     """
     Convert a key path string into a tuple of key path elements and also
     return a tuple of indices marking the beginning of each element in the
@@ -70,10 +124,10 @@ def _str_to_dict_path_full(key_path_str):
         key_path2 = split_multichar([key_path_str], list(".[]"))
         # Split out underscore
         # e.g. ['foo', 'bar_baz', '1'] -> ['foo', 'bar', 'baz', '1']
-        key_path3 = []
+        key_path3: list[Any] = []
         underscore_props = BaseFigure._valid_underscore_properties
 
-        def _make_hyphen_key(key):
+        def _make_hyphen_key(key: str) -> str:
             if "_" in key[1:]:
                 # For valid properties that contain underscores (error_x)
                 # replace the underscores with hyphens to protect them
@@ -82,7 +136,7 @@ def _str_to_dict_path_full(key_path_str):
                     key = key.replace(under_prop, hyphen_prop)
             return key
 
-        def _make_underscore_key(key):
+        def _make_underscore_key(key: str) -> str:
             return key.replace("-", "_")
 
         key_path2b = list(map(_make_hyphen_key, key_path2))
@@ -90,7 +144,7 @@ def _str_to_dict_path_full(key_path_str):
         # Here we want to split up each non-empty string in the list at
         # underscores and recombine the strings using chomp_empty_strings so
         # that leading, trailing and multiple _ will be preserved
-        def _split_and_chomp(s):
+        def _split_and_chomp(s: str) -> str | list[str]:
             if not len(s):
                 return s
             s_split = split_multichar([s], list("_"))
@@ -132,19 +186,19 @@ def _str_to_dict_path_full(key_path_str):
     return (tuple(key_path3), elem_idcs)
 
 
-def _remake_path_from_tuple(props):
+def _remake_path_from_tuple(props: PropPath) -> str:
     """
     try to remake a path using the properties in props
     """
     if len(props) == 0:
         return ""
 
-    def _add_square_brackets_to_number(n):
+    def _add_square_brackets_to_number(n: str | int) -> str:
         if isinstance(n, int):
             return "[%d]" % (n,)
         return n
 
-    def _prepend_dot_if_not_number(s):
+    def _prepend_dot_if_not_number(s: str) -> str:
         if not s.startswith("["):
             return "." + s
         return s
@@ -156,7 +210,11 @@ def _remake_path_from_tuple(props):
     return "".join(props_w_underscore)
 
 
-def _check_path_in_prop_tree(obj, path, error_cast=None):
+def _check_path_in_prop_tree(
+    obj: Any,
+    path: str | PropPath,
+    error_cast: type[ValueError] | type[PlotlyKeyError] | None = None,
+) -> ValueError | KeyError | IndexError | TypeError | None:
     """
     obj:        the object in which the first property is looked up
     path:       the path that will be split into properties to be looked up
@@ -178,9 +236,9 @@ def _check_path_in_prop_tree(obj, path, error_cast=None):
     if isinstance(path, tuple):
         path = _remake_path_from_tuple(path)
     prop, prop_idcs = _str_to_dict_path_full(path)
-    prev_objs = []
+    prev_objs: list[Any] = []
     for i, p in enumerate(prop):
-        arg = ""
+        arg: str = ""
         prev_objs.append(obj)
         try:
             obj = obj[p]
@@ -249,15 +307,19 @@ Bad property path:
     return None
 
 
-def _combine_dicts(dicts):
-    all_args = dict()
+def _combine_dicts(dicts: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
+    all_args: dict[str, Any] = dict()
     for d in dicts:
         for k in d:
             all_args[k] = d[k]
     return all_args
 
 
-def _indexing_combinations(dims, alls, product=False):
+def _indexing_combinations(
+    dims: Sequence[Any],
+    alls: Sequence[Any],
+    product: bool = False,
+) -> Iterable[tuple[Any, ...]]:
     """
     Gives indexing tuples specified by the coordinates in dims.
     If a member of dims is 'all' then it is replaced by the corresponding member
@@ -276,7 +338,7 @@ def _indexing_combinations(dims, alls, product=False):
             "Must have corresponding values in alls for each value of dims. Got dims=%s and alls=%s."
             % (str(dims), str(alls))
         )
-    r = []
+    r: list[Any] = []
     for d, a in zip(dims, alls):
         if d == "all":
             d = a
@@ -289,12 +351,12 @@ def _indexing_combinations(dims, alls, product=False):
         return zip(*r)
 
 
-def _is_select_subplot_coordinates_arg(*args):
+def _is_select_subplot_coordinates_arg(*args: Any) -> bool:
     """Returns true if any args are lists or the string 'all'"""
     return any((a == "all") or isinstance(a, list) for a in args)
 
 
-def _axis_spanning_shapes_docstr(shape_type):
+def _axis_spanning_shapes_docstr(shape_type: str) -> str:
     docstr = ""
     if shape_type == "hline":
         docstr = """
@@ -380,13 +442,15 @@ annotation_*: any parameters to go.layout.Annotation can be passed as
     return docstr
 
 
-def _generator(i):
+def _generator(i: Iterable[T]) -> Generator[T, None, None]:
     """ "cast" an iterator to a generator"""
     for x in i:
         yield x
 
 
-def _set_property_provided_value(obj, name, arg, provided):
+def _set_property_provided_value(
+    obj: Any, name: str, arg: PropTree, provided: Any
+) -> None:
     """
     Initialize a property of this object using the provided value
     or a value popped from the arguments dictionary. If neither
@@ -405,7 +469,7 @@ class BaseFigure(object):
 
     _bracket_re = re.compile(r"^(.*)\[(\d+)\]$")
 
-    _valid_underscore_properties = {
+    _valid_underscore_properties: dict[str, str] = {
         "error_x": "error-x",
         "error_y": "error-y",
         "error_z": "error-z",
@@ -422,8 +486,13 @@ class BaseFigure(object):
     # Constructor
     # -----------
     def __init__(
-        self, data=None, layout_plotly=None, frames=None, skip_invalid=False, **kwargs
-    ):
+        self,
+        data: Any = None,
+        layout_plotly: Any = None,
+        frames: Any = None,
+        skip_invalid: bool = False,
+        **kwargs: Any,
+    ) -> None:
         """
         Construct a BaseFigure object
 
@@ -491,8 +560,8 @@ class BaseFigure(object):
         # object is a BaseFigure, or a dict with _grid_str and _grid_ref
         # properties, in which case we bring over the _grid* properties of
         # the input
-        self._grid_str = None
-        self._grid_ref = None
+        self._grid_str: str | None = None
+        self._grid_ref: Any = None
 
         # Handle case where data is a Figure or Figure-like dict
         # ------------------------------------------------------
@@ -525,7 +594,7 @@ class BaseFigure(object):
         # objects
         # We make a copy because we are overriding the set_uid attribute
         # and do not want to alter all other uses of the cached data_validator
-        self._data_validator = copy(data_validator)
+        self._data_validator: Any = copy(data_validator)
         self._data_validator.set_uid = self._set_trace_uid
 
         # ### Import traces ###
@@ -539,7 +608,7 @@ class BaseFigure(object):
         # ### Import clone of trace properties ###
         # The _data property is a list of dicts containing the properties
         # explicitly set by the user for each trace.
-        self._data = [deepcopy(trace._props) for trace in data]
+        self._data: list[PropTree] = [deepcopy(trace._props) for trace in data]
 
         # ### Create data defaults ###
         # _data_defaults is a tuple of dicts, one for each trace. When
@@ -549,7 +618,7 @@ class BaseFigure(object):
         #
         # Note: No property should exist in both the _data and
         # _data_defaults for the same trace.
-        self._data_defaults = [{} for _ in data]
+        self._data_defaults: list[PropTree] = [{} for _ in data]
 
         # ### Reparent trace objects ###
         for trace_ind, trace in enumerate(data):
@@ -569,7 +638,7 @@ class BaseFigure(object):
         # ------
         # ### Construct layout validator ###
         # This is the validator that handles importing Layout objects
-        self._layout_validator = layout_validator
+        self._layout_validator: Any = layout_validator
 
         # ### Import Layout ###
         self._layout_obj = self._layout_validator.validate_coerce(
@@ -577,10 +646,10 @@ class BaseFigure(object):
         )
 
         # ### Import clone of layout properties ###
-        self._layout = deepcopy(self._layout_obj._props)
+        self._layout: PropTree = deepcopy(self._layout_obj._props)
 
         # ### Initialize layout defaults dict ###
-        self._layout_defaults = {}
+        self._layout_defaults: PropTree = {}
 
         # ### Reparent layout object ###
         self._layout_obj._orphan_props.clear()
@@ -604,7 +673,7 @@ class BaseFigure(object):
         # ### Construct frames validator ###
         # This is the validator that handles importing sequences of frame
         # objects
-        self._frames_validator = frames_validator
+        self._frames_validator: Any = frames_validator
 
         # ### Import frames ###
         self._frame_objs = self._frames_validator.validate_coerce(
@@ -629,19 +698,19 @@ class BaseFigure(object):
         # Dict from trace indexes to trace edit dicts. These trace edit dicts
         # are suitable as `data` elements of Plotly.animate, but not
         # the Plotly.update (See `_build_update_params_from_batch`)
-        self._batch_trace_edits = OrderedDict()
+        self._batch_trace_edits: OrderedDict[int, PropTree] = OrderedDict()
 
         # ### Batch layout edits ###
         # Dict from layout properties to new layout values. This dict is
         # directly suitable for use in Plotly.animate and Plotly.update
-        self._batch_layout_edits = OrderedDict()
+        self._batch_layout_edits: OrderedDict[str, Any] = OrderedDict()
 
         # Animation property validators
         # -----------------------------
         from . import animation
 
-        self._animation_duration_validator = animation.DurationValidator()
-        self._animation_easing_validator = animation.EasingValidator()
+        self._animation_duration_validator: Any = animation.DurationValidator()
+        self._animation_easing_validator: Any = animation.EasingValidator()
 
         # Template
         # --------
@@ -666,7 +735,7 @@ class BaseFigure(object):
 
     # Magic Methods
     # -------------
-    def __reduce__(self):
+    def __reduce__(self) -> tuple[type[Self], tuple[FigureDict]]:
         """
         Custom implementation of reduce is used to support deep copying
         and pickling
@@ -676,7 +745,11 @@ class BaseFigure(object):
         props["_grid_ref"] = self._grid_ref
         return (self.__class__, (props,))
 
-    def __setitem__(self, prop, value):
+    @overload
+    def __setitem__(self, prop: str, value: Any) -> None: ...
+    @overload
+    def __setitem__(self, prop: PropPath, value: Any) -> None: ...
+    def __setitem__(self, prop: Any, value: Any) -> None:
         # Normalize prop
         # --------------
         # Convert into a property tuple
@@ -711,7 +784,7 @@ class BaseFigure(object):
             err = _check_path_in_prop_tree(self, orig_prop, error_cast=ValueError)
             if err is not None:
                 raise err
-            res = self
+            res: Any = self
             for p in prop[:-1]:
                 res = res[p]
 
@@ -719,7 +792,7 @@ class BaseFigure(object):
 
             res[prop[-1]] = value
 
-    def __setattr__(self, prop, value):
+    def __setattr__(self, prop: str, value: Any) -> None:
         """
         Parameters
         ----------
@@ -738,7 +811,15 @@ class BaseFigure(object):
             # Raise error on unknown public properties
             raise AttributeError(prop)
 
-    def __getitem__(self, prop):
+    @overload
+    def __getitem__(self, prop: Literal["data"]) -> tuple[Trace, ...]: ...
+    @overload
+    def __getitem__(self, prop: Literal["layout"]) -> Layout: ...
+    @overload
+    def __getitem__(self, prop: Literal["frames"]) -> tuple[Frame, ...]: ...
+    @overload
+    def __getitem__(self, prop: str | PropPath) -> Any: ...
+    def __getitem__(self, prop: Any) -> Any:
         # Normalize prop
         # --------------
         # Convert into a property tuple
@@ -768,16 +849,20 @@ class BaseFigure(object):
             err = _check_path_in_prop_tree(self, orig_prop, error_cast=PlotlyKeyError)
             if err is not None:
                 raise err
-            res = self
+            res: Any = self
             for p in prop:
                 res = res[p]
 
             return res
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[str]:
         return iter(("data", "layout", "frames"))
 
-    def __contains__(self, prop):
+    @overload
+    def __contains__(self, prop: str) -> bool: ...
+    @overload
+    def __contains__(self, prop: PropPath) -> bool: ...
+    def __contains__(self, prop: Any) -> bool:
         prop = BaseFigure._str_to_dict_path(prop)
         if prop[0] not in ("data", "layout", "frames"):
             return False
@@ -786,7 +871,7 @@ class BaseFigure(object):
         else:
             return prop[1:] in self[prop[0]]
 
-    def __eq__(self, other):
+    def __eq__(self, other: object) -> bool:
         if not isinstance(other, BaseFigure):
             # Require objects to both be BaseFigure instances
             return NotImplemented
@@ -799,12 +884,12 @@ class BaseFigure(object):
                 self.to_plotly_json(), other.to_plotly_json()
             )
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         """
         Customize Figure representation when displayed in the
         terminal/notebook
         """
-        props = self.to_plotly_json()
+        props: Any = self.to_plotly_json()
 
         # Elide template
         template_props = props.get("layout", {}).get("template", {})
@@ -817,7 +902,7 @@ class BaseFigure(object):
 
         return repr_str
 
-    def _repr_html_(self):
+    def _repr_html_(self) -> str:
         """
         Customize html representation
         """
@@ -827,7 +912,13 @@ class BaseFigure(object):
         else:
             return self.to_html(full_html=False, include_plotlyjs="cdn")
 
-    def _repr_mimebundle_(self, include=None, exclude=None, validate=True, **kwargs):
+    def _repr_mimebundle_(
+        self,
+        include: Any = None,
+        exclude: Any = None,
+        validate: bool = True,
+        **kwargs: Any,
+    ) -> dict[str, str]:
         """
         Return mimebundle corresponding to default renderer.
         """
@@ -840,7 +931,7 @@ class BaseFigure(object):
         fig_dict = validate_coerce_fig_to_dict(self, validate)
         return renderers._build_mime_bundle(fig_dict, renderer_str, **kwargs)
 
-    def _ipython_display_(self):
+    def _ipython_display_(self) -> None:
         """
         Handle rich display of figures in ipython contexts
         """
@@ -851,7 +942,7 @@ class BaseFigure(object):
         else:
             print(repr(self))
 
-    def _set_property(self, name, arg, provided):
+    def _set_property(self, name: str, arg: PropTree, provided: Any) -> None:
         """
         Initialize a property of this object using the provided value
         or a value popped from the arguments dictionary. If neither
@@ -859,7 +950,12 @@ class BaseFigure(object):
         """
         _set_property_provided_value(self, name, arg, provided)
 
-    def update(self, dict1=None, overwrite=False, **kwargs):
+    def update(
+        self,
+        dict1: Mapping[str, Any] | None = None,
+        overwrite: bool = False,
+        **kwargs: Any,
+    ) -> Self:
         """
         Update the properties of the figure with a dict and/or with
         keyword arguments.
@@ -932,7 +1028,7 @@ class BaseFigure(object):
                             self[k] = v
         return self
 
-    def pop(self, key, *args):
+    def pop(self, key: str | PropPath, *args: Any) -> Any:
         """
         Remove the value associated with the specified key and return it
 
@@ -966,7 +1062,7 @@ class BaseFigure(object):
     # Data
     # ----
     @property
-    def data(self):
+    def data(self) -> tuple[Trace, ...]:
         """
         The `data` property is a tuple of the figure's trace objects
 
@@ -977,7 +1073,7 @@ class BaseFigure(object):
         return self["data"]
 
     @data.setter
-    def data(self, new_data):
+    def data(self, new_data: Sequence[Any] | None) -> None:
         # Validate new_data
         # -----------------
         err_header = (
@@ -1028,7 +1124,7 @@ class BaseFigure(object):
         # Remove traces
         # -------------
         remove_uids = set(orig_uids).difference(set(new_uids))
-        delete_inds = []
+        delete_inds: list[int] = []
 
         # ### Unparent removed traces ###
         for i, trace in enumerate(self.data):
@@ -1062,7 +1158,7 @@ class BaseFigure(object):
         # -----------
 
         # ### Compute new index for each remaining trace ###
-        new_inds = []
+        new_inds: Any = []
         for uid in uids_post_removal:
             new_inds.append(new_uids.index(uid))
 
@@ -1079,7 +1175,7 @@ class BaseFigure(object):
             # We do so in-place so we don't trigger traitlet property
             # serialization for the FigureWidget case
             # ##### Remove by curr_inds in reverse order #####
-            moving_traces_data = []
+            moving_traces_data: Any = []
             for ci in reversed(current_inds):
                 # Push moving traces data to front of list
                 moving_traces_data.insert(0, self._data[ci])
@@ -1112,7 +1208,13 @@ class BaseFigure(object):
         for trace_ind, trace in enumerate(self._data_objs):
             trace._trace_ind = trace_ind
 
-    def select_traces(self, selector=None, row=None, col=None, secondary_y=None):
+    def select_traces(
+        self,
+        selector: Selector = None,
+        row: int | None = None,
+        col: int | None = None,
+        secondary_y: bool | None = None,
+    ) -> Generator[Trace, None, None]:
         """
         Select traces from a particular subplot cell and/or traces
         that satisfy custom selection criteria.
@@ -1162,7 +1264,9 @@ class BaseFigure(object):
 
             if row is None and col is not None:
                 # All rows for column
-                grid_subplot_ref_tuples = [ref_row[col - 1] for ref_row in grid_ref]
+                grid_subplot_ref_tuples: Any = [
+                    ref_row[col - 1] for ref_row in grid_ref
+                ]
             elif col is None and row is not None:
                 # All columns for row
                 grid_subplot_ref_tuples = grid_ref[row - 1]
@@ -1176,7 +1280,7 @@ class BaseFigure(object):
                 ]
 
             # Collect list of subplot refs, taking secondary_y into account
-            grid_subplot_refs = []
+            grid_subplot_refs: Any = []
             for refs in grid_subplot_ref_tuples:
                 if not refs:
                     continue
@@ -1194,22 +1298,27 @@ class BaseFigure(object):
             filter_by_subplot, grid_subplot_refs, selector
         )
 
-    def _perform_select_traces(self, filter_by_subplot, grid_subplot_refs, selector):
+    def _perform_select_traces(
+        self,
+        filter_by_subplot: bool,
+        grid_subplot_refs: Any,
+        selector: Selector,
+    ) -> Generator[Trace, None, None]:
         from plotly._subplots import _get_subplot_ref_for_trace
 
         # functions for filtering
-        def _filter_by_subplot_ref(trace):
+        def _filter_by_subplot_ref(trace: Trace) -> bool:
             trace_subplot_ref = _get_subplot_ref_for_trace(trace)
             return trace_subplot_ref in grid_subplot_refs
 
-        funcs = []
+        funcs: list[Callable[[Trace], bool]] = []
         if filter_by_subplot:
             funcs.append(_filter_by_subplot_ref)
 
         return _generator(self._filter_by_selector(self.data, funcs, selector))
 
     @staticmethod
-    def _selector_matches(obj, selector):
+    def _selector_matches(obj: Any, selector: Any) -> Any:
         if selector is None:
             return True
         # If selector is a string then put it at the 'type' key of a dictionary
@@ -1244,7 +1353,12 @@ class BaseFigure(object):
                 "accepting a graph object returning a boolean."
             )
 
-    def _filter_by_selector(self, objects, funcs, selector):
+    def _filter_by_selector(
+        self,
+        objects: Iterable[Any],
+        funcs: list[Callable[[Any], bool]],
+        selector: Any,
+    ) -> Any:
         """
         objects is a sequence of objects, funcs a list of functions that
         return True if the object should be included in the selection and False
@@ -1262,7 +1376,7 @@ class BaseFigure(object):
         if not isinstance(selector, int):
             funcs.append(lambda obj: self._selector_matches(obj, selector))
 
-        def _filt(last, f):
+        def _filt(last: Iterable[Any], f: Callable[[Any], bool]) -> Iterator[Any]:
             return filter(f, last)
 
         filtered_objects = reduce(_filt, funcs, objects)
@@ -1272,7 +1386,14 @@ class BaseFigure(object):
 
         return filtered_objects
 
-    def for_each_trace(self, fn, selector=None, row=None, col=None, secondary_y=None):
+    def for_each_trace(
+        self,
+        fn: Callable[[Trace], object],
+        selector: Selector = None,
+        row: int | None = None,
+        col: int | None = None,
+        secondary_y: bool | None = None,
+    ) -> Self:
         """
         Apply a function to all traces that satisfy the specified selection
         criteria
@@ -1323,14 +1444,14 @@ class BaseFigure(object):
 
     def update_traces(
         self,
-        patch=None,
-        selector=None,
-        row=None,
-        col=None,
-        secondary_y=None,
-        overwrite=False,
-        **kwargs,
-    ):
+        patch: Mapping[str, Any] | None = None,
+        selector: Selector = None,
+        row: int | None = None,
+        col: int | None = None,
+        secondary_y: bool | None = None,
+        overwrite: bool = False,
+        **kwargs: Any,
+    ) -> Self:
         """
         Perform a property update operation on all traces that satisfy the
         specified selection criteria
@@ -1382,13 +1503,19 @@ class BaseFigure(object):
         self
             Returns the Figure object that the method was called on
         """
+        trace: Any
         for trace in self.select_traces(
             selector=selector, row=row, col=col, secondary_y=secondary_y
         ):
             trace.update(patch, overwrite=overwrite, **kwargs)
         return self
 
-    def update_layout(self, dict1=None, overwrite=False, **kwargs):
+    def update_layout(
+        self,
+        dict1: LayoutDict | None = None,
+        overwrite: bool = False,
+        **kwargs: Any,
+    ) -> Self:
         """
         Update the properties of the figure's layout with a dict and/or with
         keyword arguments.
@@ -1416,8 +1543,13 @@ class BaseFigure(object):
         return self
 
     def _select_layout_subplots_by_prefix(
-        self, prefix, selector=None, row=None, col=None, secondary_y=None
-    ):
+        self,
+        prefix: str,
+        selector: Selector = None,
+        row: int | None = None,
+        col: int | None = None,
+        secondary_y: bool | None = None,
+    ) -> Generator[Any, None, None]:
         """
         Helper called by code generated select_* methods
         """
@@ -1426,7 +1558,7 @@ class BaseFigure(object):
             # Build mapping from container keys ('xaxis2', 'scene4', etc.)
             # to (row, col, secondary_y) triplets
             grid_ref = self._validate_get_grid_ref()
-            container_to_row_col = {}
+            container_to_row_col: Any = {}
             for r, subplot_row in enumerate(grid_ref):
                 for c, subplot_refs in enumerate(subplot_row):
                     if not subplot_refs:
@@ -1445,7 +1577,7 @@ class BaseFigure(object):
         else:
             container_to_row_col = None
 
-        layout_keys_filters = [
+        layout_keys_filters: list[Callable[[str], bool]] = [
             lambda k: k.startswith(prefix) and self.layout[k] is not None,
             lambda k: row is None
             or container_to_row_col.get(k, (None, None, None))[0] == row,
@@ -1466,15 +1598,20 @@ class BaseFigure(object):
         return _generator(self._filter_by_selector(layout_objs, [], selector))
 
     def _select_annotations_like(
-        self, prop, selector=None, row=None, col=None, secondary_y=None
-    ):
+        self,
+        prop: str,
+        selector: Selector = None,
+        row: int | None = None,
+        col: int | None = None,
+        secondary_y: bool | None = None,
+    ) -> Generator[Any, None, None]:
         """
         Helper to select annotation-like elements from a layout object array.
         Compatible with layout.annotations, layout.shapes, and layout.images
         """
-        xref_to_col = {}
-        yref_to_row = {}
-        yref_to_secondary_y = {}
+        xref_to_col: dict[str, int] = {}
+        yref_to_row: dict[str, int] = {}
+        yref_to_secondary_y: dict[str, bool] = {}
         if isinstance(row, int) or isinstance(col, int) or secondary_y is not None:
             grid_ref = self._validate_get_grid_ref()
             for r, subplot_row in enumerate(grid_ref):
@@ -1494,34 +1631,38 @@ class BaseFigure(object):
 
         # filter down (select) which graph objects, by applying the filters
         # successively
-        def _filter_row(obj):
+        def _filter_row(obj: Any) -> bool:
             """Filter objects in rows by column"""
             return (col is None) or (xref_to_col.get(obj.xref, None) == col)
 
-        def _filter_col(obj):
+        def _filter_col(obj: Any) -> bool:
             """Filter objects in columns by row"""
             return (row is None) or (yref_to_row.get(obj.yref, None) == row)
 
-        def _filter_sec_y(obj):
+        def _filter_sec_y(obj: Any) -> bool:
             """Filter objects on secondary y axes"""
             return (secondary_y is None) or (
                 yref_to_secondary_y.get(obj.yref, None) == secondary_y
             )
 
-        funcs = [_filter_row, _filter_col, _filter_sec_y]
+        funcs: list[Callable[[Any], bool]] = [
+            _filter_row,
+            _filter_col,
+            _filter_sec_y,
+        ]
 
         return _generator(self._filter_by_selector(self.layout[prop], funcs, selector))
 
     def _add_annotation_like(
         self,
-        prop_singular,
-        prop_plural,
-        new_obj,
-        row=None,
-        col=None,
-        secondary_y=None,
-        exclude_empty_subplots=False,
-    ):
+        prop_singular: str,
+        prop_plural: str,
+        new_obj: Any,
+        row: Any = None,
+        col: Any = None,
+        secondary_y: bool | None = None,
+        exclude_empty_subplots: bool = False,
+    ) -> Self:
         # Make sure we have both row and col or neither
         if row is not None and col is None:
             raise ValueError(
@@ -1558,13 +1699,13 @@ class BaseFigure(object):
                     "row index %d out-of-bounds, row index must be between 1 and %d, inclusive."
                     % (row, len(grid_ref))
                 )
-            if col > len(grid_ref[row - 1]):
+            if col > len(grid_ref[row - 1]):  # pyright: ignore[reportOptionalOperand]
                 raise IndexError(
                     "column index %d out-of-bounds, "
                     "column index must be between 1 and %d, inclusive."
                     % (row, len(grid_ref[row - 1]))
                 )
-            refs = grid_ref[row - 1][col - 1]
+            refs = grid_ref[row - 1][col - 1]  # pyright: ignore[reportOptionalOperand]
             if not refs:
                 raise ValueError(
                     "No subplot found at position ({r}, {c})".format(r=row, c=col)
@@ -1618,7 +1759,7 @@ is of type {subplot_type}.""".format(
             # in case the user specified they wanted an axis to refer to the
             # domain of that axis and not the data, append ' domain' to the
             # computed axis accordingly
-            def _add_domain(ax_letter, new_axref):
+            def _add_domain(ax_letter: str, new_axref: str) -> str:
                 axref = ax_letter + "ref"
                 if axref in new_obj._props.keys() and "domain" in new_obj[axref]:
                     new_axref += " domain"
@@ -1638,7 +1779,12 @@ is of type {subplot_type}.""".format(
 
     # Restyle
     # -------
-    def plotly_restyle(self, restyle_data, trace_indexes=None, **kwargs):
+    def plotly_restyle(
+        self,
+        restyle_data: Mapping[str, Any],
+        trace_indexes: int | list[int] | tuple[int, ...] | None = None,
+        **kwargs: Any,
+    ) -> None:
         """
         Perform a Plotly restyle operation on the figure's traces
 
@@ -1707,7 +1853,9 @@ is of type {subplot_type}.""".format(
 
             self._dispatch_trace_change_callbacks(restyle_changes, trace_indexes)
 
-    def _perform_plotly_restyle(self, restyle_data, trace_indexes):
+    def _perform_plotly_restyle(
+        self, restyle_data: Mapping[str, Any], trace_indexes: Sequence[int]
+    ) -> PropTree:
         """
         Perform a restyle operation on the figure's traces data and return
         the changes that were applied
@@ -1728,7 +1876,7 @@ is of type {subplot_type}.""".format(
         # --------------------------
         # This will be a subset of the restyle_data including only the
         # keys / values that are changed in the figure's trace data
-        restyle_changes = {}
+        restyle_changes: PropTree = {}
 
         # Process each key
         # ----------------
@@ -1773,7 +1921,7 @@ Invalid property path '{key_path_str}' for trace class {trace_class}
 
         return restyle_changes
 
-    def _restyle_child(self, child, key_path_str, val):
+    def _restyle_child(self, child: Any, key_path_str: str, val: Any) -> None:
         """
         Process restyle operation on a child trace object
 
@@ -1817,7 +1965,9 @@ Invalid property path '{key_path_str}' for trace class {trace_class}
                 self._batch_trace_edits[trace_index] = OrderedDict()
             self._batch_trace_edits[trace_index][key_path_str] = val
 
-    def _normalize_trace_indexes(self, trace_indexes):
+    def _normalize_trace_indexes(
+        self, trace_indexes: int | list[int] | tuple[int, ...] | None
+    ) -> list[int]:
         """
         Input trace index specification and return list of the specified trace
         indexes
@@ -1837,7 +1987,7 @@ Invalid property path '{key_path_str}' for trace class {trace_class}
         return list(trace_indexes)
 
     @staticmethod
-    def _str_to_dict_path(key_path_str):
+    def _str_to_dict_path(key_path_str: str | PropPath) -> tuple[Any, ...]:
         """
         Convert a key path string into a tuple of key path elements.
 
@@ -1867,7 +2017,7 @@ Invalid property path '{key_path_str}' for trace class {trace_class}
             return ret
 
     @staticmethod
-    def _set_in(d, key_path_str, v):
+    def _set_in(d: Any, key_path_str: str | PropPath, v: Any) -> bool:
         """
         Set a value in a nested dict using a key path string
         (e.g. 'foo.bar[0]')
@@ -1996,7 +2146,7 @@ Invalid property path '{key_path_str}' for trace class {trace_class}
     # Add traces
     # ----------
     @staticmethod
-    def _raise_invalid_rows_cols(name, n, invalid):
+    def _raise_invalid_rows_cols(name: str, n: int, invalid: Any) -> NoReturn:
         rows_err_msg = """
         If specified, the {name} parameter must be a list or tuple of integers
         of length {n} (The number of traces being added)
@@ -2007,7 +2157,7 @@ Invalid property path '{key_path_str}' for trace class {trace_class}
         raise ValueError(rows_err_msg)
 
     @staticmethod
-    def _validate_rows_cols(name, n, vals):
+    def _validate_rows_cols(name: str, n: int, vals: Any) -> None:
         if vals is None:
             pass
         elif isinstance(vals, (list, tuple)):
@@ -2021,9 +2171,17 @@ Invalid property path '{key_path_str}' for trace class {trace_class}
         else:
             BaseFigure._raise_invalid_rows_cols(name=name, n=n, invalid=vals)
 
+    add_shape: Callable[..., Self]
+    add_annotation: Callable[..., Self]
+
     def add_trace(
-        self, trace, row=None, col=None, secondary_y=None, exclude_empty_subplots=False
-    ):
+        self,
+        trace: Trace | TraceDict,
+        row: GridIndex | None = None,
+        col: GridIndex | None = None,
+        secondary_y: bool | None = None,
+        exclude_empty_subplots: bool = False,
+    ) -> Self:
         """
         Add a trace to the figure
 
@@ -2130,12 +2288,12 @@ Invalid property path '{key_path_str}' for trace class {trace_class}
 
     def add_traces(
         self,
-        data,
-        rows=None,
-        cols=None,
-        secondary_ys=None,
-        exclude_empty_subplots=False,
-    ):
+        data: Any,
+        rows: Any = None,
+        cols: Any = None,
+        secondary_ys: Any = None,
+        exclude_empty_subplots: bool = False,
+    ) -> Self:
         """
         Add traces to the figure
 
@@ -2249,7 +2407,7 @@ Invalid property path '{key_path_str}' for trace class {trace_class}
 
         # Apply rows / cols
         if rows is not None:
-            for trace, row, col, secondary_y in zip(data, rows, cols, secondary_ys):
+            for trace, row, col, secondary_y in zip(data, rows, cols, secondary_ys):  # pyright: ignore[reportArgumentType]
                 self._set_trace_grid_position(trace, row, col, secondary_y)
 
         if exclude_empty_subplots:
@@ -2283,7 +2441,7 @@ Invalid property path '{key_path_str}' for trace class {trace_class}
 
     # Subplots
     # --------
-    def print_grid(self):
+    def print_grid(self) -> None:
         """
         Print a visual layout of the figure's axes arrangement.
         This is only valid for figures that are created
@@ -2293,7 +2451,7 @@ Invalid property path '{key_path_str}' for trace class {trace_class}
             raise Exception("Use plotly.tools.make_subplots to create a subplot grid.")
         print(self._grid_str)
 
-    def append_trace(self, trace, row, col):
+    def append_trace(self, trace: Trace | TraceDict, row: int, col: int) -> None:
         """
         Add a trace to the figure bound to axes at the specified row,
         col index.
@@ -2336,7 +2494,9 @@ Please use the add_trace method with the row and col parameters.
 
         self.add_trace(trace=trace, row=row, col=col)
 
-    def _set_trace_grid_position(self, trace, row, col, secondary_y=False):
+    def _set_trace_grid_position(
+        self, trace: Any, row: int, col: int, secondary_y: bool | None = False
+    ) -> None:
         from plotly._subplots import _set_trace_grid_reference
 
         grid_ref = self._validate_get_grid_ref()
@@ -2344,7 +2504,7 @@ Please use the add_trace method with the row and col parameters.
             trace, self.layout, grid_ref, row, col, secondary_y
         )
 
-    def _validate_get_grid_ref(self):
+    def _validate_get_grid_ref(self) -> Any:
         try:
             grid_ref = self._grid_ref
             if grid_ref is None:
@@ -2358,7 +2518,7 @@ Please use the add_trace method with the row and col parameters.
             )
         return grid_ref
 
-    def _get_subplot_rows_columns(self):
+    def _get_subplot_rows_columns(self) -> tuple[range, range]:
         """
         Returns a pair of lists, the first containing all the row indices and
         the second all the column indices.
@@ -2370,14 +2530,19 @@ Please use the add_trace method with the row and col parameters.
         ncols = len(grid_ref[0])
         return (range(1, nrows + 1), range(1, ncols + 1))
 
-    def _get_subplot_coordinates(self):
+    def _get_subplot_coordinates(self) -> Iterator[tuple[int, ...]]:
         """
         Returns an iterator over (row,col) pairs representing all the possible
         subplot coordinates.
         """
         return itertools.product(*self._get_subplot_rows_columns())
 
-    def _select_subplot_coordinates(self, rows, cols, product=False):
+    def _select_subplot_coordinates(
+        self,
+        rows: GridIndex | None,
+        cols: GridIndex | None,
+        product: bool = False,
+    ) -> list[tuple[int, ...]]:
         """
         Allows selecting all or a subset of the subplots.
         If any of rows or columns is 'all', product is set to True. This is
@@ -2401,7 +2566,7 @@ Please use the add_trace method with the row and col parameters.
         t = list(filter(lambda u: grid_ref[u[0] - 1][u[1] - 1] is not None, t))
         return t
 
-    def get_subplot(self, row, col, secondary_y=False):
+    def get_subplot(self, row: int, col: int, secondary_y: bool = False) -> Any:
         """
         Return an object representing the subplot at the specified row
         and column.  May only be used on Figures created using
@@ -2443,7 +2608,7 @@ Please use the add_trace method with the row and col parameters.
 
     # Child property operations
     # -------------------------
-    def _get_child_props(self, child):
+    def _get_child_props(self, child: Any) -> Any:
         """
         Return the properties dict for a child trace or child layout
 
@@ -2475,7 +2640,7 @@ Please use the add_trace method with the row and col parameters.
         else:
             raise ValueError("Unrecognized child: %s" % child)
 
-    def _get_child_prop_defaults(self, child):
+    def _get_child_prop_defaults(self, child: Any) -> Any:
         """
         Return the default properties dict for a child trace or child layout
 
@@ -2506,7 +2671,7 @@ Please use the add_trace method with the row and col parameters.
         else:
             raise ValueError("Unrecognized child: %s" % child)
 
-    def _init_child_props(self, child):
+    def _init_child_props(self, child: Any) -> None:
         """
         Initialize the properties dict for a child trace or layout
 
@@ -2527,7 +2692,7 @@ Please use the add_trace method with the row and col parameters.
 
     # Layout
     # ------
-    def _initialize_layout_template(self):
+    def _initialize_layout_template(self) -> None:
         import plotly.io as pio
 
         if self._layout_obj._props.get("template", None) is None:
@@ -2548,7 +2713,7 @@ Please use the add_trace method with the row and col parameters.
                     self._layout_obj._validate = self._validate
 
     @property
-    def layout(self):
+    def layout(self) -> Layout:
         """
         The `layout` property of the figure
 
@@ -2559,7 +2724,7 @@ Please use the add_trace method with the row and col parameters.
         return self["layout"]
 
     @layout.setter
-    def layout(self, new_layout):
+    def layout(self, new_layout: Any) -> None:
         # Validate new layout
         # -------------------
         new_layout = self._layout_validator.validate_coerce(new_layout)
@@ -2586,7 +2751,7 @@ Please use the add_trace method with the row and col parameters.
         # Notify JS side
         self._send_relayout_msg(new_layout_data)
 
-    def plotly_relayout(self, relayout_data, **kwargs):
+    def plotly_relayout(self, relayout_data: Mapping[str, Any], **kwargs: Any) -> None:
         """
         Perform a Plotly relayout operation on the figure's layout
 
@@ -2615,7 +2780,7 @@ Please use the add_trace method with the row and col parameters.
         # views can determine whether they need to apply the relayout
         # operation on themselves.
         if "source_view_id" in kwargs:
-            msg_kwargs = {"source_view_id": kwargs["source_view_id"]}
+            msg_kwargs: dict[str, Any] = {"source_view_id": kwargs["source_view_id"]}
         else:
             msg_kwargs = {}
 
@@ -2630,7 +2795,7 @@ Please use the add_trace method with the row and col parameters.
 
             self._dispatch_layout_change_callbacks(relayout_changes)
 
-    def _perform_plotly_relayout(self, relayout_data):
+    def _perform_plotly_relayout(self, relayout_data: Mapping[str, Any]) -> PropTree:
         """
         Perform a relayout operation on the figure's layout data and return
         the changes that were applied
@@ -2649,7 +2814,7 @@ Please use the add_trace method with the row and col parameters.
         # ---------------------------
         # This will be a subset of the relayout_data including only the
         # keys / values that are changed in the figure's layout data
-        relayout_changes = {}
+        relayout_changes: PropTree = {}
 
         # Process each key
         # ----------------
@@ -2670,7 +2835,7 @@ Invalid property path '{key_path_str}' for layout
         return relayout_changes
 
     @staticmethod
-    def _is_key_path_compatible(key_path_str, plotly_obj):
+    def _is_key_path_compatible(key_path_str: str | PropPath, plotly_obj: Any) -> bool:
         """
         Return whether the specifieid key path string is compatible with
         the specified plotly object for the purpose of relayout/restyle
@@ -2691,7 +2856,7 @@ Invalid property path '{key_path_str}' for layout
         # Test whether modified key path tuple is in plotly_obj
         return key_path_tuple in plotly_obj
 
-    def _relayout_child(self, child, key_path_str, val):
+    def _relayout_child(self, child: Any, key_path_str: str, val: Any) -> None:
         """
         Process relayout operation on child layout object
 
@@ -2730,7 +2895,7 @@ Invalid property path '{key_path_str}' for layout
     # Dispatch change callbacks
     # -------------------------
     @staticmethod
-    def _build_dispatch_plan(key_path_strs):
+    def _build_dispatch_plan(key_path_strs: Iterable[str | PropPath]) -> DispatchPlan:
         """
         Build a dispatch plan for a list of key path strings
 
@@ -2772,11 +2937,11 @@ Invalid property path '{key_path_str}' for layout
                                           ('font', 'color')},
              ('xaxis', 'rangeselector', 'font'): {('color',)}}
         """
-        dispatch_plan = {}
+        dispatch_plan: DispatchPlan = {}
 
         for key_path_str in key_path_strs:
             key_path = BaseFigure._str_to_dict_path(key_path_str)
-            key_path_so_far = ()
+            key_path_so_far: tuple[Any, ...] = ()
             keys_left = key_path
 
             # Iterate down the key path
@@ -2792,7 +2957,9 @@ Invalid property path '{key_path_str}' for layout
 
         return dispatch_plan
 
-    def _dispatch_layout_change_callbacks(self, relayout_data):
+    def _dispatch_layout_change_callbacks(
+        self, relayout_data: Mapping[str, Any]
+    ) -> None:
         """
         Dispatch property change callbacks given relayout_data
 
@@ -2818,7 +2985,9 @@ Invalid property path '{key_path_str}' for layout
                 if isinstance(dispatch_obj, BasePlotlyType):
                     dispatch_obj._dispatch_change_callbacks(changed_paths)
 
-    def _dispatch_trace_change_callbacks(self, restyle_data, trace_indexes):
+    def _dispatch_trace_change_callbacks(
+        self, restyle_data: Mapping[str, Any], trace_indexes: Any
+    ) -> None:
         """
         Dispatch property change callbacks given restyle_data
 
@@ -2853,7 +3022,7 @@ Invalid property path '{key_path_str}' for layout
     # Frames
     # ------
     @property
-    def frames(self):
+    def frames(self) -> tuple[Frame, ...]:
         """
         The `frames` property is a tuple of the figure's frame objects
 
@@ -2864,7 +3033,7 @@ Invalid property path '{key_path_str}' for layout
         return self["frames"]
 
     @frames.setter
-    def frames(self, new_frames):
+    def frames(self, new_frames: Any) -> None:
         # Note: Frames are not supported by the FigureWidget subclass so we
         # only validate coerce the frames. We don't emit any events on frame
         # changes, and we don't reparent the frames.
@@ -2875,8 +3044,12 @@ Invalid property path '{key_path_str}' for layout
     # Update
     # ------
     def plotly_update(
-        self, restyle_data=None, relayout_data=None, trace_indexes=None, **kwargs
-    ):
+        self,
+        restyle_data: Mapping[str, Any] | None = None,
+        relayout_data: Mapping[str, Any] | None = None,
+        trace_indexes: TraceIndexes = None,
+        **kwargs: Any,
+    ) -> None:
         """
         Perform a Plotly update operation on the figure.
 
@@ -2909,7 +3082,7 @@ Invalid property path '{key_path_str}' for layout
         # determine whether they need to apply the update operation on
         # themselves.
         if "source_view_id" in kwargs:
-            msg_kwargs = {"source_view_id": kwargs["source_view_id"]}
+            msg_kwargs: dict[str, Any] = {"source_view_id": kwargs["source_view_id"]}
         else:
             msg_kwargs = {}
 
@@ -2949,8 +3122,11 @@ Invalid property path '{key_path_str}' for layout
             self._dispatch_layout_change_callbacks(relayout_changes)
 
     def _perform_plotly_update(
-        self, restyle_data=None, relayout_data=None, trace_indexes=None
-    ):
+        self,
+        restyle_data: Mapping[str, Any] | None = None,
+        relayout_data: Mapping[str, Any] | None = None,
+        trace_indexes: TraceIndexes = None,
+    ) -> tuple[PropTree | None, PropTree | None, Any]:
         # Check for early exist
         # ---------------------
         if not restyle_data and not relayout_data:
@@ -2981,35 +3157,50 @@ Invalid property path '{key_path_str}' for layout
     # Plotly message stubs
     # --------------------
     # send-message stubs that may be overridden by the widget subclass
-    def _send_addTraces_msg(self, new_traces_data):
+    def _send_addTraces_msg(self, new_traces_data: list[PropTree]) -> None:
         pass
 
-    def _send_moveTraces_msg(self, current_inds, new_inds):
+    def _send_moveTraces_msg(
+        self, current_inds: list[int], new_inds: list[int]
+    ) -> None:
         pass
 
-    def _send_deleteTraces_msg(self, delete_inds):
+    def _send_deleteTraces_msg(self, delete_inds: list[int]) -> None:
         pass
 
-    def _send_restyle_msg(self, style, trace_indexes=None, source_view_id=None):
+    def _send_restyle_msg(
+        self,
+        style: PropTree,
+        trace_indexes: TraceIndexes = None,
+        source_view_id: Any = None,
+    ) -> None:
         pass
 
-    def _send_relayout_msg(self, layout, source_view_id=None):
+    def _send_relayout_msg(self, layout: PropTree, source_view_id: Any = None) -> None:
         pass
 
     def _send_update_msg(
-        self, restyle_data, relayout_data, trace_indexes=None, source_view_id=None
-    ):
+        self,
+        restyle_data: Any,
+        relayout_data: Any,
+        trace_indexes: Any = None,
+        source_view_id: Any = None,
+    ) -> None:
         pass
 
     def _send_animate_msg(
-        self, styles_data, relayout_data, trace_indexes, animation_opts
-    ):
+        self,
+        styles_data: Any,
+        relayout_data: Any,
+        trace_indexes: Any,
+        animation_opts: Any,
+    ) -> None:
         pass
 
     # Context managers
     # ----------------
     @contextmanager
-    def batch_update(self):
+    def batch_update(self) -> Generator[None, None, None]:
         """
         A context manager that batches up trace and layout assignment
         operations into a singe plotly_update message that is executed when
@@ -3077,7 +3268,9 @@ Invalid property path '{key_path_str}' for layout
                 self._batch_layout_edits.clear()
                 self._batch_trace_edits.clear()
 
-    def _build_update_params_from_batch(self):
+    def _build_update_params_from_batch(
+        self,
+    ) -> tuple[dict[str, list[Any]], OrderedDict[str, Any], Any]:
         """
         Convert `_batch_trace_edits` and `_batch_layout_edits` into the
         `restyle_data`, `relayout_data`, and `trace_indexes` params accepted
@@ -3123,7 +3316,9 @@ Invalid property path '{key_path_str}' for layout
         return restyle_data, relayout_data, trace_indexes
 
     @contextmanager
-    def batch_animate(self, duration=500, easing="cubic-in-out"):
+    def batch_animate(
+        self, duration: float = 500, easing: TransitionEasing = "cubic-in-out"
+    ) -> Generator[None, None, None]:
         """
         Context manager to animate trace / layout updates
 
@@ -3219,7 +3414,7 @@ Invalid property path '{key_path_str}' for layout
                     }
                 )
 
-    def _perform_batch_animate(self, animation_opts):
+    def _perform_batch_animate(self, animation_opts: PropTree) -> None:
         """
         Perform the batch animate operation
 
@@ -3251,6 +3446,8 @@ Invalid property path '{key_path_str}' for layout
 
         # Convert style / trace_indexes into animate form
         # -----------------------------------------------
+        animate_styles: Any
+        animate_trace_indexes: Any
         if self._batch_trace_edits:
             animate_styles, animate_trace_indexes = zip(
                 *[
@@ -3290,7 +3487,7 @@ Invalid property path '{key_path_str}' for layout
 
     # Exports
     # -------
-    def to_dict(self):
+    def to_dict(self) -> FigureDict:
         """
         Convert figure to a dictionary
 
@@ -3303,17 +3500,17 @@ Invalid property path '{key_path_str}' for layout
         """
         # Handle data
         # -----------
-        data = deepcopy(self._data)
+        data: Any = deepcopy(self._data)
 
         # Handle layout
         # -------------
-        layout = deepcopy(self._layout)
+        layout: Any = deepcopy(self._layout)
 
         # Handle frames
         # -------------
         # Frame key is only added if there are any frames
-        res = {"data": data, "layout": layout}
-        frames = deepcopy([frame._props for frame in self._frame_objs])
+        res: FigureDict = {"data": data, "layout": layout}
+        frames: Any = deepcopy([frame._props for frame in self._frame_objs])
 
         if frames:
             res["frames"] = frames
@@ -3323,7 +3520,7 @@ Invalid property path '{key_path_str}' for layout
 
         return res
 
-    def to_plotly_json(self):
+    def to_plotly_json(self) -> FigureDict:
         """
         Convert figure to a JSON representation as a Python dict
 
@@ -3337,14 +3534,14 @@ Invalid property path '{key_path_str}' for layout
         return self.to_dict()
 
     @staticmethod
-    def _to_ordered_dict(d, skip_uid=False):
+    def _to_ordered_dict(d: Any, skip_uid: bool = False) -> Any:
         """
         Static helper for converting dict or list to structure of ordered
         dictionaries
         """
         if isinstance(d, dict):
             # d is a dict
-            result = collections.OrderedDict()
+            result: Any = collections.OrderedDict()
             for key in sorted(d.keys()):
                 if skip_uid and key == "uid":
                     continue
@@ -3359,10 +3556,12 @@ Invalid property path '{key_path_str}' for layout
 
         return result
 
-    def to_ordered_dict(self, skip_uid=True):
+    def to_ordered_dict(
+        self, skip_uid: bool = True
+    ) -> collections.OrderedDict[str, Any]:
         # Initialize resulting OrderedDict
         # --------------------------------
-        result = collections.OrderedDict()
+        result: collections.OrderedDict[str, Any] = collections.OrderedDict()
 
         # Handle data
         # -----------
@@ -3383,7 +3582,7 @@ Invalid property path '{key_path_str}' for layout
     # plotly.io methods
     # -----------------
     # Note that docstrings are auto-generated in plotly/_docstring_gen.py
-    def show(self, *args, **kwargs):
+    def show(self, *args: Any, **kwargs: Any) -> None:
         """
         Show a figure using either the default renderer(s) or the renderer(s)
         specified by the renderer argument
@@ -3419,7 +3618,7 @@ Invalid property path '{key_path_str}' for layout
 
         return pio.show(self, *args, **kwargs)
 
-    def to_json(self, *args, **kwargs):
+    def to_json(self, *args: Any, **kwargs: Any) -> str:
         """
         Convert a figure to a JSON string representation
 
@@ -3452,7 +3651,9 @@ Invalid property path '{key_path_str}' for layout
 
         return pio.to_json(self, *args, **kwargs)
 
-    def full_figure_for_development(self, warn=True, as_dict=False):
+    def full_figure_for_development(
+        self, warn: bool = True, as_dict: bool = False
+    ) -> Any:
         """
         Compute default values for all attributes not specified in the input figure and
         returns the output as a "full" figure. This function calls Plotly.js via Kaleido
@@ -3478,7 +3679,7 @@ Invalid property path '{key_path_str}' for layout
 
         return pio.full_figure_for_development(self, warn, as_dict)
 
-    def write_json(self, *args, **kwargs):
+    def write_json(self, *args: Any, **kwargs: Any) -> None:
         """
         Convert a figure to JSON and write it to a file or writeable
         object
@@ -3511,7 +3712,7 @@ Invalid property path '{key_path_str}' for layout
 
         return pio.write_json(self, *args, **kwargs)
 
-    def to_html(self, *args, **kwargs):
+    def to_html(self, *args: Any, **kwargs: Any) -> str:
         """
         Convert a figure to an HTML string representation.
 
@@ -3602,7 +3803,7 @@ Invalid property path '{key_path_str}' for layout
 
         return pio.to_html(self, *args, **kwargs)
 
-    def write_html(self, *args, **kwargs):
+    def write_html(self, *args: Any, **kwargs: Any) -> None:
         """
         Write a figure to an HTML file representation
 
@@ -3708,7 +3909,7 @@ Invalid property path '{key_path_str}' for layout
 
         return pio.write_html(self, *args, **kwargs)
 
-    def to_image(self, *args, **kwargs):
+    def to_image(self, *args: Any, **kwargs: Any) -> bytes:
         """
         Convert a figure to a static image bytes string
 
@@ -3754,7 +3955,7 @@ Invalid property path '{key_path_str}' for layout
 
         return pio.to_image(self, *args, **kwargs)
 
-    def write_image(self, *args, **kwargs):
+    def write_image(self, *args: Any, **kwargs: Any) -> None:
         """
         Convert a figure to a static image and write it to a file or writeable
         object
@@ -3807,14 +4008,16 @@ Invalid property path '{key_path_str}' for layout
     # Static helpers
     # --------------
     @staticmethod
-    def _is_dict_list(v):
+    def _is_dict_list(v: Any) -> bool:
         """
         Return true of the input object is a list of dicts
         """
         return isinstance(v, list) and len(v) > 0 and isinstance(v[0], dict)
 
     @staticmethod
-    def _perform_update(plotly_obj, update_obj, overwrite=False):
+    def _perform_update(
+        plotly_obj: Any, update_obj: Any, overwrite: bool = False
+    ) -> None:
         """
         Helper to support the update() methods on :class:`BaseFigure` and
         :class:`BasePlotlyType`
@@ -3921,7 +4124,7 @@ Invalid property path '{key_path_str}' for layout
             )
 
     @staticmethod
-    def _index_is(iterable, val):
+    def _index_is(iterable: Iterable[Any], val: Any) -> int:
         """
         Return the index of a value in an iterable using object identity
         (not object equality as is the case for list.index)
@@ -3933,7 +4136,7 @@ Invalid property path '{key_path_str}' for layout
 
         return index_list[0]
 
-    def _make_axis_spanning_layout_object(self, direction, shape):
+    def _make_axis_spanning_layout_object(self, direction: str, shape: Any) -> Any:
         """
         Convert a shape drawn on a plot or a subplot into one whose yref or xref
         ends with " domain" and has coordinates so that the shape will seem to
@@ -3964,14 +4167,14 @@ Invalid property path '{key_path_str}' for layout
 
     def _process_multiple_axis_spanning_shapes(
         self,
-        shape_args,
-        row,
-        col,
-        shape_type,
-        exclude_empty_subplots=True,
-        annotation=None,
-        **kwargs,
-    ):
+        shape_args: Any,
+        row: Any,
+        col: Any,
+        shape_type: str,
+        exclude_empty_subplots: bool = True,
+        annotation: Any = None,
+        **kwargs: Any,
+    ) -> None:
         """
         Add a shape or multiple shapes and call _make_axis_spanning_layout_object on
         all the new shapes.
@@ -4061,13 +4264,13 @@ Invalid property path '{key_path_str}' for layout
 
     def add_vline(
         self,
-        x,
-        row="all",
-        col="all",
-        exclude_empty_subplots=True,
-        annotation=None,
-        **kwargs,
-    ):
+        x: AxisValue,
+        row: GridIndex | None = "all",
+        col: GridIndex | None = "all",
+        exclude_empty_subplots: bool = True,
+        annotation: Any = None,
+        **kwargs: Any,
+    ) -> Self:
         self._process_multiple_axis_spanning_shapes(
             dict(type="line", x0=x, x1=x, y0=0, y1=1),
             row,
@@ -4083,13 +4286,13 @@ Invalid property path '{key_path_str}' for layout
 
     def add_hline(
         self,
-        y,
-        row="all",
-        col="all",
-        exclude_empty_subplots=True,
-        annotation=None,
-        **kwargs,
-    ):
+        y: AxisValue,
+        row: GridIndex | None = "all",
+        col: GridIndex | None = "all",
+        exclude_empty_subplots: bool = True,
+        annotation: Any = None,
+        **kwargs: Any,
+    ) -> Self:
         self._process_multiple_axis_spanning_shapes(
             dict(
                 type="line",
@@ -4111,14 +4314,14 @@ Invalid property path '{key_path_str}' for layout
 
     def add_vrect(
         self,
-        x0,
-        x1,
-        row="all",
-        col="all",
-        exclude_empty_subplots=True,
-        annotation=None,
-        **kwargs,
-    ):
+        x0: AxisValue,
+        x1: AxisValue,
+        row: GridIndex | None = "all",
+        col: GridIndex | None = "all",
+        exclude_empty_subplots: bool = True,
+        annotation: Any = None,
+        **kwargs: Any,
+    ) -> Self:
         self._process_multiple_axis_spanning_shapes(
             dict(type="rect", x0=x0, x1=x1, y0=0, y1=1),
             row,
@@ -4134,14 +4337,14 @@ Invalid property path '{key_path_str}' for layout
 
     def add_hrect(
         self,
-        y0,
-        y1,
-        row="all",
-        col="all",
-        exclude_empty_subplots=True,
-        annotation=None,
-        **kwargs,
-    ):
+        y0: AxisValue,
+        y1: AxisValue,
+        row: GridIndex | None = "all",
+        col: GridIndex | None = "all",
+        exclude_empty_subplots: bool = True,
+        annotation: Any = None,
+        **kwargs: Any,
+    ) -> Self:
         self._process_multiple_axis_spanning_shapes(
             dict(type="rect", x0=0, x1=1, y0=y0, y1=y1),
             row,
@@ -4155,12 +4358,12 @@ Invalid property path '{key_path_str}' for layout
 
     add_hrect.__doc__ = _axis_spanning_shapes_docstr("hrect")
 
-    def _has_subplots(self):
+    def _has_subplots(self) -> bool:
         """Returns True if figure contains subplots, otherwise it contains a
         single plot and so this returns False."""
         return self._grid_ref is not None
 
-    def _subplot_not_empty(self, xref, yref, selector="all"):
+    def _subplot_not_empty(self, xref: str, yref: str, selector: Any = "all") -> bool:
         """
         xref: string representing the axis. Objects in the plot will be checked
               for this xref (for layout objects) or xaxis (for traces) to
@@ -4203,15 +4406,20 @@ Invalid property path '{key_path_str}' for layout
                         # if an object exists but has no xaxis or yaxis keys, then it
                         # is plotted with xaxis/xref 'x' and yaxis/yref 'y'
                         (
-                            "x" if d[xaxiskw] is None else d[xaxiskw],
-                            "y" if d[yaxiskw] is None else d[yaxiskw],
+                            "x" if d[xaxiskw] is None else d[xaxiskw],  # pyright: ignore[reportPossiblyUnboundVariable]
+                            "y" if d[yaxiskw] is None else d[yaxiskw],  # pyright: ignore[reportPossiblyUnboundVariable]
                         )
                         for d in obj
                     ]
                 )
         return ret
 
-    def set_subplots(self, rows=None, cols=None, **make_subplots_args):
+    def set_subplots(
+        self,
+        rows: int | None = None,
+        cols: int | None = None,
+        **make_subplots_args: Any,
+    ) -> Any:
         """
         Add subplots to this figure. If the figure already contains subplots,
         then this throws an error. Accepts any keyword arguments that
@@ -4228,7 +4436,7 @@ Invalid property path '{key_path_str}' for layout
         return _subplots.make_subplots(figure=self, **make_subplots_args)
 
 
-class BasePlotlyType(object):
+class BasePlotlyType(Generic[DictT]):
     """
     BasePlotlyType is the base class for all objects in the trace, layout,
     and frame object hierarchies
@@ -4237,13 +4445,13 @@ class BasePlotlyType(object):
     # ### Mapped (deprecated) properties ###
     # dict for deprecated property name (e.g. 'title_font') to tuple
     # of relative path to new property (e.g. ('title', 'font')
-    _mapped_properties = {}
+    _mapped_properties: dict[str, PropPath] = {}
 
-    _parent_path_str = ""
-    _path_str = ""
-    _valid_props = set()
+    _parent_path_str: str = ""
+    _path_str: str = ""
+    _valid_props: set[str] = set()
 
-    def __init__(self, plotly_name, **kwargs):
+    def __init__(self, plotly_name: str, **kwargs: Any) -> None:
         """
         Construct a new BasePlotlyType
 
@@ -4257,9 +4465,9 @@ class BasePlotlyType(object):
         # ### _skip_invalid ##
         # If True, then invalid properties should be skipped, if False then
         # invalid properties will result in an exception
-        self._skip_invalid = False
+        self._skip_invalid: bool = False
 
-        self._validate = True
+        self._validate: bool = True
 
         # Validate inputs
         # ---------------
@@ -4267,38 +4475,40 @@ class BasePlotlyType(object):
 
         # Store params
         # ------------
-        self._plotly_name = plotly_name
+        self._plotly_name: str = plotly_name
 
         # Initialize properties
         # ---------------------
         # ### _compound_props ###
         # A dict from compound property names to compound objects
-        self._compound_props = {}
+        self._compound_props: dict[str, Any] = {}
 
         # ### _compound_array_props ###
         # A dict from compound array property names to tuples of compound
         # objects
-        self._compound_array_props = {}
+        self._compound_array_props: dict[str, Any] = {}
 
         # ### _orphan_props ###
         # A dict of properties for use while object has no parent. When
         # object has a parent, it requests its properties dict from its
         # parent and doesn't use this.
-        self._orphan_props = {}
+        self._orphan_props: PropTree = {}
 
         # ### _parent ###
         # The parent of the object. May be another BasePlotlyType or it may
         # be a BaseFigure (as is the case for the Layout and Trace objects)
-        self._parent = None
+        self._parent: Any = None
 
         # ### _change_callbacks ###
         # A dict from tuples of child property path tuples to lists
         # of callbacks that should be executed whenever any of these
         # properties is modified
-        self._change_callbacks = {}
+        self._change_callbacks: dict[
+            tuple[PropPath, ...], list[Callable[..., object]]
+        ] = {}
 
         # ### Backing property for backward compatible _validator property ##
-        self.__validators = None
+        self.__validators: Any = None
 
     # @property
     # def _validate(self):
@@ -4308,12 +4518,12 @@ class BasePlotlyType(object):
     #     else:
     #         return fig._validate
 
-    def _get_validator(self, prop):
+    def _get_validator(self, prop: str) -> Any:
         from .validator_cache import ValidatorCache
 
         return ValidatorCache.get_validator(self._path_str, prop)
 
-    def _set_property(self, name, arg, provided):
+    def _set_property(self, name: str, arg: PropTree, provided: Any) -> None:
         """
         Initialize a property of this object using the provided value
         or a value popped from the arguments dictionary. If neither
@@ -4322,7 +4532,7 @@ class BasePlotlyType(object):
         _set_property_provided_value(self, name, arg, provided)
 
     @property
-    def _validators(self):
+    def _validators(self) -> Any:
         """
         Validators used to be stored in a private _validators property. This was
         eliminated when we switched to building validators on demand using the
@@ -4338,23 +4548,23 @@ class BasePlotlyType(object):
         if self.__validators is None:
 
             class ValidatorCompat(object):
-                def __getitem__(self, item):
+                def __getitem__(self, item: str) -> Any:
                     return obj._get_validator(item)
 
-                def __contains__(self, item):
+                def __contains__(self, item: Any) -> bool:
                     return obj.__contains__(item)
 
-                def __iter__(self):
+                def __iter__(self) -> Iterator[str]:
                     return iter(obj)
 
-                def items(self):
+                def items(self) -> list[tuple[str, Any]]:
                     return [(k, self[k]) for k in self]
 
             self.__validators = ValidatorCompat()
 
         return self.__validators
 
-    def _process_kwargs(self, **kwargs):
+    def _process_kwargs(self, **kwargs: Any) -> None:
         """
         Process any extra kwargs that are not predefined as constructor params
         """
@@ -4375,7 +4585,7 @@ class BasePlotlyType(object):
         # message.
 
     @property
-    def plotly_name(self):
+    def plotly_name(self) -> str:
         """
         The plotly name of the object
 
@@ -4386,7 +4596,7 @@ class BasePlotlyType(object):
         return self._plotly_name
 
     @property
-    def _prop_descriptions(self):
+    def _prop_descriptions(self) -> str:
         """
         Formatted string containing all of this obejcts child properties
         and their descriptions
@@ -4398,7 +4608,7 @@ class BasePlotlyType(object):
         raise NotImplementedError
 
     @property
-    def _props(self):
+    def _props(self) -> Any:
         """
         Dictionary used to store this object properties.  When the object
         has a parent, this dict is retreived from the parent. When the
@@ -4420,7 +4630,7 @@ class BasePlotlyType(object):
             # Get data from parent's dict
             return self.parent._get_child_props(self)
 
-    def _get_child_props(self, child):
+    def _get_child_props(self, child: Any) -> Any:
         """
         Return properties dict for child
 
@@ -4467,7 +4677,7 @@ class BasePlotlyType(object):
             else:
                 raise ValueError("Invalid child with name: %s" % child.plotly_name)
 
-    def _init_props(self):
+    def _init_props(self) -> None:
         """
         Ensure that this object's properties dict has been initialized. When
         the object has a parent, this ensures that the parent has an
@@ -4483,7 +4693,7 @@ class BasePlotlyType(object):
         else:
             self._parent._init_child_props(self)
 
-    def _init_child_props(self, child):
+    def _init_child_props(self, child: Any) -> None:
         """
         Ensure that a properties dict has been initialized for a child object
 
@@ -4526,7 +4736,7 @@ class BasePlotlyType(object):
         else:
             raise ValueError("Invalid child with name: %s" % child.plotly_name)
 
-    def _get_child_prop_defaults(self, child):
+    def _get_child_prop_defaults(self, child: Any) -> Any:
         """
         Return default properties dict for child
 
@@ -4567,7 +4777,7 @@ class BasePlotlyType(object):
                 raise ValueError("Invalid child with name: %s" % child.plotly_name)
 
     @property
-    def _prop_defaults(self):
+    def _prop_defaults(self) -> Any:
         """
         Return default properties dict
 
@@ -4580,7 +4790,7 @@ class BasePlotlyType(object):
         else:
             return self.parent._get_child_prop_defaults(self)
 
-    def _get_prop_validator(self, prop):
+    def _get_prop_validator(self, prop: Any) -> Any:
         """
         Return the validator associated with the specified property
 
@@ -4610,7 +4820,7 @@ class BasePlotlyType(object):
         return plotly_obj._get_validator(prop)
 
     @property
-    def parent(self):
+    def parent(self) -> Any:
         """
         Return the object's parent, or None if the object has no parent
         Returns
@@ -4620,7 +4830,7 @@ class BasePlotlyType(object):
         return self._parent
 
     @property
-    def figure(self):
+    def figure(self) -> Any:
         """
         Reference to the top-level Figure or FigureWidget that this object
         belongs to. None if the object does not belong to a Figure
@@ -4640,7 +4850,7 @@ class BasePlotlyType(object):
 
     # Magic Methods
     # -------------
-    def __reduce__(self):
+    def __reduce__(self) -> tuple[type[Self], tuple[PropTree]]:
         """
         Custom implementation of reduce is used to support deep copying
         and pickling
@@ -4648,7 +4858,11 @@ class BasePlotlyType(object):
         props = self.to_plotly_json()
         return (self.__class__, (props,))
 
-    def __getitem__(self, prop):
+    @overload
+    def __getitem__(self, prop: str) -> Any: ...
+    @overload
+    def __getitem__(self, prop: PropPath) -> Any: ...
+    def __getitem__(self, prop: Any) -> Any:
         """
         Get item or nested item from object
 
@@ -4746,7 +4960,11 @@ class BasePlotlyType(object):
 
             return res
 
-    def __contains__(self, prop):
+    @overload
+    def __contains__(self, prop: str) -> bool: ...
+    @overload
+    def __contains__(self, prop: PropPath) -> bool: ...
+    def __contains__(self, prop: Any) -> bool:
         """
         Determine whether object contains a property or nested property
 
@@ -4774,7 +4992,7 @@ class BasePlotlyType(object):
         if prop and prop[0] in self._mapped_properties:
             prop = self._mapped_properties[prop[0]] + prop[1:]
 
-        obj = self
+        obj: Any = self
         for p in prop:
             if isinstance(p, int):
                 if isinstance(obj, tuple) and 0 <= p < len(obj):
@@ -4789,7 +5007,11 @@ class BasePlotlyType(object):
 
         return True
 
-    def __setitem__(self, prop, value):
+    @overload
+    def __setitem__(self, prop: str, value: Any) -> None: ...
+    @overload
+    def __setitem__(self, prop: PropPath, value: Any) -> None: ...
+    def __setitem__(self, prop: Any, value: Any) -> None:
         """
         Parameters
         ----------
@@ -4893,7 +5115,7 @@ class BasePlotlyType(object):
 
             res[prop[-1]] = value
 
-    def __setattr__(self, prop, value):
+    def __setattr__(self, prop: str, value: Any) -> None:
         """
         Parameters
         ----------
@@ -4912,7 +5134,7 @@ class BasePlotlyType(object):
             # Raise error on unknown public properties
             self._raise_on_invalid_property_error()(prop)
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[str]:
         """
         Return an iterator over the object's properties
         """
@@ -4921,7 +5143,7 @@ class BasePlotlyType(object):
             res.append(prop)
         return iter(res)
 
-    def __eq__(self, other):
+    def __eq__(self, other: object) -> bool:
         """
         Test for equality
 
@@ -4951,7 +5173,9 @@ class BasePlotlyType(object):
             )
 
     @staticmethod
-    def _build_repr_for_class(props, class_name, parent_path_str=None):
+    def _build_repr_for_class(
+        props: Any, class_name: str, parent_path_str: str | None = None
+    ) -> str:
         """
         Helper to build representation string for a class
 
@@ -4988,7 +5212,7 @@ class BasePlotlyType(object):
 
         return repr_str
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         """
         Customize object representation when displayed in the
         terminal/notebook
@@ -5019,7 +5243,9 @@ class BasePlotlyType(object):
 
         return repr_str
 
-    def _raise_on_invalid_property_error(self, _error_to_raise=None):
+    def _raise_on_invalid_property_error(
+        self, _error_to_raise: type[Exception] | None = None
+    ) -> Callable[..., None]:
         """
         Returns a function that raises informative exception when invalid
         property names are encountered. The _error_to_raise argument allows
@@ -5038,7 +5264,7 @@ class BasePlotlyType(object):
         if _error_to_raise is None:
             _error_to_raise = ValueError
 
-        def _ret(*args):
+        def _ret(*args: str) -> None:
             invalid_props = args
             if invalid_props:
                 if len(invalid_props) == 1:
@@ -5087,7 +5313,12 @@ class BasePlotlyType(object):
 
         return _ret
 
-    def update(self, dict1=None, overwrite=False, **kwargs):
+    def update(
+        self,
+        dict1: DictT | None = None,
+        overwrite: bool = False,
+        **kwargs: Any,
+    ) -> Self:
         """
         Update the properties of an object with a dict and/or with
         keyword arguments.
@@ -5121,7 +5352,7 @@ class BasePlotlyType(object):
 
         return self
 
-    def pop(self, key, *args):
+    def pop(self, key: str | PropPath, *args: Any) -> Any:
         """
         Remove the value associated with the specified key and return it
 
@@ -5153,7 +5384,7 @@ class BasePlotlyType(object):
             raise KeyError(key)
 
     @property
-    def _in_batch_mode(self):
+    def _in_batch_mode(self) -> Any:
         """
         True if the object belongs to a figure that is currently in batch mode
         Returns
@@ -5162,7 +5393,7 @@ class BasePlotlyType(object):
         """
         return self.parent and self.parent._in_batch_mode
 
-    def _set_prop(self, prop, val):
+    def _set_prop(self, prop: str, val: Any) -> Any:
         """
         Set the value of a simple property
 
@@ -5228,7 +5459,7 @@ class BasePlotlyType(object):
 
         return val
 
-    def _set_compound_prop(self, prop, val):
+    def _set_compound_prop(self, prop: str, val: Any) -> Any:
         """
         Set the value of a compound property
 
@@ -5302,7 +5533,7 @@ class BasePlotlyType(object):
         self._compound_props[prop] = val
         return val
 
-    def _set_array_prop(self, prop, val):
+    def _set_array_prop(self, prop: str, val: Any) -> Any:
         """
         Set the value of a compound property
 
@@ -5334,7 +5565,7 @@ class BasePlotlyType(object):
         # ------------------------------------------
         curr_val = self._compound_array_props.get(prop, None)
         if curr_val is not None:
-            curr_dict_vals = [deepcopy(cv._props) for cv in curr_val]
+            curr_dict_vals: Any = [deepcopy(cv._props) for cv in curr_val]
         else:
             curr_dict_vals = None
 
@@ -5378,7 +5609,7 @@ class BasePlotlyType(object):
         self._compound_array_props[prop] = val
         return val
 
-    def _send_prop_set(self, prop_path_str, val):
+    def _send_prop_set(self, prop_path_str: str, val: Any) -> None:
         """
         Notify parent that a property has been set to a new value
 
@@ -5397,7 +5628,7 @@ class BasePlotlyType(object):
         """
         raise NotImplementedError()
 
-    def _prop_set_child(self, child, prop_path_str, val):
+    def _prop_set_child(self, child: Any, prop_path_str: str, val: Any) -> None:
         """
         Propagate property setting notification from child to parent
 
@@ -5437,7 +5668,7 @@ class BasePlotlyType(object):
         # -------------------
         self._send_prop_set(obj_path, val)
 
-    def _restyle_child(self, child, prop, val):
+    def _restyle_child(self, child: Any, prop: str, val: Any) -> None:
         """
         Propagate _restyle_child to parent
 
@@ -5446,7 +5677,7 @@ class BasePlotlyType(object):
         """
         self._prop_set_child(child, prop, val)
 
-    def _relayout_child(self, child, prop, val):
+    def _relayout_child(self, child: Any, prop: str, val: Any) -> None:
         """
         Propagate _relayout_child to parent
 
@@ -5457,7 +5688,7 @@ class BasePlotlyType(object):
 
     # Callbacks
     # ---------
-    def _dispatch_change_callbacks(self, changed_paths):
+    def _dispatch_change_callbacks(self, changed_paths: set[PropPath]) -> None:
         """
         Execute the appropriate change callback functions given a set of
         changed property path tuples
@@ -5482,7 +5713,12 @@ class BasePlotlyType(object):
                 for callback in callbacks:
                     callback(self, *callback_args)
 
-    def on_change(self, callback, *args, **kwargs):
+    def on_change(
+        self,
+        callback: Callable[..., object],
+        *args: str | PropPath,
+        **kwargs: Any,
+    ) -> None:
         """
         Register callback function to be called when certain properties or
         subproperties of this object are modified.
@@ -5571,7 +5807,7 @@ on_change callbacks are not supported in this case.
         # -----------------
         self._change_callbacks[arg_tuples].append(callback)
 
-    def to_plotly_json(self):
+    def to_plotly_json(self) -> PropTree:
         """
         Return plotly JSON representation of object as a Python dict
 
@@ -5584,7 +5820,7 @@ on_change callbacks are not supported in this case.
         """
         return deepcopy(self._props if self._props is not None else {})
 
-    def to_json(self, *args, **kwargs):
+    def to_json(self, *args: Any, **kwargs: Any) -> str:
         """
         Convert object to a JSON string representation
 
@@ -5618,7 +5854,7 @@ on_change callbacks are not supported in this case.
         return pio.to_json(self, *args, **kwargs)
 
     @staticmethod
-    def _vals_equal(v1, v2):
+    def _vals_equal(v1: Any, v2: Any) -> Any:
         """
         Recursive equality function that handles nested dicts / tuples / lists
         that contain numpy arrays.
@@ -5656,25 +5892,25 @@ on_change callbacks are not supported in this case.
             return v1 == v2
 
 
-class BaseLayoutHierarchyType(BasePlotlyType):
+class BaseLayoutHierarchyType(BasePlotlyType[DictT]):
     """
     Base class for all types in the layout hierarchy
     """
 
     @property
-    def _parent_path_str(self):
+    def _parent_path_str(self) -> None:  # type: ignore[override]
         pass
 
-    def __init__(self, plotly_name, **kwargs):
+    def __init__(self, plotly_name: str, **kwargs: Any) -> None:
         super(BaseLayoutHierarchyType, self).__init__(plotly_name, **kwargs)
 
-    def _send_prop_set(self, prop_path_str, val):
+    def _send_prop_set(self, prop_path_str: str, val: Any) -> None:
         if self.parent:
             # ### Inform parent of relayout operation ###
             self.parent._relayout_child(self, prop_path_str, val)
 
 
-class BaseLayoutType(BaseLayoutHierarchyType):
+class BaseLayoutType(BaseLayoutHierarchyType[DictT]):
     """
     Base class for the layout type. The Layout class itself is a
     code-generated subclass.
@@ -5692,7 +5928,7 @@ class BaseLayoutType(BaseLayoutHierarchyType):
     # generated properties/validators as needed for xaxis2, yaxis3, etc.
 
     @property
-    def _subplotid_validators(self):
+    def _subplotid_validators(self) -> Any:
         """
         dict of validator classes for each subplot type
 
@@ -5702,10 +5938,10 @@ class BaseLayoutType(BaseLayoutHierarchyType):
         """
         raise NotImplementedError()
 
-    def _subplot_re_match(self, prop):
+    def _subplot_re_match(self, prop: Any) -> Any:
         raise NotImplementedError()
 
-    def __init__(self, plotly_name, **kwargs):
+    def __init__(self, plotly_name: str, **kwargs: Any) -> None:
         """
         Construct a new BaseLayoutType object
 
@@ -5730,13 +5966,13 @@ class BaseLayoutType(BaseLayoutHierarchyType):
         # ---------------------------
         # This is a set storing the names of the layout's dynamic subplot
         # properties
-        self._subplotid_props = set()
+        self._subplotid_props: set[str] = set()
 
         # Process kwargs
         # --------------
         self._process_kwargs(**kwargs)
 
-    def _process_kwargs(self, **kwargs):
+    def _process_kwargs(self, **kwargs: Any) -> None:
         """
         Process any extra kwargs that are not predefined as constructor params
         """
@@ -5750,7 +5986,7 @@ class BaseLayoutType(BaseLayoutHierarchyType):
         for prop, value in subplot_kwargs.items():
             self._set_subplotid_prop(prop, value)
 
-    def _set_subplotid_prop(self, prop, value):
+    def _set_subplotid_prop(self, prop: str, value: Any) -> None:
         """
         Set a subplot property on the layout
 
@@ -5796,7 +6032,7 @@ class BaseLayoutType(BaseLayoutHierarchyType):
         self._set_compound_prop(prop, value)
         self._subplotid_props.add(prop)
 
-    def _strip_subplot_suffix_of_1(self, prop):
+    def _strip_subplot_suffix_of_1(self, prop: Any) -> Any:
         """
         Strip the suffix for subplot property names that have a suffix of 1.
         All other properties are returned unchanged
@@ -5834,14 +6070,14 @@ class BaseLayoutType(BaseLayoutHierarchyType):
 
         return prop
 
-    def _get_prop_validator(self, prop):
+    def _get_prop_validator(self, prop: Any) -> Any:
         """
         Custom _get_prop_validator that handles subplot properties
         """
         prop = self._strip_subplot_suffix_of_1(prop)
         return super(BaseLayoutHierarchyType, self)._get_prop_validator(prop)
 
-    def __getattr__(self, prop):
+    def __getattr__(self, prop: str) -> Any:
         """
         Custom __getattr__ that handles dynamic subplot properties
         """
@@ -5852,21 +6088,33 @@ class BaseLayoutType(BaseLayoutHierarchyType):
         else:
             return super(BaseLayoutHierarchyType, self).__getattribute__(prop)
 
-    def __getitem__(self, prop):
+    @overload
+    def __getitem__(self, prop: str) -> Any: ...
+    @overload
+    def __getitem__(self, prop: PropPath) -> Any: ...
+    def __getitem__(self, prop: Any) -> Any:
         """
         Custom __getitem__ that handles dynamic subplot properties
         """
         prop = self._strip_subplot_suffix_of_1(prop)
         return super(BaseLayoutHierarchyType, self).__getitem__(prop)
 
-    def __contains__(self, prop):
+    @overload
+    def __contains__(self, prop: str) -> bool: ...
+    @overload
+    def __contains__(self, prop: PropPath) -> bool: ...
+    def __contains__(self, prop: Any) -> bool:
         """
         Custom __contains__ that handles dynamic subplot properties
         """
         prop = self._strip_subplot_suffix_of_1(prop)
         return super(BaseLayoutHierarchyType, self).__contains__(prop)
 
-    def __setitem__(self, prop, value):
+    @overload
+    def __setitem__(self, prop: str, value: Any) -> None: ...
+    @overload
+    def __setitem__(self, prop: PropPath, value: Any) -> None: ...
+    def __setitem__(self, prop: Any, value: Any) -> None:
         """
         Custom __setitem__ that handles dynamic subplot properties
         """
@@ -5891,7 +6139,7 @@ class BaseLayoutType(BaseLayoutHierarchyType):
             # Set as subplotid property
             self._set_subplotid_prop(prop, value)
 
-    def __setattr__(self, prop, value):
+    def __setattr__(self, prop: str, value: Any) -> None:
         """
         Custom __setattr__ that handles dynamic subplot properties
         """
@@ -5905,7 +6153,7 @@ class BaseLayoutType(BaseLayoutHierarchyType):
             # Set as subplotid property
             self._set_subplotid_prop(prop, value)
 
-    def __dir__(self):
+    def __dir__(self) -> Iterable[str]:
         """
         Custom __dir__ that handles dynamic subplot properties
         """
@@ -5915,21 +6163,21 @@ class BaseLayoutType(BaseLayoutHierarchyType):
         )
 
 
-class BaseTraceHierarchyType(BasePlotlyType):
+class BaseTraceHierarchyType(BasePlotlyType[DictT]):
     """
     Base class for all types in the trace hierarchy
     """
 
-    def __init__(self, plotly_name, **kwargs):
+    def __init__(self, plotly_name: str, **kwargs: Any) -> None:
         super(BaseTraceHierarchyType, self).__init__(plotly_name, **kwargs)
 
-    def _send_prop_set(self, prop_path_str, val):
+    def _send_prop_set(self, prop_path_str: str, val: Any) -> None:
         if self.parent:
             # ### Inform parent of restyle operation ###
             self.parent._restyle_child(self, prop_path_str, val)
 
 
-class BaseTraceType(BaseTraceHierarchyType):
+class BaseTraceType(BaseTraceHierarchyType[DictT]):
     """
     Base class for the all trace types.
 
@@ -5937,43 +6185,49 @@ class BaseTraceType(BaseTraceHierarchyType):
     subclasses of this class.
     """
 
-    def __init__(self, plotly_name, **kwargs):
+    selectedpoints: Any
+
+    def __init__(self, plotly_name: str, **kwargs: Any) -> None:
         super(BaseTraceHierarchyType, self).__init__(plotly_name, **kwargs)
 
         # Initialize callback function lists
         # ----------------------------------
         # ### Callbacks to be called on hover ###
-        self._hover_callbacks = []
+        self._hover_callbacks: list[Callable[..., object]] = []
 
         # ### Callbacks to be called on unhover ###
-        self._unhover_callbacks = []
+        self._unhover_callbacks: list[Callable[..., object]] = []
 
         # ### Callbacks to be called on click ###
-        self._click_callbacks = []
+        self._click_callbacks: list[Callable[..., object]] = []
 
         # ### Callbacks to be called on selection ###
-        self._select_callbacks = []
+        self._select_callbacks: list[Callable[..., object]] = []
 
         # ### Callbacks to be called on deselect ###
-        self._deselect_callbacks = []
+        self._deselect_callbacks: list[Callable[..., object]] = []
 
         # ### Trace index in figure ###
-        self._trace_ind = None
+        self._trace_ind: Any = None
 
     # uid
     # ---
     # All trace types must have a top-level UID
     @property
-    def uid(self):
+    def uid(self) -> Any:
         raise NotImplementedError
 
     @uid.setter
-    def uid(self, val):
+    def uid(self, val: Any) -> None:
         raise NotImplementedError
 
     # Hover
     # -----
-    def on_hover(self, callback, append=False):
+    def on_hover(
+        self,
+        callback: Callable[[Self, Points, InputDeviceState], object] | None,
+        append: bool = False,
+    ) -> None:
         """
         Register function to be called when the user hovers over one or more
         points in this trace
@@ -6026,7 +6280,7 @@ class BaseTraceType(BaseTraceHierarchyType):
         if callback:
             self._hover_callbacks.append(callback)
 
-    def _dispatch_on_hover(self, points, state):
+    def _dispatch_on_hover(self, points: Points, state: InputDeviceState) -> None:
         """
         Dispatch points and device state all all hover callbacks
         """
@@ -6035,7 +6289,11 @@ class BaseTraceType(BaseTraceHierarchyType):
 
     # Unhover
     # -------
-    def on_unhover(self, callback, append=False):
+    def on_unhover(
+        self,
+        callback: Callable[[Self, Points, InputDeviceState], object] | None,
+        append: bool = False,
+    ) -> None:
         """
         Register function to be called when the user unhovers away from one
         or more points in this trace.
@@ -6088,7 +6346,7 @@ class BaseTraceType(BaseTraceHierarchyType):
         if callback:
             self._unhover_callbacks.append(callback)
 
-    def _dispatch_on_unhover(self, points, state):
+    def _dispatch_on_unhover(self, points: Points, state: InputDeviceState) -> None:
         """
         Dispatch points and device state all all hover callbacks
         """
@@ -6097,7 +6355,11 @@ class BaseTraceType(BaseTraceHierarchyType):
 
     # Click
     # -----
-    def on_click(self, callback, append=False):
+    def on_click(
+        self,
+        callback: Callable[[Self, Points, InputDeviceState], object] | None,
+        append: bool = False,
+    ) -> None:
         """
         Register function to be called when the user clicks on one or more
         points in this trace.
@@ -6149,7 +6411,7 @@ class BaseTraceType(BaseTraceHierarchyType):
         if callback:
             self._click_callbacks.append(callback)
 
-    def _dispatch_on_click(self, points, state):
+    def _dispatch_on_click(self, points: Points, state: InputDeviceState) -> None:
         """
         Dispatch points and device state all all hover callbacks
         """
@@ -6158,7 +6420,11 @@ class BaseTraceType(BaseTraceHierarchyType):
 
     # Select
     # ------
-    def on_selection(self, callback, append=False):
+    def on_selection(
+        self,
+        callback: Callable[[Self, Points, BoxSelector | LassoSelector], object] | None,
+        append: bool = False,
+    ) -> None:
         """
         Register function to be called when the user selects one or more
         points in this trace.
@@ -6211,7 +6477,9 @@ class BaseTraceType(BaseTraceHierarchyType):
         if callback:
             self._select_callbacks.append(callback)
 
-    def _dispatch_on_selection(self, points, selector):
+    def _dispatch_on_selection(
+        self, points: Points, selector: BoxSelector | LassoSelector
+    ) -> None:
         """
         Dispatch points and selector info to selection callbacks
         """
@@ -6227,7 +6495,9 @@ class BaseTraceType(BaseTraceHierarchyType):
 
     # deselect
     # --------
-    def on_deselect(self, callback, append=False):
+    def on_deselect(
+        self, callback: Callable[[Self, Points], object] | None, append: bool = False
+    ) -> None:
         """
         Register function to be called when the user deselects points
         in this trace using doubleclick.
@@ -6279,7 +6549,7 @@ class BaseTraceType(BaseTraceHierarchyType):
         if callback:
             self._deselect_callbacks.append(callback)
 
-    def _dispatch_on_deselect(self, points):
+    def _dispatch_on_deselect(self, points: Points) -> None:
         """
         Dispatch points info to deselection callbacks
         """
@@ -6294,28 +6564,31 @@ class BaseTraceType(BaseTraceHierarchyType):
             callback(self, points)
 
 
-class BaseFrameHierarchyType(BasePlotlyType):
+class BaseFrameHierarchyType(BasePlotlyType[DictT]):
     """
     Base class for all types in the trace hierarchy
     """
 
-    def __init__(self, plotly_name, **kwargs):
+    data: tuple[Trace, ...]
+    layout: Layout
+
+    def __init__(self, plotly_name: str, **kwargs: Any) -> None:
         super(BaseFrameHierarchyType, self).__init__(plotly_name, **kwargs)
 
-    def _send_prop_set(self, prop_path_str, val):
+    def _send_prop_set(self, prop_path_str: str, val: Any) -> None:
         # Note: Frames are not supported by FigureWidget, and updates are not
         # propagated to parents
         pass
 
-    def _restyle_child(self, child, key_path_str, val):
+    def _restyle_child(self, child: Any, prop: str, val: Any) -> None:
         # Note: Frames are not supported by FigureWidget, and updates are not
         # propagated to parents
         pass
 
-    def on_change(self, callback, *args):
+    def on_change(self, callback: Callable[..., object], *args: Any) -> None:  # type: ignore[override]
         raise NotImplementedError("Change callbacks are not supported on Frames")
 
-    def _get_child_props(self, child):
+    def _get_child_props(self, child: Any) -> Any:
         """
         Return the properties dict for a child trace or child layout
 

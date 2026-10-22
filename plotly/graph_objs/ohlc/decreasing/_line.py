@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import OhlcDecreasingLineDict
 
 
-class Line(_BaseTraceHierarchyType):
+class Line(_BaseTraceHierarchyType["OhlcDecreasingLineDict"]):
     _parent_path_str = "ohlc.decreasing"
     _path_str = "ohlc.decreasing.line"
     _valid_props = {"color", "dash", "width"}

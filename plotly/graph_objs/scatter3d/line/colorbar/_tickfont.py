@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import Scatter3dLineColorBarTickfontDict
 
 
-class Tickfont(_BaseTraceHierarchyType):
+class Tickfont(_BaseTraceHierarchyType["Scatter3dLineColorBarTickfontDict"]):
     _parent_path_str = "scatter3d.line.colorbar"
     _path_str = "scatter3d.line.colorbar.tickfont"
     _valid_props = {

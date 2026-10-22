@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import Mesh3dHoverlabelFontDict
 
 
-class Font(_BaseTraceHierarchyType):
+class Font(_BaseTraceHierarchyType["Mesh3dHoverlabelFontDict"]):
     _parent_path_str = "mesh3d.hoverlabel"
     _path_str = "mesh3d.hoverlabel.font"
     _valid_props = {

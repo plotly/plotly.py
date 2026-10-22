@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutMapLayerCircleDict
 
 
-class Circle(_BaseLayoutHierarchyType):
+class Circle(_BaseLayoutHierarchyType["LayoutMapLayerCircleDict"]):
     _parent_path_str = "layout.map.layer"
     _path_str = "layout.map.layer.circle"
     _valid_props = {"radius"}

@@ -3,9 +3,15 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutSceneYAxisAutorangeoptionsDict
 
 
-class Autorangeoptions(_BaseLayoutHierarchyType):
+class Autorangeoptions(
+    _BaseLayoutHierarchyType["LayoutSceneYAxisAutorangeoptionsDict"]
+):
     _parent_path_str = "layout.scene.yaxis"
     _path_str = "layout.scene.yaxis.autorangeoptions"
     _valid_props = {"clipmax", "clipmin", "include", "maxallowed", "minallowed"}

@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ScatterFillpatternDict
 
 
-class Fillpattern(_BaseTraceHierarchyType):
+class Fillpattern(_BaseTraceHierarchyType["ScatterFillpatternDict"]):
     _parent_path_str = "scatter"
     _path_str = "scatter.fillpattern"
     _valid_props = {

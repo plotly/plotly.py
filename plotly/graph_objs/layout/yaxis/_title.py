@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutYAxisTitleDict
 
 
-class Title(_BaseLayoutHierarchyType):
+class Title(_BaseLayoutHierarchyType["LayoutYAxisTitleDict"]):
     _parent_path_str = "layout.yaxis"
     _path_str = "layout.yaxis.title"
     _valid_props = {"font", "standoff", "text"}

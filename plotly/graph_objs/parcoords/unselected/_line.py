@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ParcoordsUnselectedLineDict
 
 
-class Line(_BaseTraceHierarchyType):
+class Line(_BaseTraceHierarchyType["ParcoordsUnselectedLineDict"]):
     _parent_path_str = "parcoords.unselected"
     _path_str = "parcoords.unselected.line"
     _valid_props = {"color", "opacity"}

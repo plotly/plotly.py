@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ParcoordsLabelfontDict
 
 
-class Labelfont(_BaseTraceHierarchyType):
+class Labelfont(_BaseTraceHierarchyType["ParcoordsLabelfontDict"]):
     _parent_path_str = "parcoords"
     _path_str = "parcoords.labelfont"
     _valid_props = {

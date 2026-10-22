@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import QuiverSelectedMarkerDict
 
 
-class Marker(_BaseTraceHierarchyType):
+class Marker(_BaseTraceHierarchyType["QuiverSelectedMarkerDict"]):
     _parent_path_str = "quiver.selected"
     _path_str = "quiver.selected.marker"
     _valid_props = {"color", "line"}

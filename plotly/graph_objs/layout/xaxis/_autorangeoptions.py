@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutXAxisAutorangeoptionsDict
 
 
-class Autorangeoptions(_BaseLayoutHierarchyType):
+class Autorangeoptions(_BaseLayoutHierarchyType["LayoutXAxisAutorangeoptionsDict"]):
     _parent_path_str = "layout.xaxis"
     _path_str = "layout.xaxis.autorangeoptions"
     _valid_props = {"clipmax", "clipmin", "include", "maxallowed", "minallowed"}

@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ContourColorBarTickformatstopDict
 
 
-class Tickformatstop(_BaseTraceHierarchyType):
+class Tickformatstop(_BaseTraceHierarchyType["ContourColorBarTickformatstopDict"]):
     _parent_path_str = "contour.colorbar"
     _path_str = "contour.colorbar.tickformatstop"
     _valid_props = {"dtickrange", "enabled", "name", "templateitemname", "value"}

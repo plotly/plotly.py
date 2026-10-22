@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ScatterpolarMarkerColorBarTitleFontDict
 
 
-class Font(_BaseTraceHierarchyType):
+class Font(_BaseTraceHierarchyType["ScatterpolarMarkerColorBarTitleFontDict"]):
     _parent_path_str = "scatterpolar.marker.colorbar.title"
     _path_str = "scatterpolar.marker.colorbar.title.font"
     _valid_props = {

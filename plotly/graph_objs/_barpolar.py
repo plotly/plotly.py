@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceType as _BaseTraceType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import BarpolarDict
 
 
-class Barpolar(_BaseTraceType):
+class Barpolar(_BaseTraceType["BarpolarDict"]):
     _parent_path_str = ""
     _path_str = "barpolar"
     _valid_props = {

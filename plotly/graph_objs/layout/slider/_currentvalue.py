@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutSliderCurrentvalueDict
 
 
-class Currentvalue(_BaseLayoutHierarchyType):
+class Currentvalue(_BaseLayoutHierarchyType["LayoutSliderCurrentvalueDict"]):
     _parent_path_str = "layout.slider"
     _path_str = "layout.slider.currentvalue"
     _valid_props = {"font", "offset", "prefix", "suffix", "visible", "xanchor"}

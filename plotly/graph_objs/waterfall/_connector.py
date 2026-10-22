@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import WaterfallConnectorDict
 
 
-class Connector(_BaseTraceHierarchyType):
+class Connector(_BaseTraceHierarchyType["WaterfallConnectorDict"]):
     _parent_path_str = "waterfall"
     _path_str = "waterfall.connector"
     _valid_props = {"line", "mode", "visible"}

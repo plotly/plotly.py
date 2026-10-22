@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutMapLayerLineDict
 
 
-class Line(_BaseLayoutHierarchyType):
+class Line(_BaseLayoutHierarchyType["LayoutMapLayerLineDict"]):
     _parent_path_str = "layout.map.layer"
     _path_str = "layout.map.layer.line"
     _valid_props = {"dash", "width"}

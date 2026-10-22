@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutSliderTransitionDict
 
 
-class Transition(_BaseLayoutHierarchyType):
+class Transition(_BaseLayoutHierarchyType["LayoutSliderTransitionDict"]):
     _parent_path_str = "layout.slider"
     _path_str = "layout.slider.transition"
     _valid_props = {"duration", "easing"}

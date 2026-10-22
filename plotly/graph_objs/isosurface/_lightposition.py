@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import IsosurfaceLightpositionDict
 
 
-class Lightposition(_BaseTraceHierarchyType):
+class Lightposition(_BaseTraceHierarchyType["IsosurfaceLightpositionDict"]):
     _parent_path_str = "isosurface"
     _path_str = "isosurface.lightposition"
     _valid_props = {"x", "y", "z"}

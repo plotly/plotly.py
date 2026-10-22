@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import HistogramUnselectedMarkerDict
 
 
-class Marker(_BaseTraceHierarchyType):
+class Marker(_BaseTraceHierarchyType["HistogramUnselectedMarkerDict"]):
     _parent_path_str = "histogram.unselected"
     _path_str = "histogram.unselected.marker"
     _valid_props = {"color", "opacity"}

@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ContourcarpetColorBarTitleDict
 
 
-class Title(_BaseTraceHierarchyType):
+class Title(_BaseTraceHierarchyType["ContourcarpetColorBarTitleDict"]):
     _parent_path_str = "contourcarpet.colorbar"
     _path_str = "contourcarpet.colorbar.title"
     _valid_props = {"font", "side", "text"}

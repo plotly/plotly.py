@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceType as _BaseTraceType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import VolumeDict
 
 
-class Volume(_BaseTraceType):
+class Volume(_BaseTraceType["VolumeDict"]):
     _parent_path_str = ""
     _path_str = "volume"
     _valid_props = {

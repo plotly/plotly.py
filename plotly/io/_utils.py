@@ -1,3 +1,10 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import FigureDict, FigureLike
+
 from typing import List
 
 import plotly
@@ -5,7 +12,7 @@ import plotly.graph_objs as go
 from plotly.offline import get_plotlyjs_version
 
 
-def validate_coerce_fig_to_dict(fig, validate):
+def validate_coerce_fig_to_dict(fig: FigureLike, validate: bool) -> FigureDict:
     from plotly.basedatatypes import BaseFigure
 
     if isinstance(fig, BaseFigure):

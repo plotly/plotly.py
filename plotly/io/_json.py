@@ -1,3 +1,12 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, IO, Literal
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+    from plotly.types import FigureLike
+
 import json
 import decimal
 import datetime
@@ -170,7 +179,13 @@ def to_json_plotly(plotly_object, pretty=False, engine=None):
         return _safe(orjson.dumps(cleaned, option=opts).decode("utf8"), _swap_orjson)
 
 
-def to_json(fig, validate=True, pretty=False, remove_uids=True, engine=None):
+def to_json(
+    fig: FigureLike,
+    validate: bool = True,
+    pretty: bool = False,
+    remove_uids: bool = True,
+    engine: Literal["json", "orjson", "auto"] | None = None,
+) -> str:
     """
     Convert a figure to a JSON string representation
 
@@ -220,7 +235,14 @@ def to_json(fig, validate=True, pretty=False, remove_uids=True, engine=None):
     return to_json_plotly(fig_dict, pretty=pretty, engine=engine)
 
 
-def write_json(fig, file, validate=True, pretty=False, remove_uids=True, engine=None):
+def write_json(
+    fig: FigureLike,
+    file: str | Path | IO[str],
+    validate: bool = True,
+    pretty: bool = False,
+    remove_uids: bool = True,
+    engine: Literal["json", "orjson", "auto"] | None = None,
+) -> None:
     """
     Convert a figure to JSON and write it to a file or writeable
     object.

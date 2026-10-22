@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import Any
+
 import textwrap
 from pprint import PrettyPrinter
 
@@ -114,7 +118,7 @@ class ElidedPrettyPrinter(PrettyPrinter):
     PrettyPrinter subclass that elides long lists/arrays/strings
     """
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
         self.threshold = kwargs.pop("threshold", 200)
         PrettyPrinter.__init__(self, *args, **kwargs)
 

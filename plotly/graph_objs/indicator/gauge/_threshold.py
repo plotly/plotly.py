@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import IndicatorGaugeThresholdDict
 
 
-class Threshold(_BaseTraceHierarchyType):
+class Threshold(_BaseTraceHierarchyType["IndicatorGaugeThresholdDict"]):
     _parent_path_str = "indicator.gauge"
     _path_str = "indicator.gauge.threshold"
     _valid_props = {"line", "thickness", "value"}

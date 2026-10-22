@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutSliderCurrentvalueFontDict
 
 
-class Font(_BaseLayoutHierarchyType):
+class Font(_BaseLayoutHierarchyType["LayoutSliderCurrentvalueFontDict"]):
     _parent_path_str = "layout.slider.currentvalue"
     _path_str = "layout.slider.currentvalue.font"
     _valid_props = {

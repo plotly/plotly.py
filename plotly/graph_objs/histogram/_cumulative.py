@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import HistogramCumulativeDict
 
 
-class Cumulative(_BaseTraceHierarchyType):
+class Cumulative(_BaseTraceHierarchyType["HistogramCumulativeDict"]):
     _parent_path_str = "histogram"
     _path_str = "histogram.cumulative"
     _valid_props = {"currentbin", "direction", "enabled"}

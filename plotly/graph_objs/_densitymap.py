@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceType as _BaseTraceType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import DensitymapDict
 
 
-class Densitymap(_BaseTraceType):
+class Densitymap(_BaseTraceType["DensitymapDict"]):
     _parent_path_str = ""
     _path_str = "densitymap"
     _valid_props = {

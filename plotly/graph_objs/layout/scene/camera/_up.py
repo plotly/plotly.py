@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutSceneCameraUpDict
 
 
-class Up(_BaseLayoutHierarchyType):
+class Up(_BaseLayoutHierarchyType["LayoutSceneCameraUpDict"]):
     _parent_path_str = "layout.scene.camera"
     _path_str = "layout.scene.camera.up"
     _valid_props = {"x", "y", "z"}

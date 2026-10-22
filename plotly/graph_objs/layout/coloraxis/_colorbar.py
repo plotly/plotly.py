@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutColoraxisColorBarDict
 
 
-class ColorBar(_BaseLayoutHierarchyType):
+class ColorBar(_BaseLayoutHierarchyType["LayoutColoraxisColorBarDict"]):
     _parent_path_str = "layout.coloraxis"
     _path_str = "layout.coloraxis.colorbar"
     _valid_props = {

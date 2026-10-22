@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutMapLayerFillDict
 
 
-class Fill(_BaseLayoutHierarchyType):
+class Fill(_BaseLayoutHierarchyType["LayoutMapLayerFillDict"]):
     _parent_path_str = "layout.map.layer"
     _path_str = "layout.map.layer.fill"
     _valid_props = {"outlinecolor"}

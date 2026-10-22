@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ParcoordsLegendgrouptitleDict
 
 
-class Legendgrouptitle(_BaseTraceHierarchyType):
+class Legendgrouptitle(_BaseTraceHierarchyType["ParcoordsLegendgrouptitleDict"]):
     _parent_path_str = "parcoords"
     _path_str = "parcoords.legendgrouptitle"
     _valid_props = {"font", "text"}

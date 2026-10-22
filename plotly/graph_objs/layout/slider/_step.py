@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutSliderStepDict
 
 
-class Step(_BaseLayoutHierarchyType):
+class Step(_BaseLayoutHierarchyType["LayoutSliderStepDict"]):
     _parent_path_str = "layout.slider"
     _path_str = "layout.slider.step"
     _valid_props = {

@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutMapLayerSymbolDict
 
 
-class Symbol(_BaseLayoutHierarchyType):
+class Symbol(_BaseLayoutHierarchyType["LayoutMapLayerSymbolDict"]):
     _parent_path_str = "layout.map.layer"
     _path_str = "layout.map.layer.symbol"
     _valid_props = {"icon", "iconsize", "placement", "text", "textfont", "textposition"}

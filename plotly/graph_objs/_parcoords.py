@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceType as _BaseTraceType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ParcoordsDict
 
 
-class Parcoords(_BaseTraceType):
+class Parcoords(_BaseTraceType["ParcoordsDict"]):
     _parent_path_str = ""
     _path_str = "parcoords"
     _valid_props = {

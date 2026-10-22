@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import CarpetBaxisTitleFontDict
 
 
-class Font(_BaseTraceHierarchyType):
+class Font(_BaseTraceHierarchyType["CarpetBaxisTitleFontDict"]):
     _parent_path_str = "carpet.baxis.title"
     _path_str = "carpet.baxis.title.font"
     _valid_props = {

@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ParcatsDomainDict
 
 
-class Domain(_BaseTraceHierarchyType):
+class Domain(_BaseTraceHierarchyType["ParcatsDomainDict"]):
     _parent_path_str = "parcats"
     _path_str = "parcats.domain"
     _valid_props = {"column", "row", "x", "y"}

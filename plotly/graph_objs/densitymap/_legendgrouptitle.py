@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import DensitymapLegendgrouptitleDict
 
 
-class Legendgrouptitle(_BaseTraceHierarchyType):
+class Legendgrouptitle(_BaseTraceHierarchyType["DensitymapLegendgrouptitleDict"]):
     _parent_path_str = "densitymap"
     _path_str = "densitymap.legendgrouptitle"
     _valid_props = {"font", "text"}

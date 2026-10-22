@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import SunburstOutsidetextfontDict
 
 
-class Outsidetextfont(_BaseTraceHierarchyType):
+class Outsidetextfont(_BaseTraceHierarchyType["SunburstOutsidetextfontDict"]):
     _parent_path_str = "sunburst"
     _path_str = "sunburst.outsidetextfont"
     _valid_props = {

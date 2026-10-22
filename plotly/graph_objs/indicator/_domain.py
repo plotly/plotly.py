@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import IndicatorDomainDict
 
 
-class Domain(_BaseTraceHierarchyType):
+class Domain(_BaseTraceHierarchyType["IndicatorDomainDict"]):
     _parent_path_str = "indicator"
     _path_str = "indicator.domain"
     _valid_props = {"column", "row", "x", "y"}

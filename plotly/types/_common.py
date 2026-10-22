@@ -11,7 +11,11 @@ from typing import TYPE_CHECKING, IO, Protocol, TypeVar, Union
 from typing_extensions import TypeAlias
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
     from narwhals.typing import IntoDataFrame
+
+    from ._generated import FigureDict
 
 __all__ = [
     "ArrayLike",
@@ -19,7 +23,9 @@ __all__ = [
     "Colorscale",
     "DataFrame",
     "Datum",
+    "FigureLike",
     "ImageLike",
+    "SupportsToPlotlyJson",
 ]
 
 Color: TypeAlias = str
@@ -80,3 +86,19 @@ class ImageLike(Protocol):
     def save(
         self, fp: IO[bytes], format: str | None = None, **params: object
     ) -> None: ...
+
+
+class SupportsToPlotlyJson(Protocol):
+    """
+    Any plotly object that can describe itself as a plain dict: a figure, a
+    trace, a layout, or any other graph object.
+    """
+
+    def to_plotly_json(self) -> Mapping[str, object]: ...
+
+
+FigureLike: TypeAlias = "FigureDict | SupportsToPlotlyJson"
+"""
+What the plotly.io functions accept for a figure: a figure dict, or any plotly
+object, such as a Figure or a single trace, that has a to_plotly_json method.
+"""
