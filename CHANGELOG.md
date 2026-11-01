@@ -4,6 +4,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Fixed
+- Fix `graph_objects` ignoring the mask of numpy masked arrays passed to data array properties such as `x` and `y` [[#XXXX](https://github.com/plotly/plotly.py/pull/XXXX)], with thanks to @LiShuochen for the contribution!
 
 ## [7.2.0] - 2026-11-24
 
