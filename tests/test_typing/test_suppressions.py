@@ -1,14 +1,9 @@
 from __future__ import annotations
 
-from .harness import REPO_ROOT
+from pathlib import Path
 
-TYPED_SURFACE = [
-    "plotly/colors",
-    "plotly/types",
-    "tests/test_typing/installed",
-    "tests/test_typing/positive",
-    "tests/test_typing/negative",
-]
+REPO_ROOT = Path(__file__).resolve().parents[2]
+TYPED_SURFACE = ["plotly/colors", "plotly/types"]
 DIRECTIVES = ("type: ignore", "pyright: ignore", "cast(")
 
 

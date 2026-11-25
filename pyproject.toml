@@ -123,27 +123,31 @@ markers = [
     "nodev: mark a test as nodev",
     "matplotlib: mark a test as matplotlib"
 ]
+# The typing examples are checked by `python commands.py typecheck`, not run by pytest.
+addopts = "--ignore=tests/test_typing"
 
-# Both checkers verify the same explicit module list in standard mode.
-# A module joins the list once it is fully annotated.
 [tool.mypy]
 python_version = "3.10"
 follow_imports = "silent"
+warn_unused_ignores = true
+# Fully annotated modules only. Keep in sync with `include` under [tool.pyright].
 files = [
     "plotly/colors",
     "plotly/types",
-    "tests/test_typing/positive",
+    "tests/test_typing",
 ]
 
 [tool.pyright]
 pythonVersion = "3.10"
 typeCheckingMode = "standard"
+reportUnnecessaryTypeIgnoreComment = "error"
 venvPath = "."
 venv = ".venv"
+# Keep in sync with `files` under [tool.mypy].
 include = [
     "plotly/colors",
     "plotly/types",
-    "tests/test_typing/positive",
+    "tests/test_typing",
 ]
 
 [tool.hatch.build]

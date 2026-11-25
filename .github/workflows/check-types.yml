@@ -26,16 +26,12 @@ jobs:
         run: |
           uv venv
           source .venv/bin/activate
-          uv sync --locked --extra dev_core
-      - name: Check annotated modules with mypy
+          uv sync --locked --extra dev_codegen
+      - name: Check types
         run: |
           source .venv/bin/activate
-          mypy
-      - name: Check annotated modules with pyright
+          python commands.py typecheck
+      - name: Check for suppression directives
         run: |
           source .venv/bin/activate
-          pyright
-      - name: Run type tests
-        run: |
-          source .venv/bin/activate
-          python -m pytest tests/test_typing
+          python -m pytest tests/test_typing/test_suppressions.py
