@@ -94,8 +94,8 @@ def make_paths(outdir):
     validators_dir = opath.join(outdir, "validators")
     graph_objs_dir = opath.join(outdir, "graph_objs")
     graph_objects_path = opath.join(outdir, "graph_objects", "__init__.py")
-    types_generated_path = opath.join(outdir, "types", "_generated.py")
-    return validators_dir, graph_objs_dir, graph_objects_path, types_generated_path
+    types_generated_dir = opath.join(outdir, "types", "_generated")
+    return validators_dir, graph_objs_dir, graph_objects_path, types_generated_dir
 
 
 def lint_code(outdir):
@@ -114,7 +114,7 @@ def perform_codegen(outdir, noformat=False):
     """Generate code (and possibly reformat)."""
 
     # Get paths
-    validators_dir, graph_objs_dir, graph_objects_path, types_generated_path = (
+    validators_dir, graph_objs_dir, graph_objects_path, types_generated_dir = (
         make_paths(outdir)
     )
 
@@ -123,8 +123,8 @@ def perform_codegen(outdir, noformat=False):
         shutil.rmtree(validators_dir)
     if opath.exists(graph_objs_dir):
         shutil.rmtree(graph_objs_dir)
-    if opath.exists(types_generated_path):
-        os.remove(types_generated_path)
+    if opath.exists(types_generated_dir):
+        shutil.rmtree(types_generated_dir)
 
     # Load plotly schema
     project_root = opath.dirname(outdir)
@@ -263,7 +263,7 @@ def perform_codegen(outdir, noformat=False):
 
     optional_figure_widget_import = """
 __all__.append("FigureWidget")
-if sys.version_info < (3, 7) or TYPE_CHECKING:
+if TYPE_CHECKING:
     try:
         import ipywidgets as _ipywidgets
         from packaging.version import Version as _Version

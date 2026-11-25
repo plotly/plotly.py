@@ -1,7 +1,7 @@
 import os.path as opath
 import re
 
-from codegen.utils import write_source_py
+from codegen.utils import write_init_py, write_source_py
 
 
 # Ported from COMMON_TYPE_ANCHORS in plotly.js tasks/generate_schema_types.mjs.
@@ -64,7 +64,7 @@ def discover_common_types(nodes):
 
 def build_types_py(plotly_schema, base_traces_node, all_datatype_nodes):
     """
-    Build the source of plotly/types/_generated.py: the common enum aliases,
+    Build the source of plotly/types/_generated/_vocabulary.py: the common enum aliases,
     the trace type names, and the union of trace classes
     """
     common_types = discover_common_types(all_datatype_nodes)
@@ -97,8 +97,15 @@ Trace: TypeAlias = "{" | ".join(trace_classes)}"
 
 
 def write_types_py(outdir, plotly_schema, base_traces_node, all_datatype_nodes):
-    """Write plotly/types/_generated.py"""
-    filepath = opath.join(outdir, "types", "_generated.py")
+    """Write the plotly/types/_generated package"""
+    types_dir = opath.join(outdir, "types")
     write_source_py(
-        build_types_py(plotly_schema, base_traces_node, all_datatype_nodes), filepath
+        build_types_py(plotly_schema, base_traces_node, all_datatype_nodes),
+        opath.join(types_dir, "_generated", "_vocabulary.py"),
+    )
+    names = [name for name, _ in COMMON_TYPE_ANCHORS] + ["TraceType", "Trace"]
+    write_init_py(
+        types_dir,
+        ("_generated",),
+        rel_classes=[f"._vocabulary.{name}" for name in names],
     )

@@ -1,9 +1,5 @@
 """
-Hand-written type vocabulary shared by every annotated module.
-
-Each alias names a concept the runtime validators in
-``_plotly_utils.basevalidators`` already accept, so annotations built from
-them describe what the library does rather than a stricter parallel rule.
+Types written by hand and used across plotly's type annotations.
 """
 
 from __future__ import annotations

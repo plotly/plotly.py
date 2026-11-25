@@ -79,7 +79,6 @@ def build_from_imports_py(rel_modules=(), rel_classes=(), init_extra=""):
     names = [rel.split(".")[-1] for rel in rel_modules + rel_classes]
 
     result = f"""\
-import sys
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     {imports_str}
