@@ -8,14 +8,13 @@ them describe what the library does rather than a stricter parallel rule.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
+from datetime import datetime
 from typing import TYPE_CHECKING, Protocol, TypeVar
 
 from typing_extensions import TypeAlias
 
 if TYPE_CHECKING:
-    from collections.abc import Sequence
-    from datetime import datetime
-
     from narwhals.typing import IntoDataFrame
 
 Color: TypeAlias = str
@@ -26,7 +25,7 @@ hsl(), hwb(), lab(), lch() or var(--name).
 Invalid colours are rejected at runtime, rather than by the type checker.
 """
 
-Colorscale: TypeAlias = "str | Sequence[Color] | Sequence[Sequence[float | Color]]"
+Colorscale: TypeAlias = str | Sequence[Color] | Sequence[Sequence[float | Color]]
 """
 A way to map numbers to colours. Any one of:
 
@@ -36,7 +35,7 @@ A way to map numbers to colours. Any one of:
   [[0, "red"], [0.5, "white"], [1, "blue"]]
 """
 
-Datum: TypeAlias = "str | float | datetime | None"
+Datum: TypeAlias = str | float | datetime | None
 """
 One data point: a string, a number, a datetime, or None for a gap.
 """
