@@ -85,6 +85,8 @@ from _plotly_utils import exceptions
 # diverging and cyclical color scales.
 #
 # Initially ported over from plotly_express
+#
+# `x as x` tells type checkers that the import is a public re-export
 from . import (
     qualitative as qualitative,
     sequential as sequential,

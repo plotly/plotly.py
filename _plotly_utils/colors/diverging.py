@@ -6,6 +6,7 @@ mostly meant to be passed in as the `color_continuous_scale` argument to various
 functions, and to be used with the `color_continuous_midpoint` argument.
 """
 
+# `x as x` tells type checkers that the import is a public re-export
 from .colorbrewer import (  # noqa: F401
     BrBG as BrBG,
     PRGn as PRGn,

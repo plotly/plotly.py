@@ -5,20 +5,21 @@
 # those ones don't have perfectly evenly spaced steps ...
 # not sure when this skew was introduced, possibly as early as Plotly.py v4.0
 
+from __future__ import annotations as _annotations
 from typing import TYPE_CHECKING as _TYPE_CHECKING
 
 if _TYPE_CHECKING:
     from plotly.types import Color
 
-Blackbody: "list[Color]" = [
+Blackbody: list[Color] = [
     "rgb(0,0,0)",
     "rgb(230,0,0)",
     "rgb(230,210,0)",
     "rgb(255,255,255)",
     "rgb(160,200,255)",
 ]
-Bluered: "list[Color]" = ["rgb(0,0,255)", "rgb(255,0,0)"]
-Blues: "list[Color]" = [
+Bluered: list[Color] = ["rgb(0,0,255)", "rgb(255,0,0)"]
+Blues: list[Color] = [
     "rgb(5,10,172)",
     "rgb(40,60,190)",
     "rgb(70,100,245)",
@@ -26,7 +27,7 @@ Blues: "list[Color]" = [
     "rgb(106,137,247)",
     "rgb(220,220,220)",
 ]
-Cividis: "list[Color]" = [
+Cividis: list[Color] = [
     "rgb(0,32,76)",
     "rgb(0,42,102)",
     "rgb(0,52,110)",
@@ -46,7 +47,7 @@ Cividis: "list[Color]" = [
     "rgb(243,219,79)",
     "rgb(255,233,69)",
 ]
-Earth: "list[Color]" = [
+Earth: list[Color] = [
     "rgb(0,0,130)",
     "rgb(0,180,180)",
     "rgb(40,210,40)",
@@ -54,7 +55,7 @@ Earth: "list[Color]" = [
     "rgb(120,70,20)",
     "rgb(255,255,255)",
 ]
-Electric: "list[Color]" = [
+Electric: list[Color] = [
     "rgb(0,0,0)",
     "rgb(30,0,100)",
     "rgb(120,0,100)",
@@ -62,7 +63,7 @@ Electric: "list[Color]" = [
     "rgb(230,200,0)",
     "rgb(255,250,220)",
 ]
-Greens: "list[Color]" = [
+Greens: list[Color] = [
     "rgb(0,68,27)",
     "rgb(0,109,44)",
     "rgb(35,139,69)",
@@ -73,14 +74,14 @@ Greens: "list[Color]" = [
     "rgb(229,245,224)",
     "rgb(247,252,245)",
 ]
-Greys: "list[Color]" = ["rgb(0,0,0)", "rgb(255,255,255)"]
-Hot: "list[Color]" = [
+Greys: list[Color] = ["rgb(0,0,0)", "rgb(255,255,255)"]
+Hot: list[Color] = [
     "rgb(0,0,0)",
     "rgb(230,0,0)",
     "rgb(255,210,0)",
     "rgb(255,255,255)",
 ]
-Jet: "list[Color]" = [
+Jet: list[Color] = [
     "rgb(0,0,131)",
     "rgb(0,60,170)",
     "rgb(5,255,255)",
@@ -88,7 +89,7 @@ Jet: "list[Color]" = [
     "rgb(250,0,0)",
     "rgb(128,0,0)",
 ]
-Picnic: "list[Color]" = [
+Picnic: list[Color] = [
     "rgb(0,0,255)",
     "rgb(51,153,255)",
     "rgb(102,204,255)",
@@ -101,14 +102,14 @@ Picnic: "list[Color]" = [
     "rgb(255,102,102)",
     "rgb(255,0,0)",
 ]
-Portland: "list[Color]" = [
+Portland: list[Color] = [
     "rgb(12,51,131)",
     "rgb(10,136,186)",
     "rgb(242,211,56)",
     "rgb(242,143,56)",
     "rgb(217,30,30)",
 ]
-Rainbow: "list[Color]" = [
+Rainbow: list[Color] = [
     "rgb(150,0,90)",
     "rgb(0,0,200)",
     "rgb(0,25,255)",
@@ -119,7 +120,7 @@ Rainbow: "list[Color]" = [
     "rgb(255,111,0)",
     "rgb(255,0,0)",
 ]
-RdBu: "list[Color]" = [
+RdBu: list[Color] = [
     "rgb(5,10,172)",
     "rgb(106,137,247)",
     "rgb(190,190,190)",
@@ -127,13 +128,13 @@ RdBu: "list[Color]" = [
     "rgb(230,145,90)",
     "rgb(178,10,28)",
 ]
-Reds: "list[Color]" = [
+Reds: list[Color] = [
     "rgb(220,220,220)",
     "rgb(245,195,157)",
     "rgb(245,160,105)",
     "rgb(178,10,28)",
 ]
-Viridis: "list[Color]" = [
+Viridis: list[Color] = [
     "#440154",
     "#48186a",
     "#472d7b",
@@ -152,7 +153,7 @@ Viridis: "list[Color]" = [
     "#d8e219",
     "#fde725",
 ]
-YlGnBu: "list[Color]" = [
+YlGnBu: list[Color] = [
     "rgb(8,29,88)",
     "rgb(37,52,148)",
     "rgb(34,94,168)",
@@ -163,7 +164,7 @@ YlGnBu: "list[Color]" = [
     "rgb(237,248,217)",
     "rgb(255,255,217)",
 ]
-YlOrRd: "list[Color]" = [
+YlOrRd: list[Color] = [
     "rgb(128,0,38)",
     "rgb(189,0,38)",
     "rgb(227,26,28)",

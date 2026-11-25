@@ -4,6 +4,7 @@ structure, such as temporal data (hour of day, day of week, day of year, seasons
 complex numbers or other phase data.
 """
 
+from __future__ import annotations as _annotations
 from typing import TYPE_CHECKING as _TYPE_CHECKING
 
 from ._swatches import _swatches, _swatches_continuous, _swatches_cyclical
@@ -33,7 +34,7 @@ def swatches_cyclical(template=None):
 swatches_cyclical.__doc__ = _swatches_cyclical.__doc__
 
 
-Twilight: "list[Color]" = [
+Twilight: list[Color] = [
     "#e2d9e2",
     "#9ebbc9",
     "#6785be",
@@ -45,7 +46,7 @@ Twilight: "list[Color]" = [
     "#ceac94",
     "#e2d9e2",
 ]
-IceFire: "list[Color]" = [
+IceFire: list[Color] = [
     "#000000",
     "#001f4d",
     "#003786",
@@ -64,7 +65,7 @@ IceFire: "list[Color]" = [
     "#4c0000",
     "#000000",
 ]
-Edge: "list[Color]" = [
+Edge: list[Color] = [
     "#313131",
     "#3d019d",
     "#3810dc",
@@ -83,7 +84,7 @@ Edge: "list[Color]" = [
     "#97023d",
     "#313131",
 ]
-Phase: "list[Color]" = [
+Phase: list[Color] = [
     "rgb(167, 119, 12)",
     "rgb(197, 96, 51)",
     "rgb(217, 67, 96)",
@@ -97,7 +98,7 @@ Phase: "list[Color]" = [
     "rgb(119, 141, 17)",
     "rgb(167, 119, 12)",
 ]
-HSV: "list[Color]" = [
+HSV: list[Color] = [
     "#ff0000",
     "#ffa700",
     "#afff00",
@@ -109,7 +110,7 @@ HSV: "list[Color]" = [
     "#ff00bf",
     "#ff0000",
 ]
-mrybm: "list[Color]" = [
+mrybm: list[Color] = [
     "#f884f7",
     "#f968c4",
     "#ea4388",
@@ -128,7 +129,7 @@ mrybm: "list[Color]" = [
     "#cd7dfe",
     "#f884f7",
 ]
-mygbm: "list[Color]" = [
+mygbm: list[Color] = [
     "#ef55f1",
     "#fb84ce",
     "#fbafa1",

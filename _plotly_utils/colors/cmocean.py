@@ -6,6 +6,7 @@ Learn more at https://matplotlib.org/cmocean/
 cmocean is made available under an MIT license: https://github.com/matplotlib/cmocean/blob/master/LICENSE.txt
 """
 
+from __future__ import annotations as _annotations
 from typing import TYPE_CHECKING as _TYPE_CHECKING
 
 from ._swatches import _swatches, _swatches_continuous
@@ -28,7 +29,7 @@ def swatches_continuous(template=None):
 swatches_continuous.__doc__ = _swatches_continuous.__doc__
 
 
-turbid: "list[Color]" = [
+turbid: list[Color] = [
     "rgb(232, 245, 171)",
     "rgb(220, 219, 137)",
     "rgb(209, 193, 107)",
@@ -42,7 +43,7 @@ turbid: "list[Color]" = [
     "rgb(57, 45, 37)",
     "rgb(34, 30, 27)",
 ]
-thermal: "list[Color]" = [
+thermal: list[Color] = [
     "rgb(3, 35, 51)",
     "rgb(13, 48, 100)",
     "rgb(53, 50, 155)",
@@ -56,7 +57,7 @@ thermal: "list[Color]" = [
     "rgb(246, 211, 70)",
     "rgb(231, 250, 90)",
 ]
-haline: "list[Color]" = [
+haline: list[Color] = [
     "rgb(41, 24, 107)",
     "rgb(42, 35, 160)",
     "rgb(15, 71, 153)",
@@ -70,7 +71,7 @@ haline: "list[Color]" = [
     "rgb(212, 225, 112)",
     "rgb(253, 238, 153)",
 ]
-solar: "list[Color]" = [
+solar: list[Color] = [
     "rgb(51, 19, 23)",
     "rgb(79, 28, 33)",
     "rgb(108, 36, 36)",
@@ -84,7 +85,7 @@ solar: "list[Color]" = [
     "rgb(222, 222, 59)",
     "rgb(224, 253, 74)",
 ]
-ice: "list[Color]" = [
+ice: list[Color] = [
     "rgb(3, 5, 18)",
     "rgb(25, 25, 51)",
     "rgb(44, 42, 87)",
@@ -98,7 +99,7 @@ ice: "list[Color]" = [
     "rgb(192, 229, 232)",
     "rgb(234, 252, 253)",
 ]
-gray: "list[Color]" = [
+gray: list[Color] = [
     "rgb(0, 0, 0)",
     "rgb(16, 16, 16)",
     "rgb(38, 38, 38)",
@@ -112,7 +113,7 @@ gray: "list[Color]" = [
     "rgb(224, 224, 223)",
     "rgb(254, 254, 253)",
 ]
-oxy: "list[Color]" = [
+oxy: list[Color] = [
     "rgb(63, 5, 5)",
     "rgb(101, 6, 13)",
     "rgb(138, 17, 9)",
@@ -126,7 +127,7 @@ oxy: "list[Color]" = [
     "rgb(230, 210, 41)",
     "rgb(220, 174, 25)",
 ]
-deep: "list[Color]" = [
+deep: list[Color] = [
     "rgb(253, 253, 204)",
     "rgb(206, 236, 179)",
     "rgb(156, 219, 165)",
@@ -140,7 +141,7 @@ deep: "list[Color]" = [
     "rgb(54, 43, 77)",
     "rgb(39, 26, 44)",
 ]
-dense: "list[Color]" = [
+dense: list[Color] = [
     "rgb(230, 240, 240)",
     "rgb(191, 221, 229)",
     "rgb(156, 201, 226)",
@@ -154,7 +155,7 @@ dense: "list[Color]" = [
     "rgb(80, 20, 66)",
     "rgb(54, 14, 36)",
 ]
-algae: "list[Color]" = [
+algae: list[Color] = [
     "rgb(214, 249, 207)",
     "rgb(186, 228, 174)",
     "rgb(156, 209, 143)",
@@ -168,7 +169,7 @@ algae: "list[Color]" = [
     "rgb(23, 55, 35)",
     "rgb(17, 36, 20)",
 ]
-matter: "list[Color]" = [
+matter: list[Color] = [
     "rgb(253, 237, 176)",
     "rgb(250, 205, 145)",
     "rgb(246, 173, 119)",
@@ -182,7 +183,7 @@ matter: "list[Color]" = [
     "rgb(76, 21, 80)",
     "rgb(47, 15, 61)",
 ]
-speed: "list[Color]" = [
+speed: list[Color] = [
     "rgb(254, 252, 205)",
     "rgb(239, 225, 156)",
     "rgb(221, 201, 106)",
@@ -196,7 +197,7 @@ speed: "list[Color]" = [
     "rgb(25, 56, 34)",
     "rgb(23, 35, 18)",
 ]
-amp: "list[Color]" = [
+amp: list[Color] = [
     "rgb(241, 236, 236)",
     "rgb(230, 209, 203)",
     "rgb(221, 182, 170)",
@@ -210,7 +211,7 @@ amp: "list[Color]" = [
     "rgb(89, 13, 31)",
     "rgb(60, 9, 17)",
 ]
-tempo: "list[Color]" = [
+tempo: list[Color] = [
     "rgb(254, 245, 244)",
     "rgb(222, 224, 210)",
     "rgb(189, 206, 181)",
@@ -224,7 +225,7 @@ tempo: "list[Color]" = [
     "rgb(25, 51, 80)",
     "rgb(20, 29, 67)",
 ]
-phase: "list[Color]" = [
+phase: list[Color] = [
     "rgb(167, 119, 12)",
     "rgb(197, 96, 51)",
     "rgb(217, 67, 96)",
@@ -238,7 +239,7 @@ phase: "list[Color]" = [
     "rgb(119, 141, 17)",
     "rgb(167, 119, 12)",
 ]
-balance: "list[Color]" = [
+balance: list[Color] = [
     "rgb(23, 28, 66)",
     "rgb(41, 58, 143)",
     "rgb(11, 102, 189)",
@@ -252,7 +253,7 @@ balance: "list[Color]" = [
     "rgb(120, 14, 40)",
     "rgb(60, 9, 17)",
 ]
-delta: "list[Color]" = [
+delta: list[Color] = [
     "rgb(16, 31, 63)",
     "rgb(38, 62, 144)",
     "rgb(30, 110, 161)",
@@ -266,7 +267,7 @@ delta: "list[Color]" = [
     "rgb(18, 78, 43)",
     "rgb(23, 35, 18)",
 ]
-curl: "list[Color]" = [
+curl: list[Color] = [
     "rgb(20, 29, 67)",
     "rgb(28, 72, 93)",
     "rgb(18, 115, 117)",

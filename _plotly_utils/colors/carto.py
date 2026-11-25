@@ -6,6 +6,8 @@ Learn more at https://github.com/CartoDB/CartoColor
 CARTOColors are made available under a Creative Commons Attribution license: https://creativecommons.org/licenses/by/3.0/us/
 """
 
+# underscore-prefixed because swatches() treats every public name here as a palette
+from __future__ import annotations as _annotations
 from typing import TYPE_CHECKING as _TYPE_CHECKING
 
 from ._swatches import _swatches
@@ -20,7 +22,7 @@ def swatches(template=None):
 
 swatches.__doc__ = _swatches.__doc__
 
-Burg: "list[Color]" = [
+Burg: list[Color] = [
     "rgb(255, 198, 196)",
     "rgb(244, 163, 168)",
     "rgb(227, 129, 145)",
@@ -30,7 +32,7 @@ Burg: "list[Color]" = [
     "rgb(103, 32, 68)",
 ]
 
-Burgyl: "list[Color]" = [
+Burgyl: list[Color] = [
     "rgb(251, 230, 197)",
     "rgb(245, 186, 152)",
     "rgb(238, 138, 130)",
@@ -40,7 +42,7 @@ Burgyl: "list[Color]" = [
     "rgb(112, 40, 74)",
 ]
 
-Redor: "list[Color]" = [
+Redor: list[Color] = [
     "rgb(246, 210, 169)",
     "rgb(245, 183, 142)",
     "rgb(241, 156, 124)",
@@ -50,7 +52,7 @@ Redor: "list[Color]" = [
     "rgb(177, 63, 100)",
 ]
 
-Oryel: "list[Color]" = [
+Oryel: list[Color] = [
     "rgb(236, 218, 154)",
     "rgb(239, 196, 126)",
     "rgb(243, 173, 106)",
@@ -60,7 +62,7 @@ Oryel: "list[Color]" = [
     "rgb(238, 77, 90)",
 ]
 
-Peach: "list[Color]" = [
+Peach: list[Color] = [
     "rgb(253, 224, 197)",
     "rgb(250, 203, 166)",
     "rgb(248, 181, 139)",
@@ -70,7 +72,7 @@ Peach: "list[Color]" = [
     "rgb(235, 74, 64)",
 ]
 
-Pinkyl: "list[Color]" = [
+Pinkyl: list[Color] = [
     "rgb(254, 246, 181)",
     "rgb(255, 221, 154)",
     "rgb(255, 194, 133)",
@@ -80,7 +82,7 @@ Pinkyl: "list[Color]" = [
     "rgb(225, 83, 131)",
 ]
 
-Mint: "list[Color]" = [
+Mint: list[Color] = [
     "rgb(228, 241, 225)",
     "rgb(180, 217, 204)",
     "rgb(137, 192, 182)",
@@ -90,7 +92,7 @@ Mint: "list[Color]" = [
     "rgb(13, 88, 95)",
 ]
 
-Blugrn: "list[Color]" = [
+Blugrn: list[Color] = [
     "rgb(196, 230, 195)",
     "rgb(150, 210, 164)",
     "rgb(109, 188, 144)",
@@ -100,7 +102,7 @@ Blugrn: "list[Color]" = [
     "rgb(29, 79, 96)",
 ]
 
-Darkmint: "list[Color]" = [
+Darkmint: list[Color] = [
     "rgb(210, 251, 212)",
     "rgb(165, 219, 194)",
     "rgb(123, 188, 176)",
@@ -110,7 +112,7 @@ Darkmint: "list[Color]" = [
     "rgb(18, 63, 90)",
 ]
 
-Emrld: "list[Color]" = [
+Emrld: list[Color] = [
     "rgb(211, 242, 163)",
     "rgb(151, 225, 150)",
     "rgb(108, 192, 139)",
@@ -120,7 +122,7 @@ Emrld: "list[Color]" = [
     "rgb(7, 64, 80)",
 ]
 
-Aggrnyl: "list[Color]" = [
+Aggrnyl: list[Color] = [
     "rgb(36, 86, 104)",
     "rgb(15, 114, 121)",
     "rgb(13, 143, 129)",
@@ -130,7 +132,7 @@ Aggrnyl: "list[Color]" = [
     "rgb(237, 239, 93)",
 ]
 
-Bluyl: "list[Color]" = [
+Bluyl: list[Color] = [
     "rgb(247, 254, 174)",
     "rgb(183, 230, 165)",
     "rgb(124, 203, 162)",
@@ -140,7 +142,7 @@ Bluyl: "list[Color]" = [
     "rgb(4, 82, 117)",
 ]
 
-Teal: "list[Color]" = [
+Teal: list[Color] = [
     "rgb(209, 238, 234)",
     "rgb(168, 219, 217)",
     "rgb(133, 196, 201)",
@@ -150,7 +152,7 @@ Teal: "list[Color]" = [
     "rgb(42, 86, 116)",
 ]
 
-Tealgrn: "list[Color]" = [
+Tealgrn: list[Color] = [
     "rgb(176, 242, 188)",
     "rgb(137, 232, 172)",
     "rgb(103, 219, 165)",
@@ -160,7 +162,7 @@ Tealgrn: "list[Color]" = [
     "rgb(37, 125, 152)",
 ]
 
-Purp: "list[Color]" = [
+Purp: list[Color] = [
     "rgb(243, 224, 247)",
     "rgb(228, 199, 241)",
     "rgb(209, 175, 232)",
@@ -170,7 +172,7 @@ Purp: "list[Color]" = [
     "rgb(99, 88, 159)",
 ]
 
-Purpor: "list[Color]" = [
+Purpor: list[Color] = [
     "rgb(249, 221, 218)",
     "rgb(242, 185, 196)",
     "rgb(229, 151, 185)",
@@ -180,7 +182,7 @@ Purpor: "list[Color]" = [
     "rgb(87, 59, 136)",
 ]
 
-Sunset: "list[Color]" = [
+Sunset: list[Color] = [
     "rgb(243, 231, 155)",
     "rgb(250, 196, 132)",
     "rgb(248, 160, 126)",
@@ -190,7 +192,7 @@ Sunset: "list[Color]" = [
     "rgb(92, 83, 165)",
 ]
 
-Magenta: "list[Color]" = [
+Magenta: list[Color] = [
     "rgb(243, 203, 211)",
     "rgb(234, 169, 189)",
     "rgb(221, 136, 172)",
@@ -200,7 +202,7 @@ Magenta: "list[Color]" = [
     "rgb(108, 33, 103)",
 ]
 
-Sunsetdark: "list[Color]" = [
+Sunsetdark: list[Color] = [
     "rgb(252, 222, 156)",
     "rgb(250, 164, 118)",
     "rgb(240, 116, 110)",
@@ -210,7 +212,7 @@ Sunsetdark: "list[Color]" = [
     "rgb(124, 29, 111)",
 ]
 
-Agsunset: "list[Color]" = [
+Agsunset: list[Color] = [
     "rgb(75, 41, 145)",
     "rgb(135, 44, 162)",
     "rgb(192, 54, 157)",
@@ -220,7 +222,7 @@ Agsunset: "list[Color]" = [
     "rgb(237, 217, 163)",
 ]
 
-Brwnyl: "list[Color]" = [
+Brwnyl: list[Color] = [
     "rgb(237, 229, 207)",
     "rgb(224, 194, 162)",
     "rgb(211, 156, 131)",
@@ -232,7 +234,7 @@ Brwnyl: "list[Color]" = [
 
 # Diverging schemes
 
-Armyrose: "list[Color]" = [
+Armyrose: list[Color] = [
     "rgb(121, 130, 52)",
     "rgb(163, 173, 98)",
     "rgb(208, 211, 162)",
@@ -242,7 +244,7 @@ Armyrose: "list[Color]" = [
     "rgb(212, 103, 128)",
 ]
 
-Fall: "list[Color]" = [
+Fall: list[Color] = [
     "rgb(61, 89, 65)",
     "rgb(119, 136, 104)",
     "rgb(181, 185, 145)",
@@ -252,7 +254,7 @@ Fall: "list[Color]" = [
     "rgb(202, 86, 44)",
 ]
 
-Geyser: "list[Color]" = [
+Geyser: list[Color] = [
     "rgb(0, 128, 128)",
     "rgb(112, 164, 148)",
     "rgb(180, 200, 168)",
@@ -262,7 +264,7 @@ Geyser: "list[Color]" = [
     "rgb(202, 86, 44)",
 ]
 
-Temps: "list[Color]" = [
+Temps: list[Color] = [
     "rgb(0, 147, 146)",
     "rgb(57, 177, 133)",
     "rgb(156, 203, 134)",
@@ -272,7 +274,7 @@ Temps: "list[Color]" = [
     "rgb(207, 89, 126)",
 ]
 
-Tealrose: "list[Color]" = [
+Tealrose: list[Color] = [
     "rgb(0, 147, 146)",
     "rgb(114, 170, 161)",
     "rgb(177, 199, 179)",
@@ -282,7 +284,7 @@ Tealrose: "list[Color]" = [
     "rgb(208, 88, 126)",
 ]
 
-Tropic: "list[Color]" = [
+Tropic: list[Color] = [
     "rgb(0, 155, 158)",
     "rgb(66, 183, 185)",
     "rgb(167, 211, 212)",
@@ -292,7 +294,7 @@ Tropic: "list[Color]" = [
     "rgb(199, 93, 171)",
 ]
 
-Earth: "list[Color]" = [
+Earth: list[Color] = [
     "rgb(161, 105, 40)",
     "rgb(189, 146, 90)",
     "rgb(214, 189, 141)",
@@ -304,7 +306,7 @@ Earth: "list[Color]" = [
 
 # Qualitative palettes
 
-Antique: "list[Color]" = [
+Antique: list[Color] = [
     "rgb(133, 92, 117)",
     "rgb(217, 175, 107)",
     "rgb(175, 100, 88)",
@@ -318,7 +320,7 @@ Antique: "list[Color]" = [
     "rgb(124, 124, 124)",
 ]
 
-Bold: "list[Color]" = [
+Bold: list[Color] = [
     "rgb(127, 60, 141)",
     "rgb(17, 165, 121)",
     "rgb(57, 105, 172)",
@@ -332,7 +334,7 @@ Bold: "list[Color]" = [
     "rgb(165, 170, 153)",
 ]
 
-Pastel: "list[Color]" = [
+Pastel: list[Color] = [
     "rgb(102, 197, 204)",
     "rgb(246, 207, 113)",
     "rgb(248, 156, 116)",
@@ -346,7 +348,7 @@ Pastel: "list[Color]" = [
     "rgb(179, 179, 179)",
 ]
 
-Prism: "list[Color]" = [
+Prism: list[Color] = [
     "rgb(95, 70, 144)",
     "rgb(29, 105, 150)",
     "rgb(56, 166, 165)",
@@ -360,7 +362,7 @@ Prism: "list[Color]" = [
     "rgb(102, 102, 102)",
 ]
 
-Safe: "list[Color]" = [
+Safe: list[Color] = [
     "rgb(136, 204, 238)",
     "rgb(204, 102, 119)",
     "rgb(221, 204, 119)",
@@ -374,7 +376,7 @@ Safe: "list[Color]" = [
     "rgb(136, 136, 136)",
 ]
 
-Vivid: "list[Color]" = [
+Vivid: list[Color] = [
     "rgb(229, 134, 6)",
     "rgb(93, 105, 177)",
     "rgb(82, 188, 163)",
