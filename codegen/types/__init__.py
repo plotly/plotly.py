@@ -4,20 +4,21 @@ Writes plotly/types/_generated: the named types that plotly.types exports, built
 
 import os.path as opath
 import re
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 
 from typing_extensions import TypeAlias
 
 from codegen.typedicts import (
     FIGURE_DICT,
+    SchemaValue,
     SchemaNode,
     build_trace_dict,
     build_typeddict,
-    dict_name,
+    get_dict_name,
 )
 from codegen.utils import CAVEAT, write_source_py
 
-Anchor: TypeAlias = "Callable[[str, str, Sequence[str]], bool]"
+Anchor: TypeAlias = Callable[[str, str, Sequence[str]], bool]
 
 # Named types for lists of allowed values that are used throughout the codebase.
 # Each entry is a type name and a function that selects the schema attributes it covers.
@@ -86,16 +87,18 @@ def discover_common_types(nodes: Sequence[SchemaNode]) -> dict[str, list[str]]:
 
 
 def build_types_py(
-    trace_names: Sequence[str],
-    trace_nodes: Sequence[SchemaNode],
+    plotly_schema: Mapping[str, Mapping[str, SchemaValue]],
+    base_traces_node: SchemaNode,
     all_datatype_nodes: Sequence[SchemaNode],
 ) -> str:
     """
     Builds the source code in plotly/types/_generated/_vocabulary.py
     """
     common_types = discover_common_types(all_datatype_nodes)
-    common_types["TraceType"] = sorted(trace_names)
-    trace_classes = sorted(node.name_datatype_class for node in trace_nodes)
+    common_types["TraceType"] = sorted(plotly_schema["traces"])
+    trace_classes = sorted(
+        node.name_datatype_class for node in base_traces_node.child_compound_datatypes
+    )
 
     aliases = "\n".join(
         f"{name}: TypeAlias = Literal[{', '.join(map(repr, values))}]"
@@ -120,16 +123,17 @@ Trace: TypeAlias = "{" | ".join(trace_classes)}"
 
 
 def build_dicts_py(
-    trace_nodes: Sequence[SchemaNode], compound_nodes: Sequence[SchemaNode]
+    base_traces_node: SchemaNode, compound_nodes: Sequence[SchemaNode]
 ) -> str:
     """
     Builds the source code in plotly/types/_generated/_dicts.py
     """
-    trace_types = {dict_name(node): node.name_property for node in trace_nodes}
-    dict_names = sorted(dict_name(node) for node in compound_nodes)
+    trace_nodes = base_traces_node.child_compound_datatypes
+    trace_types = {get_dict_name(node): node.name_property for node in trace_nodes}
+    dict_names = sorted(get_dict_name(node) for node in compound_nodes)
     typeddicts = "\n\n\n".join(
-        build_typeddict(node, trace_types.get(dict_name(node)))
-        for node in sorted(compound_nodes, key=dict_name)
+        build_typeddict(node, trace_types.get(get_dict_name(node)))
+        for node in sorted(compound_nodes, key=get_dict_name)
     )
     return f"""{CAVEAT}\
 from __future__ import annotations
@@ -179,19 +183,19 @@ else:
 
 def write_types_py(
     outdir: str,
-    trace_names: Sequence[str],
-    trace_nodes: Sequence[SchemaNode],
+    plotly_schema: Mapping[str, Mapping[str, SchemaValue]],
+    base_traces_node: SchemaNode,
     all_datatype_nodes: Sequence[SchemaNode],
     compound_nodes: Sequence[SchemaNode],
 ) -> None:
     """Write the plotly/types/_generated package"""
     generated_dir = opath.join(outdir, "types", "_generated")
     write_source_py(
-        build_types_py(trace_names, trace_nodes, all_datatype_nodes),
+        build_types_py(plotly_schema, base_traces_node, all_datatype_nodes),
         opath.join(generated_dir, "_vocabulary.py"),
     )
     write_source_py(
-        build_dicts_py(trace_nodes, compound_nodes),
+        build_dicts_py(base_traces_node, compound_nodes),
         opath.join(generated_dir, "_dicts.py"),
     )
     write_source_py(GENERATED_INIT, opath.join(generated_dir, "__init__.py"))

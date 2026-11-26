@@ -7,14 +7,16 @@ from typing import Protocol
 
 from typing_extensions import TypeAlias
 
-JsonValue: TypeAlias = (
-    "str | int | float | bool | None | list[JsonValue] | dict[str, JsonValue]"
+SchemaValue: TypeAlias = (
+    "str | int | float | bool | None | list[SchemaValue] | dict[str, SchemaValue]"
 )
-Params: TypeAlias = "Mapping[str, JsonValue]"
-Strategy: TypeAlias = "Callable[[Params], str]"
+Params: TypeAlias = Mapping[str, SchemaValue]
+Strategy: TypeAlias = Callable[[Params], str]
 
 
 class SchemaNode(Protocol):
+    """The parts of a PlotlyNode (codegen/utils.py) that the type generators read."""
+
     @property
     def plotly_name(self) -> str: ...
     @property
@@ -24,7 +26,7 @@ class SchemaNode(Protocol):
     @property
     def datatype(self) -> str: ...
     @property
-    def node_data(self) -> dict[str, JsonValue]: ...
+    def node_data(self) -> dict[str, SchemaValue]: ...
     @property
     def path_str(self) -> str: ...
     @property
@@ -47,70 +49,70 @@ class SchemaNode(Protocol):
     def get_validator_params(self) -> dict[str, str]: ...
 
 
-# Pattern: Strategy. Each runtime validator class gets one function that
-# renders the inputs that validator accepts as a type expression, so a dict
-# form describes exactly what the runtime accepts.
+# One function per kind of plotly attribute.
+# Each returns the type annotation, as text, for the values that kind of attribute accepts.
 
-# Deliberate imprecisions, keyed by the end of a property path. Marker symbols
-# are an open string or number, as in plotly.js, rather than a union of their
-# 486 listed spellings.
+# Attributes whose type is looser than the schema on purpose, matched by the end of their path.
+# The schema lists 486 values for marker.symbol, so it is typed as any string or number, as in plotly.js.
 ELEMENT_OVERRIDES = {"marker.symbol": "str | float"}
 
 
-def is_regex(value: JsonValue) -> bool:
+def is_regex(value: SchemaValue) -> bool:
     return isinstance(value, str) and len(value) > 1 and value[0] == value[-1] == "/"
 
 
-def literal(values: Sequence[JsonValue]) -> str:
+def format_literal(values: Sequence[SchemaValue]) -> str:
     return f"Literal[{', '.join(map(repr, values))}]"
 
 
-def union(*members: str) -> str:
+def join_union(*members: str) -> str:
     return " | ".join(member for member in members if member)
 
 
-def parenthesised(type_expression: str) -> str:
+def parenthesise(type_expression: str) -> str:
     return f"({type_expression})" if "|" in type_expression else type_expression
 
 
-def values_of(params: Params, key: str) -> list[JsonValue]:
+def get_values(params: Params, key: str) -> list[SchemaValue]:
     values = params.get(key, [])
     assert isinstance(values, list), (key, values)
     return values
 
 
-def extras_literal(params: Params) -> str:
-    extras = values_of(params, "extras")
-    return literal(extras) if extras else ""
+def format_extras_literal(params: Params) -> str:
+    extras = get_values(params, "extras")
+    return format_literal(extras) if extras else ""
 
 
-def enumerated(params: Params) -> str:
-    values = values_of(params, "values")
+def annotate_enumerated(params: Params) -> str:
+    values = get_values(params, "values")
     named = [value for value in values if not is_regex(value)]
     has_regex = len(named) != len(values)
-    return union(literal(named) if named else "", "str" if has_regex else "")
+    return join_union(
+        format_literal(named) if named else "", "str" if has_regex else ""
+    )
 
 
-def dash(params: Params) -> str:
-    return union(literal(values_of(params, "values")), "str")
+def annotate_dash(params: Params) -> str:
+    return join_union(format_literal(get_values(params, "values")), "str")
 
 
-def string(params: Params) -> str:
-    if values_of(params, "values"):
-        return literal(values_of(params, "values"))
+def annotate_string(params: Params) -> str:
+    if get_values(params, "values"):
+        return format_literal(get_values(params, "values"))
     return "str" if params.get("strict") else "str | float"
 
 
-def flaglist(params: Params) -> str:
-    flags = values_of(params, "flags") + values_of(params, "extras")
-    return union(literal(flags), "str")
+def annotate_flaglist(params: Params) -> str:
+    flags = get_values(params, "flags") + get_values(params, "extras")
+    return join_union(format_literal(flags), "str")
 
 
-def color(params: Params) -> str:
-    return union("Color", "SupportsFloat" if "colorscale_path" in params else "")
+def annotate_color(params: Params) -> str:
+    return join_union("Color", "SupportsFloat" if "colorscale_path" in params else "")
 
 
-def info_array(params: Params) -> str:
+def annotate_info_array(params: Params) -> str:
     items = params["items"]
     specs = items if isinstance(items, list) else [items]
     elements: list[str] = []
@@ -119,24 +121,24 @@ def info_array(params: Params) -> str:
         valtype = spec["valType"]
         assert isinstance(valtype, str), valtype
         elements.append(ELEMENT[valtype](spec))
-    one_dimension = f"ArrayLike[{parenthesised(union(*dict.fromkeys(elements)))}]"
+    one_dimension = f"ArrayLike[{parenthesise(join_union(*dict.fromkeys(elements)))}]"
     dimensions = params.get("dimensions")
     if dimensions == 2:
         return f"ArrayLike[{one_dimension}]"
     if dimensions == "1-2":
-        return union(one_dimension, f"ArrayLike[{one_dimension}]")
+        return join_union(one_dimension, f"ArrayLike[{one_dimension}]")
     return one_dimension
 
 
 ELEMENT: dict[str, Strategy] = {
     "boolean": lambda params: "bool",
-    "integer": lambda params: union("int", extras_literal(params)),
-    "number": lambda params: union("SupportsFloat", extras_literal(params)),
-    "angle": lambda params: union("SupportsFloat", extras_literal(params)),
-    "string": string,
-    "enumerated": enumerated,
-    "flaglist": flaglist,
-    "color": color,
+    "integer": lambda params: join_union("int", format_extras_literal(params)),
+    "number": lambda params: join_union("SupportsFloat", format_extras_literal(params)),
+    "angle": lambda params: join_union("SupportsFloat", format_extras_literal(params)),
+    "string": annotate_string,
+    "enumerated": annotate_enumerated,
+    "flaglist": annotate_flaglist,
+    "color": annotate_color,
     "subplotid": lambda params: "str",
     "any": lambda params: "Any",
 }
@@ -145,10 +147,10 @@ WHOLE: dict[str, Strategy] = {
     "colorlist": lambda params: "ArrayLike[Color]",
     "colorscale": lambda params: "Colorscale",
     "data_array": lambda params: "ArrayLike[Datum] | TypedArraySpec",
-    "info_array": info_array,
+    "info_array": annotate_info_array,
 }
 
-VALIDATOR_ELEMENT: dict[str, Strategy] = {"DashValidator": dash}
+VALIDATOR_ELEMENT: dict[str, Strategy] = {"DashValidator": annotate_dash}
 
 VALIDATOR_TYPE = {
     "ImageUriValidator": "str | ImageLike",
@@ -162,15 +164,15 @@ COMPOUND_SHORTHAND = {
 }
 
 
-def validator_name(node: SchemaNode) -> str:
+def get_validator_name(node: SchemaNode) -> str:
     return node.name_base_validator.split(".")[-1]
 
 
-def class_reference(node: SchemaNode) -> str:
+def get_class_reference(node: SchemaNode) -> str:
     return ".".join(("_go", *node.parent_path_parts, node.name_datatype_class))
 
 
-def dict_name(node: SchemaNode) -> str:
+def get_dict_name(node: SchemaNode) -> str:
     ancestors: list[SchemaNode] = []
     current: SchemaNode | None = node
     while current is not None and current.plotly_name:
@@ -180,27 +182,27 @@ def dict_name(node: SchemaNode) -> str:
     return "".join(classes) + "Dict"
 
 
-def compound_type(node: SchemaNode) -> str:
-    shorthand = COMPOUND_SHORTHAND.get(validator_name(node), "")
-    return f"{class_reference(node)} | {dict_name(node)}{shorthand}"
+def annotate_compound(node: SchemaNode) -> str:
+    shorthand = COMPOUND_SHORTHAND.get(get_validator_name(node), "")
+    return f"{get_class_reference(node)} | {get_dict_name(node)}{shorthand}"
 
 
-def array_wrapped(element: str) -> str:
-    return f"{element} | ArrayLike[{parenthesised(element)}] | TypedArraySpec"
+def wrap_in_array(element: str) -> str:
+    return f"{element} | ArrayLike[{parenthesise(element)}] | TypedArraySpec"
 
 
-def validator_params(node: SchemaNode) -> dict[str, JsonValue]:
-    params: dict[str, JsonValue] = {}
+def parse_validator_params(node: SchemaNode) -> dict[str, SchemaValue]:
+    params: dict[str, SchemaValue] = {}
     for key, text in node.get_validator_params().items():
         params[key] = ast.literal_eval(text)
     return params
 
 
-def leaf_type(node: SchemaNode) -> str:
-    validator = validator_name(node)
+def annotate_leaf(node: SchemaNode) -> str:
+    validator = get_validator_name(node)
     if validator in VALIDATOR_TYPE:
         return VALIDATOR_TYPE[validator]
-    params = validator_params(node)
+    params = parse_validator_params(node)
     if node.datatype in WHOLE:
         return WHOLE[node.datatype](params)
     override = next(
@@ -214,36 +216,36 @@ def leaf_type(node: SchemaNode) -> str:
     strategy = VALIDATOR_ELEMENT.get(validator, ELEMENT[node.datatype])
     element = override or strategy(params)
     if params.get("array_ok") and node.datatype != "any":
-        return array_wrapped(element)
+        return wrap_in_array(element)
     return element
 
 
-def field_type(node: SchemaNode) -> str:
+def annotate_field(node: SchemaNode) -> str:
     if node.is_array_element:
-        return f"Sequence[{compound_type(node)}] | None"
+        return f"Sequence[{annotate_compound(node)}] | None"
     if node.is_compound:
-        return f"{compound_type(node)} | None"
-    kind = leaf_type(node)
+        return f"{annotate_compound(node)} | None"
+    kind = annotate_leaf(node)
     return kind if node.datatype == "any" else f"{kind} | None"
 
 
-def field_line(node: SchemaNode) -> str:
+def build_field_line(node: SchemaNode) -> str:
     name = node.name_property
     assert name.isidentifier() and not keyword.iskeyword(name), name
-    return f"    {name}: {field_type(node)}"
+    return f"    {name}: {annotate_field(node)}"
 
 
 def build_typeddict(node: SchemaNode, trace_type: str | None) -> str:
     children = sorted(node.child_datatypes, key=lambda child: child.name_property)
-    lines = [field_line(child) for child in children]
+    lines = [build_field_line(child) for child in children]
     if trace_type is not None:
         lines.insert(0, f'    type: Literal["{trace_type}"]')
-    header = f"class {dict_name(node)}(TypedDict, total=False):"
+    header = f"class {get_dict_name(node)}(TypedDict, total=False):"
     return "\n".join([header, *(lines or ["    pass"])])
 
 
 def build_trace_dict(trace_nodes: Sequence[SchemaNode]) -> str:
-    names = sorted(dict_name(node) for node in trace_nodes)
+    names = sorted(get_dict_name(node) for node in trace_nodes)
     return f'TraceDict: TypeAlias = "{" | ".join(names)}"'
 
 

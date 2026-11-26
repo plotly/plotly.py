@@ -74,9 +74,7 @@ A list, a tuple, a range, or an array from a library such as numpy, pandas or po
 
 class TypedArraySpec(TypedDict):
     """
-    A numeric array encoded as base64 binary data, which plotly.js decodes
-    into a typed array: its dtype (such as "f8" or "i1"), the data, and an
-    optional shape.
+    A numeric array encoded as base64 binary data, which plotly.js decodes into a typed array: its dtype (such as "f8" or "i1"), the data, and an optional shape.
     """
 
     dtype: str
@@ -86,8 +84,8 @@ class TypedArraySpec(TypedDict):
 
 class ImageLike(Protocol):
     """
-    A PIL image, or anything else that can be saved in PNG format. Plotly
-    converts it to a data URI.
+    A PIL image, or anything else that can be saved in PNG format.
+    Plotly converts it to a data URI.
     """
 
     def save(

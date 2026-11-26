@@ -2,6 +2,7 @@ import os
 import os.path as opath
 import textwrap
 from collections import ChainMap
+from collections.abc import Sequence
 from importlib import import_module
 from io import StringIO
 from typing import List
@@ -96,7 +97,13 @@ else:
     return result
 
 
-def write_init_py(pkg_root, path_parts, rel_modules=(), rel_classes=(), init_extra=""):
+def write_init_py(
+    pkg_root: str,
+    path_parts: Sequence[str],
+    rel_modules: Sequence[str] = (),
+    rel_classes: Sequence[str] = (),
+    init_extra: str = "",
+) -> None:
     """
     Build __init__.py source code and write to a file
 
