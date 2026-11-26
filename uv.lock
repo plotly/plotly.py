@@ -3442,7 +3442,7 @@ requires-dist = [
     { name = "setuptools", marker = "extra == 'dev-pandas1'", specifier = "<82" },
     { name = "sphinx-gallery", marker = "extra == 'dev-optional'" },
     { name = "statsmodels", marker = "extra == 'dev-optional'" },
-    { name = "typing-extensions", specifier = ">=4.2" },
+    { name = "typing-extensions", specifier = ">=4.13" },
     { name = "xarray", marker = "extra == 'dev-optional'" },
 ]
 provides-extras = ["express", "kaleido", "dev-core", "dev-matplotlib", "dev-build", "dev-codegen", "dev-optional", "dev", "dev-pandas1", "dev-pandas2", "dev-pandas3"]

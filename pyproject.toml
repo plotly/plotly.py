@@ -36,7 +36,7 @@ version = "7.2.0"
 dependencies = [
     "narwhals>=1.15.1",
     "packaging",
-    "typing_extensions>=4.2"
+    "typing_extensions>=4.13"
 ]
 
 [project.optional-dependencies]
