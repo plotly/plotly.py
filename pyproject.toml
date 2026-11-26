@@ -136,6 +136,11 @@ files = [
     "plotly/types",
 ]
 
+[[tool.mypy.overrides]]
+# mypy does not yet support the `extra_items` argument of TypedDict (python/mypy#18176).
+module = "plotly.types._generated._graph_object_dicts"
+disable_error_code = ["call-arg"]
+
 [tool.pyright]
 pythonVersion = "3.10"
 typeCheckingMode = "standard"

@@ -68,6 +68,7 @@ layout: LayoutDict = {
     "barmode": "group",
     "width": 640,
     "xaxis": x_axis,
+    "yaxis2": {"title": "Revenue", "overlaying": "y", "side": "right"},
     "annotations": [peak, go.layout.Annotation(text="low", x=0, y=5)],
     "template": "plotly_dark",
 }
@@ -103,3 +104,4 @@ invalid_line_dash: ScatterDict = {"line": {"dash": "wavy"}}  # type: ignore[type
 invalid_object_from_other_trace: BarHoverlabelDict = {"font": scatter_font}  # type: ignore[typeddict-item]
 invalid_nested_object_from_other_trace: BarDict = {"hoverlabel": {"font": scatter_font}}  # type: ignore[typeddict-item]
 invalid_key_in_shared_dict: ScatterHoverlabelFontDict = {"sizee": 12}  # type: ignore[typeddict-unknown-key]
+invalid_key_in_numbered_axis: LayoutDict = {"yaxis2": {"titel": "Revenue"}}  # type: ignore[typeddict-item]
