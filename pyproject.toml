@@ -132,8 +132,7 @@ warn_unused_ignores = true
 # Fully annotated modules only. Keep in sync with `include` under [tool.pyright] and [tool.ty.src].
 files = [
     "_plotly_utils/colors",
-    "codegen/graph_object_dicts.py",
-    "codegen/types.py",
+    "codegen/types",
     "plotly/colors",
     "plotly/types",
 ]
@@ -148,8 +147,7 @@ exclude = ["_plotly_utils/colors/__init__.py"]
 # Keep in sync with `files` under [tool.mypy] and `include` under [tool.ty.src].
 include = [
     "_plotly_utils/colors",
-    "codegen/graph_object_dicts.py",
-    "codegen/types.py",
+    "codegen/types",
     "plotly/colors",
     "plotly/types",
 ]

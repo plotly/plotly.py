@@ -8,7 +8,7 @@ from collections.abc import Callable, Mapping, Sequence
 
 from typing_extensions import TypeAlias
 
-from codegen.graph_object_dicts import (
+from codegen.types.graph_object_dicts import (
     FIGURE_DICT,
     SchemaValue,
     SchemaNode,

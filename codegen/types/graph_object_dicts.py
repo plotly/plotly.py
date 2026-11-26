@@ -1,3 +1,16 @@
+"""
+Builds the graph object dicts: one TypedDict per plotly graph object class, describing the keys and values a plain dict may hold in its place.
+
+For example, go.scatter.selected.Marker produces:
+
+    class ScatterSelectedMarkerDict(TypedDict, total=False):
+        color: Color | None
+        opacity: SupportsFloat | None
+        size: SupportsFloat | None
+
+A type checker then accepts {"color": "red", "size": 8} and rejects {"colour": "red"}.
+"""
+
 from __future__ import annotations
 
 import ast
