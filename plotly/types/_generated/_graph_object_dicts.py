@@ -13,7 +13,7 @@ if TYPE_CHECKING:
 
     from plotly import graph_objs as _go
 
-    from .._common import ArrayLike, Color, Colorscale, Datum, ImageLike, TypedArraySpec
+    from .._common import ArrayLike, Color, Colorscale, Datum, ImageLike
     from ._vocabulary import Trace
 
 __all__ = [
@@ -1058,7 +1058,7 @@ class BarDict(TypedDict, total=False):
     base: Any
     cliponaxis: bool | None
     constraintext: Literal["inside", "outside", "both", "none"] | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     dx: SupportsFloat | None
     dy: SupportsFloat | None
     error_x: _go.bar.ErrorX | BarErrorXDict | None
@@ -1069,14 +1069,13 @@ class BarDict(TypedDict, total=False):
         | ArrayLike[
             (Literal["x", "y", "z", "text", "name", "all", "none", "skip"] | str)
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.bar.Hoverlabel | BarHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     insidetextanchor: Literal["end", "middle", "start"] | None
     insidetextfont: _go.bar.Insidetextfont | BarInsidetextfontDict | None
     legend: str | None
@@ -1087,7 +1086,7 @@ class BarDict(TypedDict, total=False):
     marker: _go.bar.Marker | BarMarkerDict | None
     meta: Any
     name: str | float | None
-    offset: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    offset: SupportsFloat | ArrayLike[SupportsFloat] | None
     offsetgroup: str | float | None
     opacity: SupportsFloat | None
     orientation: Literal["v", "h"] | None
@@ -1095,23 +1094,22 @@ class BarDict(TypedDict, total=False):
     selected: _go.bar.Selected | BarSelectedDict | None
     selectedpoints: Any
     showlegend: bool | None
-    text: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    text: str | float | ArrayLike[(str | float)] | None
     textangle: SupportsFloat | None
     textfont: _go.bar.Textfont | BarTextfontDict | None
     textposition: (
         Literal["inside", "outside", "auto", "none"]
         | ArrayLike[Literal["inside", "outside", "auto", "none"]]
-        | TypedArraySpec
         | None
     )
-    texttemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    texttemplate: str | float | ArrayLike[(str | float)] | None
     texttemplatefallback: Any
     uid: str | float | None
     uirevision: Any
     unselected: _go.bar.Unselected | BarUnselectedDict | None
     visible: Literal[True, False, "legendonly"] | None
-    width: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    x: ArrayLike[Datum] | TypedArraySpec | None
+    width: SupportsFloat | ArrayLike[SupportsFloat] | None
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     x0: Any
     xaxis: str | None
     xcalendar: (
@@ -1139,7 +1137,7 @@ class BarDict(TypedDict, total=False):
     xperiod: Any
     xperiod0: Any
     xperiodalignment: Literal["start", "middle", "end"] | None
-    y: ArrayLike[Datum] | TypedArraySpec | None
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     y0: Any
     yaxis: str | None
     ycalendar: (
@@ -1171,8 +1169,8 @@ class BarDict(TypedDict, total=False):
 
 
 class BarErrorXDict(TypedDict, total=False):
-    array: ArrayLike[Datum] | TypedArraySpec | None
-    arrayminus: ArrayLike[Datum] | TypedArraySpec | None
+    array: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    arrayminus: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     color: Color | None
     copy_ystyle: bool | None
     symmetric: bool | None
@@ -1187,8 +1185,8 @@ class BarErrorXDict(TypedDict, total=False):
 
 
 class BarErrorYDict(TypedDict, total=False):
-    array: ArrayLike[Datum] | TypedArraySpec | None
-    arrayminus: ArrayLike[Datum] | TypedArraySpec | None
+    array: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    arrayminus: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     color: Color | None
     symmetric: bool | None
     thickness: SupportsFloat | None
@@ -1205,38 +1203,30 @@ class BarHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.bar.hoverlabel.Font | BarHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
 class BarHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
+    color: Color | ArrayLike[Color] | None
+    family: str | ArrayLike[str] | None
     lineposition: (
         Literal["under", "over", "through", "none"]
         | str
         | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
         | None
     )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
+    shadow: str | float | ArrayLike[(str | float)] | None
+    size: SupportsFloat | ArrayLike[SupportsFloat] | None
+    style: Literal["normal", "italic"] | ArrayLike[Literal["normal", "italic"]] | None
     textcase: (
         Literal["normal", "word caps", "upper", "lower"]
         | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
         | None
     )
     variant: (
@@ -1258,71 +1248,17 @@ class BarHoverlabelFontDict(TypedDict, total=False):
                 "unicase",
             ]
         ]
-        | TypedArraySpec
         | None
     )
     weight: (
         int
         | Literal["normal", "bold"]
         | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
         | None
     )
 
 
-class BarInsidetextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+BarInsidetextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class BarLegendgrouptitleDict(TypedDict, total=False):
@@ -1411,8 +1347,8 @@ class BarMarkerColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.bar.marker.colorbar.Title | BarMarkerColorBarTitleDict | str | float | None
@@ -1427,26 +1363,7 @@ class BarMarkerColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class BarMarkerColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+BarMarkerColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class BarMarkerColorBarTickformatstopDict(TypedDict, total=False):
@@ -1463,26 +1380,7 @@ class BarMarkerColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class BarMarkerColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+BarMarkerColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class BarMarkerDict(TypedDict, total=False):
@@ -1491,19 +1389,13 @@ class BarMarkerDict(TypedDict, total=False):
     cmax: SupportsFloat | None
     cmid: SupportsFloat | None
     cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
+    color: Color | SupportsFloat | ArrayLike[(Color | SupportsFloat)] | None
     coloraxis: str | None
     colorbar: _go.bar.marker.ColorBar | BarMarkerColorBarDict | None
     colorscale: Colorscale | None
     cornerradius: Any
     line: _go.bar.marker.Line | BarMarkerLineDict | None
-    opacity: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    opacity: SupportsFloat | ArrayLike[SupportsFloat] | None
     pattern: _go.bar.marker.Pattern | BarMarkerPatternDict | None
     reversescale: bool | None
     showscale: bool | None
@@ -1515,88 +1407,29 @@ class BarMarkerLineDict(TypedDict, total=False):
     cmax: SupportsFloat | None
     cmid: SupportsFloat | None
     cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
+    color: Color | SupportsFloat | ArrayLike[(Color | SupportsFloat)] | None
     coloraxis: str | None
     colorscale: Colorscale | None
     reversescale: bool | None
-    width: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    width: SupportsFloat | ArrayLike[SupportsFloat] | None
 
 
 class BarMarkerPatternDict(TypedDict, total=False):
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    fgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    fgcolor: Color | ArrayLike[Color] | None
     fgopacity: SupportsFloat | None
     fillmode: Literal["replace", "overlay"] | None
-    path: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    path: str | float | ArrayLike[(str | float)] | None
     shape: (
         Literal["", "/", "\\", "x", "-", "|", "+", "."]
         | ArrayLike[(Literal["", "/", "\\", "x", "-", "|", "+", "."])]
-        | TypedArraySpec
         | None
     )
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    solidity: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    size: SupportsFloat | ArrayLike[SupportsFloat] | None
+    solidity: SupportsFloat | ArrayLike[SupportsFloat] | None
 
 
-class BarOutsidetextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+BarOutsidetextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class BarSelectedDict(TypedDict, total=False):
@@ -1613,59 +1446,7 @@ class BarSelectedTextfontDict(TypedDict, total=False):
     color: Color | None
 
 
-class BarTextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+BarTextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class BarUnselectedDict(TypedDict, total=False):
@@ -1673,19 +1454,16 @@ class BarUnselectedDict(TypedDict, total=False):
     textfont: _go.bar.unselected.Textfont | BarUnselectedTextfontDict | None
 
 
-class BarUnselectedMarkerDict(TypedDict, total=False):
-    color: Color | None
-    opacity: SupportsFloat | None
+BarUnselectedMarkerDict: TypeAlias = BarSelectedMarkerDict
 
 
-class BarUnselectedTextfontDict(TypedDict, total=False):
-    color: Color | None
+BarUnselectedTextfontDict: TypeAlias = BarSelectedTextfontDict
 
 
 class BarpolarDict(TypedDict, total=False):
     type: Literal["barpolar"]
     base: Any
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     dr: SupportsFloat | None
     dtheta: SupportsFloat | None
     hoverinfo: (
@@ -1694,14 +1472,13 @@ class BarpolarDict(TypedDict, total=False):
         | ArrayLike[
             (Literal["r", "theta", "text", "name", "all", "none", "skip"] | str)
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.barpolar.Hoverlabel | BarpolarHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgroup: str | float | None
     legendgrouptitle: (
@@ -1712,92 +1489,39 @@ class BarpolarDict(TypedDict, total=False):
     marker: _go.barpolar.Marker | BarpolarMarkerDict | None
     meta: Any
     name: str | float | None
-    offset: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    offset: SupportsFloat | ArrayLike[SupportsFloat] | None
     opacity: SupportsFloat | None
-    r: ArrayLike[Datum] | TypedArraySpec | None
+    r: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     r0: Any
     selected: _go.barpolar.Selected | BarpolarSelectedDict | None
     selectedpoints: Any
     showlegend: bool | None
     subplot: str | None
-    text: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    theta: ArrayLike[Datum] | TypedArraySpec | None
+    text: str | float | ArrayLike[(str | float)] | None
+    theta: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     theta0: Any
     thetaunit: Literal["radians", "degrees", "gradians"] | None
     uid: str | float | None
     uirevision: Any
     unselected: _go.barpolar.Unselected | BarpolarUnselectedDict | None
     visible: Literal[True, False, "legendonly"] | None
-    width: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    width: SupportsFloat | ArrayLike[SupportsFloat] | None
 
 
 class BarpolarHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.barpolar.hoverlabel.Font | BarpolarHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class BarpolarHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+BarpolarHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class BarpolarLegendgrouptitleDict(TypedDict, total=False):
@@ -1805,26 +1529,7 @@ class BarpolarLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class BarpolarLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+BarpolarLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class BarpolarMarkerColorBarDict(TypedDict, total=False):
@@ -1891,8 +1596,8 @@ class BarpolarMarkerColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.barpolar.marker.colorbar.Title
@@ -1911,34 +1616,12 @@ class BarpolarMarkerColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class BarpolarMarkerColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+BarpolarMarkerColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class BarpolarMarkerColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+BarpolarMarkerColorBarTickformatstopDict: TypeAlias = (
+    BarMarkerColorBarTickformatstopDict
+)
 
 
 class BarpolarMarkerColorBarTitleDict(TypedDict, total=False):
@@ -1951,26 +1634,7 @@ class BarpolarMarkerColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class BarpolarMarkerColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+BarpolarMarkerColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class BarpolarMarkerDict(TypedDict, total=False):
@@ -1979,56 +1643,21 @@ class BarpolarMarkerDict(TypedDict, total=False):
     cmax: SupportsFloat | None
     cmid: SupportsFloat | None
     cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
+    color: Color | SupportsFloat | ArrayLike[(Color | SupportsFloat)] | None
     coloraxis: str | None
     colorbar: _go.barpolar.marker.ColorBar | BarpolarMarkerColorBarDict | None
     colorscale: Colorscale | None
     line: _go.barpolar.marker.Line | BarpolarMarkerLineDict | None
-    opacity: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    opacity: SupportsFloat | ArrayLike[SupportsFloat] | None
     pattern: _go.barpolar.marker.Pattern | BarpolarMarkerPatternDict | None
     reversescale: bool | None
     showscale: bool | None
 
 
-class BarpolarMarkerLineDict(TypedDict, total=False):
-    autocolorscale: bool | None
-    cauto: bool | None
-    cmax: SupportsFloat | None
-    cmid: SupportsFloat | None
-    cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
-    coloraxis: str | None
-    colorscale: Colorscale | None
-    reversescale: bool | None
-    width: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+BarpolarMarkerLineDict: TypeAlias = BarMarkerLineDict
 
 
-class BarpolarMarkerPatternDict(TypedDict, total=False):
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    fgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    fgopacity: SupportsFloat | None
-    fillmode: Literal["replace", "overlay"] | None
-    path: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    shape: (
-        Literal["", "/", "\\", "x", "-", "|", "+", "."]
-        | ArrayLike[(Literal["", "/", "\\", "x", "-", "|", "+", "."])]
-        | TypedArraySpec
-        | None
-    )
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    solidity: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+BarpolarMarkerPatternDict: TypeAlias = BarMarkerPatternDict
 
 
 class BarpolarSelectedDict(TypedDict, total=False):
@@ -2036,13 +1665,10 @@ class BarpolarSelectedDict(TypedDict, total=False):
     textfont: _go.barpolar.selected.Textfont | BarpolarSelectedTextfontDict | None
 
 
-class BarpolarSelectedMarkerDict(TypedDict, total=False):
-    color: Color | None
-    opacity: SupportsFloat | None
+BarpolarSelectedMarkerDict: TypeAlias = BarSelectedMarkerDict
 
 
-class BarpolarSelectedTextfontDict(TypedDict, total=False):
-    color: Color | None
+BarpolarSelectedTextfontDict: TypeAlias = BarSelectedTextfontDict
 
 
 class BarpolarUnselectedDict(TypedDict, total=False):
@@ -2050,13 +1676,10 @@ class BarpolarUnselectedDict(TypedDict, total=False):
     textfont: _go.barpolar.unselected.Textfont | BarpolarUnselectedTextfontDict | None
 
 
-class BarpolarUnselectedMarkerDict(TypedDict, total=False):
-    color: Color | None
-    opacity: SupportsFloat | None
+BarpolarUnselectedMarkerDict: TypeAlias = BarSelectedMarkerDict
 
 
-class BarpolarUnselectedTextfontDict(TypedDict, total=False):
-    color: Color | None
+BarpolarUnselectedTextfontDict: TypeAlias = BarSelectedTextfontDict
 
 
 class BoxDict(TypedDict, total=False):
@@ -2064,7 +1687,7 @@ class BoxDict(TypedDict, total=False):
     alignmentgroup: str | float | None
     boxmean: Literal[True, "sd", False] | None
     boxpoints: Literal["all", "outliers", "suspectedoutliers", False] | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     dx: SupportsFloat | None
     dy: SupportsFloat | None
     fillcolor: Color | None
@@ -2074,15 +1697,14 @@ class BoxDict(TypedDict, total=False):
         | ArrayLike[
             (Literal["x", "y", "z", "text", "name", "all", "none", "skip"] | str)
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.box.Hoverlabel | BoxHoverlabelDict | None
     hoveron: Literal["boxes", "points"] | str | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     jitter: SupportsFloat | None
     legend: str | None
     legendgroup: str | float | None
@@ -2090,38 +1712,38 @@ class BoxDict(TypedDict, total=False):
     legendrank: SupportsFloat | None
     legendwidth: SupportsFloat | None
     line: _go.box.Line | BoxLineDict | None
-    lowerfence: ArrayLike[Datum] | TypedArraySpec | None
+    lowerfence: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     marker: _go.box.Marker | BoxMarkerDict | None
-    mean: ArrayLike[Datum] | TypedArraySpec | None
-    median: ArrayLike[Datum] | TypedArraySpec | None
+    mean: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    median: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     meta: Any
     name: str | float | None
     notched: bool | None
-    notchspan: ArrayLike[Datum] | TypedArraySpec | None
+    notchspan: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     notchwidth: SupportsFloat | None
     offsetgroup: str | float | None
     opacity: SupportsFloat | None
     orientation: Literal["v", "h"] | None
     pointpos: SupportsFloat | None
-    q1: ArrayLike[Datum] | TypedArraySpec | None
-    q3: ArrayLike[Datum] | TypedArraySpec | None
+    q1: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    q3: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     quartilemethod: Literal["linear", "exclusive", "inclusive"] | None
-    sd: ArrayLike[Datum] | TypedArraySpec | None
+    sd: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     sdmultiple: SupportsFloat | None
     selected: _go.box.Selected | BoxSelectedDict | None
     selectedpoints: Any
     showlegend: bool | None
     showwhiskers: bool | None
     sizemode: Literal["quartiles", "sd"] | None
-    text: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    text: str | float | ArrayLike[(str | float)] | None
     uid: str | float | None
     uirevision: Any
     unselected: _go.box.Unselected | BoxUnselectedDict | None
-    upperfence: ArrayLike[Datum] | TypedArraySpec | None
+    upperfence: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     visible: Literal[True, False, "legendonly"] | None
     whiskerwidth: SupportsFloat | None
     width: SupportsFloat | None
-    x: ArrayLike[Datum] | TypedArraySpec | None
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     x0: Any
     xaxis: str | None
     xcalendar: (
@@ -2149,7 +1771,7 @@ class BoxDict(TypedDict, total=False):
     xperiod: Any
     xperiod0: Any
     xperiodalignment: Literal["start", "middle", "end"] | None
-    y: ArrayLike[Datum] | TypedArraySpec | None
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     y0: Any
     yaxis: str | None
     ycalendar: (
@@ -2184,69 +1806,16 @@ class BoxHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.box.hoverlabel.Font | BoxHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class BoxHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+BoxHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class BoxLegendgrouptitleDict(TypedDict, total=False):
@@ -2254,26 +1823,7 @@ class BoxLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class BoxLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+BoxLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class BoxLineDict(TypedDict, total=False):
@@ -2312,10 +1862,7 @@ class BoxUnselectedDict(TypedDict, total=False):
     marker: _go.box.unselected.Marker | BoxUnselectedMarkerDict | None
 
 
-class BoxUnselectedMarkerDict(TypedDict, total=False):
-    color: Color | None
-    opacity: SupportsFloat | None
-    size: SupportsFloat | None
+BoxUnselectedMarkerDict: TypeAlias = BoxSelectedMarkerDict
 
 
 class CandlestickDecreasingDict(TypedDict, total=False):
@@ -2323,31 +1870,28 @@ class CandlestickDecreasingDict(TypedDict, total=False):
     line: _go.candlestick.decreasing.Line | CandlestickDecreasingLineDict | None
 
 
-class CandlestickDecreasingLineDict(TypedDict, total=False):
-    color: Color | None
-    width: SupportsFloat | None
+CandlestickDecreasingLineDict: TypeAlias = BoxLineDict
 
 
 class CandlestickDict(TypedDict, total=False):
     type: Literal["candlestick"]
-    close: ArrayLike[Datum] | TypedArraySpec | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    close: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     decreasing: _go.candlestick.Decreasing | CandlestickDecreasingDict | None
-    high: ArrayLike[Datum] | TypedArraySpec | None
+    high: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     hoverinfo: (
         Literal["x", "y", "z", "text", "name", "all", "none", "skip"]
         | str
         | ArrayLike[
             (Literal["x", "y", "z", "text", "name", "all", "none", "skip"] | str)
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.candlestick.Hoverlabel | CandlestickHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     increasing: _go.candlestick.Increasing | CandlestickIncreasingDict | None
     legend: str | None
     legendgroup: str | float | None
@@ -2357,19 +1901,19 @@ class CandlestickDict(TypedDict, total=False):
     legendrank: SupportsFloat | None
     legendwidth: SupportsFloat | None
     line: _go.candlestick.Line | CandlestickLineDict | None
-    low: ArrayLike[Datum] | TypedArraySpec | None
+    low: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     meta: Any
     name: str | float | None
     opacity: SupportsFloat | None
-    open: ArrayLike[Datum] | TypedArraySpec | None
+    open: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     selectedpoints: Any
     showlegend: bool | None
-    text: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    text: str | float | ArrayLike[(str | float)] | None
     uid: str | float | None
     uirevision: Any
     visible: Literal[True, False, "legendonly"] | None
     whiskerwidth: SupportsFloat | None
-    x: ArrayLike[Datum] | TypedArraySpec | None
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     xaxis: str | None
     xcalendar: (
         Literal[
@@ -2405,70 +1949,17 @@ class CandlestickHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.candlestick.hoverlabel.Font | CandlestickHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
     split: bool | None
 
 
-class CandlestickHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+CandlestickHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class CandlestickIncreasingDict(TypedDict, total=False):
@@ -2476,9 +1967,7 @@ class CandlestickIncreasingDict(TypedDict, total=False):
     line: _go.candlestick.increasing.Line | CandlestickIncreasingLineDict | None
 
 
-class CandlestickIncreasingLineDict(TypedDict, total=False):
-    color: Color | None
-    width: SupportsFloat | None
+CandlestickIncreasingLineDict: TypeAlias = BoxLineDict
 
 
 class CandlestickLegendgrouptitleDict(TypedDict, total=False):
@@ -2490,26 +1979,7 @@ class CandlestickLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class CandlestickLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+CandlestickLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class CandlestickLineDict(TypedDict, total=False):
@@ -2521,7 +1991,7 @@ class CarpetAaxisDict(TypedDict, total=False):
     arraytick0: int | None
     autorange: Literal[True, False, "reversed"] | None
     autotypenumbers: Literal["convert types", "strict"] | None
-    categoryarray: ArrayLike[Datum] | TypedArraySpec | None
+    categoryarray: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     categoryorder: (
         Literal["trace", "category ascending", "category descending", "array"] | None
     )
@@ -2535,9 +2005,7 @@ class CarpetAaxisDict(TypedDict, total=False):
     fixedrange: bool | None
     gridcolor: Color | None
     griddash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
+        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"] | None
     )
     gridwidth: SupportsFloat | None
     labelalias: Any
@@ -2550,9 +2018,7 @@ class CarpetAaxisDict(TypedDict, total=False):
     minorgridcolor: Color | None
     minorgridcount: int | None
     minorgriddash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
+        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"] | None
     )
     minorgridwidth: SupportsFloat | None
     nticks: int | None
@@ -2582,40 +2048,16 @@ class CarpetAaxisDict(TypedDict, total=False):
     tickmode: Literal["linear", "array"] | None
     tickprefix: str | float | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     title: _go.carpet.aaxis.Title | CarpetAaxisTitleDict | str | float | None
     type: Literal["-", "linear", "date", "category"] | None
 
 
-class CarpetAaxisTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+CarpetAaxisTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class CarpetAaxisTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+CarpetAaxisTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class CarpetAaxisTitleDict(TypedDict, total=False):
@@ -2624,26 +2066,7 @@ class CarpetAaxisTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class CarpetAaxisTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+CarpetAaxisTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class CarpetBaxisDict(TypedDict, total=False):
@@ -2651,7 +2074,7 @@ class CarpetBaxisDict(TypedDict, total=False):
     arraytick0: int | None
     autorange: Literal[True, False, "reversed"] | None
     autotypenumbers: Literal["convert types", "strict"] | None
-    categoryarray: ArrayLike[Datum] | TypedArraySpec | None
+    categoryarray: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     categoryorder: (
         Literal["trace", "category ascending", "category descending", "array"] | None
     )
@@ -2665,9 +2088,7 @@ class CarpetBaxisDict(TypedDict, total=False):
     fixedrange: bool | None
     gridcolor: Color | None
     griddash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
+        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"] | None
     )
     gridwidth: SupportsFloat | None
     labelalias: Any
@@ -2680,9 +2101,7 @@ class CarpetBaxisDict(TypedDict, total=False):
     minorgridcolor: Color | None
     minorgridcount: int | None
     minorgriddash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
+        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"] | None
     )
     minorgridwidth: SupportsFloat | None
     nticks: int | None
@@ -2712,40 +2131,16 @@ class CarpetBaxisDict(TypedDict, total=False):
     tickmode: Literal["linear", "array"] | None
     tickprefix: str | float | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     title: _go.carpet.baxis.Title | CarpetBaxisTitleDict | str | float | None
     type: Literal["-", "linear", "date", "category"] | None
 
 
-class CarpetBaxisTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+CarpetBaxisTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class CarpetBaxisTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+CarpetBaxisTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class CarpetBaxisTitleDict(TypedDict, total=False):
@@ -2754,44 +2149,25 @@ class CarpetBaxisTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class CarpetBaxisTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+CarpetBaxisTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class CarpetDict(TypedDict, total=False):
     type: Literal["carpet"]
-    a: ArrayLike[Datum] | TypedArraySpec | None
+    a: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     a0: SupportsFloat | None
     aaxis: _go.carpet.Aaxis | CarpetAaxisDict | None
-    b: ArrayLike[Datum] | TypedArraySpec | None
+    b: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     b0: SupportsFloat | None
     baxis: _go.carpet.Baxis | CarpetBaxisDict | None
     carpet: str | float | None
     cheaterslope: SupportsFloat | None
     color: Color | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     da: SupportsFloat | None
     db: SupportsFloat | None
     font: _go.carpet.Font | CarpetFontDict | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgrouptitle: _go.carpet.Legendgrouptitle | CarpetLegendgrouptitleDict | None
     legendrank: SupportsFloat | None
@@ -2802,33 +2178,14 @@ class CarpetDict(TypedDict, total=False):
     uid: str | float | None
     uirevision: Any
     visible: Literal[True, False, "legendonly"] | None
-    x: ArrayLike[Datum] | TypedArraySpec | None
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     xaxis: str | None
-    y: ArrayLike[Datum] | TypedArraySpec | None
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     yaxis: str | None
     zorder: int | None
 
 
-class CarpetFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+CarpetFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class CarpetLegendgrouptitleDict(TypedDict, total=False):
@@ -2836,26 +2193,7 @@ class CarpetLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class CarpetLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+CarpetLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ChoroplethColorBarDict(TypedDict, total=False):
@@ -2918,8 +2256,8 @@ class ChoroplethColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.choropleth.colorbar.Title | ChoroplethColorBarTitleDict | str | float | None
@@ -2934,34 +2272,10 @@ class ChoroplethColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class ChoroplethColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ChoroplethColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class ChoroplethColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+ChoroplethColorBarTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class ChoroplethColorBarTitleDict(TypedDict, total=False):
@@ -2970,26 +2284,7 @@ class ChoroplethColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ChoroplethColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ChoroplethColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ChoroplethDict(TypedDict, total=False):
@@ -2998,7 +2293,7 @@ class ChoroplethDict(TypedDict, total=False):
     coloraxis: str | None
     colorbar: _go.choropleth.ColorBar | ChoroplethColorBarDict | None
     colorscale: Colorscale | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     featureidkey: str | float | None
     geo: str | None
     geojson: Any
@@ -3008,14 +2303,13 @@ class ChoroplethDict(TypedDict, total=False):
         | ArrayLike[
             (Literal["location", "z", "text", "name", "all", "none", "skip"] | str)
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.choropleth.Hoverlabel | ChoroplethHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgroup: str | float | None
     legendgrouptitle: (
@@ -3024,7 +2318,7 @@ class ChoroplethDict(TypedDict, total=False):
     legendrank: SupportsFloat | None
     legendwidth: SupportsFloat | None
     locationmode: Literal["ISO-3", "USA-states", "country names", "geojson-id"] | None
-    locations: ArrayLike[Datum] | TypedArraySpec | None
+    locations: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     marker: _go.choropleth.Marker | ChoroplethMarkerDict | None
     meta: Any
     name: str | float | None
@@ -3033,12 +2327,12 @@ class ChoroplethDict(TypedDict, total=False):
     selectedpoints: Any
     showlegend: bool | None
     showscale: bool | None
-    text: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    text: str | float | ArrayLike[(str | float)] | None
     uid: str | float | None
     uirevision: Any
     unselected: _go.choropleth.Unselected | ChoroplethUnselectedDict | None
     visible: Literal[True, False, "legendonly"] | None
-    z: ArrayLike[Datum] | TypedArraySpec | None
+    z: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     zauto: bool | None
     zmax: SupportsFloat | None
     zmid: SupportsFloat | None
@@ -3049,69 +2343,16 @@ class ChoroplethHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.choropleth.hoverlabel.Font | ChoroplethHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class ChoroplethHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+ChoroplethHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class ChoroplethLegendgrouptitleDict(TypedDict, total=False):
@@ -3121,36 +2362,17 @@ class ChoroplethLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ChoroplethLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ChoroplethLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ChoroplethMarkerDict(TypedDict, total=False):
     line: _go.choropleth.marker.Line | ChoroplethMarkerLineDict | None
-    opacity: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    opacity: SupportsFloat | ArrayLike[SupportsFloat] | None
 
 
 class ChoroplethMarkerLineDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    width: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    color: Color | ArrayLike[Color] | None
+    width: SupportsFloat | ArrayLike[SupportsFloat] | None
 
 
 class ChoroplethSelectedDict(TypedDict, total=False):
@@ -3165,8 +2387,7 @@ class ChoroplethUnselectedDict(TypedDict, total=False):
     marker: _go.choropleth.unselected.Marker | ChoroplethUnselectedMarkerDict | None
 
 
-class ChoroplethUnselectedMarkerDict(TypedDict, total=False):
-    opacity: SupportsFloat | None
+ChoroplethUnselectedMarkerDict: TypeAlias = ChoroplethSelectedMarkerDict
 
 
 class ChoroplethmapColorBarDict(TypedDict, total=False):
@@ -3231,8 +2452,8 @@ class ChoroplethmapColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.choroplethmap.colorbar.Title
@@ -3251,34 +2472,10 @@ class ChoroplethmapColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class ChoroplethmapColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ChoroplethmapColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class ChoroplethmapColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+ChoroplethmapColorBarTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class ChoroplethmapColorBarTitleDict(TypedDict, total=False):
@@ -3291,26 +2488,7 @@ class ChoroplethmapColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ChoroplethmapColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ChoroplethmapColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ChoroplethmapDict(TypedDict, total=False):
@@ -3320,7 +2498,7 @@ class ChoroplethmapDict(TypedDict, total=False):
     coloraxis: str | None
     colorbar: _go.choroplethmap.ColorBar | ChoroplethmapColorBarDict | None
     colorscale: Colorscale | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     featureidkey: str | float | None
     geojson: Any
     hoverinfo: (
@@ -3329,14 +2507,13 @@ class ChoroplethmapDict(TypedDict, total=False):
         | ArrayLike[
             (Literal["location", "z", "text", "name", "all", "none", "skip"] | str)
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.choroplethmap.Hoverlabel | ChoroplethmapHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgroup: str | float | None
     legendgrouptitle: (
@@ -3344,7 +2521,7 @@ class ChoroplethmapDict(TypedDict, total=False):
     )
     legendrank: SupportsFloat | None
     legendwidth: SupportsFloat | None
-    locations: ArrayLike[Datum] | TypedArraySpec | None
+    locations: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     marker: _go.choroplethmap.Marker | ChoroplethmapMarkerDict | None
     meta: Any
     name: str | float | None
@@ -3354,12 +2531,12 @@ class ChoroplethmapDict(TypedDict, total=False):
     showlegend: bool | None
     showscale: bool | None
     subplot: str | None
-    text: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    text: str | float | ArrayLike[(str | float)] | None
     uid: str | float | None
     uirevision: Any
     unselected: _go.choroplethmap.Unselected | ChoroplethmapUnselectedDict | None
     visible: Literal[True, False, "legendonly"] | None
-    z: ArrayLike[Datum] | TypedArraySpec | None
+    z: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     zauto: bool | None
     zmax: SupportsFloat | None
     zmid: SupportsFloat | None
@@ -3370,69 +2547,16 @@ class ChoroplethmapHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.choroplethmap.hoverlabel.Font | ChoroplethmapHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class ChoroplethmapHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+ChoroplethmapHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class ChoroplethmapLegendgrouptitleDict(TypedDict, total=False):
@@ -3444,44 +2568,22 @@ class ChoroplethmapLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ChoroplethmapLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ChoroplethmapLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ChoroplethmapMarkerDict(TypedDict, total=False):
     line: _go.choroplethmap.marker.Line | ChoroplethmapMarkerLineDict | None
-    opacity: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    opacity: SupportsFloat | ArrayLike[SupportsFloat] | None
 
 
-class ChoroplethmapMarkerLineDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    width: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+ChoroplethmapMarkerLineDict: TypeAlias = ChoroplethMarkerLineDict
 
 
 class ChoroplethmapSelectedDict(TypedDict, total=False):
     marker: _go.choroplethmap.selected.Marker | ChoroplethmapSelectedMarkerDict | None
 
 
-class ChoroplethmapSelectedMarkerDict(TypedDict, total=False):
-    opacity: SupportsFloat | None
+ChoroplethmapSelectedMarkerDict: TypeAlias = ChoroplethSelectedMarkerDict
 
 
 class ChoroplethmapUnselectedDict(TypedDict, total=False):
@@ -3490,8 +2592,7 @@ class ChoroplethmapUnselectedDict(TypedDict, total=False):
     )
 
 
-class ChoroplethmapUnselectedMarkerDict(TypedDict, total=False):
-    opacity: SupportsFloat | None
+ChoroplethmapUnselectedMarkerDict: TypeAlias = ChoroplethSelectedMarkerDict
 
 
 class ConeColorBarDict(TypedDict, total=False):
@@ -3549,8 +2650,8 @@ class ConeColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: _go.cone.colorbar.Title | ConeColorBarTitleDict | str | float | None
     x: SupportsFloat | None
@@ -3563,34 +2664,10 @@ class ConeColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class ConeColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ConeColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class ConeColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+ConeColorBarTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class ConeColorBarTitleDict(TypedDict, total=False):
@@ -3599,26 +2676,7 @@ class ConeColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ConeColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ConeColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ConeDict(TypedDict, total=False):
@@ -3632,7 +2690,7 @@ class ConeDict(TypedDict, total=False):
     coloraxis: str | None
     colorbar: _go.cone.ColorBar | ConeColorBarDict | None
     colorscale: Colorscale | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     hoverinfo: (
         Literal[
             "x", "y", "z", "u", "v", "w", "norm", "text", "name", "all", "none", "skip"
@@ -3657,14 +2715,13 @@ class ConeDict(TypedDict, total=False):
                 | str
             )
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.cone.Hoverlabel | ConeHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgroup: str | float | None
     legendgrouptitle: _go.cone.Legendgrouptitle | ConeLegendgrouptitleDict | None
@@ -3681,21 +2738,21 @@ class ConeDict(TypedDict, total=False):
     showscale: bool | None
     sizemode: Literal["scaled", "absolute", "raw"] | None
     sizeref: SupportsFloat | None
-    text: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    u: ArrayLike[Datum] | TypedArraySpec | None
+    text: str | float | ArrayLike[(str | float)] | None
+    u: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     uhoverformat: str | float | None
     uid: str | float | None
     uirevision: Any
-    v: ArrayLike[Datum] | TypedArraySpec | None
+    v: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     vhoverformat: str | float | None
     visible: Literal[True, False, "legendonly"] | None
-    w: ArrayLike[Datum] | TypedArraySpec | None
+    w: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     whoverformat: str | float | None
-    x: ArrayLike[Datum] | TypedArraySpec | None
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     xhoverformat: str | float | None
-    y: ArrayLike[Datum] | TypedArraySpec | None
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     yhoverformat: str | float | None
-    z: ArrayLike[Datum] | TypedArraySpec | None
+    z: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     zhoverformat: str | float | None
 
 
@@ -3703,69 +2760,16 @@ class ConeHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.cone.hoverlabel.Font | ConeHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class ConeHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+ConeHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class ConeLegendgrouptitleDict(TypedDict, total=False):
@@ -3773,26 +2777,7 @@ class ConeLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ConeLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ConeLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ConeLightingDict(TypedDict, total=False):
@@ -3868,8 +2853,8 @@ class ContourColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: _go.contour.colorbar.Title | ContourColorBarTitleDict | str | float | None
     x: SupportsFloat | None
@@ -3882,34 +2867,10 @@ class ContourColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class ContourColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ContourColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class ContourColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+ContourColorBarTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class ContourColorBarTitleDict(TypedDict, total=False):
@@ -3918,26 +2879,7 @@ class ContourColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ContourColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ContourColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ContourContoursDict(TypedDict, total=False):
@@ -3959,26 +2901,7 @@ class ContourContoursDict(TypedDict, total=False):
     value: Any
 
 
-class ContourContoursLabelfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ContourContoursLabelfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ContourDict(TypedDict, total=False):
@@ -3990,7 +2913,7 @@ class ContourDict(TypedDict, total=False):
     colorscale: Colorscale | None
     connectgaps: bool | None
     contours: _go.contour.Contours | ContourContoursDict | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     dx: SupportsFloat | None
     dy: SupportsFloat | None
     fillcolor: Color | SupportsFloat | None
@@ -4000,15 +2923,14 @@ class ContourDict(TypedDict, total=False):
         | ArrayLike[
             (Literal["x", "y", "z", "text", "name", "all", "none", "skip"] | str)
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.contour.Hoverlabel | ContourHoverlabelDict | None
     hoverongaps: bool | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: ArrayLike[Datum] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgroup: str | float | None
     legendgrouptitle: _go.contour.Legendgrouptitle | ContourLegendgrouptitleDict | None
@@ -4022,7 +2944,7 @@ class ContourDict(TypedDict, total=False):
     reversescale: bool | None
     showlegend: bool | None
     showscale: bool | None
-    text: ArrayLike[Datum] | TypedArraySpec | None
+    text: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     textfont: _go.contour.Textfont | ContourTextfontDict | None
     texttemplate: str | float | None
     texttemplatefallback: Any
@@ -4030,7 +2952,7 @@ class ContourDict(TypedDict, total=False):
     uid: str | float | None
     uirevision: Any
     visible: Literal[True, False, "legendonly"] | None
-    x: ArrayLike[Datum] | TypedArraySpec | None
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     x0: Any
     xaxis: str | None
     xcalendar: (
@@ -4059,7 +2981,7 @@ class ContourDict(TypedDict, total=False):
     xperiod0: Any
     xperiodalignment: Literal["start", "middle", "end"] | None
     xtype: Literal["array", "scaled"] | None
-    y: ArrayLike[Datum] | TypedArraySpec | None
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     y0: Any
     yaxis: str | None
     ycalendar: (
@@ -4088,7 +3010,7 @@ class ContourDict(TypedDict, total=False):
     yperiod0: Any
     yperiodalignment: Literal["start", "middle", "end"] | None
     ytype: Literal["array", "scaled"] | None
-    z: ArrayLike[Datum] | TypedArraySpec | None
+    z: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     zauto: bool | None
     zhoverformat: str | float | None
     zmax: SupportsFloat | None
@@ -4101,69 +3023,16 @@ class ContourHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.contour.hoverlabel.Font | ContourHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class ContourHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+ContourHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class ContourLegendgrouptitleDict(TypedDict, total=False):
@@ -4171,59 +3040,17 @@ class ContourLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ContourLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ContourLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ContourLineDict(TypedDict, total=False):
     color: Color | None
-    dash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
-    )
+    dash: Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"] | None
     smoothing: SupportsFloat | None
     width: SupportsFloat | None
 
 
-class ContourTextfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ContourTextfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ContourcarpetColorBarDict(TypedDict, total=False):
@@ -4288,8 +3115,8 @@ class ContourcarpetColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.contourcarpet.colorbar.Title
@@ -4308,34 +3135,10 @@ class ContourcarpetColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class ContourcarpetColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ContourcarpetColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class ContourcarpetColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+ContourcarpetColorBarTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class ContourcarpetColorBarTitleDict(TypedDict, total=False):
@@ -4348,26 +3151,7 @@ class ContourcarpetColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ContourcarpetColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ContourcarpetColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ContourcarpetContoursDict(TypedDict, total=False):
@@ -4391,36 +3175,17 @@ class ContourcarpetContoursDict(TypedDict, total=False):
     value: Any
 
 
-class ContourcarpetContoursLabelfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ContourcarpetContoursLabelfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ContourcarpetDict(TypedDict, total=False):
     type: Literal["contourcarpet"]
-    a: ArrayLike[Datum] | TypedArraySpec | None
+    a: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     a0: Any
     atype: Literal["array", "scaled"] | None
     autocolorscale: bool | None
     autocontour: bool | None
-    b: ArrayLike[Datum] | TypedArraySpec | None
+    b: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     b0: Any
     btype: Literal["array", "scaled"] | None
     carpet: str | float | None
@@ -4428,12 +3193,12 @@ class ContourcarpetDict(TypedDict, total=False):
     colorbar: _go.contourcarpet.ColorBar | ContourcarpetColorBarDict | None
     colorscale: Colorscale | None
     contours: _go.contourcarpet.Contours | ContourcarpetContoursDict | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     da: SupportsFloat | None
     db: SupportsFloat | None
     fillcolor: Color | SupportsFloat | None
-    hovertext: ArrayLike[Datum] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgroup: str | float | None
     legendgrouptitle: (
@@ -4449,14 +3214,14 @@ class ContourcarpetDict(TypedDict, total=False):
     reversescale: bool | None
     showlegend: bool | None
     showscale: bool | None
-    text: ArrayLike[Datum] | TypedArraySpec | None
+    text: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     transpose: bool | None
     uid: str | float | None
     uirevision: Any
     visible: Literal[True, False, "legendonly"] | None
     xaxis: str | None
     yaxis: str | None
-    z: ArrayLike[Datum] | TypedArraySpec | None
+    z: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     zauto: bool | None
     zmax: SupportsFloat | None
     zmid: SupportsFloat | None
@@ -4473,37 +3238,10 @@ class ContourcarpetLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ContourcarpetLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ContourcarpetLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class ContourcarpetLineDict(TypedDict, total=False):
-    color: Color | None
-    dash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
-    )
-    smoothing: SupportsFloat | None
-    width: SupportsFloat | None
+ContourcarpetLineDict: TypeAlias = ContourLineDict
 
 
 class DensitymapColorBarDict(TypedDict, total=False):
@@ -4566,8 +3304,8 @@ class DensitymapColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.densitymap.colorbar.Title | DensitymapColorBarTitleDict | str | float | None
@@ -4582,34 +3320,10 @@ class DensitymapColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class DensitymapColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+DensitymapColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class DensitymapColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+DensitymapColorBarTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class DensitymapColorBarTitleDict(TypedDict, total=False):
@@ -4618,26 +3332,7 @@ class DensitymapColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class DensitymapColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+DensitymapColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class DensitymapDict(TypedDict, total=False):
@@ -4647,22 +3342,21 @@ class DensitymapDict(TypedDict, total=False):
     coloraxis: str | None
     colorbar: _go.densitymap.ColorBar | DensitymapColorBarDict | None
     colorscale: Colorscale | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     hoverinfo: (
         Literal["lon", "lat", "z", "text", "name", "all", "none", "skip"]
         | str
         | ArrayLike[
             (Literal["lon", "lat", "z", "text", "name", "all", "none", "skip"] | str)
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.densitymap.Hoverlabel | DensitymapHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
-    lat: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    lat: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgroup: str | float | None
     legendgrouptitle: (
@@ -4670,20 +3364,20 @@ class DensitymapDict(TypedDict, total=False):
     )
     legendrank: SupportsFloat | None
     legendwidth: SupportsFloat | None
-    lon: ArrayLike[Datum] | TypedArraySpec | None
+    lon: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     meta: Any
     name: str | float | None
     opacity: SupportsFloat | None
-    radius: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    radius: SupportsFloat | ArrayLike[SupportsFloat] | None
     reversescale: bool | None
     showlegend: bool | None
     showscale: bool | None
     subplot: str | None
-    text: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    text: str | float | ArrayLike[(str | float)] | None
     uid: str | float | None
     uirevision: Any
     visible: Literal[True, False, "legendonly"] | None
-    z: ArrayLike[Datum] | TypedArraySpec | None
+    z: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     zauto: bool | None
     zmax: SupportsFloat | None
     zmid: SupportsFloat | None
@@ -4694,69 +3388,16 @@ class DensitymapHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.densitymap.hoverlabel.Font | DensitymapHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class DensitymapHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+DensitymapHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class DensitymapLegendgrouptitleDict(TypedDict, total=False):
@@ -4766,26 +3407,7 @@ class DensitymapLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class DensitymapLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+DensitymapLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class FrameDict(TypedDict, total=False):
@@ -4805,11 +3427,7 @@ class FunnelConnectorDict(TypedDict, total=False):
 
 class FunnelConnectorLineDict(TypedDict, total=False):
     color: Color | None
-    dash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
-    )
+    dash: Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"] | None
     width: SupportsFloat | None
 
 
@@ -4819,7 +3437,7 @@ class FunnelDict(TypedDict, total=False):
     cliponaxis: bool | None
     connector: _go.funnel.Connector | FunnelConnectorDict | None
     constraintext: Literal["inside", "outside", "both", "none"] | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     dx: SupportsFloat | None
     dy: SupportsFloat | None
     hoverinfo: (
@@ -4853,14 +3471,13 @@ class FunnelDict(TypedDict, total=False):
                 | str
             )
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.funnel.Hoverlabel | FunnelHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     insidetextanchor: Literal["end", "middle", "start"] | None
     insidetextfont: _go.funnel.Insidetextfont | FunnelInsidetextfontDict | None
     legend: str | None
@@ -4878,7 +3495,7 @@ class FunnelDict(TypedDict, total=False):
     outsidetextfont: _go.funnel.Outsidetextfont | FunnelOutsidetextfontDict | None
     selectedpoints: Any
     showlegend: bool | None
-    text: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    text: str | float | ArrayLike[(str | float)] | None
     textangle: SupportsFloat | None
     textfont: _go.funnel.Textfont | FunnelTextfontDict | None
     textinfo: (
@@ -4897,23 +3514,22 @@ class FunnelDict(TypedDict, total=False):
     textposition: (
         Literal["inside", "outside", "auto", "none"]
         | ArrayLike[Literal["inside", "outside", "auto", "none"]]
-        | TypedArraySpec
         | None
     )
-    texttemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    texttemplate: str | float | ArrayLike[(str | float)] | None
     texttemplatefallback: Any
     uid: str | float | None
     uirevision: Any
     visible: Literal[True, False, "legendonly"] | None
     width: SupportsFloat | None
-    x: ArrayLike[Datum] | TypedArraySpec | None
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     x0: Any
     xaxis: str | None
     xhoverformat: str | float | None
     xperiod: Any
     xperiod0: Any
     xperiodalignment: Literal["start", "middle", "end"] | None
-    y: ArrayLike[Datum] | TypedArraySpec | None
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     y0: Any
     yaxis: str | None
     yhoverformat: str | float | None
@@ -4927,124 +3543,19 @@ class FunnelHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.funnel.hoverlabel.Font | FunnelHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class FunnelHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+FunnelHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
-class FunnelInsidetextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+FunnelInsidetextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class FunnelLegendgrouptitleDict(TypedDict, total=False):
@@ -5052,26 +3563,7 @@ class FunnelLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class FunnelLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+FunnelLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class FunnelMarkerColorBarDict(TypedDict, total=False):
@@ -5136,8 +3628,8 @@ class FunnelMarkerColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.funnel.marker.colorbar.Title
@@ -5156,34 +3648,10 @@ class FunnelMarkerColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class FunnelMarkerColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+FunnelMarkerColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class FunnelMarkerColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+FunnelMarkerColorBarTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class FunnelMarkerColorBarTitleDict(TypedDict, total=False):
@@ -5194,26 +3662,7 @@ class FunnelMarkerColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class FunnelMarkerColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+FunnelMarkerColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class FunnelMarkerDict(TypedDict, total=False):
@@ -5222,156 +3671,30 @@ class FunnelMarkerDict(TypedDict, total=False):
     cmax: SupportsFloat | None
     cmid: SupportsFloat | None
     cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
+    color: Color | SupportsFloat | ArrayLike[(Color | SupportsFloat)] | None
     coloraxis: str | None
     colorbar: _go.funnel.marker.ColorBar | FunnelMarkerColorBarDict | None
     colorscale: Colorscale | None
     line: _go.funnel.marker.Line | FunnelMarkerLineDict | None
-    opacity: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    opacity: SupportsFloat | ArrayLike[SupportsFloat] | None
     reversescale: bool | None
     showscale: bool | None
 
 
-class FunnelMarkerLineDict(TypedDict, total=False):
-    autocolorscale: bool | None
-    cauto: bool | None
-    cmax: SupportsFloat | None
-    cmid: SupportsFloat | None
-    cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
-    coloraxis: str | None
-    colorscale: Colorscale | None
-    reversescale: bool | None
-    width: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+FunnelMarkerLineDict: TypeAlias = BarMarkerLineDict
 
 
-class FunnelOutsidetextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+FunnelOutsidetextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
-class FunnelTextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+FunnelTextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class FunnelareaDict(TypedDict, total=False):
     type: Literal["funnelarea"]
     aspectratio: SupportsFloat | None
     baseratio: SupportsFloat | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     dlabel: SupportsFloat | None
     domain: _go.funnelarea.Domain | FunnelareaDomainDict | None
     hoverinfo: (
@@ -5385,17 +3708,16 @@ class FunnelareaDict(TypedDict, total=False):
                 | str
             )
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.funnelarea.Hoverlabel | FunnelareaHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     insidetextfont: _go.funnelarea.Insidetextfont | FunnelareaInsidetextfontDict | None
     label0: SupportsFloat | None
-    labels: ArrayLike[Datum] | TypedArraySpec | None
+    labels: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgroup: str | float | None
     legendgrouptitle: (
@@ -5409,21 +3731,18 @@ class FunnelareaDict(TypedDict, total=False):
     opacity: SupportsFloat | None
     scalegroup: str | float | None
     showlegend: bool | None
-    text: ArrayLike[Datum] | TypedArraySpec | None
+    text: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     textfont: _go.funnelarea.Textfont | FunnelareaTextfontDict | None
     textinfo: Literal["label", "text", "value", "percent", "none"] | str | None
     textposition: (
-        Literal["inside", "none"]
-        | ArrayLike[Literal["inside", "none"]]
-        | TypedArraySpec
-        | None
+        Literal["inside", "none"] | ArrayLike[Literal["inside", "none"]] | None
     )
-    texttemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    texttemplate: str | float | ArrayLike[(str | float)] | None
     texttemplatefallback: Any
     title: _go.funnelarea.Title | FunnelareaTitleDict | str | float | None
     uid: str | float | None
     uirevision: Any
-    values: ArrayLike[Datum] | TypedArraySpec | None
+    values: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     visible: Literal[True, False, "legendonly"] | None
 
 
@@ -5438,124 +3757,19 @@ class FunnelareaHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.funnelarea.hoverlabel.Font | FunnelareaHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class FunnelareaHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+FunnelareaHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
-class FunnelareaInsidetextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+FunnelareaInsidetextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class FunnelareaLegendgrouptitleDict(TypedDict, total=False):
@@ -5565,108 +3779,22 @@ class FunnelareaLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class FunnelareaLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+FunnelareaLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class FunnelareaMarkerDict(TypedDict, total=False):
-    colors: ArrayLike[Datum] | TypedArraySpec | None
+    colors: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     line: _go.funnelarea.marker.Line | FunnelareaMarkerLineDict | None
     pattern: _go.funnelarea.marker.Pattern | FunnelareaMarkerPatternDict | None
 
 
-class FunnelareaMarkerLineDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    width: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+FunnelareaMarkerLineDict: TypeAlias = ChoroplethMarkerLineDict
 
 
-class FunnelareaMarkerPatternDict(TypedDict, total=False):
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    fgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    fgopacity: SupportsFloat | None
-    fillmode: Literal["replace", "overlay"] | None
-    path: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    shape: (
-        Literal["", "/", "\\", "x", "-", "|", "+", "."]
-        | ArrayLike[(Literal["", "/", "\\", "x", "-", "|", "+", "."])]
-        | TypedArraySpec
-        | None
-    )
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    solidity: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+FunnelareaMarkerPatternDict: TypeAlias = BarMarkerPatternDict
 
 
-class FunnelareaTextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+FunnelareaTextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class FunnelareaTitleDict(TypedDict, total=False):
@@ -5675,59 +3803,7 @@ class FunnelareaTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class FunnelareaTitleFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+FunnelareaTitleFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class HeatmapColorBarDict(TypedDict, total=False):
@@ -5787,8 +3863,8 @@ class HeatmapColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: _go.heatmap.colorbar.Title | HeatmapColorBarTitleDict | str | float | None
     x: SupportsFloat | None
@@ -5801,34 +3877,10 @@ class HeatmapColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class HeatmapColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+HeatmapColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class HeatmapColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+HeatmapColorBarTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class HeatmapColorBarTitleDict(TypedDict, total=False):
@@ -5837,26 +3889,7 @@ class HeatmapColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class HeatmapColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+HeatmapColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class HeatmapDict(TypedDict, total=False):
@@ -5866,7 +3899,7 @@ class HeatmapDict(TypedDict, total=False):
     colorbar: _go.heatmap.ColorBar | HeatmapColorBarDict | None
     colorscale: Colorscale | None
     connectgaps: bool | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     dx: SupportsFloat | None
     dy: SupportsFloat | None
     hoverinfo: (
@@ -5875,15 +3908,14 @@ class HeatmapDict(TypedDict, total=False):
         | ArrayLike[
             (Literal["x", "y", "z", "text", "name", "all", "none", "skip"] | str)
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.heatmap.Hoverlabel | HeatmapHoverlabelDict | None
     hoverongaps: bool | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: ArrayLike[Datum] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgroup: str | float | None
     legendgrouptitle: _go.heatmap.Legendgrouptitle | HeatmapLegendgrouptitleDict | None
@@ -5895,7 +3927,7 @@ class HeatmapDict(TypedDict, total=False):
     reversescale: bool | None
     showlegend: bool | None
     showscale: bool | None
-    text: ArrayLike[Datum] | TypedArraySpec | None
+    text: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     textfont: _go.heatmap.Textfont | HeatmapTextfontDict | None
     texttemplate: str | float | None
     texttemplatefallback: Any
@@ -5903,7 +3935,7 @@ class HeatmapDict(TypedDict, total=False):
     uid: str | float | None
     uirevision: Any
     visible: Literal[True, False, "legendonly"] | None
-    x: ArrayLike[Datum] | TypedArraySpec | None
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     x0: Any
     xaxis: str | None
     xcalendar: (
@@ -5933,7 +3965,7 @@ class HeatmapDict(TypedDict, total=False):
     xperiod0: Any
     xperiodalignment: Literal["start", "middle", "end"] | None
     xtype: Literal["array", "scaled"] | None
-    y: ArrayLike[Datum] | TypedArraySpec | None
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     y0: Any
     yaxis: str | None
     ycalendar: (
@@ -5963,7 +3995,7 @@ class HeatmapDict(TypedDict, total=False):
     yperiod0: Any
     yperiodalignment: Literal["start", "middle", "end"] | None
     ytype: Literal["array", "scaled"] | None
-    z: ArrayLike[Datum] | TypedArraySpec | None
+    z: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     zauto: bool | None
     zhoverformat: str | float | None
     zmax: SupportsFloat | None
@@ -5977,69 +4009,16 @@ class HeatmapHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.heatmap.hoverlabel.Font | HeatmapHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class HeatmapHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+HeatmapHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class HeatmapLegendgrouptitleDict(TypedDict, total=False):
@@ -6047,48 +4026,10 @@ class HeatmapLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class HeatmapLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+HeatmapLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class HeatmapTextfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+HeatmapTextfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class Histogram2dColorBarDict(TypedDict, total=False):
@@ -6151,8 +4092,8 @@ class Histogram2dColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.histogram2d.colorbar.Title
@@ -6171,34 +4112,10 @@ class Histogram2dColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class Histogram2dColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+Histogram2dColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class Histogram2dColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+Histogram2dColorBarTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class Histogram2dColorBarTitleDict(TypedDict, total=False):
@@ -6207,26 +4124,7 @@ class Histogram2dColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class Histogram2dColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+Histogram2dColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class Histogram2dContourColorBarDict(TypedDict, total=False):
@@ -6293,8 +4191,8 @@ class Histogram2dContourColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.histogram2dcontour.colorbar.Title
@@ -6313,34 +4211,12 @@ class Histogram2dContourColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class Histogram2dContourColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+Histogram2dContourColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class Histogram2dContourColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+Histogram2dContourColorBarTickformatstopDict: TypeAlias = (
+    BarMarkerColorBarTickformatstopDict
+)
 
 
 class Histogram2dContourColorBarTitleDict(TypedDict, total=False):
@@ -6353,26 +4229,7 @@ class Histogram2dContourColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class Histogram2dContourColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+Histogram2dContourColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class Histogram2dContourContoursDict(TypedDict, total=False):
@@ -6398,26 +4255,7 @@ class Histogram2dContourContoursDict(TypedDict, total=False):
     value: Any
 
 
-class Histogram2dContourContoursLabelfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+Histogram2dContourContoursLabelfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class Histogram2dContourDict(TypedDict, total=False):
@@ -6431,7 +4269,7 @@ class Histogram2dContourDict(TypedDict, total=False):
     colorbar: _go.histogram2dcontour.ColorBar | Histogram2dContourColorBarDict | None
     colorscale: Colorscale | None
     contours: _go.histogram2dcontour.Contours | Histogram2dContourContoursDict | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     histfunc: Literal["count", "sum", "avg", "min", "max"] | None
     histnorm: (
         Literal["", "percent", "probability", "density", "probability density"] | None
@@ -6442,15 +4280,14 @@ class Histogram2dContourDict(TypedDict, total=False):
         | ArrayLike[
             (Literal["x", "y", "z", "text", "name", "all", "none", "skip"] | str)
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: (
         _go.histogram2dcontour.Hoverlabel | Histogram2dContourHoverlabelDict | None
     )
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgroup: str | float | None
     legendgrouptitle: (
@@ -6477,7 +4314,7 @@ class Histogram2dContourDict(TypedDict, total=False):
     uid: str | float | None
     uirevision: Any
     visible: Literal[True, False, "legendonly"] | None
-    x: ArrayLike[Datum] | TypedArraySpec | None
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     xaxis: str | None
     xbingroup: str | float | None
     xbins: _go.histogram2dcontour.XBins | Histogram2dContourXBinsDict | None
@@ -6503,7 +4340,7 @@ class Histogram2dContourDict(TypedDict, total=False):
         | None
     )
     xhoverformat: str | float | None
-    y: ArrayLike[Datum] | TypedArraySpec | None
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     yaxis: str | None
     ybingroup: str | float | None
     ybins: _go.histogram2dcontour.YBins | Histogram2dContourYBinsDict | None
@@ -6529,7 +4366,7 @@ class Histogram2dContourDict(TypedDict, total=False):
         | None
     )
     yhoverformat: str | float | None
-    z: ArrayLike[Datum] | TypedArraySpec | None
+    z: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     zauto: bool | None
     zhoverformat: str | float | None
     zmax: SupportsFloat | None
@@ -6541,73 +4378,20 @@ class Histogram2dContourHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: (
         _go.histogram2dcontour.hoverlabel.Font
         | Histogram2dContourHoverlabelFontDict
         | None
     )
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class Histogram2dContourHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+Histogram2dContourHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class Histogram2dContourLegendgrouptitleDict(TypedDict, total=False):
@@ -6619,63 +4403,17 @@ class Histogram2dContourLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class Histogram2dContourLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+Histogram2dContourLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class Histogram2dContourLineDict(TypedDict, total=False):
-    color: Color | None
-    dash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
-    )
-    smoothing: SupportsFloat | None
-    width: SupportsFloat | None
+Histogram2dContourLineDict: TypeAlias = ContourLineDict
 
 
 class Histogram2dContourMarkerDict(TypedDict, total=False):
-    color: ArrayLike[Datum] | TypedArraySpec | None
+    color: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
 
 
-class Histogram2dContourTextfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+Histogram2dContourTextfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class Histogram2dContourXBinsDict(TypedDict, total=False):
@@ -6684,10 +4422,7 @@ class Histogram2dContourXBinsDict(TypedDict, total=False):
     start: Any
 
 
-class Histogram2dContourYBinsDict(TypedDict, total=False):
-    end: Any
-    size: Any
-    start: Any
+Histogram2dContourYBinsDict: TypeAlias = Histogram2dContourXBinsDict
 
 
 class Histogram2dDict(TypedDict, total=False):
@@ -6699,7 +4434,7 @@ class Histogram2dDict(TypedDict, total=False):
     coloraxis: str | None
     colorbar: _go.histogram2d.ColorBar | Histogram2dColorBarDict | None
     colorscale: Colorscale | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     histfunc: Literal["count", "sum", "avg", "min", "max"] | None
     histnorm: (
         Literal["", "percent", "probability", "density", "probability density"] | None
@@ -6710,13 +4445,12 @@ class Histogram2dDict(TypedDict, total=False):
         | ArrayLike[
             (Literal["x", "y", "z", "text", "name", "all", "none", "skip"] | str)
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.histogram2d.Hoverlabel | Histogram2dHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgroup: str | float | None
     legendgrouptitle: (
@@ -6739,7 +4473,7 @@ class Histogram2dDict(TypedDict, total=False):
     uid: str | float | None
     uirevision: Any
     visible: Literal[True, False, "legendonly"] | None
-    x: ArrayLike[Datum] | TypedArraySpec | None
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     xaxis: str | None
     xbingroup: str | float | None
     xbins: _go.histogram2d.XBins | Histogram2dXBinsDict | None
@@ -6766,7 +4500,7 @@ class Histogram2dDict(TypedDict, total=False):
     )
     xgap: SupportsFloat | None
     xhoverformat: str | float | None
-    y: ArrayLike[Datum] | TypedArraySpec | None
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     yaxis: str | None
     ybingroup: str | float | None
     ybins: _go.histogram2d.YBins | Histogram2dYBinsDict | None
@@ -6793,7 +4527,7 @@ class Histogram2dDict(TypedDict, total=False):
     )
     ygap: SupportsFloat | None
     yhoverformat: str | float | None
-    z: ArrayLike[Datum] | TypedArraySpec | None
+    z: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     zauto: bool | None
     zhoverformat: str | float | None
     zmax: SupportsFloat | None
@@ -6806,69 +4540,16 @@ class Histogram2dHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.histogram2d.hoverlabel.Font | Histogram2dHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class Histogram2dHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+Histogram2dHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class Histogram2dLegendgrouptitleDict(TypedDict, total=False):
@@ -6880,64 +4561,19 @@ class Histogram2dLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class Histogram2dLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+Histogram2dLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class Histogram2dMarkerDict(TypedDict, total=False):
-    color: ArrayLike[Datum] | TypedArraySpec | None
+Histogram2dMarkerDict: TypeAlias = Histogram2dContourMarkerDict
 
 
-class Histogram2dTextfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+Histogram2dTextfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class Histogram2dXBinsDict(TypedDict, total=False):
-    end: Any
-    size: Any
-    start: Any
+Histogram2dXBinsDict: TypeAlias = Histogram2dContourXBinsDict
 
 
-class Histogram2dYBinsDict(TypedDict, total=False):
-    end: Any
-    size: Any
-    start: Any
+Histogram2dYBinsDict: TypeAlias = Histogram2dContourXBinsDict
 
 
 class HistogramCumulativeDict(TypedDict, total=False):
@@ -6955,7 +4591,7 @@ class HistogramDict(TypedDict, total=False):
     cliponaxis: bool | None
     constraintext: Literal["inside", "outside", "both", "none"] | None
     cumulative: _go.histogram.Cumulative | HistogramCumulativeDict | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     error_x: _go.histogram.ErrorX | HistogramErrorXDict | None
     error_y: _go.histogram.ErrorY | HistogramErrorYDict | None
     histfunc: Literal["count", "sum", "avg", "min", "max"] | None
@@ -6968,14 +4604,13 @@ class HistogramDict(TypedDict, total=False):
         | ArrayLike[
             (Literal["x", "y", "z", "text", "name", "all", "none", "skip"] | str)
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.histogram.Hoverlabel | HistogramHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     insidetextanchor: Literal["end", "middle", "start"] | None
     insidetextfont: _go.histogram.Insidetextfont | HistogramInsidetextfontDict | None
     legend: str | None
@@ -6997,7 +4632,7 @@ class HistogramDict(TypedDict, total=False):
     selected: _go.histogram.Selected | HistogramSelectedDict | None
     selectedpoints: Any
     showlegend: bool | None
-    text: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    text: str | float | ArrayLike[(str | float)] | None
     textangle: SupportsFloat | None
     textfont: _go.histogram.Textfont | HistogramTextfontDict | None
     textposition: Literal["inside", "outside", "auto", "none"] | None
@@ -7007,7 +4642,7 @@ class HistogramDict(TypedDict, total=False):
     uirevision: Any
     unselected: _go.histogram.Unselected | HistogramUnselectedDict | None
     visible: Literal[True, False, "legendonly"] | None
-    x: ArrayLike[Datum] | TypedArraySpec | None
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     xaxis: str | None
     xbins: _go.histogram.XBins | HistogramXBinsDict | None
     xcalendar: (
@@ -7032,7 +4667,7 @@ class HistogramDict(TypedDict, total=False):
         | None
     )
     xhoverformat: str | float | None
-    y: ArrayLike[Datum] | TypedArraySpec | None
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     yaxis: str | None
     ybins: _go.histogram.YBins | HistogramYBinsDict | None
     ycalendar: (
@@ -7060,126 +4695,29 @@ class HistogramDict(TypedDict, total=False):
     zorder: int | None
 
 
-class HistogramErrorXDict(TypedDict, total=False):
-    array: ArrayLike[Datum] | TypedArraySpec | None
-    arrayminus: ArrayLike[Datum] | TypedArraySpec | None
-    color: Color | None
-    copy_ystyle: bool | None
-    symmetric: bool | None
-    thickness: SupportsFloat | None
-    traceref: int | None
-    tracerefminus: int | None
-    type: Literal["percent", "constant", "sqrt", "data"] | None
-    value: SupportsFloat | None
-    valueminus: SupportsFloat | None
-    visible: bool | None
-    width: SupportsFloat | None
+HistogramErrorXDict: TypeAlias = BarErrorXDict
 
 
-class HistogramErrorYDict(TypedDict, total=False):
-    array: ArrayLike[Datum] | TypedArraySpec | None
-    arrayminus: ArrayLike[Datum] | TypedArraySpec | None
-    color: Color | None
-    symmetric: bool | None
-    thickness: SupportsFloat | None
-    traceref: int | None
-    tracerefminus: int | None
-    type: Literal["percent", "constant", "sqrt", "data"] | None
-    value: SupportsFloat | None
-    valueminus: SupportsFloat | None
-    visible: bool | None
-    width: SupportsFloat | None
+HistogramErrorYDict: TypeAlias = BarErrorYDict
 
 
 class HistogramHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.histogram.hoverlabel.Font | HistogramHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class HistogramHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+HistogramHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
-class HistogramInsidetextfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+HistogramInsidetextfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class HistogramLegendgrouptitleDict(TypedDict, total=False):
@@ -7187,26 +4725,7 @@ class HistogramLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class HistogramLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+HistogramLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class HistogramMarkerColorBarDict(TypedDict, total=False):
@@ -7273,8 +4792,8 @@ class HistogramMarkerColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.histogram.marker.colorbar.Title
@@ -7293,34 +4812,12 @@ class HistogramMarkerColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class HistogramMarkerColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+HistogramMarkerColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class HistogramMarkerColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+HistogramMarkerColorBarTickformatstopDict: TypeAlias = (
+    BarMarkerColorBarTickformatstopDict
+)
 
 
 class HistogramMarkerColorBarTitleDict(TypedDict, total=False):
@@ -7333,26 +4830,7 @@ class HistogramMarkerColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class HistogramMarkerColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+HistogramMarkerColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class HistogramMarkerDict(TypedDict, total=False):
@@ -7361,79 +4839,25 @@ class HistogramMarkerDict(TypedDict, total=False):
     cmax: SupportsFloat | None
     cmid: SupportsFloat | None
     cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
+    color: Color | SupportsFloat | ArrayLike[(Color | SupportsFloat)] | None
     coloraxis: str | None
     colorbar: _go.histogram.marker.ColorBar | HistogramMarkerColorBarDict | None
     colorscale: Colorscale | None
     cornerradius: Any
     line: _go.histogram.marker.Line | HistogramMarkerLineDict | None
-    opacity: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    opacity: SupportsFloat | ArrayLike[SupportsFloat] | None
     pattern: _go.histogram.marker.Pattern | HistogramMarkerPatternDict | None
     reversescale: bool | None
     showscale: bool | None
 
 
-class HistogramMarkerLineDict(TypedDict, total=False):
-    autocolorscale: bool | None
-    cauto: bool | None
-    cmax: SupportsFloat | None
-    cmid: SupportsFloat | None
-    cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
-    coloraxis: str | None
-    colorscale: Colorscale | None
-    reversescale: bool | None
-    width: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+HistogramMarkerLineDict: TypeAlias = BarMarkerLineDict
 
 
-class HistogramMarkerPatternDict(TypedDict, total=False):
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    fgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    fgopacity: SupportsFloat | None
-    fillmode: Literal["replace", "overlay"] | None
-    path: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    shape: (
-        Literal["", "/", "\\", "x", "-", "|", "+", "."]
-        | ArrayLike[(Literal["", "/", "\\", "x", "-", "|", "+", "."])]
-        | TypedArraySpec
-        | None
-    )
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    solidity: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+HistogramMarkerPatternDict: TypeAlias = BarMarkerPatternDict
 
 
-class HistogramOutsidetextfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+HistogramOutsidetextfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class HistogramSelectedDict(TypedDict, total=False):
@@ -7441,35 +4865,13 @@ class HistogramSelectedDict(TypedDict, total=False):
     textfont: _go.histogram.selected.Textfont | HistogramSelectedTextfontDict | None
 
 
-class HistogramSelectedMarkerDict(TypedDict, total=False):
-    color: Color | None
-    opacity: SupportsFloat | None
+HistogramSelectedMarkerDict: TypeAlias = BarSelectedMarkerDict
 
 
-class HistogramSelectedTextfontDict(TypedDict, total=False):
-    color: Color | None
+HistogramSelectedTextfontDict: TypeAlias = BarSelectedTextfontDict
 
 
-class HistogramTextfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+HistogramTextfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class HistogramUnselectedDict(TypedDict, total=False):
@@ -7477,32 +4879,23 @@ class HistogramUnselectedDict(TypedDict, total=False):
     textfont: _go.histogram.unselected.Textfont | HistogramUnselectedTextfontDict | None
 
 
-class HistogramUnselectedMarkerDict(TypedDict, total=False):
-    color: Color | None
-    opacity: SupportsFloat | None
+HistogramUnselectedMarkerDict: TypeAlias = BarSelectedMarkerDict
 
 
-class HistogramUnselectedTextfontDict(TypedDict, total=False):
-    color: Color | None
+HistogramUnselectedTextfontDict: TypeAlias = BarSelectedTextfontDict
 
 
-class HistogramXBinsDict(TypedDict, total=False):
-    end: Any
-    size: Any
-    start: Any
+HistogramXBinsDict: TypeAlias = Histogram2dContourXBinsDict
 
 
-class HistogramYBinsDict(TypedDict, total=False):
-    end: Any
-    size: Any
-    start: Any
+HistogramYBinsDict: TypeAlias = Histogram2dContourXBinsDict
 
 
 class IcicleDict(TypedDict, total=False):
     type: Literal["icicle"]
     branchvalues: Literal["remainder", "total"] | None
     count: Literal["branches", "leaves"] | str | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     domain: _go.icicle.Domain | IcicleDomainDict | None
     hoverinfo: (
         Literal[
@@ -7537,16 +4930,15 @@ class IcicleDict(TypedDict, total=False):
                 | str
             )
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.icicle.Hoverlabel | IcicleHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     insidetextfont: _go.icicle.Insidetextfont | IcicleInsidetextfontDict | None
-    labels: ArrayLike[Datum] | TypedArraySpec | None
+    labels: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     leaf: _go.icicle.Leaf | IcicleLeafDict | None
     legend: str | None
     legendgrouptitle: _go.icicle.Legendgrouptitle | IcicleLegendgrouptitleDict | None
@@ -7559,11 +4951,11 @@ class IcicleDict(TypedDict, total=False):
     name: str | float | None
     opacity: SupportsFloat | None
     outsidetextfont: _go.icicle.Outsidetextfont | IcicleOutsidetextfontDict | None
-    parents: ArrayLike[Datum] | TypedArraySpec | None
+    parents: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     pathbar: _go.icicle.Pathbar | IciclePathbarDict | None
     root: _go.icicle.Root | IcicleRootDict | None
     sort: bool | None
-    text: ArrayLike[Datum] | TypedArraySpec | None
+    text: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     textfont: _go.icicle.Textfont | IcicleTextfontDict | None
     textinfo: (
         Literal[
@@ -7593,148 +4985,38 @@ class IcicleDict(TypedDict, total=False):
         ]
         | None
     )
-    texttemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    texttemplate: str | float | ArrayLike[(str | float)] | None
     texttemplatefallback: Any
     tiling: _go.icicle.Tiling | IcicleTilingDict | None
     uid: str | float | None
     uirevision: Any
-    values: ArrayLike[Datum] | TypedArraySpec | None
+    values: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     visible: Literal[True, False, "legendonly"] | None
 
 
-class IcicleDomainDict(TypedDict, total=False):
-    column: int | None
-    row: int | None
-    x: ArrayLike[SupportsFloat] | None
-    y: ArrayLike[SupportsFloat] | None
+IcicleDomainDict: TypeAlias = FunnelareaDomainDict
 
 
 class IcicleHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.icicle.hoverlabel.Font | IcicleHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class IcicleHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+IcicleHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
-class IcicleInsidetextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+IcicleInsidetextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
-class IcicleLeafDict(TypedDict, total=False):
-    opacity: SupportsFloat | None
+IcicleLeafDict: TypeAlias = ChoroplethSelectedMarkerDict
 
 
 class IcicleLegendgrouptitleDict(TypedDict, total=False):
@@ -7742,26 +5024,7 @@ class IcicleLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class IcicleLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+IcicleLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class IcicleMarkerColorBarDict(TypedDict, total=False):
@@ -7826,8 +5089,8 @@ class IcicleMarkerColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.icicle.marker.colorbar.Title
@@ -7846,34 +5109,10 @@ class IcicleMarkerColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class IcicleMarkerColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+IcicleMarkerColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class IcicleMarkerColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+IcicleMarkerColorBarTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class IcicleMarkerColorBarTitleDict(TypedDict, total=False):
@@ -7884,26 +5123,7 @@ class IcicleMarkerColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class IcicleMarkerColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+IcicleMarkerColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class IcicleMarkerDict(TypedDict, total=False):
@@ -7914,7 +5134,7 @@ class IcicleMarkerDict(TypedDict, total=False):
     cmin: SupportsFloat | None
     coloraxis: str | None
     colorbar: _go.icicle.marker.ColorBar | IcicleMarkerColorBarDict | None
-    colors: ArrayLike[Datum] | TypedArraySpec | None
+    colors: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     colorscale: Colorscale | None
     line: _go.icicle.marker.Line | IcicleMarkerLineDict | None
     pattern: _go.icicle.marker.Pattern | IcicleMarkerPatternDict | None
@@ -7922,80 +5142,13 @@ class IcicleMarkerDict(TypedDict, total=False):
     showscale: bool | None
 
 
-class IcicleMarkerLineDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    width: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+IcicleMarkerLineDict: TypeAlias = ChoroplethMarkerLineDict
 
 
-class IcicleMarkerPatternDict(TypedDict, total=False):
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    fgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    fgopacity: SupportsFloat | None
-    fillmode: Literal["replace", "overlay"] | None
-    path: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    shape: (
-        Literal["", "/", "\\", "x", "-", "|", "+", "."]
-        | ArrayLike[(Literal["", "/", "\\", "x", "-", "|", "+", "."])]
-        | TypedArraySpec
-        | None
-    )
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    solidity: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+IcicleMarkerPatternDict: TypeAlias = BarMarkerPatternDict
 
 
-class IcicleOutsidetextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+IcicleOutsidetextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class IciclePathbarDict(TypedDict, total=False):
@@ -8006,118 +5159,13 @@ class IciclePathbarDict(TypedDict, total=False):
     visible: bool | None
 
 
-class IciclePathbarTextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+IciclePathbarTextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
-class IcicleRootDict(TypedDict, total=False):
-    color: Color | None
+IcicleRootDict: TypeAlias = BarSelectedTextfontDict
 
 
-class IcicleTextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+IcicleTextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class IcicleTilingDict(TypedDict, total=False):
@@ -8129,7 +5177,7 @@ class IcicleTilingDict(TypedDict, total=False):
 class ImageDict(TypedDict, total=False):
     type: Literal["image"]
     colormodel: Literal["rgb", "rgba", "rgba256", "hsl", "hsla"] | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     dx: SupportsFloat | None
     dy: SupportsFloat | None
     hoverinfo: (
@@ -8141,14 +5189,13 @@ class ImageDict(TypedDict, total=False):
                 | str
             )
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.image.Hoverlabel | ImageHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: ArrayLike[Datum] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgrouptitle: _go.image.Legendgrouptitle | ImageLegendgrouptitleDict | None
     legendrank: SupportsFloat | None
@@ -8157,7 +5204,7 @@ class ImageDict(TypedDict, total=False):
     name: str | float | None
     opacity: SupportsFloat | None
     source: str | float | None
-    text: ArrayLike[Datum] | TypedArraySpec | None
+    text: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     uid: str | float | None
     uirevision: Any
     visible: Literal[True, False, "legendonly"] | None
@@ -8165,7 +5212,7 @@ class ImageDict(TypedDict, total=False):
     xaxis: str | None
     y0: Any
     yaxis: str | None
-    z: ArrayLike[Datum] | TypedArraySpec | None
+    z: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     zmax: ArrayLike[SupportsFloat] | None
     zmin: ArrayLike[SupportsFloat] | None
     zorder: int | None
@@ -8176,69 +5223,16 @@ class ImageHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.image.hoverlabel.Font | ImageHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class ImageHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+ImageHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class ImageLegendgrouptitleDict(TypedDict, total=False):
@@ -8246,26 +5240,7 @@ class ImageLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ImageLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ImageLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class IndicatorDeltaDecreasingDict(TypedDict, total=False):
@@ -8285,41 +5260,20 @@ class IndicatorDeltaDict(TypedDict, total=False):
     valueformat: str | float | None
 
 
-class IndicatorDeltaFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+IndicatorDeltaFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class IndicatorDeltaIncreasingDict(TypedDict, total=False):
-    color: Color | None
-    symbol: str | float | None
+IndicatorDeltaIncreasingDict: TypeAlias = IndicatorDeltaDecreasingDict
 
 
 class IndicatorDict(TypedDict, total=False):
     type: Literal["indicator"]
     align: Literal["left", "center", "right"] | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     delta: _go.indicator.Delta | IndicatorDeltaDict | None
     domain: _go.indicator.Domain | IndicatorDomainDict | None
     gauge: _go.indicator.Gauge | IndicatorGaugeDict | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgrouptitle: (
         _go.indicator.Legendgrouptitle | IndicatorLegendgrouptitleDict | None
@@ -8337,11 +5291,7 @@ class IndicatorDict(TypedDict, total=False):
     visible: Literal[True, False, "legendonly"] | None
 
 
-class IndicatorDomainDict(TypedDict, total=False):
-    column: int | None
-    row: int | None
-    x: ArrayLike[SupportsFloat] | None
-    y: ArrayLike[SupportsFloat] | None
+IndicatorDomainDict: TypeAlias = FunnelareaDomainDict
 
 
 class IndicatorGaugeAxisDict(TypedDict, total=False):
@@ -8379,40 +5329,16 @@ class IndicatorGaugeAxisDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     visible: bool | None
 
 
-class IndicatorGaugeAxisTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+IndicatorGaugeAxisTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class IndicatorGaugeAxisTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+IndicatorGaugeAxisTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class IndicatorGaugeBarDict(TypedDict, total=False):
@@ -8421,9 +5347,7 @@ class IndicatorGaugeBarDict(TypedDict, total=False):
     thickness: SupportsFloat | None
 
 
-class IndicatorGaugeBarLineDict(TypedDict, total=False):
-    color: Color | None
-    width: SupportsFloat | None
+IndicatorGaugeBarLineDict: TypeAlias = BoxLineDict
 
 
 class IndicatorGaugeDict(TypedDict, total=False):
@@ -8447,9 +5371,7 @@ class IndicatorGaugeStepDict(TypedDict, total=False):
     thickness: SupportsFloat | None
 
 
-class IndicatorGaugeStepLineDict(TypedDict, total=False):
-    color: Color | None
-    width: SupportsFloat | None
+IndicatorGaugeStepLineDict: TypeAlias = BoxLineDict
 
 
 class IndicatorGaugeThresholdDict(TypedDict, total=False):
@@ -8458,9 +5380,7 @@ class IndicatorGaugeThresholdDict(TypedDict, total=False):
     value: SupportsFloat | None
 
 
-class IndicatorGaugeThresholdLineDict(TypedDict, total=False):
-    color: Color | None
-    width: SupportsFloat | None
+IndicatorGaugeThresholdLineDict: TypeAlias = BoxLineDict
 
 
 class IndicatorLegendgrouptitleDict(TypedDict, total=False):
@@ -8468,26 +5388,7 @@ class IndicatorLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class IndicatorLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+IndicatorLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class IndicatorNumberDict(TypedDict, total=False):
@@ -8497,26 +5398,7 @@ class IndicatorNumberDict(TypedDict, total=False):
     valueformat: str | float | None
 
 
-class IndicatorNumberFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+IndicatorNumberFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class IndicatorTitleDict(TypedDict, total=False):
@@ -8525,26 +5407,7 @@ class IndicatorTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class IndicatorTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+IndicatorTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class IsosurfaceCapsDict(TypedDict, total=False):
@@ -8558,14 +5421,10 @@ class IsosurfaceCapsXDict(TypedDict, total=False):
     show: bool | None
 
 
-class IsosurfaceCapsYDict(TypedDict, total=False):
-    fill: SupportsFloat | None
-    show: bool | None
+IsosurfaceCapsYDict: TypeAlias = IsosurfaceCapsXDict
 
 
-class IsosurfaceCapsZDict(TypedDict, total=False):
-    fill: SupportsFloat | None
-    show: bool | None
+IsosurfaceCapsZDict: TypeAlias = IsosurfaceCapsXDict
 
 
 class IsosurfaceColorBarDict(TypedDict, total=False):
@@ -8628,8 +5487,8 @@ class IsosurfaceColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.isosurface.colorbar.Title | IsosurfaceColorBarTitleDict | str | float | None
@@ -8644,34 +5503,10 @@ class IsosurfaceColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class IsosurfaceColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+IsosurfaceColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class IsosurfaceColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+IsosurfaceColorBarTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class IsosurfaceColorBarTitleDict(TypedDict, total=False):
@@ -8680,26 +5515,7 @@ class IsosurfaceColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class IsosurfaceColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+IsosurfaceColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class IsosurfaceContourDict(TypedDict, total=False):
@@ -8720,7 +5536,7 @@ class IsosurfaceDict(TypedDict, total=False):
     colorbar: _go.isosurface.ColorBar | IsosurfaceColorBarDict | None
     colorscale: Colorscale | None
     contour: _go.isosurface.Contour | IsosurfaceContourDict | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     flatshading: bool | None
     hoverinfo: (
         Literal["x", "y", "z", "text", "name", "all", "none", "skip"]
@@ -8728,14 +5544,13 @@ class IsosurfaceDict(TypedDict, total=False):
         | ArrayLike[
             (Literal["x", "y", "z", "text", "name", "all", "none", "skip"] | str)
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.isosurface.Hoverlabel | IsosurfaceHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     isomax: SupportsFloat | None
     isomin: SupportsFloat | None
     legend: str | None
@@ -8757,17 +5572,17 @@ class IsosurfaceDict(TypedDict, total=False):
     slices: _go.isosurface.Slices | IsosurfaceSlicesDict | None
     spaceframe: _go.isosurface.Spaceframe | IsosurfaceSpaceframeDict | None
     surface: _go.isosurface.Surface | IsosurfaceSurfaceDict | None
-    text: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    text: str | float | ArrayLike[(str | float)] | None
     uid: str | float | None
     uirevision: Any
-    value: ArrayLike[Datum] | TypedArraySpec | None
+    value: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     valuehoverformat: str | float | None
     visible: Literal[True, False, "legendonly"] | None
-    x: ArrayLike[Datum] | TypedArraySpec | None
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     xhoverformat: str | float | None
-    y: ArrayLike[Datum] | TypedArraySpec | None
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     yhoverformat: str | float | None
-    z: ArrayLike[Datum] | TypedArraySpec | None
+    z: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     zhoverformat: str | float | None
 
 
@@ -8775,69 +5590,16 @@ class IsosurfaceHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.isosurface.hoverlabel.Font | IsosurfaceHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class IsosurfaceHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+IsosurfaceHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class IsosurfaceLegendgrouptitleDict(TypedDict, total=False):
@@ -8847,42 +5609,13 @@ class IsosurfaceLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class IsosurfaceLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+IsosurfaceLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class IsosurfaceLightingDict(TypedDict, total=False):
-    ambient: SupportsFloat | None
-    diffuse: SupportsFloat | None
-    facenormalsepsilon: SupportsFloat | None
-    fresnel: SupportsFloat | None
-    roughness: SupportsFloat | None
-    specular: SupportsFloat | None
-    vertexnormalsepsilon: SupportsFloat | None
+IsosurfaceLightingDict: TypeAlias = ConeLightingDict
 
 
-class IsosurfaceLightpositionDict(TypedDict, total=False):
-    x: SupportsFloat | None
-    y: SupportsFloat | None
-    z: SupportsFloat | None
+IsosurfaceLightpositionDict: TypeAlias = ConeLightpositionDict
 
 
 class IsosurfaceSlicesDict(TypedDict, total=False):
@@ -8893,25 +5626,17 @@ class IsosurfaceSlicesDict(TypedDict, total=False):
 
 class IsosurfaceSlicesXDict(TypedDict, total=False):
     fill: SupportsFloat | None
-    locations: ArrayLike[Datum] | TypedArraySpec | None
+    locations: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     show: bool | None
 
 
-class IsosurfaceSlicesYDict(TypedDict, total=False):
-    fill: SupportsFloat | None
-    locations: ArrayLike[Datum] | TypedArraySpec | None
-    show: bool | None
+IsosurfaceSlicesYDict: TypeAlias = IsosurfaceSlicesXDict
 
 
-class IsosurfaceSlicesZDict(TypedDict, total=False):
-    fill: SupportsFloat | None
-    locations: ArrayLike[Datum] | TypedArraySpec | None
-    show: bool | None
+IsosurfaceSlicesZDict: TypeAlias = IsosurfaceSlicesXDict
 
 
-class IsosurfaceSpaceframeDict(TypedDict, total=False):
-    fill: SupportsFloat | None
-    show: bool | None
+IsosurfaceSpaceframeDict: TypeAlias = IsosurfaceCapsXDict
 
 
 class IsosurfaceSurfaceDict(TypedDict, total=False):
@@ -8926,9 +5651,7 @@ class LayoutActiveselectionDict(TypedDict, total=False):
     opacity: SupportsFloat | None
 
 
-class LayoutActiveshapeDict(TypedDict, total=False):
-    fillcolor: Color | None
-    opacity: SupportsFloat | None
+LayoutActiveshapeDict: TypeAlias = LayoutActiveselectionDict
 
 
 class LayoutAnnotationDict(TypedDict, total=False):
@@ -8977,26 +5700,7 @@ class LayoutAnnotationDict(TypedDict, total=False):
     yshift: SupportsFloat | None
 
 
-class LayoutAnnotationFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutAnnotationFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class LayoutAnnotationHoverlabelDict(TypedDict, total=False):
@@ -9009,26 +5713,7 @@ class LayoutAnnotationHoverlabelDict(TypedDict, total=False):
     )
 
 
-class LayoutAnnotationHoverlabelFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutAnnotationHoverlabelFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class LayoutColoraxisColorBarDict(TypedDict, total=False):
@@ -9095,8 +5780,8 @@ class LayoutColoraxisColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.layout.coloraxis.colorbar.Title
@@ -9115,34 +5800,12 @@ class LayoutColoraxisColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class LayoutColoraxisColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutColoraxisColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class LayoutColoraxisColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+LayoutColoraxisColorBarTickformatstopDict: TypeAlias = (
+    BarMarkerColorBarTickformatstopDict
+)
 
 
 class LayoutColoraxisColorBarTitleDict(TypedDict, total=False):
@@ -9155,26 +5818,7 @@ class LayoutColoraxisColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class LayoutColoraxisColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutColoraxisColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class LayoutColoraxisDict(TypedDict, total=False):
@@ -9269,7 +5913,7 @@ class LayoutDict(TypedDict, total=False):
     geo: _go.layout.Geo | LayoutGeoDict | None
     grid: _go.layout.Grid | LayoutGridDict | None
     height: SupportsFloat | None
-    hiddenlabels: ArrayLike[Datum] | TypedArraySpec | None
+    hiddenlabels: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     hoveranywhere: bool | None
     hoverdistance: int | None
     hoverlabel: _go.layout.Hoverlabel | LayoutHoverlabelDict | None
@@ -9328,26 +5972,7 @@ class LayoutDict(TypedDict, total=False):
     yaxis: _go.layout.YAxis | LayoutYAxisDict | None
 
 
-class LayoutFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class LayoutGeoCenterDict(TypedDict, total=False):
@@ -9403,20 +6028,14 @@ class LayoutGeoDict(TypedDict, total=False):
     visible: bool | None
 
 
-class LayoutGeoDomainDict(TypedDict, total=False):
-    column: int | None
-    row: int | None
-    x: ArrayLike[SupportsFloat] | None
-    y: ArrayLike[SupportsFloat] | None
+LayoutGeoDomainDict: TypeAlias = FunnelareaDomainDict
 
 
 class LayoutGeoLataxisDict(TypedDict, total=False):
     dtick: SupportsFloat | None
     gridcolor: Color | None
     griddash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
+        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"] | None
     )
     gridwidth: SupportsFloat | None
     range: ArrayLike[SupportsFloat] | None
@@ -9424,18 +6043,7 @@ class LayoutGeoLataxisDict(TypedDict, total=False):
     tick0: SupportsFloat | None
 
 
-class LayoutGeoLonaxisDict(TypedDict, total=False):
-    dtick: SupportsFloat | None
-    gridcolor: Color | None
-    griddash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
-    )
-    gridwidth: SupportsFloat | None
-    range: ArrayLike[SupportsFloat] | None
-    showgrid: bool | None
-    tick0: SupportsFloat | None
+LayoutGeoLonaxisDict: TypeAlias = LayoutGeoLataxisDict
 
 
 class LayoutGeoProjectionDict(TypedDict, total=False):
@@ -9577,48 +6185,10 @@ class LayoutHoverlabelDict(TypedDict, total=False):
     showarrow: bool | None
 
 
-class LayoutHoverlabelFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutHoverlabelFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class LayoutHoverlabelGrouptitlefontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutHoverlabelGrouptitlefontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class LayoutImageDict(TypedDict, total=False):
@@ -9674,48 +6244,10 @@ class LayoutLegendDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class LayoutLegendFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutLegendFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class LayoutLegendGrouptitlefontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutLegendGrouptitlefontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class LayoutLegendTitleDict(TypedDict, total=False):
@@ -9724,26 +6256,7 @@ class LayoutLegendTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class LayoutLegendTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutLegendTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class LayoutMapBoundsDict(TypedDict, total=False):
@@ -9753,9 +6266,7 @@ class LayoutMapBoundsDict(TypedDict, total=False):
     west: SupportsFloat | None
 
 
-class LayoutMapCenterDict(TypedDict, total=False):
-    lat: SupportsFloat | None
-    lon: SupportsFloat | None
+LayoutMapCenterDict: TypeAlias = LayoutGeoCenterDict
 
 
 class LayoutMapDict(TypedDict, total=False):
@@ -9772,11 +6283,7 @@ class LayoutMapDict(TypedDict, total=False):
     zoom: SupportsFloat | None
 
 
-class LayoutMapDomainDict(TypedDict, total=False):
-    column: int | None
-    row: int | None
-    x: ArrayLike[SupportsFloat] | None
-    y: ArrayLike[SupportsFloat] | None
+LayoutMapDomainDict: TypeAlias = FunnelareaDomainDict
 
 
 class LayoutMapLayerCircleDict(TypedDict, total=False):
@@ -9809,7 +6316,7 @@ class LayoutMapLayerFillDict(TypedDict, total=False):
 
 
 class LayoutMapLayerLineDict(TypedDict, total=False):
-    dash: ArrayLike[Datum] | TypedArraySpec | None
+    dash: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     width: SupportsFloat | None
 
 
@@ -9856,11 +6363,11 @@ class LayoutMarginDict(TypedDict, total=False):
 
 class LayoutModebarDict(TypedDict, total=False):
     activecolor: Color | None
-    add: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    add: str | float | ArrayLike[(str | float)] | None
     bgcolor: Color | None
     color: Color | None
     orientation: Literal["v", "h"] | None
-    remove: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    remove: str | float | ArrayLike[(str | float)] | None
     uirevision: Any
 
 
@@ -9869,14 +6376,7 @@ class LayoutNewselectionDict(TypedDict, total=False):
     mode: Literal["immediate", "gradual"] | None
 
 
-class LayoutNewselectionLineDict(TypedDict, total=False):
-    color: Color | None
-    dash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
-    )
-    width: SupportsFloat | None
+LayoutNewselectionLineDict: TypeAlias = FunnelConnectorLineDict
 
 
 class LayoutNewshapeDict(TypedDict, total=False):
@@ -9927,26 +6427,7 @@ class LayoutNewshapeLabelDict(TypedDict, total=False):
     yanchor: Literal["top", "middle", "bottom"] | None
 
 
-class LayoutNewshapeLabelFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutNewshapeLabelFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class LayoutNewshapeLegendgrouptitleDict(TypedDict, total=False):
@@ -9958,41 +6439,15 @@ class LayoutNewshapeLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class LayoutNewshapeLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutNewshapeLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class LayoutNewshapeLineDict(TypedDict, total=False):
-    color: Color | None
-    dash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
-    )
-    width: SupportsFloat | None
+LayoutNewshapeLineDict: TypeAlias = FunnelConnectorLineDict
 
 
 class LayoutPolarAngularAxisDict(TypedDict, total=False):
     autotypenumbers: Literal["convert types", "strict"] | None
-    categoryarray: ArrayLike[Datum] | TypedArraySpec | None
+    categoryarray: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     categoryorder: (
         Literal[
             "trace",
@@ -10022,9 +6477,7 @@ class LayoutPolarAngularAxisDict(TypedDict, total=False):
     exponentformat: Literal["none", "e", "E", "power", "SI", "B", "SI extended"] | None
     gridcolor: Color | None
     griddash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
+        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"] | None
     )
     gridwidth: SupportsFloat | None
     hoverformat: str | float | None
@@ -10072,42 +6525,20 @@ class LayoutPolarAngularAxisDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     type: Literal["-", "linear", "category"] | None
     uirevision: Any
     visible: bool | None
 
 
-class LayoutPolarAngularAxisTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutPolarAngularAxisTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class LayoutPolarAngularAxisTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+LayoutPolarAngularAxisTickformatstopDict: TypeAlias = (
+    BarMarkerColorBarTickformatstopDict
+)
 
 
 class LayoutPolarDict(TypedDict, total=False):
@@ -10123,11 +6554,7 @@ class LayoutPolarDict(TypedDict, total=False):
     uirevision: Any
 
 
-class LayoutPolarDomainDict(TypedDict, total=False):
-    column: int | None
-    row: int | None
-    x: ArrayLike[SupportsFloat] | None
-    y: ArrayLike[SupportsFloat] | None
+LayoutPolarDomainDict: TypeAlias = FunnelareaDomainDict
 
 
 class LayoutPolarRadialAxisAutorangeoptionsDict(TypedDict, total=False):
@@ -10172,7 +6599,7 @@ class LayoutPolarRadialAxisDict(TypedDict, total=False):
         ]
         | None
     )
-    categoryarray: ArrayLike[Datum] | TypedArraySpec | None
+    categoryarray: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     categoryorder: (
         Literal[
             "trace",
@@ -10201,9 +6628,7 @@ class LayoutPolarRadialAxisDict(TypedDict, total=False):
     exponentformat: Literal["none", "e", "E", "power", "SI", "B", "SI extended"] | None
     gridcolor: Color | None
     griddash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
+        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"] | None
     )
     gridwidth: SupportsFloat | None
     hoverformat: str | float | None
@@ -10251,8 +6676,8 @@ class LayoutPolarRadialAxisDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.layout.polar.radialaxis.Title
@@ -10266,34 +6691,10 @@ class LayoutPolarRadialAxisDict(TypedDict, total=False):
     visible: bool | None
 
 
-class LayoutPolarRadialAxisTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutPolarRadialAxisTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class LayoutPolarRadialAxisTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+LayoutPolarRadialAxisTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class LayoutPolarRadialAxisTitleDict(TypedDict, total=False):
@@ -10305,26 +6706,7 @@ class LayoutPolarRadialAxisTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class LayoutPolarRadialAxisTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutPolarRadialAxisTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class LayoutSceneAnnotationDict(TypedDict, total=False):
@@ -10371,26 +6753,7 @@ class LayoutSceneAnnotationDict(TypedDict, total=False):
     z: Any
 
 
-class LayoutSceneAnnotationFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutSceneAnnotationFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class LayoutSceneAnnotationHoverlabelDict(TypedDict, total=False):
@@ -10403,38 +6766,13 @@ class LayoutSceneAnnotationHoverlabelDict(TypedDict, total=False):
     )
 
 
-class LayoutSceneAnnotationHoverlabelFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutSceneAnnotationHoverlabelFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class LayoutSceneAspectratioDict(TypedDict, total=False):
-    x: SupportsFloat | None
-    y: SupportsFloat | None
-    z: SupportsFloat | None
+LayoutSceneAspectratioDict: TypeAlias = ConeLightpositionDict
 
 
-class LayoutSceneCameraCenterDict(TypedDict, total=False):
-    x: SupportsFloat | None
-    y: SupportsFloat | None
-    z: SupportsFloat | None
+LayoutSceneCameraCenterDict: TypeAlias = ConeLightpositionDict
 
 
 class LayoutSceneCameraDict(TypedDict, total=False):
@@ -10446,20 +6784,14 @@ class LayoutSceneCameraDict(TypedDict, total=False):
     up: _go.layout.scene.camera.Up | LayoutSceneCameraUpDict | None
 
 
-class LayoutSceneCameraEyeDict(TypedDict, total=False):
-    x: SupportsFloat | None
-    y: SupportsFloat | None
-    z: SupportsFloat | None
+LayoutSceneCameraEyeDict: TypeAlias = ConeLightpositionDict
 
 
 class LayoutSceneCameraProjectionDict(TypedDict, total=False):
     type: Literal["perspective", "orthographic"] | None
 
 
-class LayoutSceneCameraUpDict(TypedDict, total=False):
-    x: SupportsFloat | None
-    y: SupportsFloat | None
-    z: SupportsFloat | None
+LayoutSceneCameraUpDict: TypeAlias = ConeLightpositionDict
 
 
 class LayoutSceneDict(TypedDict, total=False):
@@ -10480,19 +6812,12 @@ class LayoutSceneDict(TypedDict, total=False):
     zaxis: _go.layout.scene.ZAxis | LayoutSceneZAxisDict | None
 
 
-class LayoutSceneDomainDict(TypedDict, total=False):
-    column: int | None
-    row: int | None
-    x: ArrayLike[SupportsFloat] | None
-    y: ArrayLike[SupportsFloat] | None
+LayoutSceneDomainDict: TypeAlias = FunnelareaDomainDict
 
 
-class LayoutSceneXAxisAutorangeoptionsDict(TypedDict, total=False):
-    clipmax: Any
-    clipmin: Any
-    include: Any
-    maxallowed: Any
-    minallowed: Any
+LayoutSceneXAxisAutorangeoptionsDict: TypeAlias = (
+    LayoutPolarRadialAxisAutorangeoptionsDict
+)
 
 
 class LayoutSceneXAxisDict(TypedDict, total=False):
@@ -10528,7 +6853,7 @@ class LayoutSceneXAxisDict(TypedDict, total=False):
         ]
         | None
     )
-    categoryarray: ArrayLike[Datum] | TypedArraySpec | None
+    categoryarray: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     categoryorder: (
         Literal[
             "trace",
@@ -10602,8 +6927,8 @@ class LayoutSceneXAxisDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: _go.layout.scene.xaxis.Title | LayoutSceneXAxisTitleDict | str | float | None
     type: Literal["-", "linear", "log", "date", "category"] | None
@@ -10613,34 +6938,10 @@ class LayoutSceneXAxisDict(TypedDict, total=False):
     zerolinewidth: SupportsFloat | None
 
 
-class LayoutSceneXAxisTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutSceneXAxisTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class LayoutSceneXAxisTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+LayoutSceneXAxisTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class LayoutSceneXAxisTitleDict(TypedDict, total=False):
@@ -10648,34 +6949,12 @@ class LayoutSceneXAxisTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class LayoutSceneXAxisTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutSceneXAxisTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class LayoutSceneYAxisAutorangeoptionsDict(TypedDict, total=False):
-    clipmax: Any
-    clipmin: Any
-    include: Any
-    maxallowed: Any
-    minallowed: Any
+LayoutSceneYAxisAutorangeoptionsDict: TypeAlias = (
+    LayoutPolarRadialAxisAutorangeoptionsDict
+)
 
 
 class LayoutSceneYAxisDict(TypedDict, total=False):
@@ -10711,7 +6990,7 @@ class LayoutSceneYAxisDict(TypedDict, total=False):
         ]
         | None
     )
-    categoryarray: ArrayLike[Datum] | TypedArraySpec | None
+    categoryarray: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     categoryorder: (
         Literal[
             "trace",
@@ -10785,8 +7064,8 @@ class LayoutSceneYAxisDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: _go.layout.scene.yaxis.Title | LayoutSceneYAxisTitleDict | str | float | None
     type: Literal["-", "linear", "log", "date", "category"] | None
@@ -10796,34 +7075,10 @@ class LayoutSceneYAxisDict(TypedDict, total=False):
     zerolinewidth: SupportsFloat | None
 
 
-class LayoutSceneYAxisTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutSceneYAxisTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class LayoutSceneYAxisTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+LayoutSceneYAxisTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class LayoutSceneYAxisTitleDict(TypedDict, total=False):
@@ -10831,34 +7086,12 @@ class LayoutSceneYAxisTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class LayoutSceneYAxisTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutSceneYAxisTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class LayoutSceneZAxisAutorangeoptionsDict(TypedDict, total=False):
-    clipmax: Any
-    clipmin: Any
-    include: Any
-    maxallowed: Any
-    minallowed: Any
+LayoutSceneZAxisAutorangeoptionsDict: TypeAlias = (
+    LayoutPolarRadialAxisAutorangeoptionsDict
+)
 
 
 class LayoutSceneZAxisDict(TypedDict, total=False):
@@ -10894,7 +7127,7 @@ class LayoutSceneZAxisDict(TypedDict, total=False):
         ]
         | None
     )
-    categoryarray: ArrayLike[Datum] | TypedArraySpec | None
+    categoryarray: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     categoryorder: (
         Literal[
             "trace",
@@ -10968,8 +7201,8 @@ class LayoutSceneZAxisDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: _go.layout.scene.zaxis.Title | LayoutSceneZAxisTitleDict | str | float | None
     type: Literal["-", "linear", "log", "date", "category"] | None
@@ -10979,34 +7212,10 @@ class LayoutSceneZAxisDict(TypedDict, total=False):
     zerolinewidth: SupportsFloat | None
 
 
-class LayoutSceneZAxisTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutSceneZAxisTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class LayoutSceneZAxisTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+LayoutSceneZAxisTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class LayoutSceneZAxisTitleDict(TypedDict, total=False):
@@ -11014,26 +7223,7 @@ class LayoutSceneZAxisTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class LayoutSceneZAxisTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutSceneZAxisTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class LayoutSelectionDict(TypedDict, total=False):
@@ -11051,14 +7241,7 @@ class LayoutSelectionDict(TypedDict, total=False):
     yref: Literal["paper"] | str | None
 
 
-class LayoutSelectionLineDict(TypedDict, total=False):
-    color: Color | None
-    dash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
-    )
-    width: SupportsFloat | None
+LayoutSelectionLineDict: TypeAlias = FunnelConnectorLineDict
 
 
 class LayoutShapeDict(TypedDict, total=False):
@@ -11087,26 +7270,14 @@ class LayoutShapeDict(TypedDict, total=False):
     x1: Any
     x1shift: SupportsFloat | None
     xanchor: Any
-    xref: (
-        Literal["paper"]
-        | str
-        | ArrayLike[(Literal["paper"] | str)]
-        | TypedArraySpec
-        | None
-    )
+    xref: Literal["paper"] | str | ArrayLike[(Literal["paper"] | str)] | None
     xsizemode: Literal["scaled", "pixel"] | None
     y0: Any
     y0shift: SupportsFloat | None
     y1: Any
     y1shift: SupportsFloat | None
     yanchor: Any
-    yref: (
-        Literal["paper"]
-        | str
-        | ArrayLike[(Literal["paper"] | str)]
-        | TypedArraySpec
-        | None
-    )
+    yref: Literal["paper"] | str | ArrayLike[(Literal["paper"] | str)] | None
     ysizemode: Literal["scaled", "pixel"] | None
 
 
@@ -11138,26 +7309,7 @@ class LayoutShapeLabelDict(TypedDict, total=False):
     yanchor: Literal["top", "middle", "bottom"] | None
 
 
-class LayoutShapeLabelFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutShapeLabelFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class LayoutShapeLegendgrouptitleDict(TypedDict, total=False):
@@ -11169,36 +7321,10 @@ class LayoutShapeLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class LayoutShapeLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutShapeLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class LayoutShapeLineDict(TypedDict, total=False):
-    color: Color | None
-    dash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
-    )
-    width: SupportsFloat | None
+LayoutShapeLineDict: TypeAlias = FunnelConnectorLineDict
 
 
 class LayoutSliderCurrentvalueDict(TypedDict, total=False):
@@ -11210,26 +7336,7 @@ class LayoutSliderCurrentvalueDict(TypedDict, total=False):
     xanchor: Literal["left", "center", "right"] | None
 
 
-class LayoutSliderCurrentvalueFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutSliderCurrentvalueFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class LayoutSliderDict(TypedDict, total=False):
@@ -11259,26 +7366,7 @@ class LayoutSliderDict(TypedDict, total=False):
     yanchor: Literal["auto", "top", "middle", "bottom"] | None
 
 
-class LayoutSliderFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutSliderFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class LayoutSliderPadDict(TypedDict, total=False):
@@ -11351,20 +7439,14 @@ class LayoutSmithDict(TypedDict, total=False):
     realaxis: _go.layout.smith.Realaxis | LayoutSmithRealaxisDict | None
 
 
-class LayoutSmithDomainDict(TypedDict, total=False):
-    column: int | None
-    row: int | None
-    x: ArrayLike[SupportsFloat] | None
-    y: ArrayLike[SupportsFloat] | None
+LayoutSmithDomainDict: TypeAlias = FunnelareaDomainDict
 
 
 class LayoutSmithImaginaryaxisDict(TypedDict, total=False):
     color: Color | None
     gridcolor: Color | None
     griddash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
+        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"] | None
     )
     gridwidth: SupportsFloat | None
     hoverformat: str | float | None
@@ -11388,40 +7470,19 @@ class LayoutSmithImaginaryaxisDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     visible: bool | None
 
 
-class LayoutSmithImaginaryaxisTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutSmithImaginaryaxisTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class LayoutSmithRealaxisDict(TypedDict, total=False):
     color: Color | None
     gridcolor: Color | None
     griddash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
+        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"] | None
     )
     gridwidth: SupportsFloat | None
     hoverformat: str | float | None
@@ -11445,75 +7506,46 @@ class LayoutSmithRealaxisDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["top", "bottom", ""] | None
     ticksuffix: str | float | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     visible: bool | None
 
 
-class LayoutSmithRealaxisTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutSmithRealaxisTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class LayoutTemplateDataBarDict(TypedDict, total=False):
     pass
 
 
-class LayoutTemplateDataBarpolarDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataBarpolarDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataBoxDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataBoxDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataCandlestickDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataCandlestickDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataCarpetDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataCarpetDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataChoroplethDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataChoroplethDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataChoroplethmapDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataChoroplethmapDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataConeDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataConeDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataContourDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataContourDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataContourcarpetDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataContourcarpetDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataDensitymapDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataDensitymapDict: TypeAlias = LayoutTemplateDataBarDict
 
 
 class LayoutTemplateDataDict(TypedDict, total=False):
@@ -11698,148 +7730,112 @@ class LayoutTemplateDataDict(TypedDict, total=False):
     )
 
 
-class LayoutTemplateDataFunnelDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataFunnelDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataFunnelareaDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataFunnelareaDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataHeatmapDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataHeatmapDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataHistogram2dContourDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataHistogram2dContourDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataHistogram2dDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataHistogram2dDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataHistogramDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataHistogramDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataIcicleDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataIcicleDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataImageDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataImageDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataIndicatorDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataIndicatorDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataIsosurfaceDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataIsosurfaceDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataMesh3dDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataMesh3dDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataOhlcDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataOhlcDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataParcatsDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataParcatsDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataParcoordsDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataParcoordsDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataPieDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataPieDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataQuiverDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataQuiverDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataSankeyDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataSankeyDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataScatter3dDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataScatter3dDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataScatterDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataScatterDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataScattercarpetDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataScattercarpetDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataScattergeoDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataScattergeoDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataScatterglDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataScatterglDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataScattermapDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataScattermapDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataScatterpolarDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataScatterpolarDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataScatterpolarglDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataScatterpolarglDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataScattersmithDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataScattersmithDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataScatterternaryDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataScatterternaryDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataSplomDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataSplomDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataStreamtubeDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataStreamtubeDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataSunburstDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataSunburstDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataSurfaceDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataSurfaceDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataTableDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataTableDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataTreemapDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataTreemapDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataViolinDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataViolinDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataVolumeDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataVolumeDict: TypeAlias = LayoutTemplateDataBarDict
 
 
-class LayoutTemplateDataWaterfallDict(TypedDict, total=False):
-    pass
+LayoutTemplateDataWaterfallDict: TypeAlias = LayoutTemplateDataBarDict
 
 
 class LayoutTemplateDict(TypedDict, total=False):
@@ -11847,8 +7843,7 @@ class LayoutTemplateDict(TypedDict, total=False):
     layout: _go.layout.template.Layout | LayoutTemplateLayoutDict | None
 
 
-class LayoutTemplateLayoutDict(TypedDict, total=False):
-    pass
+LayoutTemplateLayoutDict: TypeAlias = LayoutTemplateDataBarDict
 
 
 class LayoutTernaryAaxisDict(TypedDict, total=False):
@@ -11857,9 +7852,7 @@ class LayoutTernaryAaxisDict(TypedDict, total=False):
     exponentformat: Literal["none", "e", "E", "power", "SI", "B", "SI extended"] | None
     gridcolor: Color | None
     griddash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
+        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"] | None
     )
     gridwidth: SupportsFloat | None
     hoverformat: str | float | None
@@ -11900,8 +7893,8 @@ class LayoutTernaryAaxisDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.layout.ternary.aaxis.Title
@@ -11913,34 +7906,10 @@ class LayoutTernaryAaxisDict(TypedDict, total=False):
     uirevision: Any
 
 
-class LayoutTernaryAaxisTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutTernaryAaxisTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class LayoutTernaryAaxisTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+LayoutTernaryAaxisTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class LayoutTernaryAaxisTitleDict(TypedDict, total=False):
@@ -11948,26 +7917,7 @@ class LayoutTernaryAaxisTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class LayoutTernaryAaxisTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutTernaryAaxisTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class LayoutTernaryBaxisDict(TypedDict, total=False):
@@ -11976,9 +7926,7 @@ class LayoutTernaryBaxisDict(TypedDict, total=False):
     exponentformat: Literal["none", "e", "E", "power", "SI", "B", "SI extended"] | None
     gridcolor: Color | None
     griddash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
+        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"] | None
     )
     gridwidth: SupportsFloat | None
     hoverformat: str | float | None
@@ -12019,8 +7967,8 @@ class LayoutTernaryBaxisDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.layout.ternary.baxis.Title
@@ -12032,34 +7980,10 @@ class LayoutTernaryBaxisDict(TypedDict, total=False):
     uirevision: Any
 
 
-class LayoutTernaryBaxisTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutTernaryBaxisTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class LayoutTernaryBaxisTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+LayoutTernaryBaxisTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class LayoutTernaryBaxisTitleDict(TypedDict, total=False):
@@ -12067,26 +7991,7 @@ class LayoutTernaryBaxisTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class LayoutTernaryBaxisTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutTernaryBaxisTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class LayoutTernaryCaxisDict(TypedDict, total=False):
@@ -12095,9 +8000,7 @@ class LayoutTernaryCaxisDict(TypedDict, total=False):
     exponentformat: Literal["none", "e", "E", "power", "SI", "B", "SI extended"] | None
     gridcolor: Color | None
     griddash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
+        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"] | None
     )
     gridwidth: SupportsFloat | None
     hoverformat: str | float | None
@@ -12138,8 +8041,8 @@ class LayoutTernaryCaxisDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.layout.ternary.caxis.Title
@@ -12151,34 +8054,10 @@ class LayoutTernaryCaxisDict(TypedDict, total=False):
     uirevision: Any
 
 
-class LayoutTernaryCaxisTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutTernaryCaxisTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class LayoutTernaryCaxisTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+LayoutTernaryCaxisTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class LayoutTernaryCaxisTitleDict(TypedDict, total=False):
@@ -12186,26 +8065,7 @@ class LayoutTernaryCaxisTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class LayoutTernaryCaxisTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutTernaryCaxisTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class LayoutTernaryDict(TypedDict, total=False):
@@ -12218,11 +8078,7 @@ class LayoutTernaryDict(TypedDict, total=False):
     uirevision: Any
 
 
-class LayoutTernaryDomainDict(TypedDict, total=False):
-    column: int | None
-    row: int | None
-    x: ArrayLike[SupportsFloat] | None
-    y: ArrayLike[SupportsFloat] | None
+LayoutTernaryDomainDict: TypeAlias = FunnelareaDomainDict
 
 
 class LayoutTitleDict(TypedDict, total=False):
@@ -12239,33 +8095,10 @@ class LayoutTitleDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class LayoutTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class LayoutTitlePadDict(TypedDict, total=False):
-    b: SupportsFloat | None
-    l: SupportsFloat | None
-    r: SupportsFloat | None
-    t: SupportsFloat | None
+LayoutTitlePadDict: TypeAlias = LayoutSliderPadDict
 
 
 class LayoutTitleSubtitleDict(TypedDict, total=False):
@@ -12273,26 +8106,7 @@ class LayoutTitleSubtitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class LayoutTitleSubtitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutTitleSubtitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class LayoutTransitionDict(TypedDict, total=False):
@@ -12378,41 +8192,13 @@ class LayoutUpdatemenuDict(TypedDict, total=False):
     yanchor: Literal["auto", "top", "middle", "bottom"] | None
 
 
-class LayoutUpdatemenuFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutUpdatemenuFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class LayoutUpdatemenuPadDict(TypedDict, total=False):
-    b: SupportsFloat | None
-    l: SupportsFloat | None
-    r: SupportsFloat | None
-    t: SupportsFloat | None
+LayoutUpdatemenuPadDict: TypeAlias = LayoutSliderPadDict
 
 
-class LayoutXAxisAutorangeoptionsDict(TypedDict, total=False):
-    clipmax: Any
-    clipmin: Any
-    include: Any
-    maxallowed: Any
-    minallowed: Any
+LayoutXAxisAutorangeoptionsDict: TypeAlias = LayoutPolarRadialAxisAutorangeoptionsDict
 
 
 class LayoutXAxisDict(TypedDict, total=False):
@@ -12452,7 +8238,7 @@ class LayoutXAxisDict(TypedDict, total=False):
         ]
         | None
     )
-    categoryarray: ArrayLike[Datum] | TypedArraySpec | None
+    categoryarray: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     categoryorder: (
         Literal[
             "trace",
@@ -12489,9 +8275,7 @@ class LayoutXAxisDict(TypedDict, total=False):
     fixedrange: bool | None
     gridcolor: Color | None
     griddash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
+        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"] | None
     )
     gridwidth: SupportsFloat | None
     hoverformat: str | float | None
@@ -12533,9 +8317,7 @@ class LayoutXAxisDict(TypedDict, total=False):
     side: Literal["top", "bottom", "left", "right"] | None
     spikecolor: Color | None
     spikedash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
+        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"] | None
     )
     spikemode: Literal["toaxis", "across", "marker"] | str | None
     spikesnap: Literal["data", "cursor", "hovered data"] | None
@@ -12551,7 +8333,7 @@ class LayoutXAxisDict(TypedDict, total=False):
     tickformatstops: (
         Sequence[_go.layout.xaxis.Tickformatstop | LayoutXAxisTickformatstopDict] | None
     )
-    ticklabelindex: int | ArrayLike[int] | TypedArraySpec | None
+    ticklabelindex: int | ArrayLike[int] | None
     ticklabelmode: Literal["instant", "period"] | None
     ticklabeloverflow: Literal["allow", "hide past div", "hide past domain"] | None
     ticklabelposition: (
@@ -12578,8 +8360,8 @@ class LayoutXAxisDict(TypedDict, total=False):
     ticks: Literal["outside", "inside", ""] | None
     tickson: Literal["labels", "boundaries"] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: _go.layout.xaxis.Title | LayoutXAxisTitleDict | str | float | None
     type: Literal["-", "linear", "log", "date", "category", "multicategory"] | None
@@ -12598,9 +8380,7 @@ class LayoutXAxisMinorDict(TypedDict, total=False):
     dtick: Any
     gridcolor: Color | None
     griddash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
+        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"] | None
     )
     gridwidth: SupportsFloat | None
     nticks: int | None
@@ -12610,7 +8390,7 @@ class LayoutXAxisMinorDict(TypedDict, total=False):
     ticklen: SupportsFloat | None
     tickmode: Literal["auto", "linear", "array"] | None
     ticks: Literal["outside", "inside", ""] | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
 
 
@@ -12658,26 +8438,7 @@ class LayoutXAxisRangeselectorDict(TypedDict, total=False):
     yanchor: Literal["auto", "top", "middle", "bottom"] | None
 
 
-class LayoutXAxisRangeselectorFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutXAxisRangeselectorFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class LayoutXAxisRangesliderDict(TypedDict, total=False):
@@ -12696,34 +8457,10 @@ class LayoutXAxisRangesliderYAxisDict(TypedDict, total=False):
     rangemode: Literal["auto", "fixed", "match"] | None
 
 
-class LayoutXAxisTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutXAxisTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class LayoutXAxisTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+LayoutXAxisTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class LayoutXAxisTitleDict(TypedDict, total=False):
@@ -12732,38 +8469,14 @@ class LayoutXAxisTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class LayoutXAxisTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutXAxisTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class LayoutXAxisUnifiedhovertitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class LayoutYAxisAutorangeoptionsDict(TypedDict, total=False):
-    clipmax: Any
-    clipmin: Any
-    include: Any
-    maxallowed: Any
-    minallowed: Any
+LayoutYAxisAutorangeoptionsDict: TypeAlias = LayoutPolarRadialAxisAutorangeoptionsDict
 
 
 class LayoutYAxisDict(TypedDict, total=False):
@@ -12804,7 +8517,7 @@ class LayoutYAxisDict(TypedDict, total=False):
         ]
         | None
     )
-    categoryarray: ArrayLike[Datum] | TypedArraySpec | None
+    categoryarray: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     categoryorder: (
         Literal[
             "trace",
@@ -12841,9 +8554,7 @@ class LayoutYAxisDict(TypedDict, total=False):
     fixedrange: bool | None
     gridcolor: Color | None
     griddash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
+        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"] | None
     )
     gridwidth: SupportsFloat | None
     hoverformat: str | float | None
@@ -12884,9 +8595,7 @@ class LayoutYAxisDict(TypedDict, total=False):
     side: Literal["top", "bottom", "left", "right"] | None
     spikecolor: Color | None
     spikedash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
+        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"] | None
     )
     spikemode: Literal["toaxis", "across", "marker"] | str | None
     spikesnap: Literal["data", "cursor", "hovered data"] | None
@@ -12902,7 +8611,7 @@ class LayoutYAxisDict(TypedDict, total=False):
     tickformatstops: (
         Sequence[_go.layout.yaxis.Tickformatstop | LayoutYAxisTickformatstopDict] | None
     )
-    ticklabelindex: int | ArrayLike[int] | TypedArraySpec | None
+    ticklabelindex: int | ArrayLike[int] | None
     ticklabelmode: Literal["instant", "period"] | None
     ticklabeloverflow: Literal["allow", "hide past div", "hide past domain"] | None
     ticklabelposition: (
@@ -12929,8 +8638,8 @@ class LayoutYAxisDict(TypedDict, total=False):
     ticks: Literal["outside", "inside", ""] | None
     tickson: Literal["labels", "boundaries"] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: _go.layout.yaxis.Title | LayoutYAxisTitleDict | str | float | None
     type: Literal["-", "linear", "log", "date", "category", "multicategory"] | None
@@ -12945,64 +8654,16 @@ class LayoutYAxisDict(TypedDict, total=False):
     zerolinewidth: SupportsFloat | None
 
 
-class LayoutYAxisMinorDict(TypedDict, total=False):
-    dtick: Any
-    gridcolor: Color | None
-    griddash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
-    )
-    gridwidth: SupportsFloat | None
-    nticks: int | None
-    showgrid: bool | None
-    tick0: Any
-    tickcolor: Color | None
-    ticklen: SupportsFloat | None
-    tickmode: Literal["auto", "linear", "array"] | None
-    ticks: Literal["outside", "inside", ""] | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
-    tickwidth: SupportsFloat | None
+LayoutYAxisMinorDict: TypeAlias = LayoutXAxisMinorDict
 
 
-class LayoutYAxisRangebreakDict(TypedDict, total=False):
-    bounds: ArrayLike[Any] | None
-    dvalue: SupportsFloat | None
-    enabled: bool | None
-    name: str | float | None
-    pattern: Literal["day of week", "hour", ""] | None
-    templateitemname: str | float | None
-    values: ArrayLike[Any] | None
+LayoutYAxisRangebreakDict: TypeAlias = LayoutXAxisRangebreakDict
 
 
-class LayoutYAxisTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutYAxisTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class LayoutYAxisTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+LayoutYAxisTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class LayoutYAxisTitleDict(TypedDict, total=False):
@@ -13011,30 +8672,10 @@ class LayoutYAxisTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class LayoutYAxisTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+LayoutYAxisTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class LayoutYAxisUnifiedhovertitleDict(TypedDict, total=False):
-    text: str | float | None
+LayoutYAxisUnifiedhovertitleDict: TypeAlias = LayoutXAxisUnifiedhovertitleDict
 
 
 class Mesh3dColorBarDict(TypedDict, total=False):
@@ -13092,8 +8733,8 @@ class Mesh3dColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: _go.mesh3d.colorbar.Title | Mesh3dColorBarTitleDict | str | float | None
     x: SupportsFloat | None
@@ -13106,34 +8747,10 @@ class Mesh3dColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class Mesh3dColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+Mesh3dColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class Mesh3dColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+Mesh3dColorBarTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class Mesh3dColorBarTitleDict(TypedDict, total=False):
@@ -13142,32 +8759,10 @@ class Mesh3dColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class Mesh3dColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+Mesh3dColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class Mesh3dContourDict(TypedDict, total=False):
-    color: Color | None
-    show: bool | None
-    width: SupportsFloat | None
+Mesh3dContourDict: TypeAlias = IsosurfaceContourDict
 
 
 class Mesh3dDict(TypedDict, total=False):
@@ -13183,9 +8778,9 @@ class Mesh3dDict(TypedDict, total=False):
     colorbar: _go.mesh3d.ColorBar | Mesh3dColorBarDict | None
     colorscale: Colorscale | None
     contour: _go.mesh3d.Contour | Mesh3dContourDict | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     delaunayaxis: Literal["x", "y", "z"] | None
-    facecolor: ArrayLike[Datum] | TypedArraySpec | None
+    facecolor: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     flatshading: bool | None
     hoverinfo: (
         Literal["x", "y", "z", "text", "name", "all", "none", "skip"]
@@ -13193,19 +8788,18 @@ class Mesh3dDict(TypedDict, total=False):
         | ArrayLike[
             (Literal["x", "y", "z", "text", "name", "all", "none", "skip"] | str)
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.mesh3d.Hoverlabel | Mesh3dHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    i: ArrayLike[Datum] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
-    intensity: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    i: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    intensity: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     intensitymode: Literal["vertex", "cell"] | None
-    j: ArrayLike[Datum] | TypedArraySpec | None
-    k: ArrayLike[Datum] | TypedArraySpec | None
+    j: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    k: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgroup: str | float | None
     legendgrouptitle: _go.mesh3d.Legendgrouptitle | Mesh3dLegendgrouptitleDict | None
@@ -13220,12 +8814,12 @@ class Mesh3dDict(TypedDict, total=False):
     scene: str | None
     showlegend: bool | None
     showscale: bool | None
-    text: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    text: str | float | ArrayLike[(str | float)] | None
     uid: str | float | None
     uirevision: Any
-    vertexcolor: ArrayLike[Datum] | TypedArraySpec | None
+    vertexcolor: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     visible: Literal[True, False, "legendonly"] | None
-    x: ArrayLike[Datum] | TypedArraySpec | None
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     xcalendar: (
         Literal[
             "chinese",
@@ -13248,7 +8842,7 @@ class Mesh3dDict(TypedDict, total=False):
         | None
     )
     xhoverformat: str | float | None
-    y: ArrayLike[Datum] | TypedArraySpec | None
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     ycalendar: (
         Literal[
             "chinese",
@@ -13271,7 +8865,7 @@ class Mesh3dDict(TypedDict, total=False):
         | None
     )
     yhoverformat: str | float | None
-    z: ArrayLike[Datum] | TypedArraySpec | None
+    z: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     zcalendar: (
         Literal[
             "chinese",
@@ -13300,69 +8894,16 @@ class Mesh3dHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.mesh3d.hoverlabel.Font | Mesh3dHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class Mesh3dHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+Mesh3dHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class Mesh3dLegendgrouptitleDict(TypedDict, total=False):
@@ -13370,78 +8911,41 @@ class Mesh3dLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class Mesh3dLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+Mesh3dLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class Mesh3dLightingDict(TypedDict, total=False):
-    ambient: SupportsFloat | None
-    diffuse: SupportsFloat | None
-    facenormalsepsilon: SupportsFloat | None
-    fresnel: SupportsFloat | None
-    roughness: SupportsFloat | None
-    specular: SupportsFloat | None
-    vertexnormalsepsilon: SupportsFloat | None
+Mesh3dLightingDict: TypeAlias = ConeLightingDict
 
 
-class Mesh3dLightpositionDict(TypedDict, total=False):
-    x: SupportsFloat | None
-    y: SupportsFloat | None
-    z: SupportsFloat | None
+Mesh3dLightpositionDict: TypeAlias = ConeLightpositionDict
 
 
 class OhlcDecreasingDict(TypedDict, total=False):
     line: _go.ohlc.decreasing.Line | OhlcDecreasingLineDict | None
 
 
-class OhlcDecreasingLineDict(TypedDict, total=False):
-    color: Color | None
-    dash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
-    )
-    width: SupportsFloat | None
+OhlcDecreasingLineDict: TypeAlias = FunnelConnectorLineDict
 
 
 class OhlcDict(TypedDict, total=False):
     type: Literal["ohlc"]
-    close: ArrayLike[Datum] | TypedArraySpec | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    close: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     decreasing: _go.ohlc.Decreasing | OhlcDecreasingDict | None
-    high: ArrayLike[Datum] | TypedArraySpec | None
+    high: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     hoverinfo: (
         Literal["x", "y", "z", "text", "name", "all", "none", "skip"]
         | str
         | ArrayLike[
             (Literal["x", "y", "z", "text", "name", "all", "none", "skip"] | str)
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.ohlc.Hoverlabel | OhlcHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     increasing: _go.ohlc.Increasing | OhlcIncreasingDict | None
     legend: str | None
     legendgroup: str | float | None
@@ -13449,19 +8953,19 @@ class OhlcDict(TypedDict, total=False):
     legendrank: SupportsFloat | None
     legendwidth: SupportsFloat | None
     line: _go.ohlc.Line | OhlcLineDict | None
-    low: ArrayLike[Datum] | TypedArraySpec | None
+    low: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     meta: Any
     name: str | float | None
     opacity: SupportsFloat | None
-    open: ArrayLike[Datum] | TypedArraySpec | None
+    open: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     selectedpoints: Any
     showlegend: bool | None
-    text: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    text: str | float | ArrayLike[(str | float)] | None
     tickwidth: SupportsFloat | None
     uid: str | float | None
     uirevision: Any
     visible: Literal[True, False, "legendonly"] | None
-    x: ArrayLike[Datum] | TypedArraySpec | None
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     xaxis: str | None
     xcalendar: (
         Literal[
@@ -13497,84 +9001,24 @@ class OhlcHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.ohlc.hoverlabel.Font | OhlcHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
     split: bool | None
 
 
-class OhlcHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+OhlcHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class OhlcIncreasingDict(TypedDict, total=False):
     line: _go.ohlc.increasing.Line | OhlcIncreasingLineDict | None
 
 
-class OhlcIncreasingLineDict(TypedDict, total=False):
-    color: Color | None
-    dash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
-    )
-    width: SupportsFloat | None
+OhlcIncreasingLineDict: TypeAlias = FunnelConnectorLineDict
 
 
 class OhlcLegendgrouptitleDict(TypedDict, total=False):
@@ -13582,34 +9026,11 @@ class OhlcLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class OhlcLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+OhlcLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class OhlcLineDict(TypedDict, total=False):
-    dash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
-    )
+    dash: Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"] | None
     width: SupportsFloat | None
 
 
@@ -13617,7 +9038,7 @@ class ParcatsDict(TypedDict, total=False):
     type: Literal["parcats"]
     arrangement: Literal["perpendicular", "freeform", "fixed"] | None
     bundlecolors: bool | None
-    counts: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    counts: SupportsFloat | ArrayLike[SupportsFloat] | None
     dimensiondefaults: _go.parcats.Dimension | ParcatsDimensionDict | None
     dimensions: Sequence[_go.parcats.Dimension | ParcatsDimensionDict] | None
     domain: _go.parcats.Domain | ParcatsDomainDict | None
@@ -13639,44 +9060,21 @@ class ParcatsDict(TypedDict, total=False):
 
 
 class ParcatsDimensionDict(TypedDict, total=False):
-    categoryarray: ArrayLike[Datum] | TypedArraySpec | None
+    categoryarray: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     categoryorder: (
         Literal["trace", "category ascending", "category descending", "array"] | None
     )
     displayindex: int | None
     label: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    values: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    values: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     visible: bool | None
 
 
-class ParcatsDomainDict(TypedDict, total=False):
-    column: int | None
-    row: int | None
-    x: ArrayLike[SupportsFloat] | None
-    y: ArrayLike[SupportsFloat] | None
+ParcatsDomainDict: TypeAlias = FunnelareaDomainDict
 
 
-class ParcatsLabelfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ParcatsLabelfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ParcatsLegendgrouptitleDict(TypedDict, total=False):
@@ -13684,26 +9082,7 @@ class ParcatsLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ParcatsLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ParcatsLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ParcatsLineColorBarDict(TypedDict, total=False):
@@ -13768,8 +9147,8 @@ class ParcatsLineColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.parcats.line.colorbar.Title
@@ -13788,34 +9167,10 @@ class ParcatsLineColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class ParcatsLineColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ParcatsLineColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class ParcatsLineColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+ParcatsLineColorBarTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class ParcatsLineColorBarTitleDict(TypedDict, total=False):
@@ -13824,26 +9179,7 @@ class ParcatsLineColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ParcatsLineColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ParcatsLineColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ParcatsLineDict(TypedDict, total=False):
@@ -13852,13 +9188,7 @@ class ParcatsLineDict(TypedDict, total=False):
     cmax: SupportsFloat | None
     cmid: SupportsFloat | None
     cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
+    color: Color | SupportsFloat | ArrayLike[(Color | SupportsFloat)] | None
     coloraxis: str | None
     colorbar: _go.parcats.line.ColorBar | ParcatsLineColorBarDict | None
     colorscale: Colorscale | None
@@ -13869,35 +9199,16 @@ class ParcatsLineDict(TypedDict, total=False):
     showscale: bool | None
 
 
-class ParcatsTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ParcatsTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ParcoordsDict(TypedDict, total=False):
     type: Literal["parcoords"]
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     dimensiondefaults: _go.parcoords.Dimension | ParcoordsDimensionDict | None
     dimensions: Sequence[_go.parcoords.Dimension | ParcoordsDimensionDict] | None
     domain: _go.parcoords.Domain | ParcoordsDomainDict | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     labelangle: SupportsFloat | None
     labelfont: _go.parcoords.Labelfont | ParcoordsLabelfontDict | None
     labelside: Literal["top", "bottom"] | None
@@ -13926,39 +9237,16 @@ class ParcoordsDimensionDict(TypedDict, total=False):
     range: ArrayLike[SupportsFloat] | None
     templateitemname: str | float | None
     tickformat: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
-    values: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    values: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     visible: bool | None
 
 
-class ParcoordsDomainDict(TypedDict, total=False):
-    column: int | None
-    row: int | None
-    x: ArrayLike[SupportsFloat] | None
-    y: ArrayLike[SupportsFloat] | None
+ParcoordsDomainDict: TypeAlias = FunnelareaDomainDict
 
 
-class ParcoordsLabelfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ParcoordsLabelfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ParcoordsLegendgrouptitleDict(TypedDict, total=False):
@@ -13966,26 +9254,7 @@ class ParcoordsLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ParcoordsLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ParcoordsLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ParcoordsLineColorBarDict(TypedDict, total=False):
@@ -14050,8 +9319,8 @@ class ParcoordsLineColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.parcoords.line.colorbar.Title
@@ -14070,34 +9339,10 @@ class ParcoordsLineColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class ParcoordsLineColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ParcoordsLineColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class ParcoordsLineColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+ParcoordsLineColorBarTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class ParcoordsLineColorBarTitleDict(TypedDict, total=False):
@@ -14110,26 +9355,7 @@ class ParcoordsLineColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ParcoordsLineColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ParcoordsLineColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ParcoordsLineDict(TypedDict, total=False):
@@ -14138,13 +9364,7 @@ class ParcoordsLineDict(TypedDict, total=False):
     cmax: SupportsFloat | None
     cmid: SupportsFloat | None
     cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
+    color: Color | SupportsFloat | ArrayLike[(Color | SupportsFloat)] | None
     coloraxis: str | None
     colorbar: _go.parcoords.line.ColorBar | ParcoordsLineColorBarDict | None
     colorscale: Colorscale | None
@@ -14152,63 +9372,23 @@ class ParcoordsLineDict(TypedDict, total=False):
     showscale: bool | None
 
 
-class ParcoordsRangefontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ParcoordsRangefontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class ParcoordsTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ParcoordsTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ParcoordsUnselectedDict(TypedDict, total=False):
     line: _go.parcoords.unselected.Line | ParcoordsUnselectedLineDict | None
 
 
-class ParcoordsUnselectedLineDict(TypedDict, total=False):
-    color: Color | None
-    opacity: SupportsFloat | None
+ParcoordsUnselectedLineDict: TypeAlias = BarSelectedMarkerDict
 
 
 class PieDict(TypedDict, total=False):
     type: Literal["pie"]
     automargin: bool | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     direction: Literal["clockwise", "counterclockwise"] | None
     dlabel: SupportsFloat | None
     domain: _go.pie.Domain | PieDomainDict | None
@@ -14224,180 +9404,69 @@ class PieDict(TypedDict, total=False):
                 | str
             )
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.pie.Hoverlabel | PieHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     insidetextfont: _go.pie.Insidetextfont | PieInsidetextfontDict | None
     insidetextorientation: Literal["horizontal", "radial", "tangential", "auto"] | None
     label0: SupportsFloat | None
-    labels: ArrayLike[Datum] | TypedArraySpec | None
-    legend: str | ArrayLike[str] | TypedArraySpec | None
+    labels: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    legend: str | ArrayLike[str] | None
     legendgroup: str | float | None
     legendgrouptitle: _go.pie.Legendgrouptitle | PieLegendgrouptitleDict | None
-    legendrank: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    legendrank: SupportsFloat | ArrayLike[SupportsFloat] | None
     legendwidth: SupportsFloat | None
     marker: _go.pie.Marker | PieMarkerDict | None
     meta: Any
     name: str | float | None
     opacity: SupportsFloat | None
     outsidetextfont: _go.pie.Outsidetextfont | PieOutsidetextfontDict | None
-    pull: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    pull: SupportsFloat | ArrayLike[SupportsFloat] | None
     rotation: SupportsFloat | None
     scalegroup: str | float | None
-    showlegend: bool | ArrayLike[bool] | TypedArraySpec | None
+    showlegend: bool | ArrayLike[bool] | None
     sort: bool | None
-    text: ArrayLike[Datum] | TypedArraySpec | None
+    text: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     textfont: _go.pie.Textfont | PieTextfontDict | None
     textinfo: Literal["label", "text", "value", "percent", "none"] | str | None
     textposition: (
         Literal["inside", "outside", "auto", "none"]
         | ArrayLike[Literal["inside", "outside", "auto", "none"]]
-        | TypedArraySpec
         | None
     )
-    texttemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    texttemplate: str | float | ArrayLike[(str | float)] | None
     texttemplatefallback: Any
     title: _go.pie.Title | PieTitleDict | str | float | None
     uid: str | float | None
     uirevision: Any
-    values: ArrayLike[Datum] | TypedArraySpec | None
+    values: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     visible: Literal[True, False, "legendonly"] | None
 
 
-class PieDomainDict(TypedDict, total=False):
-    column: int | None
-    row: int | None
-    x: ArrayLike[SupportsFloat] | None
-    y: ArrayLike[SupportsFloat] | None
+PieDomainDict: TypeAlias = FunnelareaDomainDict
 
 
 class PieHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.pie.hoverlabel.Font | PieHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class PieHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+PieHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
-class PieInsidetextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+PieInsidetextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class PieLegendgrouptitleDict(TypedDict, total=False):
@@ -14405,163 +9474,25 @@ class PieLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class PieLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+PieLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class PieMarkerDict(TypedDict, total=False):
-    colors: ArrayLike[Datum] | TypedArraySpec | None
+    colors: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     line: _go.pie.marker.Line | PieMarkerLineDict | None
     pattern: _go.pie.marker.Pattern | PieMarkerPatternDict | None
 
 
-class PieMarkerLineDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    width: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+PieMarkerLineDict: TypeAlias = ChoroplethMarkerLineDict
 
 
-class PieMarkerPatternDict(TypedDict, total=False):
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    fgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    fgopacity: SupportsFloat | None
-    fillmode: Literal["replace", "overlay"] | None
-    path: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    shape: (
-        Literal["", "/", "\\", "x", "-", "|", "+", "."]
-        | ArrayLike[(Literal["", "/", "\\", "x", "-", "|", "+", "."])]
-        | TypedArraySpec
-        | None
-    )
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    solidity: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+PieMarkerPatternDict: TypeAlias = BarMarkerPatternDict
 
 
-class PieOutsidetextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+PieOutsidetextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
-class PieTextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+PieTextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class PieTitleDict(TypedDict, total=False):
@@ -14581,66 +9512,14 @@ class PieTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class PieTitleFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+PieTitleFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class QuiverDict(TypedDict, total=False):
     type: Literal["quiver"]
     anchor: Literal["tip", "tail", "center"] | None
     arrowref: Literal["paper", "data"] | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     dx: SupportsFloat | None
     dy: SupportsFloat | None
     hoverinfo: (
@@ -14649,12 +9528,11 @@ class QuiverDict(TypedDict, total=False):
         | ArrayLike[
             (Literal["x", "y", "u", "v", "text", "name", "all", "none", "skip"] | str)
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.quiver.Hoverlabel | QuiverHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgroup: str | float | None
     legendgrouptitle: _go.quiver.Legendgrouptitle | QuiverLegendgrouptitleDict | None
@@ -14669,7 +9547,7 @@ class QuiverDict(TypedDict, total=False):
     selected: _go.quiver.Selected | QuiverSelectedDict | None
     selectedpoints: Any
     showlegend: bool | None
-    text: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    text: str | float | ArrayLike[(str | float)] | None
     textfont: _go.quiver.Textfont | QuiverTextfontDict | None
     textposition: (
         Literal[
@@ -14696,22 +9574,21 @@ class QuiverDict(TypedDict, total=False):
                 "bottom right",
             ]
         ]
-        | TypedArraySpec
         | None
     )
-    u: ArrayLike[Datum] | TypedArraySpec | None
+    u: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     uhoverformat: str | float | None
     uid: str | float | None
     uirevision: Any
     unselected: _go.quiver.Unselected | QuiverUnselectedDict | None
-    v: ArrayLike[Datum] | TypedArraySpec | None
+    v: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     vhoverformat: str | float | None
     visible: Literal[True, False, "legendonly"] | None
-    x: ArrayLike[Datum] | TypedArraySpec | None
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     x0: Any
     xaxis: str | None
     xhoverformat: str | float | None
-    y: ArrayLike[Datum] | TypedArraySpec | None
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     y0: Any
     yaxis: str | None
     yhoverformat: str | float | None
@@ -14721,69 +9598,16 @@ class QuiverHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.quiver.hoverlabel.Font | QuiverHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class QuiverHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+QuiverHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class QuiverLegendgrouptitleDict(TypedDict, total=False):
@@ -14791,26 +9615,7 @@ class QuiverLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class QuiverLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+QuiverLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class QuiverMarkerColorBarDict(TypedDict, total=False):
@@ -14875,8 +9680,8 @@ class QuiverMarkerColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.quiver.marker.colorbar.Title
@@ -14895,34 +9700,10 @@ class QuiverMarkerColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class QuiverMarkerColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+QuiverMarkerColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class QuiverMarkerColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+QuiverMarkerColorBarTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class QuiverMarkerColorBarTitleDict(TypedDict, total=False):
@@ -14933,26 +9714,7 @@ class QuiverMarkerColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class QuiverMarkerColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+QuiverMarkerColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class QuiverMarkerDict(TypedDict, total=False):
@@ -14962,13 +9724,7 @@ class QuiverMarkerDict(TypedDict, total=False):
     cmax: SupportsFloat | None
     cmid: SupportsFloat | None
     cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
+    color: Color | SupportsFloat | ArrayLike[(Color | SupportsFloat)] | None
     coloraxis: str | None
     colorbar: _go.quiver.marker.ColorBar | QuiverMarkerColorBarDict | None
     colorscale: Colorscale | None
@@ -14977,13 +9733,7 @@ class QuiverMarkerDict(TypedDict, total=False):
     showscale: bool | None
 
 
-class QuiverMarkerLineDict(TypedDict, total=False):
-    dash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
-    )
-    width: SupportsFloat | None
+QuiverMarkerLineDict: TypeAlias = OhlcLineDict
 
 
 class QuiverSelectedDict(TypedDict, total=False):
@@ -14996,67 +9746,13 @@ class QuiverSelectedMarkerDict(TypedDict, total=False):
     line: _go.quiver.selected.marker.Line | QuiverSelectedMarkerLineDict | None
 
 
-class QuiverSelectedMarkerLineDict(TypedDict, total=False):
-    width: SupportsFloat | None
+QuiverSelectedMarkerLineDict: TypeAlias = CandlestickLineDict
 
 
-class QuiverSelectedTextfontDict(TypedDict, total=False):
-    color: Color | None
+QuiverSelectedTextfontDict: TypeAlias = BarSelectedTextfontDict
 
 
-class QuiverTextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+QuiverTextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class QuiverUnselectedDict(TypedDict, total=False):
@@ -15069,23 +9765,21 @@ class QuiverUnselectedMarkerDict(TypedDict, total=False):
     line: _go.quiver.unselected.marker.Line | QuiverUnselectedMarkerLineDict | None
 
 
-class QuiverUnselectedMarkerLineDict(TypedDict, total=False):
-    width: SupportsFloat | None
+QuiverUnselectedMarkerLineDict: TypeAlias = CandlestickLineDict
 
 
-class QuiverUnselectedTextfontDict(TypedDict, total=False):
-    color: Color | None
+QuiverUnselectedTextfontDict: TypeAlias = BarSelectedTextfontDict
 
 
 class SankeyDict(TypedDict, total=False):
     type: Literal["sankey"]
     arrangement: Literal["snap", "perpendicular", "freeform", "fixed"] | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     direction: Literal["forward", "reversed"] | None
     domain: _go.sankey.Domain | SankeyDomainDict | None
     hoverinfo: Literal["all", "none", "skip"] | str | None
     hoverlabel: _go.sankey.Hoverlabel | SankeyHoverlabelDict | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgrouptitle: _go.sankey.Legendgrouptitle | SankeyLegendgrouptitleDict | None
     legendrank: SupportsFloat | None
@@ -15104,80 +9798,23 @@ class SankeyDict(TypedDict, total=False):
     visible: Literal[True, False, "legendonly"] | None
 
 
-class SankeyDomainDict(TypedDict, total=False):
-    column: int | None
-    row: int | None
-    x: ArrayLike[SupportsFloat] | None
-    y: ArrayLike[SupportsFloat] | None
+SankeyDomainDict: TypeAlias = FunnelareaDomainDict
 
 
 class SankeyHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.sankey.hoverlabel.Font | SankeyHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class SankeyHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+SankeyHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class SankeyLegendgrouptitleDict(TypedDict, total=False):
@@ -15185,26 +9822,7 @@ class SankeyLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class SankeyLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+SankeyLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class SankeyLinkColorscaleDict(TypedDict, total=False):
@@ -15218,215 +9836,86 @@ class SankeyLinkColorscaleDict(TypedDict, total=False):
 
 class SankeyLinkDict(TypedDict, total=False):
     arrowlen: SupportsFloat | None
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
+    color: Color | ArrayLike[Color] | None
     colorscaledefaults: _go.sankey.link.Colorscale | SankeyLinkColorscaleDict | None
     colorscales: Sequence[_go.sankey.link.Colorscale | SankeyLinkColorscaleDict] | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
-    hovercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    hovercolor: Color | ArrayLike[Color] | None
     hoverinfo: Literal["all", "none", "skip"] | None
     hoverlabel: _go.sankey.link.Hoverlabel | SankeyLinkHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    label: ArrayLike[Datum] | TypedArraySpec | None
+    label: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     line: _go.sankey.link.Line | SankeyLinkLineDict | None
     sort: Literal["auto", "input"] | None
-    source: ArrayLike[Datum] | TypedArraySpec | None
-    target: ArrayLike[Datum] | TypedArraySpec | None
-    value: ArrayLike[Datum] | TypedArraySpec | None
+    source: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    target: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    value: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
 
 
 class SankeyLinkHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.sankey.link.hoverlabel.Font | SankeyLinkHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class SankeyLinkHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+SankeyLinkHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
-class SankeyLinkLineDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    width: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+SankeyLinkLineDict: TypeAlias = ChoroplethMarkerLineDict
 
 
 class SankeyNodeDict(TypedDict, total=False):
     align: Literal["justify", "left", "right", "center"] | None
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    color: Color | ArrayLike[Color] | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     groups: ArrayLike[ArrayLike[SupportsFloat]] | None
     hoverinfo: Literal["all", "none", "skip"] | None
     hoverlabel: _go.sankey.node.Hoverlabel | SankeyNodeHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    label: ArrayLike[Datum] | TypedArraySpec | None
+    label: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     line: _go.sankey.node.Line | SankeyNodeLineDict | None
     pad: SupportsFloat | None
     sort: Literal["auto", "input"] | None
     thickness: SupportsFloat | None
-    x: ArrayLike[Datum] | TypedArraySpec | None
-    y: ArrayLike[Datum] | TypedArraySpec | None
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
 
 
 class SankeyNodeHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.sankey.node.hoverlabel.Font | SankeyNodeHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class SankeyNodeHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+SankeyNodeHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
-class SankeyNodeLineDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    width: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+SankeyNodeLineDict: TypeAlias = ChoroplethMarkerLineDict
 
 
-class SankeyTextfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+SankeyTextfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class Scatter3dDict(TypedDict, total=False):
     type: Literal["scatter3d"]
     connectgaps: bool | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     error_x: _go.scatter3d.ErrorX | Scatter3dErrorXDict | None
     error_y: _go.scatter3d.ErrorY | Scatter3dErrorYDict | None
     error_z: _go.scatter3d.ErrorZ | Scatter3dErrorZDict | None
@@ -15436,14 +9925,13 @@ class Scatter3dDict(TypedDict, total=False):
         | ArrayLike[
             (Literal["x", "y", "z", "text", "name", "all", "none", "skip"] | str)
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.scatter3d.Hoverlabel | Scatter3dHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgroup: str | float | None
     legendgrouptitle: (
@@ -15462,7 +9950,7 @@ class Scatter3dDict(TypedDict, total=False):
     showlegend: bool | None
     surfaceaxis: Literal[-1, 0, 1, 2] | None
     surfacecolor: Color | None
-    text: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    text: str | float | ArrayLike[(str | float)] | None
     textfont: _go.scatter3d.Textfont | Scatter3dTextfontDict | None
     textposition: (
         Literal[
@@ -15489,15 +9977,14 @@ class Scatter3dDict(TypedDict, total=False):
                 "bottom right",
             ]
         ]
-        | TypedArraySpec
         | None
     )
-    texttemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    texttemplate: str | float | ArrayLike[(str | float)] | None
     texttemplatefallback: Any
     uid: str | float | None
     uirevision: Any
     visible: Literal[True, False, "legendonly"] | None
-    x: ArrayLike[Datum] | TypedArraySpec | None
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     xcalendar: (
         Literal[
             "chinese",
@@ -15520,7 +10007,7 @@ class Scatter3dDict(TypedDict, total=False):
         | None
     )
     xhoverformat: str | float | None
-    y: ArrayLike[Datum] | TypedArraySpec | None
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     ycalendar: (
         Literal[
             "chinese",
@@ -15543,7 +10030,7 @@ class Scatter3dDict(TypedDict, total=False):
         | None
     )
     yhoverformat: str | float | None
-    z: ArrayLike[Datum] | TypedArraySpec | None
+    z: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     zcalendar: (
         Literal[
             "chinese",
@@ -15569,8 +10056,8 @@ class Scatter3dDict(TypedDict, total=False):
 
 
 class Scatter3dErrorXDict(TypedDict, total=False):
-    array: ArrayLike[Datum] | TypedArraySpec | None
-    arrayminus: ArrayLike[Datum] | TypedArraySpec | None
+    array: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    arrayminus: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     color: Color | None
     copy_zstyle: bool | None
     symmetric: bool | None
@@ -15584,104 +10071,26 @@ class Scatter3dErrorXDict(TypedDict, total=False):
     width: SupportsFloat | None
 
 
-class Scatter3dErrorYDict(TypedDict, total=False):
-    array: ArrayLike[Datum] | TypedArraySpec | None
-    arrayminus: ArrayLike[Datum] | TypedArraySpec | None
-    color: Color | None
-    copy_zstyle: bool | None
-    symmetric: bool | None
-    thickness: SupportsFloat | None
-    traceref: int | None
-    tracerefminus: int | None
-    type: Literal["percent", "constant", "sqrt", "data"] | None
-    value: SupportsFloat | None
-    valueminus: SupportsFloat | None
-    visible: bool | None
-    width: SupportsFloat | None
+Scatter3dErrorYDict: TypeAlias = Scatter3dErrorXDict
 
 
-class Scatter3dErrorZDict(TypedDict, total=False):
-    array: ArrayLike[Datum] | TypedArraySpec | None
-    arrayminus: ArrayLike[Datum] | TypedArraySpec | None
-    color: Color | None
-    symmetric: bool | None
-    thickness: SupportsFloat | None
-    traceref: int | None
-    tracerefminus: int | None
-    type: Literal["percent", "constant", "sqrt", "data"] | None
-    value: SupportsFloat | None
-    valueminus: SupportsFloat | None
-    visible: bool | None
-    width: SupportsFloat | None
+Scatter3dErrorZDict: TypeAlias = BarErrorYDict
 
 
 class Scatter3dHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.scatter3d.hoverlabel.Font | Scatter3dHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class Scatter3dHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+Scatter3dHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class Scatter3dLegendgrouptitleDict(TypedDict, total=False):
@@ -15689,26 +10098,7 @@ class Scatter3dLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class Scatter3dLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+Scatter3dLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class Scatter3dLineColorBarDict(TypedDict, total=False):
@@ -15773,8 +10163,8 @@ class Scatter3dLineColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.scatter3d.line.colorbar.Title
@@ -15793,34 +10183,10 @@ class Scatter3dLineColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class Scatter3dLineColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+Scatter3dLineColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class Scatter3dLineColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+Scatter3dLineColorBarTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class Scatter3dLineColorBarTitleDict(TypedDict, total=False):
@@ -15833,26 +10199,7 @@ class Scatter3dLineColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class Scatter3dLineColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+Scatter3dLineColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class Scatter3dLineDict(TypedDict, total=False):
@@ -15861,13 +10208,7 @@ class Scatter3dLineDict(TypedDict, total=False):
     cmax: SupportsFloat | None
     cmid: SupportsFloat | None
     cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
+    color: Color | SupportsFloat | ArrayLike[(Color | SupportsFloat)] | None
     coloraxis: str | None
     colorbar: _go.scatter3d.line.ColorBar | Scatter3dLineColorBarDict | None
     colorscale: Colorscale | None
@@ -15941,8 +10282,8 @@ class Scatter3dMarkerColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.scatter3d.marker.colorbar.Title
@@ -15961,34 +10302,12 @@ class Scatter3dMarkerColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class Scatter3dMarkerColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+Scatter3dMarkerColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class Scatter3dMarkerColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+Scatter3dMarkerColorBarTickformatstopDict: TypeAlias = (
+    BarMarkerColorBarTickformatstopDict
+)
 
 
 class Scatter3dMarkerColorBarTitleDict(TypedDict, total=False):
@@ -16001,26 +10320,7 @@ class Scatter3dMarkerColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class Scatter3dMarkerColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+Scatter3dMarkerColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class Scatter3dMarkerDict(TypedDict, total=False):
@@ -16029,13 +10329,7 @@ class Scatter3dMarkerDict(TypedDict, total=False):
     cmax: SupportsFloat | None
     cmid: SupportsFloat | None
     cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
+    color: Color | SupportsFloat | ArrayLike[(Color | SupportsFloat)] | None
     coloraxis: str | None
     colorbar: _go.scatter3d.marker.ColorBar | Scatter3dMarkerColorBarDict | None
     colorscale: Colorscale | None
@@ -16043,11 +10337,11 @@ class Scatter3dMarkerDict(TypedDict, total=False):
     opacity: SupportsFloat | None
     reversescale: bool | None
     showscale: bool | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    size: SupportsFloat | ArrayLike[SupportsFloat] | None
     sizemin: SupportsFloat | None
     sizemode: Literal["diameter", "area"] | None
     sizeref: SupportsFloat | None
-    symbol: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    symbol: str | float | ArrayLike[(str | float)] | None
 
 
 class Scatter3dMarkerLineDict(TypedDict, total=False):
@@ -16056,13 +10350,7 @@ class Scatter3dMarkerLineDict(TypedDict, total=False):
     cmax: SupportsFloat | None
     cmid: SupportsFloat | None
     cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
+    color: Color | SupportsFloat | ArrayLike[(Color | SupportsFloat)] | None
     coloraxis: str | None
     colorscale: Colorscale | None
     reversescale: bool | None
@@ -16081,39 +10369,26 @@ class Scatter3dProjectionXDict(TypedDict, total=False):
     show: bool | None
 
 
-class Scatter3dProjectionYDict(TypedDict, total=False):
-    opacity: SupportsFloat | None
-    scale: SupportsFloat | None
-    show: bool | None
+Scatter3dProjectionYDict: TypeAlias = Scatter3dProjectionXDict
 
 
-class Scatter3dProjectionZDict(TypedDict, total=False):
-    opacity: SupportsFloat | None
-    scale: SupportsFloat | None
-    show: bool | None
+Scatter3dProjectionZDict: TypeAlias = Scatter3dProjectionXDict
 
 
 class Scatter3dTextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
+    color: Color | ArrayLike[Color] | None
+    family: str | ArrayLike[str] | None
+    size: SupportsFloat | ArrayLike[SupportsFloat] | None
+    style: Literal["normal", "italic"] | ArrayLike[Literal["normal", "italic"]] | None
     variant: (
         Literal["normal", "small-caps"]
         | ArrayLike[Literal["normal", "small-caps"]]
-        | TypedArraySpec
         | None
     )
     weight: (
         int
         | Literal["normal", "bold"]
         | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
         | None
     )
 
@@ -16123,7 +10398,7 @@ class ScatterDict(TypedDict, total=False):
     alignmentgroup: str | float | None
     cliponaxis: bool | None
     connectgaps: bool | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     dx: SupportsFloat | None
     dy: SupportsFloat | None
     error_x: _go.scatter.ErrorX | ScatterErrorXDict | None
@@ -16142,15 +10417,14 @@ class ScatterDict(TypedDict, total=False):
         | ArrayLike[
             (Literal["x", "y", "z", "text", "name", "all", "none", "skip"] | str)
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.scatter.Hoverlabel | ScatterHoverlabelDict | None
     hoveron: Literal["points", "fills"] | str | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgroup: str | float | None
     legendgrouptitle: _go.scatter.Legendgrouptitle | ScatterLegendgrouptitleDict | None
@@ -16169,7 +10443,7 @@ class ScatterDict(TypedDict, total=False):
     showlegend: bool | None
     stackgaps: Literal["infer zero", "interpolate"] | None
     stackgroup: str | float | None
-    text: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    text: str | float | ArrayLike[(str | float)] | None
     textfont: _go.scatter.Textfont | ScatterTextfontDict | None
     textposition: (
         Literal[
@@ -16196,16 +10470,15 @@ class ScatterDict(TypedDict, total=False):
                 "bottom right",
             ]
         ]
-        | TypedArraySpec
         | None
     )
-    texttemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    texttemplate: str | float | ArrayLike[(str | float)] | None
     texttemplatefallback: Any
     uid: str | float | None
     uirevision: Any
     unselected: _go.scatter.Unselected | ScatterUnselectedDict | None
     visible: Literal[True, False, "legendonly"] | None
-    x: ArrayLike[Datum] | TypedArraySpec | None
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     x0: Any
     xaxis: str | None
     xcalendar: (
@@ -16233,7 +10506,7 @@ class ScatterDict(TypedDict, total=False):
     xperiod: Any
     xperiod0: Any
     xperiodalignment: Literal["start", "middle", "end"] | None
-    y: ArrayLike[Datum] | TypedArraySpec | None
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     y0: Any
     yaxis: str | None
     ycalendar: (
@@ -16264,35 +10537,10 @@ class ScatterDict(TypedDict, total=False):
     zorder: int | None
 
 
-class ScatterErrorXDict(TypedDict, total=False):
-    array: ArrayLike[Datum] | TypedArraySpec | None
-    arrayminus: ArrayLike[Datum] | TypedArraySpec | None
-    color: Color | None
-    copy_ystyle: bool | None
-    symmetric: bool | None
-    thickness: SupportsFloat | None
-    traceref: int | None
-    tracerefminus: int | None
-    type: Literal["percent", "constant", "sqrt", "data"] | None
-    value: SupportsFloat | None
-    valueminus: SupportsFloat | None
-    visible: bool | None
-    width: SupportsFloat | None
+ScatterErrorXDict: TypeAlias = BarErrorXDict
 
 
-class ScatterErrorYDict(TypedDict, total=False):
-    array: ArrayLike[Datum] | TypedArraySpec | None
-    arrayminus: ArrayLike[Datum] | TypedArraySpec | None
-    color: Color | None
-    symmetric: bool | None
-    thickness: SupportsFloat | None
-    traceref: int | None
-    tracerefminus: int | None
-    type: Literal["percent", "constant", "sqrt", "data"] | None
-    value: SupportsFloat | None
-    valueminus: SupportsFloat | None
-    visible: bool | None
-    width: SupportsFloat | None
+ScatterErrorYDict: TypeAlias = BarErrorYDict
 
 
 class ScatterFillgradientDict(TypedDict, total=False):
@@ -16302,89 +10550,23 @@ class ScatterFillgradientDict(TypedDict, total=False):
     type: Literal["radial", "horizontal", "vertical", "none"] | None
 
 
-class ScatterFillpatternDict(TypedDict, total=False):
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    fgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    fgopacity: SupportsFloat | None
-    fillmode: Literal["replace", "overlay"] | None
-    path: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    shape: (
-        Literal["", "/", "\\", "x", "-", "|", "+", "."]
-        | ArrayLike[(Literal["", "/", "\\", "x", "-", "|", "+", "."])]
-        | TypedArraySpec
-        | None
-    )
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    solidity: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+ScatterFillpatternDict: TypeAlias = BarMarkerPatternDict
 
 
 class ScatterHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.scatter.hoverlabel.Font | ScatterHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class ScatterHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+ScatterHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class ScatterLegendgrouptitleDict(TypedDict, total=False):
@@ -16392,36 +10574,13 @@ class ScatterLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ScatterLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ScatterLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ScatterLineDict(TypedDict, total=False):
-    backoff: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    backoff: SupportsFloat | ArrayLike[SupportsFloat] | None
     color: Color | None
-    dash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
-    )
+    dash: Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"] | None
     shape: Literal["linear", "spline", "hv", "vh", "hvh", "vhv"] | None
     simplify: bool | None
     smoothing: SupportsFloat | None
@@ -16490,8 +10649,8 @@ class ScatterMarkerColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.scatter.marker.colorbar.Title
@@ -16510,34 +10669,10 @@ class ScatterMarkerColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class ScatterMarkerColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ScatterMarkerColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class ScatterMarkerColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+ScatterMarkerColorBarTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class ScatterMarkerColorBarTitleDict(TypedDict, total=False):
@@ -16550,66 +10685,40 @@ class ScatterMarkerColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ScatterMarkerColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ScatterMarkerColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ScatterMarkerDict(TypedDict, total=False):
-    angle: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    angle: SupportsFloat | ArrayLike[SupportsFloat] | None
     angleref: Literal["previous", "up"] | None
     autocolorscale: bool | None
     cauto: bool | None
     cmax: SupportsFloat | None
     cmid: SupportsFloat | None
     cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
+    color: Color | SupportsFloat | ArrayLike[(Color | SupportsFloat)] | None
     coloraxis: str | None
     colorbar: _go.scatter.marker.ColorBar | ScatterMarkerColorBarDict | None
     colorscale: Colorscale | None
     gradient: _go.scatter.marker.Gradient | ScatterMarkerGradientDict | None
     line: _go.scatter.marker.Line | ScatterMarkerLineDict | None
     maxdisplayed: SupportsFloat | None
-    opacity: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    opacity: SupportsFloat | ArrayLike[SupportsFloat] | None
     reversescale: bool | None
     showscale: bool | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    size: SupportsFloat | ArrayLike[SupportsFloat] | None
     sizemin: SupportsFloat | None
     sizemode: Literal["diameter", "area"] | None
     sizeref: SupportsFloat | None
-    standoff: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    symbol: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    standoff: SupportsFloat | ArrayLike[SupportsFloat] | None
+    symbol: str | float | ArrayLike[(str | float)] | None
 
 
 class ScatterMarkerGradientDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
+    color: Color | ArrayLike[Color] | None
     type: (
         Literal["radial", "horizontal", "vertical", "none"]
         | ArrayLike[Literal["radial", "horizontal", "vertical", "none"]]
-        | TypedArraySpec
         | None
     )
 
@@ -16620,29 +10729,18 @@ class ScatterMarkerLineDict(TypedDict, total=False):
     cmax: SupportsFloat | None
     cmid: SupportsFloat | None
     cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
+    color: Color | SupportsFloat | ArrayLike[(Color | SupportsFloat)] | None
     coloraxis: str | None
     colorscale: Colorscale | None
     dash: (
         Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
         | ArrayLike[
-            (
-                Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-                | str
-            )
+            Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
         ]
-        | TypedArraySpec
         | None
     )
     reversescale: bool | None
-    width: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    width: SupportsFloat | ArrayLike[SupportsFloat] | None
 
 
 class ScatterSelectedDict(TypedDict, total=False):
@@ -16650,69 +10748,13 @@ class ScatterSelectedDict(TypedDict, total=False):
     textfont: _go.scatter.selected.Textfont | ScatterSelectedTextfontDict | None
 
 
-class ScatterSelectedMarkerDict(TypedDict, total=False):
-    color: Color | None
-    opacity: SupportsFloat | None
-    size: SupportsFloat | None
+ScatterSelectedMarkerDict: TypeAlias = BoxSelectedMarkerDict
 
 
-class ScatterSelectedTextfontDict(TypedDict, total=False):
-    color: Color | None
+ScatterSelectedTextfontDict: TypeAlias = BarSelectedTextfontDict
 
 
-class ScatterTextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+ScatterTextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class ScatterUnselectedDict(TypedDict, total=False):
@@ -16720,38 +10762,33 @@ class ScatterUnselectedDict(TypedDict, total=False):
     textfont: _go.scatter.unselected.Textfont | ScatterUnselectedTextfontDict | None
 
 
-class ScatterUnselectedMarkerDict(TypedDict, total=False):
-    color: Color | None
-    opacity: SupportsFloat | None
-    size: SupportsFloat | None
+ScatterUnselectedMarkerDict: TypeAlias = BoxSelectedMarkerDict
 
 
-class ScatterUnselectedTextfontDict(TypedDict, total=False):
-    color: Color | None
+ScatterUnselectedTextfontDict: TypeAlias = BarSelectedTextfontDict
 
 
 class ScattercarpetDict(TypedDict, total=False):
     type: Literal["scattercarpet"]
-    a: ArrayLike[Datum] | TypedArraySpec | None
-    b: ArrayLike[Datum] | TypedArraySpec | None
+    a: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    b: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     carpet: str | float | None
     connectgaps: bool | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     fill: Literal["none", "toself", "tonext"] | None
     fillcolor: Color | None
     hoverinfo: (
         Literal["a", "b", "text", "name", "all", "none", "skip"]
         | str
         | ArrayLike[(Literal["a", "b", "text", "name", "all", "none", "skip"] | str)]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.scattercarpet.Hoverlabel | ScattercarpetHoverlabelDict | None
     hoveron: Literal["points", "fills"] | str | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgroup: str | float | None
     legendgrouptitle: (
@@ -16768,7 +10805,7 @@ class ScattercarpetDict(TypedDict, total=False):
     selected: _go.scattercarpet.Selected | ScattercarpetSelectedDict | None
     selectedpoints: Any
     showlegend: bool | None
-    text: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    text: str | float | ArrayLike[(str | float)] | None
     textfont: _go.scattercarpet.Textfont | ScattercarpetTextfontDict | None
     textposition: (
         Literal[
@@ -16795,10 +10832,9 @@ class ScattercarpetDict(TypedDict, total=False):
                 "bottom right",
             ]
         ]
-        | TypedArraySpec
         | None
     )
-    texttemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    texttemplate: str | float | ArrayLike[(str | float)] | None
     texttemplatefallback: Any
     uid: str | float | None
     uirevision: Any
@@ -16813,69 +10849,16 @@ class ScattercarpetHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.scattercarpet.hoverlabel.Font | ScattercarpetHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class ScattercarpetHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+ScattercarpetHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class ScattercarpetLegendgrouptitleDict(TypedDict, total=False):
@@ -16887,36 +10870,13 @@ class ScattercarpetLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ScattercarpetLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ScattercarpetLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ScattercarpetLineDict(TypedDict, total=False):
-    backoff: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    backoff: SupportsFloat | ArrayLike[SupportsFloat] | None
     color: Color | None
-    dash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
-    )
+    dash: Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"] | None
     shape: Literal["linear", "spline"] | None
     smoothing: SupportsFloat | None
     width: SupportsFloat | None
@@ -16986,8 +10946,8 @@ class ScattercarpetMarkerColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.scattercarpet.marker.colorbar.Title
@@ -17006,34 +10966,12 @@ class ScattercarpetMarkerColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class ScattercarpetMarkerColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ScattercarpetMarkerColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class ScattercarpetMarkerColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+ScattercarpetMarkerColorBarTickformatstopDict: TypeAlias = (
+    BarMarkerColorBarTickformatstopDict
+)
 
 
 class ScattercarpetMarkerColorBarTitleDict(TypedDict, total=False):
@@ -17046,99 +10984,39 @@ class ScattercarpetMarkerColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ScattercarpetMarkerColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ScattercarpetMarkerColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ScattercarpetMarkerDict(TypedDict, total=False):
-    angle: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    angle: SupportsFloat | ArrayLike[SupportsFloat] | None
     angleref: Literal["previous", "up"] | None
     autocolorscale: bool | None
     cauto: bool | None
     cmax: SupportsFloat | None
     cmid: SupportsFloat | None
     cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
+    color: Color | SupportsFloat | ArrayLike[(Color | SupportsFloat)] | None
     coloraxis: str | None
     colorbar: _go.scattercarpet.marker.ColorBar | ScattercarpetMarkerColorBarDict | None
     colorscale: Colorscale | None
     gradient: _go.scattercarpet.marker.Gradient | ScattercarpetMarkerGradientDict | None
     line: _go.scattercarpet.marker.Line | ScattercarpetMarkerLineDict | None
     maxdisplayed: SupportsFloat | None
-    opacity: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    opacity: SupportsFloat | ArrayLike[SupportsFloat] | None
     reversescale: bool | None
     showscale: bool | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    size: SupportsFloat | ArrayLike[SupportsFloat] | None
     sizemin: SupportsFloat | None
     sizemode: Literal["diameter", "area"] | None
     sizeref: SupportsFloat | None
-    standoff: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    symbol: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    standoff: SupportsFloat | ArrayLike[SupportsFloat] | None
+    symbol: str | float | ArrayLike[(str | float)] | None
 
 
-class ScattercarpetMarkerGradientDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    type: (
-        Literal["radial", "horizontal", "vertical", "none"]
-        | ArrayLike[Literal["radial", "horizontal", "vertical", "none"]]
-        | TypedArraySpec
-        | None
-    )
+ScattercarpetMarkerGradientDict: TypeAlias = ScatterMarkerGradientDict
 
 
-class ScattercarpetMarkerLineDict(TypedDict, total=False):
-    autocolorscale: bool | None
-    cauto: bool | None
-    cmax: SupportsFloat | None
-    cmid: SupportsFloat | None
-    cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
-    coloraxis: str | None
-    colorscale: Colorscale | None
-    dash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | ArrayLike[
-            (
-                Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-                | str
-            )
-        ]
-        | TypedArraySpec
-        | None
-    )
-    reversescale: bool | None
-    width: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+ScattercarpetMarkerLineDict: TypeAlias = ScatterMarkerLineDict
 
 
 class ScattercarpetSelectedDict(TypedDict, total=False):
@@ -17148,69 +11026,13 @@ class ScattercarpetSelectedDict(TypedDict, total=False):
     )
 
 
-class ScattercarpetSelectedMarkerDict(TypedDict, total=False):
-    color: Color | None
-    opacity: SupportsFloat | None
-    size: SupportsFloat | None
+ScattercarpetSelectedMarkerDict: TypeAlias = BoxSelectedMarkerDict
 
 
-class ScattercarpetSelectedTextfontDict(TypedDict, total=False):
-    color: Color | None
+ScattercarpetSelectedTextfontDict: TypeAlias = BarSelectedTextfontDict
 
 
-class ScattercarpetTextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+ScattercarpetTextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class ScattercarpetUnselectedDict(TypedDict, total=False):
@@ -17224,20 +11046,16 @@ class ScattercarpetUnselectedDict(TypedDict, total=False):
     )
 
 
-class ScattercarpetUnselectedMarkerDict(TypedDict, total=False):
-    color: Color | None
-    opacity: SupportsFloat | None
-    size: SupportsFloat | None
+ScattercarpetUnselectedMarkerDict: TypeAlias = BoxSelectedMarkerDict
 
 
-class ScattercarpetUnselectedTextfontDict(TypedDict, total=False):
-    color: Color | None
+ScattercarpetUnselectedTextfontDict: TypeAlias = BarSelectedTextfontDict
 
 
 class ScattergeoDict(TypedDict, total=False):
     type: Literal["scattergeo"]
     connectgaps: bool | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     featureidkey: str | float | None
     fill: Literal["none", "toself"] | None
     fillcolor: Color | None
@@ -17252,15 +11070,14 @@ class ScattergeoDict(TypedDict, total=False):
                 | str
             )
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.scattergeo.Hoverlabel | ScattergeoHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
-    lat: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    lat: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgroup: str | float | None
     legendgrouptitle: (
@@ -17270,8 +11087,8 @@ class ScattergeoDict(TypedDict, total=False):
     legendwidth: SupportsFloat | None
     line: _go.scattergeo.Line | ScattergeoLineDict | None
     locationmode: Literal["ISO-3", "USA-states", "country names", "geojson-id"] | None
-    locations: ArrayLike[Datum] | TypedArraySpec | None
-    lon: ArrayLike[Datum] | TypedArraySpec | None
+    locations: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    lon: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     marker: _go.scattergeo.Marker | ScattergeoMarkerDict | None
     meta: Any
     mode: Literal["lines", "markers", "text", "none"] | str | None
@@ -17280,7 +11097,7 @@ class ScattergeoDict(TypedDict, total=False):
     selected: _go.scattergeo.Selected | ScattergeoSelectedDict | None
     selectedpoints: Any
     showlegend: bool | None
-    text: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    text: str | float | ArrayLike[(str | float)] | None
     textfont: _go.scattergeo.Textfont | ScattergeoTextfontDict | None
     textposition: (
         Literal[
@@ -17307,10 +11124,9 @@ class ScattergeoDict(TypedDict, total=False):
                 "bottom right",
             ]
         ]
-        | TypedArraySpec
         | None
     )
-    texttemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    texttemplate: str | float | ArrayLike[(str | float)] | None
     texttemplatefallback: Any
     uid: str | float | None
     uirevision: Any
@@ -17322,69 +11138,16 @@ class ScattergeoHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.scattergeo.hoverlabel.Font | ScattergeoHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class ScattergeoHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+ScattergeoHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class ScattergeoLegendgrouptitleDict(TypedDict, total=False):
@@ -17394,36 +11157,10 @@ class ScattergeoLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ScattergeoLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ScattergeoLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class ScattergeoLineDict(TypedDict, total=False):
-    color: Color | None
-    dash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
-    )
-    width: SupportsFloat | None
+ScattergeoLineDict: TypeAlias = FunnelConnectorLineDict
 
 
 class ScattergeoMarkerColorBarDict(TypedDict, total=False):
@@ -17490,8 +11227,8 @@ class ScattergeoMarkerColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.scattergeo.marker.colorbar.Title
@@ -17510,34 +11247,12 @@ class ScattergeoMarkerColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class ScattergeoMarkerColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ScattergeoMarkerColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class ScattergeoMarkerColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+ScattergeoMarkerColorBarTickformatstopDict: TypeAlias = (
+    BarMarkerColorBarTickformatstopDict
+)
 
 
 class ScattergeoMarkerColorBarTitleDict(TypedDict, total=False):
@@ -17550,98 +11265,38 @@ class ScattergeoMarkerColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ScattergeoMarkerColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ScattergeoMarkerColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ScattergeoMarkerDict(TypedDict, total=False):
-    angle: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    angle: SupportsFloat | ArrayLike[SupportsFloat] | None
     angleref: Literal["previous", "up", "north"] | None
     autocolorscale: bool | None
     cauto: bool | None
     cmax: SupportsFloat | None
     cmid: SupportsFloat | None
     cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
+    color: Color | SupportsFloat | ArrayLike[(Color | SupportsFloat)] | None
     coloraxis: str | None
     colorbar: _go.scattergeo.marker.ColorBar | ScattergeoMarkerColorBarDict | None
     colorscale: Colorscale | None
     gradient: _go.scattergeo.marker.Gradient | ScattergeoMarkerGradientDict | None
     line: _go.scattergeo.marker.Line | ScattergeoMarkerLineDict | None
-    opacity: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    opacity: SupportsFloat | ArrayLike[SupportsFloat] | None
     reversescale: bool | None
     showscale: bool | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    size: SupportsFloat | ArrayLike[SupportsFloat] | None
     sizemin: SupportsFloat | None
     sizemode: Literal["diameter", "area"] | None
     sizeref: SupportsFloat | None
-    standoff: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    symbol: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    standoff: SupportsFloat | ArrayLike[SupportsFloat] | None
+    symbol: str | float | ArrayLike[(str | float)] | None
 
 
-class ScattergeoMarkerGradientDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    type: (
-        Literal["radial", "horizontal", "vertical", "none"]
-        | ArrayLike[Literal["radial", "horizontal", "vertical", "none"]]
-        | TypedArraySpec
-        | None
-    )
+ScattergeoMarkerGradientDict: TypeAlias = ScatterMarkerGradientDict
 
 
-class ScattergeoMarkerLineDict(TypedDict, total=False):
-    autocolorscale: bool | None
-    cauto: bool | None
-    cmax: SupportsFloat | None
-    cmid: SupportsFloat | None
-    cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
-    coloraxis: str | None
-    colorscale: Colorscale | None
-    dash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | ArrayLike[
-            (
-                Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-                | str
-            )
-        ]
-        | TypedArraySpec
-        | None
-    )
-    reversescale: bool | None
-    width: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+ScattergeoMarkerLineDict: TypeAlias = ScatterMarkerLineDict
 
 
 class ScattergeoSelectedDict(TypedDict, total=False):
@@ -17649,69 +11304,13 @@ class ScattergeoSelectedDict(TypedDict, total=False):
     textfont: _go.scattergeo.selected.Textfont | ScattergeoSelectedTextfontDict | None
 
 
-class ScattergeoSelectedMarkerDict(TypedDict, total=False):
-    color: Color | None
-    opacity: SupportsFloat | None
-    size: SupportsFloat | None
+ScattergeoSelectedMarkerDict: TypeAlias = BoxSelectedMarkerDict
 
 
-class ScattergeoSelectedTextfontDict(TypedDict, total=False):
-    color: Color | None
+ScattergeoSelectedTextfontDict: TypeAlias = BarSelectedTextfontDict
 
 
-class ScattergeoTextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+ScattergeoTextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class ScattergeoUnselectedDict(TypedDict, total=False):
@@ -17721,20 +11320,16 @@ class ScattergeoUnselectedDict(TypedDict, total=False):
     )
 
 
-class ScattergeoUnselectedMarkerDict(TypedDict, total=False):
-    color: Color | None
-    opacity: SupportsFloat | None
-    size: SupportsFloat | None
+ScattergeoUnselectedMarkerDict: TypeAlias = BoxSelectedMarkerDict
 
 
-class ScattergeoUnselectedTextfontDict(TypedDict, total=False):
-    color: Color | None
+ScattergeoUnselectedTextfontDict: TypeAlias = BarSelectedTextfontDict
 
 
 class ScatterglDict(TypedDict, total=False):
     type: Literal["scattergl"]
     connectgaps: bool | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     dx: SupportsFloat | None
     dy: SupportsFloat | None
     error_x: _go.scattergl.ErrorX | ScatterglErrorXDict | None
@@ -17750,14 +11345,13 @@ class ScatterglDict(TypedDict, total=False):
         | ArrayLike[
             (Literal["x", "y", "z", "text", "name", "all", "none", "skip"] | str)
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.scattergl.Hoverlabel | ScatterglHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgroup: str | float | None
     legendgrouptitle: (
@@ -17774,7 +11368,7 @@ class ScatterglDict(TypedDict, total=False):
     selected: _go.scattergl.Selected | ScatterglSelectedDict | None
     selectedpoints: Any
     showlegend: bool | None
-    text: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    text: str | float | ArrayLike[(str | float)] | None
     textfont: _go.scattergl.Textfont | ScatterglTextfontDict | None
     textposition: (
         Literal[
@@ -17801,16 +11395,15 @@ class ScatterglDict(TypedDict, total=False):
                 "bottom right",
             ]
         ]
-        | TypedArraySpec
         | None
     )
-    texttemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    texttemplate: str | float | ArrayLike[(str | float)] | None
     texttemplatefallback: Any
     uid: str | float | None
     uirevision: Any
     unselected: _go.scattergl.Unselected | ScatterglUnselectedDict | None
     visible: Literal[True, False, "legendonly"] | None
-    x: ArrayLike[Datum] | TypedArraySpec | None
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     x0: Any
     xaxis: str | None
     xcalendar: (
@@ -17838,7 +11431,7 @@ class ScatterglDict(TypedDict, total=False):
     xperiod: Any
     xperiod0: Any
     xperiodalignment: Literal["start", "middle", "end"] | None
-    y: ArrayLike[Datum] | TypedArraySpec | None
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     y0: Any
     yaxis: str | None
     ycalendar: (
@@ -17868,104 +11461,26 @@ class ScatterglDict(TypedDict, total=False):
     yperiodalignment: Literal["start", "middle", "end"] | None
 
 
-class ScatterglErrorXDict(TypedDict, total=False):
-    array: ArrayLike[Datum] | TypedArraySpec | None
-    arrayminus: ArrayLike[Datum] | TypedArraySpec | None
-    color: Color | None
-    copy_ystyle: bool | None
-    symmetric: bool | None
-    thickness: SupportsFloat | None
-    traceref: int | None
-    tracerefminus: int | None
-    type: Literal["percent", "constant", "sqrt", "data"] | None
-    value: SupportsFloat | None
-    valueminus: SupportsFloat | None
-    visible: bool | None
-    width: SupportsFloat | None
+ScatterglErrorXDict: TypeAlias = BarErrorXDict
 
 
-class ScatterglErrorYDict(TypedDict, total=False):
-    array: ArrayLike[Datum] | TypedArraySpec | None
-    arrayminus: ArrayLike[Datum] | TypedArraySpec | None
-    color: Color | None
-    symmetric: bool | None
-    thickness: SupportsFloat | None
-    traceref: int | None
-    tracerefminus: int | None
-    type: Literal["percent", "constant", "sqrt", "data"] | None
-    value: SupportsFloat | None
-    valueminus: SupportsFloat | None
-    visible: bool | None
-    width: SupportsFloat | None
+ScatterglErrorYDict: TypeAlias = BarErrorYDict
 
 
 class ScatterglHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.scattergl.hoverlabel.Font | ScatterglHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class ScatterglHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+ScatterglHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class ScatterglLegendgrouptitleDict(TypedDict, total=False):
@@ -17973,26 +11488,7 @@ class ScatterglLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ScatterglLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ScatterglLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ScatterglLineDict(TypedDict, total=False):
@@ -18066,8 +11562,8 @@ class ScatterglMarkerColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.scattergl.marker.colorbar.Title
@@ -18086,34 +11582,12 @@ class ScatterglMarkerColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class ScatterglMarkerColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ScatterglMarkerColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class ScatterglMarkerColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+ScatterglMarkerColorBarTickformatstopDict: TypeAlias = (
+    BarMarkerColorBarTickformatstopDict
+)
 
 
 class ScatterglMarkerColorBarTitleDict(TypedDict, total=False):
@@ -18126,73 +11600,32 @@ class ScatterglMarkerColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ScatterglMarkerColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ScatterglMarkerColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ScatterglMarkerDict(TypedDict, total=False):
-    angle: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    angle: SupportsFloat | ArrayLike[SupportsFloat] | None
     autocolorscale: bool | None
     cauto: bool | None
     cmax: SupportsFloat | None
     cmid: SupportsFloat | None
     cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
+    color: Color | SupportsFloat | ArrayLike[(Color | SupportsFloat)] | None
     coloraxis: str | None
     colorbar: _go.scattergl.marker.ColorBar | ScatterglMarkerColorBarDict | None
     colorscale: Colorscale | None
     line: _go.scattergl.marker.Line | ScatterglMarkerLineDict | None
-    opacity: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    opacity: SupportsFloat | ArrayLike[SupportsFloat] | None
     reversescale: bool | None
     showscale: bool | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    size: SupportsFloat | ArrayLike[SupportsFloat] | None
     sizemin: SupportsFloat | None
     sizemode: Literal["diameter", "area"] | None
     sizeref: SupportsFloat | None
-    symbol: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    symbol: str | float | ArrayLike[(str | float)] | None
 
 
-class ScatterglMarkerLineDict(TypedDict, total=False):
-    autocolorscale: bool | None
-    cauto: bool | None
-    cmax: SupportsFloat | None
-    cmid: SupportsFloat | None
-    cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
-    coloraxis: str | None
-    colorscale: Colorscale | None
-    reversescale: bool | None
-    width: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+ScatterglMarkerLineDict: TypeAlias = BarMarkerLineDict
 
 
 class ScatterglSelectedDict(TypedDict, total=False):
@@ -18200,38 +11633,23 @@ class ScatterglSelectedDict(TypedDict, total=False):
     textfont: _go.scattergl.selected.Textfont | ScatterglSelectedTextfontDict | None
 
 
-class ScatterglSelectedMarkerDict(TypedDict, total=False):
-    color: Color | None
-    opacity: SupportsFloat | None
-    size: SupportsFloat | None
+ScatterglSelectedMarkerDict: TypeAlias = BoxSelectedMarkerDict
 
 
-class ScatterglSelectedTextfontDict(TypedDict, total=False):
-    color: Color | None
+ScatterglSelectedTextfontDict: TypeAlias = BarSelectedTextfontDict
 
 
 class ScatterglTextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
+    color: Color | ArrayLike[Color] | None
+    family: str | ArrayLike[str] | None
+    size: SupportsFloat | ArrayLike[SupportsFloat] | None
+    style: Literal["normal", "italic"] | ArrayLike[Literal["normal", "italic"]] | None
     variant: (
         Literal["normal", "small-caps"]
         | ArrayLike[Literal["normal", "small-caps"]]
-        | TypedArraySpec
         | None
     )
-    weight: (
-        Literal["normal", "bold"]
-        | ArrayLike[Literal["normal", "bold"]]
-        | TypedArraySpec
-        | None
-    )
+    weight: Literal["normal", "bold"] | ArrayLike[Literal["normal", "bold"]] | None
 
 
 class ScatterglUnselectedDict(TypedDict, total=False):
@@ -18239,23 +11657,19 @@ class ScatterglUnselectedDict(TypedDict, total=False):
     textfont: _go.scattergl.unselected.Textfont | ScatterglUnselectedTextfontDict | None
 
 
-class ScatterglUnselectedMarkerDict(TypedDict, total=False):
-    color: Color | None
-    opacity: SupportsFloat | None
-    size: SupportsFloat | None
+ScatterglUnselectedMarkerDict: TypeAlias = BoxSelectedMarkerDict
 
 
-class ScatterglUnselectedTextfontDict(TypedDict, total=False):
-    color: Color | None
+ScatterglUnselectedTextfontDict: TypeAlias = BarSelectedTextfontDict
 
 
 class ScattermapClusterDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
+    color: Color | ArrayLike[Color] | None
     enabled: bool | None
     maxzoom: SupportsFloat | None
-    opacity: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    step: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    opacity: SupportsFloat | ArrayLike[SupportsFloat] | None
+    size: SupportsFloat | ArrayLike[SupportsFloat] | None
+    step: SupportsFloat | ArrayLike[SupportsFloat] | None
 
 
 class ScattermapDict(TypedDict, total=False):
@@ -18263,7 +11677,7 @@ class ScattermapDict(TypedDict, total=False):
     below: str | float | None
     cluster: _go.scattermap.Cluster | ScattermapClusterDict | None
     connectgaps: bool | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     fill: Literal["none", "toself"] | None
     fillcolor: Color | None
     hoverinfo: (
@@ -18272,15 +11686,14 @@ class ScattermapDict(TypedDict, total=False):
         | ArrayLike[
             (Literal["lon", "lat", "text", "name", "all", "none", "skip"] | str)
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.scattermap.Hoverlabel | ScattermapHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
-    lat: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    lat: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgroup: str | float | None
     legendgrouptitle: (
@@ -18289,7 +11702,7 @@ class ScattermapDict(TypedDict, total=False):
     legendrank: SupportsFloat | None
     legendwidth: SupportsFloat | None
     line: _go.scattermap.Line | ScattermapLineDict | None
-    lon: ArrayLike[Datum] | TypedArraySpec | None
+    lon: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     marker: _go.scattermap.Marker | ScattermapMarkerDict | None
     meta: Any
     mode: Literal["lines", "markers", "text", "none"] | str | None
@@ -18299,7 +11712,7 @@ class ScattermapDict(TypedDict, total=False):
     selectedpoints: Any
     showlegend: bool | None
     subplot: str | None
-    text: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    text: str | float | ArrayLike[(str | float)] | None
     textfont: _go.scattermap.Textfont | ScattermapTextfontDict | None
     textposition: (
         Literal[
@@ -18315,7 +11728,7 @@ class ScattermapDict(TypedDict, total=False):
         ]
         | None
     )
-    texttemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    texttemplate: str | float | ArrayLike[(str | float)] | None
     texttemplatefallback: Any
     uid: str | float | None
     uirevision: Any
@@ -18327,69 +11740,16 @@ class ScattermapHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.scattermap.hoverlabel.Font | ScattermapHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class ScattermapHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+ScattermapHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class ScattermapLegendgrouptitleDict(TypedDict, total=False):
@@ -18399,31 +11759,10 @@ class ScattermapLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ScattermapLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ScattermapLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class ScattermapLineDict(TypedDict, total=False):
-    color: Color | None
-    width: SupportsFloat | None
+ScattermapLineDict: TypeAlias = BoxLineDict
 
 
 class ScattermapMarkerColorBarDict(TypedDict, total=False):
@@ -18490,8 +11829,8 @@ class ScattermapMarkerColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.scattermap.marker.colorbar.Title
@@ -18510,34 +11849,12 @@ class ScattermapMarkerColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class ScattermapMarkerColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ScattermapMarkerColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class ScattermapMarkerColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+ScattermapMarkerColorBarTickformatstopDict: TypeAlias = (
+    BarMarkerColorBarTickformatstopDict
+)
 
 
 class ScattermapMarkerColorBarTitleDict(TypedDict, total=False):
@@ -18550,89 +11867,53 @@ class ScattermapMarkerColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ScattermapMarkerColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ScattermapMarkerColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ScattermapMarkerDict(TypedDict, total=False):
     allowoverlap: bool | None
-    angle: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    angle: SupportsFloat | ArrayLike[SupportsFloat] | None
     autocolorscale: bool | None
     cauto: bool | None
     cmax: SupportsFloat | None
     cmid: SupportsFloat | None
     cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
+    color: Color | SupportsFloat | ArrayLike[(Color | SupportsFloat)] | None
     coloraxis: str | None
     colorbar: _go.scattermap.marker.ColorBar | ScattermapMarkerColorBarDict | None
     colorscale: Colorscale | None
-    opacity: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    opacity: SupportsFloat | ArrayLike[SupportsFloat] | None
     reversescale: bool | None
     showscale: bool | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    size: SupportsFloat | ArrayLike[SupportsFloat] | None
     sizemin: SupportsFloat | None
     sizemode: Literal["diameter", "area"] | None
     sizeref: SupportsFloat | None
-    symbol: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    symbol: str | float | ArrayLike[(str | float)] | None
 
 
 class ScattermapSelectedDict(TypedDict, total=False):
     marker: _go.scattermap.selected.Marker | ScattermapSelectedMarkerDict | None
 
 
-class ScattermapSelectedMarkerDict(TypedDict, total=False):
-    color: Color | None
-    opacity: SupportsFloat | None
-    size: SupportsFloat | None
+ScattermapSelectedMarkerDict: TypeAlias = BoxSelectedMarkerDict
 
 
-class ScattermapTextfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    weight: int | Literal["normal", "bold"] | None
+ScattermapTextfontDict: TypeAlias = LayoutMapLayerSymbolTextfontDict
 
 
 class ScattermapUnselectedDict(TypedDict, total=False):
     marker: _go.scattermap.unselected.Marker | ScattermapUnselectedMarkerDict | None
 
 
-class ScattermapUnselectedMarkerDict(TypedDict, total=False):
-    color: Color | None
-    opacity: SupportsFloat | None
-    size: SupportsFloat | None
+ScattermapUnselectedMarkerDict: TypeAlias = BoxSelectedMarkerDict
 
 
 class ScatterpolarDict(TypedDict, total=False):
     type: Literal["scatterpolar"]
     cliponaxis: bool | None
     connectgaps: bool | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     dr: SupportsFloat | None
     dtheta: SupportsFloat | None
     fill: Literal["none", "toself", "tonext"] | None
@@ -18643,15 +11924,14 @@ class ScatterpolarDict(TypedDict, total=False):
         | ArrayLike[
             (Literal["r", "theta", "text", "name", "all", "none", "skip"] | str)
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.scatterpolar.Hoverlabel | ScatterpolarHoverlabelDict | None
     hoveron: Literal["points", "fills"] | str | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgroup: str | float | None
     legendgrouptitle: (
@@ -18665,13 +11945,13 @@ class ScatterpolarDict(TypedDict, total=False):
     mode: Literal["lines", "markers", "text", "none"] | str | None
     name: str | float | None
     opacity: SupportsFloat | None
-    r: ArrayLike[Datum] | TypedArraySpec | None
+    r: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     r0: Any
     selected: _go.scatterpolar.Selected | ScatterpolarSelectedDict | None
     selectedpoints: Any
     showlegend: bool | None
     subplot: str | None
-    text: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    text: str | float | ArrayLike[(str | float)] | None
     textfont: _go.scatterpolar.Textfont | ScatterpolarTextfontDict | None
     textposition: (
         Literal[
@@ -18698,12 +11978,11 @@ class ScatterpolarDict(TypedDict, total=False):
                 "bottom right",
             ]
         ]
-        | TypedArraySpec
         | None
     )
-    texttemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    texttemplate: str | float | ArrayLike[(str | float)] | None
     texttemplatefallback: Any
-    theta: ArrayLike[Datum] | TypedArraySpec | None
+    theta: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     theta0: Any
     thetaunit: Literal["radians", "degrees", "gradians"] | None
     uid: str | float | None
@@ -18716,69 +11995,16 @@ class ScatterpolarHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.scatterpolar.hoverlabel.Font | ScatterpolarHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class ScatterpolarHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+ScatterpolarHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class ScatterpolarLegendgrouptitleDict(TypedDict, total=False):
@@ -18790,39 +12016,10 @@ class ScatterpolarLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ScatterpolarLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ScatterpolarLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class ScatterpolarLineDict(TypedDict, total=False):
-    backoff: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    color: Color | None
-    dash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
-    )
-    shape: Literal["linear", "spline"] | None
-    smoothing: SupportsFloat | None
-    width: SupportsFloat | None
+ScatterpolarLineDict: TypeAlias = ScattercarpetLineDict
 
 
 class ScatterpolarMarkerColorBarDict(TypedDict, total=False):
@@ -18889,8 +12086,8 @@ class ScatterpolarMarkerColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.scatterpolar.marker.colorbar.Title
@@ -18909,34 +12106,12 @@ class ScatterpolarMarkerColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class ScatterpolarMarkerColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ScatterpolarMarkerColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class ScatterpolarMarkerColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+ScatterpolarMarkerColorBarTickformatstopDict: TypeAlias = (
+    BarMarkerColorBarTickformatstopDict
+)
 
 
 class ScatterpolarMarkerColorBarTitleDict(TypedDict, total=False):
@@ -18949,99 +12124,39 @@ class ScatterpolarMarkerColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ScatterpolarMarkerColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ScatterpolarMarkerColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ScatterpolarMarkerDict(TypedDict, total=False):
-    angle: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    angle: SupportsFloat | ArrayLike[SupportsFloat] | None
     angleref: Literal["previous", "up"] | None
     autocolorscale: bool | None
     cauto: bool | None
     cmax: SupportsFloat | None
     cmid: SupportsFloat | None
     cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
+    color: Color | SupportsFloat | ArrayLike[(Color | SupportsFloat)] | None
     coloraxis: str | None
     colorbar: _go.scatterpolar.marker.ColorBar | ScatterpolarMarkerColorBarDict | None
     colorscale: Colorscale | None
     gradient: _go.scatterpolar.marker.Gradient | ScatterpolarMarkerGradientDict | None
     line: _go.scatterpolar.marker.Line | ScatterpolarMarkerLineDict | None
     maxdisplayed: SupportsFloat | None
-    opacity: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    opacity: SupportsFloat | ArrayLike[SupportsFloat] | None
     reversescale: bool | None
     showscale: bool | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    size: SupportsFloat | ArrayLike[SupportsFloat] | None
     sizemin: SupportsFloat | None
     sizemode: Literal["diameter", "area"] | None
     sizeref: SupportsFloat | None
-    standoff: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    symbol: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    standoff: SupportsFloat | ArrayLike[SupportsFloat] | None
+    symbol: str | float | ArrayLike[(str | float)] | None
 
 
-class ScatterpolarMarkerGradientDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    type: (
-        Literal["radial", "horizontal", "vertical", "none"]
-        | ArrayLike[Literal["radial", "horizontal", "vertical", "none"]]
-        | TypedArraySpec
-        | None
-    )
+ScatterpolarMarkerGradientDict: TypeAlias = ScatterMarkerGradientDict
 
 
-class ScatterpolarMarkerLineDict(TypedDict, total=False):
-    autocolorscale: bool | None
-    cauto: bool | None
-    cmax: SupportsFloat | None
-    cmid: SupportsFloat | None
-    cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
-    coloraxis: str | None
-    colorscale: Colorscale | None
-    dash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | ArrayLike[
-            (
-                Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-                | str
-            )
-        ]
-        | TypedArraySpec
-        | None
-    )
-    reversescale: bool | None
-    width: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+ScatterpolarMarkerLineDict: TypeAlias = ScatterMarkerLineDict
 
 
 class ScatterpolarSelectedDict(TypedDict, total=False):
@@ -19051,69 +12166,13 @@ class ScatterpolarSelectedDict(TypedDict, total=False):
     )
 
 
-class ScatterpolarSelectedMarkerDict(TypedDict, total=False):
-    color: Color | None
-    opacity: SupportsFloat | None
-    size: SupportsFloat | None
+ScatterpolarSelectedMarkerDict: TypeAlias = BoxSelectedMarkerDict
 
 
-class ScatterpolarSelectedTextfontDict(TypedDict, total=False):
-    color: Color | None
+ScatterpolarSelectedTextfontDict: TypeAlias = BarSelectedTextfontDict
 
 
-class ScatterpolarTextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+ScatterpolarTextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class ScatterpolarUnselectedDict(TypedDict, total=False):
@@ -19123,20 +12182,16 @@ class ScatterpolarUnselectedDict(TypedDict, total=False):
     )
 
 
-class ScatterpolarUnselectedMarkerDict(TypedDict, total=False):
-    color: Color | None
-    opacity: SupportsFloat | None
-    size: SupportsFloat | None
+ScatterpolarUnselectedMarkerDict: TypeAlias = BoxSelectedMarkerDict
 
 
-class ScatterpolarUnselectedTextfontDict(TypedDict, total=False):
-    color: Color | None
+ScatterpolarUnselectedTextfontDict: TypeAlias = BarSelectedTextfontDict
 
 
 class ScatterpolarglDict(TypedDict, total=False):
     type: Literal["scatterpolargl"]
     connectgaps: bool | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     dr: SupportsFloat | None
     dtheta: SupportsFloat | None
     fill: (
@@ -19150,14 +12205,13 @@ class ScatterpolarglDict(TypedDict, total=False):
         | ArrayLike[
             (Literal["r", "theta", "text", "name", "all", "none", "skip"] | str)
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.scatterpolargl.Hoverlabel | ScatterpolarglHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgroup: str | float | None
     legendgrouptitle: (
@@ -19171,13 +12225,13 @@ class ScatterpolarglDict(TypedDict, total=False):
     mode: Literal["lines", "markers", "text", "none"] | str | None
     name: str | float | None
     opacity: SupportsFloat | None
-    r: ArrayLike[Datum] | TypedArraySpec | None
+    r: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     r0: Any
     selected: _go.scatterpolargl.Selected | ScatterpolarglSelectedDict | None
     selectedpoints: Any
     showlegend: bool | None
     subplot: str | None
-    text: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    text: str | float | ArrayLike[(str | float)] | None
     textfont: _go.scatterpolargl.Textfont | ScatterpolarglTextfontDict | None
     textposition: (
         Literal[
@@ -19204,12 +12258,11 @@ class ScatterpolarglDict(TypedDict, total=False):
                 "bottom right",
             ]
         ]
-        | TypedArraySpec
         | None
     )
-    texttemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    texttemplate: str | float | ArrayLike[(str | float)] | None
     texttemplatefallback: Any
-    theta: ArrayLike[Datum] | TypedArraySpec | None
+    theta: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     theta0: Any
     thetaunit: Literal["radians", "degrees", "gradians"] | None
     uid: str | float | None
@@ -19222,69 +12275,16 @@ class ScatterpolarglHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.scatterpolargl.hoverlabel.Font | ScatterpolarglHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class ScatterpolarglHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+ScatterpolarglHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class ScatterpolarglLegendgrouptitleDict(TypedDict, total=False):
@@ -19296,26 +12296,7 @@ class ScatterpolarglLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ScatterpolarglLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ScatterpolarglLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ScatterpolarglLineDict(TypedDict, total=False):
@@ -19388,8 +12369,8 @@ class ScatterpolarglMarkerColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.scatterpolargl.marker.colorbar.Title
@@ -19408,34 +12389,12 @@ class ScatterpolarglMarkerColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class ScatterpolarglMarkerColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ScatterpolarglMarkerColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class ScatterpolarglMarkerColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+ScatterpolarglMarkerColorBarTickformatstopDict: TypeAlias = (
+    BarMarkerColorBarTickformatstopDict
+)
 
 
 class ScatterpolarglMarkerColorBarTitleDict(TypedDict, total=False):
@@ -19448,75 +12407,34 @@ class ScatterpolarglMarkerColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ScatterpolarglMarkerColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ScatterpolarglMarkerColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ScatterpolarglMarkerDict(TypedDict, total=False):
-    angle: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    angle: SupportsFloat | ArrayLike[SupportsFloat] | None
     autocolorscale: bool | None
     cauto: bool | None
     cmax: SupportsFloat | None
     cmid: SupportsFloat | None
     cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
+    color: Color | SupportsFloat | ArrayLike[(Color | SupportsFloat)] | None
     coloraxis: str | None
     colorbar: (
         _go.scatterpolargl.marker.ColorBar | ScatterpolarglMarkerColorBarDict | None
     )
     colorscale: Colorscale | None
     line: _go.scatterpolargl.marker.Line | ScatterpolarglMarkerLineDict | None
-    opacity: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    opacity: SupportsFloat | ArrayLike[SupportsFloat] | None
     reversescale: bool | None
     showscale: bool | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    size: SupportsFloat | ArrayLike[SupportsFloat] | None
     sizemin: SupportsFloat | None
     sizemode: Literal["diameter", "area"] | None
     sizeref: SupportsFloat | None
-    symbol: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    symbol: str | float | ArrayLike[(str | float)] | None
 
 
-class ScatterpolarglMarkerLineDict(TypedDict, total=False):
-    autocolorscale: bool | None
-    cauto: bool | None
-    cmax: SupportsFloat | None
-    cmid: SupportsFloat | None
-    cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
-    coloraxis: str | None
-    colorscale: Colorscale | None
-    reversescale: bool | None
-    width: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+ScatterpolarglMarkerLineDict: TypeAlias = BarMarkerLineDict
 
 
 class ScatterpolarglSelectedDict(TypedDict, total=False):
@@ -19526,38 +12444,13 @@ class ScatterpolarglSelectedDict(TypedDict, total=False):
     )
 
 
-class ScatterpolarglSelectedMarkerDict(TypedDict, total=False):
-    color: Color | None
-    opacity: SupportsFloat | None
-    size: SupportsFloat | None
+ScatterpolarglSelectedMarkerDict: TypeAlias = BoxSelectedMarkerDict
 
 
-class ScatterpolarglSelectedTextfontDict(TypedDict, total=False):
-    color: Color | None
+ScatterpolarglSelectedTextfontDict: TypeAlias = BarSelectedTextfontDict
 
 
-class ScatterpolarglTextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal["normal", "small-caps"]
-        | ArrayLike[Literal["normal", "small-caps"]]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        Literal["normal", "bold"]
-        | ArrayLike[Literal["normal", "bold"]]
-        | TypedArraySpec
-        | None
-    )
+ScatterpolarglTextfontDict: TypeAlias = ScatterglTextfontDict
 
 
 class ScatterpolarglUnselectedDict(TypedDict, total=False):
@@ -19571,21 +12464,17 @@ class ScatterpolarglUnselectedDict(TypedDict, total=False):
     )
 
 
-class ScatterpolarglUnselectedMarkerDict(TypedDict, total=False):
-    color: Color | None
-    opacity: SupportsFloat | None
-    size: SupportsFloat | None
+ScatterpolarglUnselectedMarkerDict: TypeAlias = BoxSelectedMarkerDict
 
 
-class ScatterpolarglUnselectedTextfontDict(TypedDict, total=False):
-    color: Color | None
+ScatterpolarglUnselectedTextfontDict: TypeAlias = BarSelectedTextfontDict
 
 
 class ScattersmithDict(TypedDict, total=False):
     type: Literal["scattersmith"]
     cliponaxis: bool | None
     connectgaps: bool | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     fill: Literal["none", "toself", "tonext"] | None
     fillcolor: Color | None
     hoverinfo: (
@@ -19594,16 +12483,15 @@ class ScattersmithDict(TypedDict, total=False):
         | ArrayLike[
             (Literal["real", "imag", "text", "name", "all", "none", "skip"] | str)
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.scattersmith.Hoverlabel | ScattersmithHoverlabelDict | None
     hoveron: Literal["points", "fills"] | str | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
-    imag: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    imag: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgroup: str | float | None
     legendgrouptitle: (
@@ -19617,12 +12505,12 @@ class ScattersmithDict(TypedDict, total=False):
     mode: Literal["lines", "markers", "text", "none"] | str | None
     name: str | float | None
     opacity: SupportsFloat | None
-    real: ArrayLike[Datum] | TypedArraySpec | None
+    real: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     selected: _go.scattersmith.Selected | ScattersmithSelectedDict | None
     selectedpoints: Any
     showlegend: bool | None
     subplot: str | None
-    text: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    text: str | float | ArrayLike[(str | float)] | None
     textfont: _go.scattersmith.Textfont | ScattersmithTextfontDict | None
     textposition: (
         Literal[
@@ -19649,10 +12537,9 @@ class ScattersmithDict(TypedDict, total=False):
                 "bottom right",
             ]
         ]
-        | TypedArraySpec
         | None
     )
-    texttemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    texttemplate: str | float | ArrayLike[(str | float)] | None
     texttemplatefallback: Any
     uid: str | float | None
     uirevision: Any
@@ -19664,69 +12551,16 @@ class ScattersmithHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.scattersmith.hoverlabel.Font | ScattersmithHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class ScattersmithHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+ScattersmithHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class ScattersmithLegendgrouptitleDict(TypedDict, total=False):
@@ -19738,39 +12572,10 @@ class ScattersmithLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ScattersmithLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ScattersmithLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class ScattersmithLineDict(TypedDict, total=False):
-    backoff: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    color: Color | None
-    dash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
-    )
-    shape: Literal["linear", "spline"] | None
-    smoothing: SupportsFloat | None
-    width: SupportsFloat | None
+ScattersmithLineDict: TypeAlias = ScattercarpetLineDict
 
 
 class ScattersmithMarkerColorBarDict(TypedDict, total=False):
@@ -19837,8 +12642,8 @@ class ScattersmithMarkerColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.scattersmith.marker.colorbar.Title
@@ -19857,34 +12662,12 @@ class ScattersmithMarkerColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class ScattersmithMarkerColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ScattersmithMarkerColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class ScattersmithMarkerColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+ScattersmithMarkerColorBarTickformatstopDict: TypeAlias = (
+    BarMarkerColorBarTickformatstopDict
+)
 
 
 class ScattersmithMarkerColorBarTitleDict(TypedDict, total=False):
@@ -19897,99 +12680,39 @@ class ScattersmithMarkerColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ScattersmithMarkerColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ScattersmithMarkerColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ScattersmithMarkerDict(TypedDict, total=False):
-    angle: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    angle: SupportsFloat | ArrayLike[SupportsFloat] | None
     angleref: Literal["previous", "up"] | None
     autocolorscale: bool | None
     cauto: bool | None
     cmax: SupportsFloat | None
     cmid: SupportsFloat | None
     cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
+    color: Color | SupportsFloat | ArrayLike[(Color | SupportsFloat)] | None
     coloraxis: str | None
     colorbar: _go.scattersmith.marker.ColorBar | ScattersmithMarkerColorBarDict | None
     colorscale: Colorscale | None
     gradient: _go.scattersmith.marker.Gradient | ScattersmithMarkerGradientDict | None
     line: _go.scattersmith.marker.Line | ScattersmithMarkerLineDict | None
     maxdisplayed: SupportsFloat | None
-    opacity: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    opacity: SupportsFloat | ArrayLike[SupportsFloat] | None
     reversescale: bool | None
     showscale: bool | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    size: SupportsFloat | ArrayLike[SupportsFloat] | None
     sizemin: SupportsFloat | None
     sizemode: Literal["diameter", "area"] | None
     sizeref: SupportsFloat | None
-    standoff: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    symbol: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    standoff: SupportsFloat | ArrayLike[SupportsFloat] | None
+    symbol: str | float | ArrayLike[(str | float)] | None
 
 
-class ScattersmithMarkerGradientDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    type: (
-        Literal["radial", "horizontal", "vertical", "none"]
-        | ArrayLike[Literal["radial", "horizontal", "vertical", "none"]]
-        | TypedArraySpec
-        | None
-    )
+ScattersmithMarkerGradientDict: TypeAlias = ScatterMarkerGradientDict
 
 
-class ScattersmithMarkerLineDict(TypedDict, total=False):
-    autocolorscale: bool | None
-    cauto: bool | None
-    cmax: SupportsFloat | None
-    cmid: SupportsFloat | None
-    cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
-    coloraxis: str | None
-    colorscale: Colorscale | None
-    dash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | ArrayLike[
-            (
-                Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-                | str
-            )
-        ]
-        | TypedArraySpec
-        | None
-    )
-    reversescale: bool | None
-    width: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+ScattersmithMarkerLineDict: TypeAlias = ScatterMarkerLineDict
 
 
 class ScattersmithSelectedDict(TypedDict, total=False):
@@ -19999,69 +12722,13 @@ class ScattersmithSelectedDict(TypedDict, total=False):
     )
 
 
-class ScattersmithSelectedMarkerDict(TypedDict, total=False):
-    color: Color | None
-    opacity: SupportsFloat | None
-    size: SupportsFloat | None
+ScattersmithSelectedMarkerDict: TypeAlias = BoxSelectedMarkerDict
 
 
-class ScattersmithSelectedTextfontDict(TypedDict, total=False):
-    color: Color | None
+ScattersmithSelectedTextfontDict: TypeAlias = BarSelectedTextfontDict
 
 
-class ScattersmithTextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+ScattersmithTextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class ScattersmithUnselectedDict(TypedDict, total=False):
@@ -20071,24 +12738,20 @@ class ScattersmithUnselectedDict(TypedDict, total=False):
     )
 
 
-class ScattersmithUnselectedMarkerDict(TypedDict, total=False):
-    color: Color | None
-    opacity: SupportsFloat | None
-    size: SupportsFloat | None
+ScattersmithUnselectedMarkerDict: TypeAlias = BoxSelectedMarkerDict
 
 
-class ScattersmithUnselectedTextfontDict(TypedDict, total=False):
-    color: Color | None
+ScattersmithUnselectedTextfontDict: TypeAlias = BarSelectedTextfontDict
 
 
 class ScatterternaryDict(TypedDict, total=False):
     type: Literal["scatterternary"]
-    a: ArrayLike[Datum] | TypedArraySpec | None
-    b: ArrayLike[Datum] | TypedArraySpec | None
-    c: ArrayLike[Datum] | TypedArraySpec | None
+    a: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    b: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    c: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     cliponaxis: bool | None
     connectgaps: bool | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     fill: Literal["none", "toself", "tonext"] | None
     fillcolor: Color | None
     hoverinfo: (
@@ -20097,15 +12760,14 @@ class ScatterternaryDict(TypedDict, total=False):
         | ArrayLike[
             (Literal["a", "b", "c", "text", "name", "all", "none", "skip"] | str)
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.scatterternary.Hoverlabel | ScatterternaryHoverlabelDict | None
     hoveron: Literal["points", "fills"] | str | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgroup: str | float | None
     legendgrouptitle: (
@@ -20124,7 +12786,7 @@ class ScatterternaryDict(TypedDict, total=False):
     showlegend: bool | None
     subplot: str | None
     sum: SupportsFloat | None
-    text: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    text: str | float | ArrayLike[(str | float)] | None
     textfont: _go.scatterternary.Textfont | ScatterternaryTextfontDict | None
     textposition: (
         Literal[
@@ -20151,10 +12813,9 @@ class ScatterternaryDict(TypedDict, total=False):
                 "bottom right",
             ]
         ]
-        | TypedArraySpec
         | None
     )
-    texttemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    texttemplate: str | float | ArrayLike[(str | float)] | None
     texttemplatefallback: Any
     uid: str | float | None
     uirevision: Any
@@ -20166,69 +12827,16 @@ class ScatterternaryHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.scatterternary.hoverlabel.Font | ScatterternaryHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class ScatterternaryHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+ScatterternaryHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class ScatterternaryLegendgrouptitleDict(TypedDict, total=False):
@@ -20240,39 +12848,10 @@ class ScatterternaryLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ScatterternaryLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ScatterternaryLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class ScatterternaryLineDict(TypedDict, total=False):
-    backoff: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    color: Color | None
-    dash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
-    )
-    shape: Literal["linear", "spline"] | None
-    smoothing: SupportsFloat | None
-    width: SupportsFloat | None
+ScatterternaryLineDict: TypeAlias = ScattercarpetLineDict
 
 
 class ScatterternaryMarkerColorBarDict(TypedDict, total=False):
@@ -20339,8 +12918,8 @@ class ScatterternaryMarkerColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.scatterternary.marker.colorbar.Title
@@ -20359,34 +12938,12 @@ class ScatterternaryMarkerColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class ScatterternaryMarkerColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ScatterternaryMarkerColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class ScatterternaryMarkerColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+ScatterternaryMarkerColorBarTickformatstopDict: TypeAlias = (
+    BarMarkerColorBarTickformatstopDict
+)
 
 
 class ScatterternaryMarkerColorBarTitleDict(TypedDict, total=False):
@@ -20399,43 +12956,18 @@ class ScatterternaryMarkerColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ScatterternaryMarkerColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ScatterternaryMarkerColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class ScatterternaryMarkerDict(TypedDict, total=False):
-    angle: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    angle: SupportsFloat | ArrayLike[SupportsFloat] | None
     angleref: Literal["previous", "up"] | None
     autocolorscale: bool | None
     cauto: bool | None
     cmax: SupportsFloat | None
     cmid: SupportsFloat | None
     cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
+    color: Color | SupportsFloat | ArrayLike[(Color | SupportsFloat)] | None
     coloraxis: str | None
     colorbar: (
         _go.scatterternary.marker.ColorBar | ScatterternaryMarkerColorBarDict | None
@@ -20446,56 +12978,21 @@ class ScatterternaryMarkerDict(TypedDict, total=False):
     )
     line: _go.scatterternary.marker.Line | ScatterternaryMarkerLineDict | None
     maxdisplayed: SupportsFloat | None
-    opacity: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    opacity: SupportsFloat | ArrayLike[SupportsFloat] | None
     reversescale: bool | None
     showscale: bool | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    size: SupportsFloat | ArrayLike[SupportsFloat] | None
     sizemin: SupportsFloat | None
     sizemode: Literal["diameter", "area"] | None
     sizeref: SupportsFloat | None
-    standoff: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    symbol: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    standoff: SupportsFloat | ArrayLike[SupportsFloat] | None
+    symbol: str | float | ArrayLike[(str | float)] | None
 
 
-class ScatterternaryMarkerGradientDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    type: (
-        Literal["radial", "horizontal", "vertical", "none"]
-        | ArrayLike[Literal["radial", "horizontal", "vertical", "none"]]
-        | TypedArraySpec
-        | None
-    )
+ScatterternaryMarkerGradientDict: TypeAlias = ScatterMarkerGradientDict
 
 
-class ScatterternaryMarkerLineDict(TypedDict, total=False):
-    autocolorscale: bool | None
-    cauto: bool | None
-    cmax: SupportsFloat | None
-    cmid: SupportsFloat | None
-    cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
-    coloraxis: str | None
-    colorscale: Colorscale | None
-    dash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | ArrayLike[
-            (
-                Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-                | str
-            )
-        ]
-        | TypedArraySpec
-        | None
-    )
-    reversescale: bool | None
-    width: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+ScatterternaryMarkerLineDict: TypeAlias = ScatterMarkerLineDict
 
 
 class ScatterternarySelectedDict(TypedDict, total=False):
@@ -20505,69 +13002,13 @@ class ScatterternarySelectedDict(TypedDict, total=False):
     )
 
 
-class ScatterternarySelectedMarkerDict(TypedDict, total=False):
-    color: Color | None
-    opacity: SupportsFloat | None
-    size: SupportsFloat | None
+ScatterternarySelectedMarkerDict: TypeAlias = BoxSelectedMarkerDict
 
 
-class ScatterternarySelectedTextfontDict(TypedDict, total=False):
-    color: Color | None
+ScatterternarySelectedTextfontDict: TypeAlias = BarSelectedTextfontDict
 
 
-class ScatterternaryTextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+ScatterternaryTextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class ScatterternaryUnselectedDict(TypedDict, total=False):
@@ -20581,14 +13022,10 @@ class ScatterternaryUnselectedDict(TypedDict, total=False):
     )
 
 
-class ScatterternaryUnselectedMarkerDict(TypedDict, total=False):
-    color: Color | None
-    opacity: SupportsFloat | None
-    size: SupportsFloat | None
+ScatterternaryUnselectedMarkerDict: TypeAlias = BoxSelectedMarkerDict
 
 
-class ScatterternaryUnselectedTextfontDict(TypedDict, total=False):
-    color: Color | None
+ScatterternaryUnselectedTextfontDict: TypeAlias = BarSelectedTextfontDict
 
 
 class SplomDiagonalDict(TypedDict, total=False):
@@ -20597,7 +13034,7 @@ class SplomDiagonalDict(TypedDict, total=False):
 
 class SplomDict(TypedDict, total=False):
     type: Literal["splom"]
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     diagonal: _go.splom.Diagonal | SplomDiagonalDict | None
     dimensiondefaults: _go.splom.Dimension | SplomDimensionDict | None
     dimensions: Sequence[_go.splom.Dimension | SplomDimensionDict] | None
@@ -20607,14 +13044,13 @@ class SplomDict(TypedDict, total=False):
         | ArrayLike[
             (Literal["x", "y", "z", "text", "name", "all", "none", "skip"] | str)
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.splom.Hoverlabel | SplomHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgroup: str | float | None
     legendgrouptitle: _go.splom.Legendgrouptitle | SplomLegendgrouptitleDict | None
@@ -20629,7 +13065,7 @@ class SplomDict(TypedDict, total=False):
     showlegend: bool | None
     showlowerhalf: bool | None
     showupperhalf: bool | None
-    text: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    text: str | float | ArrayLike[(str | float)] | None
     uid: str | float | None
     uirevision: Any
     unselected: _go.splom.Unselected | SplomUnselectedDict | None
@@ -20650,7 +13086,7 @@ class SplomDimensionDict(TypedDict, total=False):
     label: str | float | None
     name: str | float | None
     templateitemname: str | float | None
-    values: ArrayLike[Datum] | TypedArraySpec | None
+    values: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     visible: bool | None
 
 
@@ -20658,69 +13094,16 @@ class SplomHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.splom.hoverlabel.Font | SplomHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class SplomHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+SplomHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class SplomLegendgrouptitleDict(TypedDict, total=False):
@@ -20728,26 +13111,7 @@ class SplomLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class SplomLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+SplomLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class SplomMarkerColorBarDict(TypedDict, total=False):
@@ -20812,8 +13176,8 @@ class SplomMarkerColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.splom.marker.colorbar.Title
@@ -20832,34 +13196,10 @@ class SplomMarkerColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class SplomMarkerColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+SplomMarkerColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class SplomMarkerColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+SplomMarkerColorBarTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class SplomMarkerColorBarTitleDict(TypedDict, total=False):
@@ -20868,93 +13208,46 @@ class SplomMarkerColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class SplomMarkerColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+SplomMarkerColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class SplomMarkerDict(TypedDict, total=False):
-    angle: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    angle: SupportsFloat | ArrayLike[SupportsFloat] | None
     autocolorscale: bool | None
     cauto: bool | None
     cmax: SupportsFloat | None
     cmid: SupportsFloat | None
     cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
+    color: Color | SupportsFloat | ArrayLike[(Color | SupportsFloat)] | None
     coloraxis: str | None
     colorbar: _go.splom.marker.ColorBar | SplomMarkerColorBarDict | None
     colorscale: Colorscale | None
     line: _go.splom.marker.Line | SplomMarkerLineDict | None
-    opacity: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    opacity: SupportsFloat | ArrayLike[SupportsFloat] | None
     reversescale: bool | None
     showscale: bool | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    size: SupportsFloat | ArrayLike[SupportsFloat] | None
     sizemin: SupportsFloat | None
     sizemode: Literal["diameter", "area"] | None
     sizeref: SupportsFloat | None
-    symbol: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    symbol: str | float | ArrayLike[(str | float)] | None
 
 
-class SplomMarkerLineDict(TypedDict, total=False):
-    autocolorscale: bool | None
-    cauto: bool | None
-    cmax: SupportsFloat | None
-    cmid: SupportsFloat | None
-    cmin: SupportsFloat | None
-    color: (
-        Color
-        | SupportsFloat
-        | ArrayLike[(Color | SupportsFloat)]
-        | TypedArraySpec
-        | None
-    )
-    coloraxis: str | None
-    colorscale: Colorscale | None
-    reversescale: bool | None
-    width: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+SplomMarkerLineDict: TypeAlias = BarMarkerLineDict
 
 
 class SplomSelectedDict(TypedDict, total=False):
     marker: _go.splom.selected.Marker | SplomSelectedMarkerDict | None
 
 
-class SplomSelectedMarkerDict(TypedDict, total=False):
-    color: Color | None
-    opacity: SupportsFloat | None
-    size: SupportsFloat | None
+SplomSelectedMarkerDict: TypeAlias = BoxSelectedMarkerDict
 
 
 class SplomUnselectedDict(TypedDict, total=False):
     marker: _go.splom.unselected.Marker | SplomUnselectedMarkerDict | None
 
 
-class SplomUnselectedMarkerDict(TypedDict, total=False):
-    color: Color | None
-    opacity: SupportsFloat | None
-    size: SupportsFloat | None
+SplomUnselectedMarkerDict: TypeAlias = BoxSelectedMarkerDict
 
 
 class StreamtubeColorBarDict(TypedDict, total=False):
@@ -21017,8 +13310,8 @@ class StreamtubeColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.streamtube.colorbar.Title | StreamtubeColorBarTitleDict | str | float | None
@@ -21033,34 +13326,10 @@ class StreamtubeColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class StreamtubeColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+StreamtubeColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class StreamtubeColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+StreamtubeColorBarTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class StreamtubeColorBarTitleDict(TypedDict, total=False):
@@ -21069,26 +13338,7 @@ class StreamtubeColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class StreamtubeColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+StreamtubeColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class StreamtubeDict(TypedDict, total=False):
@@ -21101,7 +13351,7 @@ class StreamtubeDict(TypedDict, total=False):
     coloraxis: str | None
     colorbar: _go.streamtube.ColorBar | StreamtubeColorBarDict | None
     colorscale: Colorscale | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     hoverinfo: (
         Literal[
             "x",
@@ -21139,14 +13389,13 @@ class StreamtubeDict(TypedDict, total=False):
                 | str
             )
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.streamtube.Hoverlabel | StreamtubeHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
     hovertext: str | float | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgroup: str | float | None
     legendgrouptitle: (
@@ -21167,20 +13416,20 @@ class StreamtubeDict(TypedDict, total=False):
     sizeref: SupportsFloat | None
     starts: _go.streamtube.Starts | StreamtubeStartsDict | None
     text: str | float | None
-    u: ArrayLike[Datum] | TypedArraySpec | None
+    u: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     uhoverformat: str | float | None
     uid: str | float | None
     uirevision: Any
-    v: ArrayLike[Datum] | TypedArraySpec | None
+    v: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     vhoverformat: str | float | None
     visible: Literal[True, False, "legendonly"] | None
-    w: ArrayLike[Datum] | TypedArraySpec | None
+    w: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     whoverformat: str | float | None
-    x: ArrayLike[Datum] | TypedArraySpec | None
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     xhoverformat: str | float | None
-    y: ArrayLike[Datum] | TypedArraySpec | None
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     yhoverformat: str | float | None
-    z: ArrayLike[Datum] | TypedArraySpec | None
+    z: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     zhoverformat: str | float | None
 
 
@@ -21188,69 +13437,16 @@ class StreamtubeHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.streamtube.hoverlabel.Font | StreamtubeHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class StreamtubeHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+StreamtubeHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class StreamtubeLegendgrouptitleDict(TypedDict, total=False):
@@ -21260,55 +13456,26 @@ class StreamtubeLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class StreamtubeLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+StreamtubeLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class StreamtubeLightingDict(TypedDict, total=False):
-    ambient: SupportsFloat | None
-    diffuse: SupportsFloat | None
-    facenormalsepsilon: SupportsFloat | None
-    fresnel: SupportsFloat | None
-    roughness: SupportsFloat | None
-    specular: SupportsFloat | None
-    vertexnormalsepsilon: SupportsFloat | None
+StreamtubeLightingDict: TypeAlias = ConeLightingDict
 
 
-class StreamtubeLightpositionDict(TypedDict, total=False):
-    x: SupportsFloat | None
-    y: SupportsFloat | None
-    z: SupportsFloat | None
+StreamtubeLightpositionDict: TypeAlias = ConeLightpositionDict
 
 
 class StreamtubeStartsDict(TypedDict, total=False):
-    x: ArrayLike[Datum] | TypedArraySpec | None
-    y: ArrayLike[Datum] | TypedArraySpec | None
-    z: ArrayLike[Datum] | TypedArraySpec | None
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    z: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
 
 
 class SunburstDict(TypedDict, total=False):
     type: Literal["sunburst"]
     branchvalues: Literal["remainder", "total"] | None
     count: Literal["branches", "leaves"] | str | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     domain: _go.sunburst.Domain | SunburstDomainDict | None
     hoverinfo: (
         Literal[
@@ -21343,17 +13510,16 @@ class SunburstDict(TypedDict, total=False):
                 | str
             )
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.sunburst.Hoverlabel | SunburstHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     insidetextfont: _go.sunburst.Insidetextfont | SunburstInsidetextfontDict | None
     insidetextorientation: Literal["horizontal", "radial", "tangential", "auto"] | None
-    labels: ArrayLike[Datum] | TypedArraySpec | None
+    labels: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     leaf: _go.sunburst.Leaf | SunburstLeafDict | None
     legend: str | None
     legendgrouptitle: (
@@ -21368,11 +13534,11 @@ class SunburstDict(TypedDict, total=False):
     name: str | float | None
     opacity: SupportsFloat | None
     outsidetextfont: _go.sunburst.Outsidetextfont | SunburstOutsidetextfontDict | None
-    parents: ArrayLike[Datum] | TypedArraySpec | None
+    parents: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     root: _go.sunburst.Root | SunburstRootDict | None
     rotation: SupportsFloat | None
     sort: bool | None
-    text: ArrayLike[Datum] | TypedArraySpec | None
+    text: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     textfont: _go.sunburst.Textfont | SunburstTextfontDict | None
     textinfo: (
         Literal[
@@ -21388,147 +13554,37 @@ class SunburstDict(TypedDict, total=False):
         | str
         | None
     )
-    texttemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    texttemplate: str | float | ArrayLike[(str | float)] | None
     texttemplatefallback: Any
     uid: str | float | None
     uirevision: Any
-    values: ArrayLike[Datum] | TypedArraySpec | None
+    values: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     visible: Literal[True, False, "legendonly"] | None
 
 
-class SunburstDomainDict(TypedDict, total=False):
-    column: int | None
-    row: int | None
-    x: ArrayLike[SupportsFloat] | None
-    y: ArrayLike[SupportsFloat] | None
+SunburstDomainDict: TypeAlias = FunnelareaDomainDict
 
 
 class SunburstHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.sunburst.hoverlabel.Font | SunburstHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class SunburstHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+SunburstHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
-class SunburstInsidetextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+SunburstInsidetextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
-class SunburstLeafDict(TypedDict, total=False):
-    opacity: SupportsFloat | None
+SunburstLeafDict: TypeAlias = ChoroplethSelectedMarkerDict
 
 
 class SunburstLegendgrouptitleDict(TypedDict, total=False):
@@ -21536,26 +13592,7 @@ class SunburstLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class SunburstLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+SunburstLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class SunburstMarkerColorBarDict(TypedDict, total=False):
@@ -21622,8 +13659,8 @@ class SunburstMarkerColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.sunburst.marker.colorbar.Title
@@ -21642,34 +13679,12 @@ class SunburstMarkerColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class SunburstMarkerColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+SunburstMarkerColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class SunburstMarkerColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+SunburstMarkerColorBarTickformatstopDict: TypeAlias = (
+    BarMarkerColorBarTickformatstopDict
+)
 
 
 class SunburstMarkerColorBarTitleDict(TypedDict, total=False):
@@ -21682,26 +13697,7 @@ class SunburstMarkerColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class SunburstMarkerColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+SunburstMarkerColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class SunburstMarkerDict(TypedDict, total=False):
@@ -21712,7 +13708,7 @@ class SunburstMarkerDict(TypedDict, total=False):
     cmin: SupportsFloat | None
     coloraxis: str | None
     colorbar: _go.sunburst.marker.ColorBar | SunburstMarkerColorBarDict | None
-    colors: ArrayLike[Datum] | TypedArraySpec | None
+    colors: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     colorscale: Colorscale | None
     line: _go.sunburst.marker.Line | SunburstMarkerLineDict | None
     pattern: _go.sunburst.marker.Pattern | SunburstMarkerPatternDict | None
@@ -21720,139 +13716,19 @@ class SunburstMarkerDict(TypedDict, total=False):
     showscale: bool | None
 
 
-class SunburstMarkerLineDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    width: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+SunburstMarkerLineDict: TypeAlias = ChoroplethMarkerLineDict
 
 
-class SunburstMarkerPatternDict(TypedDict, total=False):
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    fgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    fgopacity: SupportsFloat | None
-    fillmode: Literal["replace", "overlay"] | None
-    path: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    shape: (
-        Literal["", "/", "\\", "x", "-", "|", "+", "."]
-        | ArrayLike[(Literal["", "/", "\\", "x", "-", "|", "+", "."])]
-        | TypedArraySpec
-        | None
-    )
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    solidity: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+SunburstMarkerPatternDict: TypeAlias = BarMarkerPatternDict
 
 
-class SunburstOutsidetextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+SunburstOutsidetextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
-class SunburstRootDict(TypedDict, total=False):
-    color: Color | None
+SunburstRootDict: TypeAlias = BarSelectedTextfontDict
 
 
-class SunburstTextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+SunburstTextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class SurfaceColorBarDict(TypedDict, total=False):
@@ -21912,8 +13788,8 @@ class SurfaceColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: _go.surface.colorbar.Title | SurfaceColorBarTitleDict | str | float | None
     x: SupportsFloat | None
@@ -21926,34 +13802,10 @@ class SurfaceColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class SurfaceColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+SurfaceColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class SurfaceColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+SurfaceColorBarTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class SurfaceColorBarTitleDict(TypedDict, total=False):
@@ -21962,26 +13814,7 @@ class SurfaceColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class SurfaceColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+SurfaceColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class SurfaceContoursDict(TypedDict, total=False):
@@ -22024,10 +13857,7 @@ class SurfaceContoursYDict(TypedDict, total=False):
     width: SupportsFloat | None
 
 
-class SurfaceContoursYProjectDict(TypedDict, total=False):
-    x: bool | None
-    y: bool | None
-    z: bool | None
+SurfaceContoursYProjectDict: TypeAlias = SurfaceContoursXProjectDict
 
 
 class SurfaceContoursZDict(TypedDict, total=False):
@@ -22044,10 +13874,7 @@ class SurfaceContoursZDict(TypedDict, total=False):
     width: SupportsFloat | None
 
 
-class SurfaceContoursZProjectDict(TypedDict, total=False):
-    x: bool | None
-    y: bool | None
-    z: bool | None
+SurfaceContoursZProjectDict: TypeAlias = SurfaceContoursXProjectDict
 
 
 class SurfaceDict(TypedDict, total=False):
@@ -22062,7 +13889,7 @@ class SurfaceDict(TypedDict, total=False):
     colorscale: Colorscale | None
     connectgaps: bool | None
     contours: _go.surface.Contours | SurfaceContoursDict | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     hidesurface: bool | None
     hoverinfo: (
         Literal["x", "y", "z", "text", "name", "all", "none", "skip"]
@@ -22070,14 +13897,13 @@ class SurfaceDict(TypedDict, total=False):
         | ArrayLike[
             (Literal["x", "y", "z", "text", "name", "all", "none", "skip"] | str)
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.surface.Hoverlabel | SurfaceHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgroup: str | float | None
     legendgrouptitle: _go.surface.Legendgrouptitle | SurfaceLegendgrouptitleDict | None
@@ -22093,12 +13919,12 @@ class SurfaceDict(TypedDict, total=False):
     scene: str | None
     showlegend: bool | None
     showscale: bool | None
-    surfacecolor: ArrayLike[Datum] | TypedArraySpec | None
-    text: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    surfacecolor: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    text: str | float | ArrayLike[(str | float)] | None
     uid: str | float | None
     uirevision: Any
     visible: Literal[True, False, "legendonly"] | None
-    x: ArrayLike[Datum] | TypedArraySpec | None
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     xcalendar: (
         Literal[
             "chinese",
@@ -22121,7 +13947,7 @@ class SurfaceDict(TypedDict, total=False):
         | None
     )
     xhoverformat: str | float | None
-    y: ArrayLike[Datum] | TypedArraySpec | None
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     ycalendar: (
         Literal[
             "chinese",
@@ -22144,7 +13970,7 @@ class SurfaceDict(TypedDict, total=False):
         | None
     )
     yhoverformat: str | float | None
-    z: ArrayLike[Datum] | TypedArraySpec | None
+    z: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     zcalendar: (
         Literal[
             "chinese",
@@ -22173,69 +13999,16 @@ class SurfaceHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.surface.hoverlabel.Font | SurfaceHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class SurfaceHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+SurfaceHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class SurfaceLegendgrouptitleDict(TypedDict, total=False):
@@ -22243,26 +14016,7 @@ class SurfaceLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class SurfaceLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+SurfaceLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class SurfaceLightingDict(TypedDict, total=False):
@@ -22273,99 +14027,41 @@ class SurfaceLightingDict(TypedDict, total=False):
     specular: SupportsFloat | None
 
 
-class SurfaceLightpositionDict(TypedDict, total=False):
-    x: SupportsFloat | None
-    y: SupportsFloat | None
-    z: SupportsFloat | None
+SurfaceLightpositionDict: TypeAlias = ConeLightpositionDict
 
 
 class TableCellsDict(TypedDict, total=False):
     align: (
         Literal["left", "center", "right"]
         | ArrayLike[Literal["left", "center", "right"]]
-        | TypedArraySpec
         | None
     )
     fill: _go.table.cells.Fill | TableCellsFillDict | None
     font: _go.table.cells.Font | TableCellsFontDict | None
-    format: ArrayLike[Datum] | TypedArraySpec | None
+    format: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     height: SupportsFloat | None
     line: _go.table.cells.Line | TableCellsLineDict | None
-    prefix: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    suffix: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    values: ArrayLike[Datum] | TypedArraySpec | None
+    prefix: str | float | ArrayLike[(str | float)] | None
+    suffix: str | float | ArrayLike[(str | float)] | None
+    values: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
 
 
 class TableCellsFillDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
+    color: Color | ArrayLike[Color] | None
 
 
-class TableCellsFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+TableCellsFontDict: TypeAlias = BarHoverlabelFontDict
 
 
-class TableCellsLineDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    width: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+TableCellsLineDict: TypeAlias = ChoroplethMarkerLineDict
 
 
 class TableDict(TypedDict, total=False):
     type: Literal["table"]
     cells: _go.table.Cells | TableCellsDict | None
-    columnorder: ArrayLike[Datum] | TypedArraySpec | None
-    columnwidth: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    columnorder: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    columnwidth: SupportsFloat | ArrayLike[SupportsFloat] | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     domain: _go.table.Domain | TableDomainDict | None
     header: _go.table.Header | TableHeaderDict | None
     hoverinfo: (
@@ -22374,11 +14070,10 @@ class TableDict(TypedDict, total=False):
         | ArrayLike[
             (Literal["x", "y", "z", "text", "name", "all", "none", "skip"] | str)
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.table.Hoverlabel | TableHoverlabelDict | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgrouptitle: _go.table.Legendgrouptitle | TableLegendgrouptitleDict | None
     legendrank: SupportsFloat | None
@@ -22390,161 +14085,48 @@ class TableDict(TypedDict, total=False):
     visible: Literal[True, False, "legendonly"] | None
 
 
-class TableDomainDict(TypedDict, total=False):
-    column: int | None
-    row: int | None
-    x: ArrayLike[SupportsFloat] | None
-    y: ArrayLike[SupportsFloat] | None
+TableDomainDict: TypeAlias = FunnelareaDomainDict
 
 
 class TableHeaderDict(TypedDict, total=False):
     align: (
         Literal["left", "center", "right"]
         | ArrayLike[Literal["left", "center", "right"]]
-        | TypedArraySpec
         | None
     )
     fill: _go.table.header.Fill | TableHeaderFillDict | None
     font: _go.table.header.Font | TableHeaderFontDict | None
-    format: ArrayLike[Datum] | TypedArraySpec | None
+    format: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     height: SupportsFloat | None
     line: _go.table.header.Line | TableHeaderLineDict | None
-    prefix: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    suffix: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    values: ArrayLike[Datum] | TypedArraySpec | None
+    prefix: str | float | ArrayLike[(str | float)] | None
+    suffix: str | float | ArrayLike[(str | float)] | None
+    values: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
 
 
-class TableHeaderFillDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
+TableHeaderFillDict: TypeAlias = TableCellsFillDict
 
 
-class TableHeaderFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+TableHeaderFontDict: TypeAlias = BarHoverlabelFontDict
 
 
-class TableHeaderLineDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    width: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+TableHeaderLineDict: TypeAlias = ChoroplethMarkerLineDict
 
 
 class TableHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.table.hoverlabel.Font | TableHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class TableHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+TableHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class TableLegendgrouptitleDict(TypedDict, total=False):
@@ -22552,33 +14134,14 @@ class TableLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class TableLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+TableLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class TreemapDict(TypedDict, total=False):
     type: Literal["treemap"]
     branchvalues: Literal["remainder", "total"] | None
     count: Literal["branches", "leaves"] | str | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     domain: _go.treemap.Domain | TreemapDomainDict | None
     hoverinfo: (
         Literal[
@@ -22613,16 +14176,15 @@ class TreemapDict(TypedDict, total=False):
                 | str
             )
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.treemap.Hoverlabel | TreemapHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     insidetextfont: _go.treemap.Insidetextfont | TreemapInsidetextfontDict | None
-    labels: ArrayLike[Datum] | TypedArraySpec | None
+    labels: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     legend: str | None
     legendgrouptitle: _go.treemap.Legendgrouptitle | TreemapLegendgrouptitleDict | None
     legendrank: SupportsFloat | None
@@ -22634,11 +14196,11 @@ class TreemapDict(TypedDict, total=False):
     name: str | float | None
     opacity: SupportsFloat | None
     outsidetextfont: _go.treemap.Outsidetextfont | TreemapOutsidetextfontDict | None
-    parents: ArrayLike[Datum] | TypedArraySpec | None
+    parents: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     pathbar: _go.treemap.Pathbar | TreemapPathbarDict | None
     root: _go.treemap.Root | TreemapRootDict | None
     sort: bool | None
-    text: ArrayLike[Datum] | TypedArraySpec | None
+    text: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     textfont: _go.treemap.Textfont | TreemapTextfontDict | None
     textinfo: (
         Literal[
@@ -22668,144 +14230,35 @@ class TreemapDict(TypedDict, total=False):
         ]
         | None
     )
-    texttemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    texttemplate: str | float | ArrayLike[(str | float)] | None
     texttemplatefallback: Any
     tiling: _go.treemap.Tiling | TreemapTilingDict | None
     uid: str | float | None
     uirevision: Any
-    values: ArrayLike[Datum] | TypedArraySpec | None
+    values: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     visible: Literal[True, False, "legendonly"] | None
 
 
-class TreemapDomainDict(TypedDict, total=False):
-    column: int | None
-    row: int | None
-    x: ArrayLike[SupportsFloat] | None
-    y: ArrayLike[SupportsFloat] | None
+TreemapDomainDict: TypeAlias = FunnelareaDomainDict
 
 
 class TreemapHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.treemap.hoverlabel.Font | TreemapHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class TreemapHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+TreemapHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
-class TreemapInsidetextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+TreemapInsidetextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class TreemapLegendgrouptitleDict(TypedDict, total=False):
@@ -22813,26 +14266,7 @@ class TreemapLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class TreemapLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+TreemapLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class TreemapMarkerColorBarDict(TypedDict, total=False):
@@ -22897,8 +14331,8 @@ class TreemapMarkerColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: (
         _go.treemap.marker.colorbar.Title
@@ -22917,34 +14351,10 @@ class TreemapMarkerColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class TreemapMarkerColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+TreemapMarkerColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class TreemapMarkerColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+TreemapMarkerColorBarTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class TreemapMarkerColorBarTitleDict(TypedDict, total=False):
@@ -22957,26 +14367,7 @@ class TreemapMarkerColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class TreemapMarkerColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+TreemapMarkerColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
 class TreemapMarkerDict(TypedDict, total=False):
@@ -22987,7 +14378,7 @@ class TreemapMarkerDict(TypedDict, total=False):
     cmin: SupportsFloat | None
     coloraxis: str | None
     colorbar: _go.treemap.marker.ColorBar | TreemapMarkerColorBarDict | None
-    colors: ArrayLike[Datum] | TypedArraySpec | None
+    colors: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     colorscale: Colorscale | None
     cornerradius: SupportsFloat | None
     depthfade: Literal[True, False, "reversed"] | None
@@ -22998,87 +14389,16 @@ class TreemapMarkerDict(TypedDict, total=False):
     showscale: bool | None
 
 
-class TreemapMarkerLineDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    width: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+TreemapMarkerLineDict: TypeAlias = ChoroplethMarkerLineDict
 
 
-class TreemapMarkerPadDict(TypedDict, total=False):
-    b: SupportsFloat | None
-    l: SupportsFloat | None
-    r: SupportsFloat | None
-    t: SupportsFloat | None
+TreemapMarkerPadDict: TypeAlias = LayoutSliderPadDict
 
 
-class TreemapMarkerPatternDict(TypedDict, total=False):
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    fgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    fgopacity: SupportsFloat | None
-    fillmode: Literal["replace", "overlay"] | None
-    path: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    shape: (
-        Literal["", "/", "\\", "x", "-", "|", "+", "."]
-        | ArrayLike[(Literal["", "/", "\\", "x", "-", "|", "+", "."])]
-        | TypedArraySpec
-        | None
-    )
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    solidity: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+TreemapMarkerPatternDict: TypeAlias = BarMarkerPatternDict
 
 
-class TreemapOutsidetextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+TreemapOutsidetextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class TreemapPathbarDict(TypedDict, total=False):
@@ -23089,118 +14409,13 @@ class TreemapPathbarDict(TypedDict, total=False):
     visible: bool | None
 
 
-class TreemapPathbarTextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+TreemapPathbarTextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
-class TreemapRootDict(TypedDict, total=False):
-    color: Color | None
+TreemapRootDict: TypeAlias = BarSelectedTextfontDict
 
 
-class TreemapTextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+TreemapTextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class TreemapTilingDict(TypedDict, total=False):
@@ -23220,9 +14435,7 @@ class ViolinBoxDict(TypedDict, total=False):
     width: SupportsFloat | None
 
 
-class ViolinBoxLineDict(TypedDict, total=False):
-    color: Color | None
-    width: SupportsFloat | None
+ViolinBoxLineDict: TypeAlias = BoxLineDict
 
 
 class ViolinDict(TypedDict, total=False):
@@ -23230,7 +14443,7 @@ class ViolinDict(TypedDict, total=False):
     alignmentgroup: str | float | None
     bandwidth: SupportsFloat | None
     box: _go.violin.Box | ViolinBoxDict | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     fillcolor: Color | None
     hoverinfo: (
         Literal["x", "y", "z", "text", "name", "all", "none", "skip"]
@@ -23238,15 +14451,14 @@ class ViolinDict(TypedDict, total=False):
         | ArrayLike[
             (Literal["x", "y", "z", "text", "name", "all", "none", "skip"] | str)
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.violin.Hoverlabel | ViolinHoverlabelDict | None
     hoveron: Literal["violins", "points", "kde", "all"] | str | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     jitter: SupportsFloat | None
     legend: str | None
     legendgroup: str | float | None
@@ -23272,17 +14484,17 @@ class ViolinDict(TypedDict, total=False):
     side: Literal["both", "positive", "negative"] | None
     span: ArrayLike[Any] | None
     spanmode: Literal["soft", "hard", "manual"] | None
-    text: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    text: str | float | ArrayLike[(str | float)] | None
     uid: str | float | None
     uirevision: Any
     unselected: _go.violin.Unselected | ViolinUnselectedDict | None
     visible: Literal[True, False, "legendonly"] | None
     width: SupportsFloat | None
-    x: ArrayLike[Datum] | TypedArraySpec | None
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     x0: Any
     xaxis: str | None
     xhoverformat: str | float | None
-    y: ArrayLike[Datum] | TypedArraySpec | None
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     y0: Any
     yaxis: str | None
     yhoverformat: str | float | None
@@ -23293,69 +14505,16 @@ class ViolinHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.violin.hoverlabel.Font | ViolinHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class ViolinHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+ViolinHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class ViolinLegendgrouptitleDict(TypedDict, total=False):
@@ -23363,31 +14522,10 @@ class ViolinLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class ViolinLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+ViolinLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class ViolinLineDict(TypedDict, total=False):
-    color: Color | None
-    width: SupportsFloat | None
+ViolinLineDict: TypeAlias = BoxLineDict
 
 
 class ViolinMarkerDict(TypedDict, total=False):
@@ -23400,11 +14538,7 @@ class ViolinMarkerDict(TypedDict, total=False):
     symbol: str | float | None
 
 
-class ViolinMarkerLineDict(TypedDict, total=False):
-    color: Color | None
-    outliercolor: Color | None
-    outlierwidth: SupportsFloat | None
-    width: SupportsFloat | None
+ViolinMarkerLineDict: TypeAlias = BoxMarkerLineDict
 
 
 class ViolinMeanlineDict(TypedDict, total=False):
@@ -23417,20 +14551,14 @@ class ViolinSelectedDict(TypedDict, total=False):
     marker: _go.violin.selected.Marker | ViolinSelectedMarkerDict | None
 
 
-class ViolinSelectedMarkerDict(TypedDict, total=False):
-    color: Color | None
-    opacity: SupportsFloat | None
-    size: SupportsFloat | None
+ViolinSelectedMarkerDict: TypeAlias = BoxSelectedMarkerDict
 
 
 class ViolinUnselectedDict(TypedDict, total=False):
     marker: _go.violin.unselected.Marker | ViolinUnselectedMarkerDict | None
 
 
-class ViolinUnselectedMarkerDict(TypedDict, total=False):
-    color: Color | None
-    opacity: SupportsFloat | None
-    size: SupportsFloat | None
+ViolinUnselectedMarkerDict: TypeAlias = BoxSelectedMarkerDict
 
 
 class VolumeCapsDict(TypedDict, total=False):
@@ -23439,19 +14567,13 @@ class VolumeCapsDict(TypedDict, total=False):
     z: _go.volume.caps.Z | VolumeCapsZDict | None
 
 
-class VolumeCapsXDict(TypedDict, total=False):
-    fill: SupportsFloat | None
-    show: bool | None
+VolumeCapsXDict: TypeAlias = IsosurfaceCapsXDict
 
 
-class VolumeCapsYDict(TypedDict, total=False):
-    fill: SupportsFloat | None
-    show: bool | None
+VolumeCapsYDict: TypeAlias = IsosurfaceCapsXDict
 
 
-class VolumeCapsZDict(TypedDict, total=False):
-    fill: SupportsFloat | None
-    show: bool | None
+VolumeCapsZDict: TypeAlias = IsosurfaceCapsXDict
 
 
 class VolumeColorBarDict(TypedDict, total=False):
@@ -23509,8 +14631,8 @@ class VolumeColorBarDict(TypedDict, total=False):
     tickprefix: str | float | None
     ticks: Literal["outside", "inside", ""] | None
     ticksuffix: str | float | None
-    ticktext: ArrayLike[Datum] | TypedArraySpec | None
-    tickvals: ArrayLike[Datum] | TypedArraySpec | None
+    ticktext: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
+    tickvals: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     tickwidth: SupportsFloat | None
     title: _go.volume.colorbar.Title | VolumeColorBarTitleDict | str | float | None
     x: SupportsFloat | None
@@ -23523,34 +14645,10 @@ class VolumeColorBarDict(TypedDict, total=False):
     yref: Literal["container", "paper"] | None
 
 
-class VolumeColorBarTickfontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+VolumeColorBarTickfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class VolumeColorBarTickformatstopDict(TypedDict, total=False):
-    dtickrange: ArrayLike[Any] | None
-    enabled: bool | None
-    name: str | float | None
-    templateitemname: str | float | None
-    value: str | float | None
+VolumeColorBarTickformatstopDict: TypeAlias = BarMarkerColorBarTickformatstopDict
 
 
 class VolumeColorBarTitleDict(TypedDict, total=False):
@@ -23559,32 +14657,10 @@ class VolumeColorBarTitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class VolumeColorBarTitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+VolumeColorBarTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class VolumeContourDict(TypedDict, total=False):
-    color: Color | None
-    show: bool | None
-    width: SupportsFloat | None
+VolumeContourDict: TypeAlias = IsosurfaceContourDict
 
 
 class VolumeDict(TypedDict, total=False):
@@ -23599,7 +14675,7 @@ class VolumeDict(TypedDict, total=False):
     colorbar: _go.volume.ColorBar | VolumeColorBarDict | None
     colorscale: Colorscale | None
     contour: _go.volume.Contour | VolumeContourDict | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     flatshading: bool | None
     hoverinfo: (
         Literal["x", "y", "z", "text", "name", "all", "none", "skip"]
@@ -23607,14 +14683,13 @@ class VolumeDict(TypedDict, total=False):
         | ArrayLike[
             (Literal["x", "y", "z", "text", "name", "all", "none", "skip"] | str)
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.volume.Hoverlabel | VolumeHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     isomax: SupportsFloat | None
     isomin: SupportsFloat | None
     legend: str | None
@@ -23635,17 +14710,17 @@ class VolumeDict(TypedDict, total=False):
     slices: _go.volume.Slices | VolumeSlicesDict | None
     spaceframe: _go.volume.Spaceframe | VolumeSpaceframeDict | None
     surface: _go.volume.Surface | VolumeSurfaceDict | None
-    text: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    text: str | float | ArrayLike[(str | float)] | None
     uid: str | float | None
     uirevision: Any
-    value: ArrayLike[Datum] | TypedArraySpec | None
+    value: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     valuehoverformat: str | float | None
     visible: Literal[True, False, "legendonly"] | None
-    x: ArrayLike[Datum] | TypedArraySpec | None
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     xhoverformat: str | float | None
-    y: ArrayLike[Datum] | TypedArraySpec | None
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     yhoverformat: str | float | None
-    z: ArrayLike[Datum] | TypedArraySpec | None
+    z: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     zhoverformat: str | float | None
 
 
@@ -23653,69 +14728,16 @@ class VolumeHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.volume.hoverlabel.Font | VolumeHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class VolumeHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+VolumeHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class VolumeLegendgrouptitleDict(TypedDict, total=False):
@@ -23723,42 +14745,13 @@ class VolumeLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class VolumeLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+VolumeLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class VolumeLightingDict(TypedDict, total=False):
-    ambient: SupportsFloat | None
-    diffuse: SupportsFloat | None
-    facenormalsepsilon: SupportsFloat | None
-    fresnel: SupportsFloat | None
-    roughness: SupportsFloat | None
-    specular: SupportsFloat | None
-    vertexnormalsepsilon: SupportsFloat | None
+VolumeLightingDict: TypeAlias = ConeLightingDict
 
 
-class VolumeLightpositionDict(TypedDict, total=False):
-    x: SupportsFloat | None
-    y: SupportsFloat | None
-    z: SupportsFloat | None
+VolumeLightpositionDict: TypeAlias = ConeLightpositionDict
 
 
 class VolumeSlicesDict(TypedDict, total=False):
@@ -23767,34 +14760,19 @@ class VolumeSlicesDict(TypedDict, total=False):
     z: _go.volume.slices.Z | VolumeSlicesZDict | None
 
 
-class VolumeSlicesXDict(TypedDict, total=False):
-    fill: SupportsFloat | None
-    locations: ArrayLike[Datum] | TypedArraySpec | None
-    show: bool | None
+VolumeSlicesXDict: TypeAlias = IsosurfaceSlicesXDict
 
 
-class VolumeSlicesYDict(TypedDict, total=False):
-    fill: SupportsFloat | None
-    locations: ArrayLike[Datum] | TypedArraySpec | None
-    show: bool | None
+VolumeSlicesYDict: TypeAlias = IsosurfaceSlicesXDict
 
 
-class VolumeSlicesZDict(TypedDict, total=False):
-    fill: SupportsFloat | None
-    locations: ArrayLike[Datum] | TypedArraySpec | None
-    show: bool | None
+VolumeSlicesZDict: TypeAlias = IsosurfaceSlicesXDict
 
 
-class VolumeSpaceframeDict(TypedDict, total=False):
-    fill: SupportsFloat | None
-    show: bool | None
+VolumeSpaceframeDict: TypeAlias = IsosurfaceCapsXDict
 
 
-class VolumeSurfaceDict(TypedDict, total=False):
-    count: int | None
-    fill: SupportsFloat | None
-    pattern: Literal["A", "B", "C", "D", "E", "all", "odd", "even"] | str | None
-    show: bool | None
+VolumeSurfaceDict: TypeAlias = IsosurfaceSurfaceDict
 
 
 class WaterfallConnectorDict(TypedDict, total=False):
@@ -23803,14 +14781,7 @@ class WaterfallConnectorDict(TypedDict, total=False):
     visible: bool | None
 
 
-class WaterfallConnectorLineDict(TypedDict, total=False):
-    color: Color | None
-    dash: (
-        Literal["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"]
-        | str
-        | None
-    )
-    width: SupportsFloat | None
+WaterfallConnectorLineDict: TypeAlias = FunnelConnectorLineDict
 
 
 class WaterfallDecreasingDict(TypedDict, total=False):
@@ -23824,9 +14795,7 @@ class WaterfallDecreasingMarkerDict(TypedDict, total=False):
     )
 
 
-class WaterfallDecreasingMarkerLineDict(TypedDict, total=False):
-    color: Color | None
-    width: SupportsFloat | None
+WaterfallDecreasingMarkerLineDict: TypeAlias = BoxLineDict
 
 
 class WaterfallDict(TypedDict, total=False):
@@ -23836,7 +14805,7 @@ class WaterfallDict(TypedDict, total=False):
     cliponaxis: bool | None
     connector: _go.waterfall.Connector | WaterfallConnectorDict | None
     constraintext: Literal["inside", "outside", "both", "none"] | None
-    customdata: ArrayLike[Datum] | TypedArraySpec | None
+    customdata: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     decreasing: _go.waterfall.Decreasing | WaterfallDecreasingDict | None
     dx: SupportsFloat | None
     dy: SupportsFloat | None
@@ -23862,14 +14831,13 @@ class WaterfallDict(TypedDict, total=False):
                 | str
             )
         ]
-        | TypedArraySpec
         | None
     )
     hoverlabel: _go.waterfall.Hoverlabel | WaterfallHoverlabelDict | None
-    hovertemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    hovertemplate: str | float | ArrayLike[(str | float)] | None
     hovertemplatefallback: Any
-    hovertext: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    ids: ArrayLike[Datum] | TypedArraySpec | None
+    hovertext: str | float | ArrayLike[(str | float)] | None
+    ids: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     increasing: _go.waterfall.Increasing | WaterfallIncreasingDict | None
     insidetextanchor: Literal["end", "middle", "start"] | None
     insidetextfont: _go.waterfall.Insidetextfont | WaterfallInsidetextfontDict | None
@@ -23880,41 +14848,40 @@ class WaterfallDict(TypedDict, total=False):
     )
     legendrank: SupportsFloat | None
     legendwidth: SupportsFloat | None
-    measure: ArrayLike[Datum] | TypedArraySpec | None
+    measure: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     meta: Any
     name: str | float | None
-    offset: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
+    offset: SupportsFloat | ArrayLike[SupportsFloat] | None
     offsetgroup: str | float | None
     opacity: SupportsFloat | None
     orientation: Literal["v", "h"] | None
     outsidetextfont: _go.waterfall.Outsidetextfont | WaterfallOutsidetextfontDict | None
     selectedpoints: Any
     showlegend: bool | None
-    text: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    text: str | float | ArrayLike[(str | float)] | None
     textangle: SupportsFloat | None
     textfont: _go.waterfall.Textfont | WaterfallTextfontDict | None
     textinfo: Literal["label", "text", "initial", "delta", "final", "none"] | str | None
     textposition: (
         Literal["inside", "outside", "auto", "none"]
         | ArrayLike[Literal["inside", "outside", "auto", "none"]]
-        | TypedArraySpec
         | None
     )
-    texttemplate: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
+    texttemplate: str | float | ArrayLike[(str | float)] | None
     texttemplatefallback: Any
     totals: _go.waterfall.Totals | WaterfallTotalsDict | None
     uid: str | float | None
     uirevision: Any
     visible: Literal[True, False, "legendonly"] | None
-    width: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    x: ArrayLike[Datum] | TypedArraySpec | None
+    width: SupportsFloat | ArrayLike[SupportsFloat] | None
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     x0: Any
     xaxis: str | None
     xhoverformat: str | float | None
     xperiod: Any
     xperiod0: Any
     xperiodalignment: Literal["start", "middle", "end"] | None
-    y: ArrayLike[Datum] | TypedArraySpec | None
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     y0: Any
     yaxis: str | None
     yhoverformat: str | float | None
@@ -23928,69 +14895,16 @@ class WaterfallHoverlabelDict(TypedDict, total=False):
     align: (
         Literal["left", "right", "auto"]
         | ArrayLike[Literal["left", "right", "auto"]]
-        | TypedArraySpec
         | None
     )
-    bgcolor: Color | ArrayLike[Color] | TypedArraySpec | None
-    bordercolor: Color | ArrayLike[Color] | TypedArraySpec | None
+    bgcolor: Color | ArrayLike[Color] | None
+    bordercolor: Color | ArrayLike[Color] | None
     font: _go.waterfall.hoverlabel.Font | WaterfallHoverlabelFontDict | None
-    namelength: int | ArrayLike[int] | TypedArraySpec | None
+    namelength: int | ArrayLike[int] | None
     showarrow: bool | None
 
 
-class WaterfallHoverlabelFontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+WaterfallHoverlabelFontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class WaterfallIncreasingDict(TypedDict, total=False):
@@ -24004,64 +14918,10 @@ class WaterfallIncreasingMarkerDict(TypedDict, total=False):
     )
 
 
-class WaterfallIncreasingMarkerLineDict(TypedDict, total=False):
-    color: Color | None
-    width: SupportsFloat | None
+WaterfallIncreasingMarkerLineDict: TypeAlias = BoxLineDict
 
 
-class WaterfallInsidetextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+WaterfallInsidetextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class WaterfallLegendgrouptitleDict(TypedDict, total=False):
@@ -24069,136 +14929,13 @@ class WaterfallLegendgrouptitleDict(TypedDict, total=False):
     text: str | float | None
 
 
-class WaterfallLegendgrouptitleFontDict(TypedDict, total=False):
-    color: Color | None
-    family: str | None
-    lineposition: Literal["under", "over", "through", "none"] | str | None
-    shadow: str | float | None
-    size: SupportsFloat | None
-    style: Literal["normal", "italic"] | None
-    textcase: Literal["normal", "word caps", "upper", "lower"] | None
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | None
-    )
-    weight: int | Literal["normal", "bold"] | None
+WaterfallLegendgrouptitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class WaterfallOutsidetextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+WaterfallOutsidetextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
-class WaterfallTextfontDict(TypedDict, total=False):
-    color: Color | ArrayLike[Color] | TypedArraySpec | None
-    family: str | ArrayLike[str] | TypedArraySpec | None
-    lineposition: (
-        Literal["under", "over", "through", "none"]
-        | str
-        | ArrayLike[(Literal["under", "over", "through", "none"] | str)]
-        | TypedArraySpec
-        | None
-    )
-    shadow: str | float | ArrayLike[(str | float)] | TypedArraySpec | None
-    size: SupportsFloat | ArrayLike[SupportsFloat] | TypedArraySpec | None
-    style: (
-        Literal["normal", "italic"]
-        | ArrayLike[Literal["normal", "italic"]]
-        | TypedArraySpec
-        | None
-    )
-    textcase: (
-        Literal["normal", "word caps", "upper", "lower"]
-        | ArrayLike[Literal["normal", "word caps", "upper", "lower"]]
-        | TypedArraySpec
-        | None
-    )
-    variant: (
-        Literal[
-            "normal",
-            "small-caps",
-            "all-small-caps",
-            "all-petite-caps",
-            "petite-caps",
-            "unicase",
-        ]
-        | ArrayLike[
-            Literal[
-                "normal",
-                "small-caps",
-                "all-small-caps",
-                "all-petite-caps",
-                "petite-caps",
-                "unicase",
-            ]
-        ]
-        | TypedArraySpec
-        | None
-    )
-    weight: (
-        int
-        | Literal["normal", "bold"]
-        | ArrayLike[(int | Literal["normal", "bold"])]
-        | TypedArraySpec
-        | None
-    )
+WaterfallTextfontDict: TypeAlias = BarHoverlabelFontDict
 
 
 class WaterfallTotalsDict(TypedDict, total=False):
@@ -24210,9 +14947,7 @@ class WaterfallTotalsMarkerDict(TypedDict, total=False):
     line: _go.waterfall.totals.marker.Line | WaterfallTotalsMarkerLineDict | None
 
 
-class WaterfallTotalsMarkerLineDict(TypedDict, total=False):
-    color: Color | None
-    width: SupportsFloat | None
+WaterfallTotalsMarkerLineDict: TypeAlias = BoxLineDict
 
 
 class FigureDict(TypedDict, total=False):

@@ -8,7 +8,7 @@ from collections.abc import Sequence
 from datetime import datetime
 from typing import TYPE_CHECKING, IO, Protocol, TypeVar, Union
 
-from typing_extensions import NotRequired, TypeAlias, TypedDict
+from typing_extensions import TypeAlias
 
 if TYPE_CHECKING:
     from narwhals.typing import IntoDataFrame
@@ -20,7 +20,6 @@ __all__ = [
     "DataFrame",
     "Datum",
     "ImageLike",
-    "TypedArraySpec",
 ]
 
 Color: TypeAlias = str
@@ -70,16 +69,6 @@ ArrayLike: TypeAlias = Union[Sequence[T], ArrayObject[T]]
 """
 A list, a tuple, a range, or an array from a library such as numpy, pandas or polars.
 """
-
-
-class TypedArraySpec(TypedDict):
-    """
-    A numeric array encoded as base64 binary data, which plotly.js decodes into a typed array: its dtype (such as "f8" or "i1"), the data, and an optional shape.
-    """
-
-    dtype: str
-    bdata: str
-    shape: NotRequired[str | Sequence[int]]
 
 
 class ImageLike(Protocol):

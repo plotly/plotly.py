@@ -135,10 +135,18 @@ def build_graph_object_dicts_py(
     graph_object_dict_names = sorted(
         get_graph_object_dict_name(node) for node in compound_nodes
     )
-    graph_object_dicts = "\n\n\n".join(
-        build_graph_object_dict(node, trace_types.get(get_graph_object_dict_name(node)))
-        for node in sorted(compound_nodes, key=get_graph_object_dict_name)
-    )
+    definitions: dict[str, str] = {}
+    blocks: list[str] = []
+    for node in sorted(compound_nodes, key=get_graph_object_dict_name):
+        name = get_graph_object_dict_name(node)
+        definition = build_graph_object_dict(node, trace_types.get(name))
+        _, _, body = definition.partition("\n")
+        if body in definitions:
+            blocks.append(f"{name}: TypeAlias = {definitions[body]}")
+        else:
+            definitions[body] = name
+            blocks.append(definition)
+    graph_object_dicts = "\n\n\n".join(blocks)
     return f"""{CAVEAT}\
 from __future__ import annotations
 
@@ -152,7 +160,7 @@ if TYPE_CHECKING:
 
     from plotly import graph_objs as _go
 
-    from .._common import ArrayLike, Color, Colorscale, Datum, ImageLike, TypedArraySpec
+    from .._common import ArrayLike, Color, Colorscale, Datum, ImageLike
     from ._vocabulary import Trace
 
 __all__ = {["TraceDict", "FigureDict", *graph_object_dict_names]!r}
