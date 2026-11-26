@@ -8,10 +8,11 @@ from collections.abc import Callable, Mapping, Sequence
 
 from typing_extensions import TypeAlias
 
+from _plotly_utils.basevalidators import BaseValidator
+
 from codegen.types.graph_object_dicts import (
     SchemaValue,
     SchemaNode,
-    Validator,
     annotate_compound,
     build_figure_dict,
     build_trace_dict,
@@ -127,7 +128,7 @@ Trace: TypeAlias = "{" | ".join(trace_classes)}"
 def build_graph_object_dicts_py(
     base_traces_node: SchemaNode,
     layout_node: SchemaNode,
-    data_validator: Validator,
+    data_validator: BaseValidator,
     compound_nodes: Sequence[SchemaNode],
 ) -> str:
     """
@@ -211,7 +212,7 @@ def write_types_py(
     plotly_schema: Mapping[str, Mapping[str, SchemaValue]],
     base_traces_node: SchemaNode,
     layout_node: SchemaNode,
-    data_validator: Validator,
+    data_validator: BaseValidator,
     all_datatype_nodes: Sequence[SchemaNode],
     compound_nodes: Sequence[SchemaNode],
 ) -> None:

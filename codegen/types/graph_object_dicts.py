@@ -20,6 +20,8 @@ from typing import Protocol
 
 from typing_extensions import TypeAlias
 
+from _plotly_utils.basevalidators import BaseValidator
+
 SchemaValue: TypeAlias = (
     "str | int | float | bool | None | list[SchemaValue] | dict[str, SchemaValue]"
 )
@@ -28,12 +30,6 @@ Params: TypeAlias = Mapping[str, SchemaValue]
 # A function that takes one attribute's settings from the schema and returns its type annotation as text.
 # For example, annotate_enumerated({"values": ["v", "h"]}) returns "Literal['v', 'h']".
 TypeAnnotator: TypeAlias = Callable[[Params], str]
-
-
-class Validator(Protocol):
-    """The plotly.py class that checks an attribute's value at runtime."""
-
-    def type_annotation(self, schema_annotation: str) -> str: ...
 
 
 class SchemaNode(Protocol):
@@ -70,7 +66,7 @@ class SchemaNode(Protocol):
 
     def get_validator_params(self) -> dict[str, str]: ...
 
-    def get_validator_instance(self) -> Validator | None: ...
+    def get_validator_instance(self) -> BaseValidator | None: ...
 
 
 # Attributes whose type is looser than the schema on purpose.
