@@ -36,3 +36,10 @@ def test_lazy_imports():
             module = getattr(module, m)
 
         assert module_str in sys.modules
+
+    # Check that the generated types load only when one is first accessed
+    assert "plotly.types._generated" not in sys.modules
+    assert plotly.types.Color is str
+    assert "plotly.types._generated" not in sys.modules
+    assert "linear" in plotly.types.AxisType.__args__
+    assert "plotly.types._generated" in sys.modules

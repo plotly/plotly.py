@@ -1,42 +1,12 @@
-from typing import TYPE_CHECKING
+import importlib as _importlib
+import typing as _typing
 
-if TYPE_CHECKING:
-    from ._vocabulary import Calendar
-    from ._vocabulary import Dash
-    from ._vocabulary import AxisType
-    from ._vocabulary import XRef
-    from ._vocabulary import YRef
-    from ._vocabulary import PatternShape
-    from ._vocabulary import TransitionEasing
-    from ._vocabulary import TraceType
-    from ._vocabulary import Trace
-
-    __all__ = [
-        "Calendar",
-        "Dash",
-        "AxisType",
-        "XRef",
-        "YRef",
-        "PatternShape",
-        "TransitionEasing",
-        "TraceType",
-        "Trace",
-    ]
+if _typing.TYPE_CHECKING:
+    from ._vocabulary import *  # noqa: F403
 else:
-    from _plotly_utils.importers import relative_import
 
-    __all__, __getattr__, __dir__ = relative_import(
-        __name__,
-        [],
-        [
-            "._vocabulary.Calendar",
-            "._vocabulary.Dash",
-            "._vocabulary.AxisType",
-            "._vocabulary.XRef",
-            "._vocabulary.YRef",
-            "._vocabulary.PatternShape",
-            "._vocabulary.TransitionEasing",
-            "._vocabulary.TraceType",
-            "._vocabulary.Trace",
-        ],
-    )
+    def __getattr__(name):
+        vocabulary = _importlib.import_module("._vocabulary", __name__)
+        if name in vocabulary.__all__:
+            return getattr(vocabulary, name)
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

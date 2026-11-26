@@ -4,32 +4,15 @@ Types for annotating code that uses plotly.py.
 Everything a type checker needs is exported from this one module.
 """
 
-from ._common import ArrayLike, Color, Colorscale, DataFrame, Datum
-from ._generated import (
-    AxisType,
-    Calendar,
-    Dash,
-    PatternShape,
-    Trace,
-    TraceType,
-    TransitionEasing,
-    XRef,
-    YRef,
-)
+# underscore-prefixed so that `from plotly.types import *` only imports types
+import importlib as _importlib
+import typing as _typing
 
-__all__ = [
-    "ArrayLike",
-    "AxisType",
-    "Calendar",
-    "Color",
-    "Colorscale",
-    "DataFrame",
-    "Dash",
-    "Datum",
-    "PatternShape",
-    "Trace",
-    "TraceType",
-    "TransitionEasing",
-    "XRef",
-    "YRef",
-]
+from ._common import *  # noqa: F403
+
+if _typing.TYPE_CHECKING:
+    from ._generated import *  # noqa: F403
+else:
+
+    def __getattr__(name):
+        return getattr(_importlib.import_module("._generated", __name__), name)

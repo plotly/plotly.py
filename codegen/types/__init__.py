@@ -1,7 +1,7 @@
 import os.path as opath
 import re
 
-from codegen.utils import CAVEAT, write_init_py, write_source_py
+from codegen.utils import CAVEAT, write_source_py
 
 
 # Named types for lists of allowed values that are used throughout the codebase.
@@ -87,22 +87,35 @@ from typing_extensions import TypeAlias
 if TYPE_CHECKING:
     from plotly.graph_objs import {", ".join(trace_classes)}
 
+__all__ = {[*common_types, "Trace"]!r}
+
 {aliases}
 
 Trace: TypeAlias = "{" | ".join(trace_classes)}"
 '''
 
 
+GENERATED_INIT = """\
+import importlib as _importlib
+import typing as _typing
+
+if _typing.TYPE_CHECKING:
+    from ._vocabulary import *  # noqa: F403
+else:
+
+    def __getattr__(name):
+        vocabulary = _importlib.import_module("._vocabulary", __name__)
+        if name in vocabulary.__all__:
+            return getattr(vocabulary, name)
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+"""
+
+
 def write_types_py(outdir, plotly_schema, base_traces_node, all_datatype_nodes):
     """Write the plotly/types/_generated package"""
-    types_dir = opath.join(outdir, "types")
+    generated_dir = opath.join(outdir, "types", "_generated")
     write_source_py(
         build_types_py(plotly_schema, base_traces_node, all_datatype_nodes),
-        opath.join(types_dir, "_generated", "_vocabulary.py"),
+        opath.join(generated_dir, "_vocabulary.py"),
     )
-    names = [name for name, _ in COMMON_TYPE_ANCHORS] + ["TraceType", "Trace"]
-    write_init_py(
-        types_dir,
-        ("_generated",),
-        rel_classes=[f"._vocabulary.{name}" for name in names],
-    )
+    write_source_py(GENERATED_INIT, opath.join(generated_dir, "__init__.py"))

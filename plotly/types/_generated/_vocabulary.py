@@ -58,6 +58,18 @@ if TYPE_CHECKING:
         Waterfall,
     )
 
+__all__ = [
+    "Calendar",
+    "Dash",
+    "AxisType",
+    "XRef",
+    "YRef",
+    "PatternShape",
+    "TransitionEasing",
+    "TraceType",
+    "Trace",
+]
+
 Calendar: TypeAlias = Literal[
     "chinese",
     "coptic",

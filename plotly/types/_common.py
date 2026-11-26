@@ -13,6 +13,8 @@ from typing_extensions import TypeAlias
 if TYPE_CHECKING:
     from narwhals.typing import IntoDataFrame
 
+__all__ = ["ArrayLike", "Color", "Colorscale", "DataFrame", "Datum"]
+
 Color: TypeAlias = str
 """
 A CSS colour string: a hex code, a named colour, or a function such as rgb(), hsl(), hwb(), lab(), lch() or var(--name).
