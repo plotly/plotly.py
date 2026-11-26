@@ -1109,8 +1109,8 @@ class BarDict(TypedDict, total=False):
     unselected: _go.bar.Unselected | BarUnselectedDict | None
     visible: Literal[True, False, "legendonly"] | None
     width: SupportsFloat | ArrayLike[SupportsFloat] | None
-    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     x0: Any
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     xaxis: str | None
     xcalendar: (
         Literal[
@@ -1134,11 +1134,11 @@ class BarDict(TypedDict, total=False):
         | None
     )
     xhoverformat: str | float | None
-    xperiod: Any
     xperiod0: Any
+    xperiod: Any
     xperiodalignment: Literal["start", "middle", "end"] | None
-    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     y0: Any
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     yaxis: str | None
     ycalendar: (
         Literal[
@@ -1162,8 +1162,8 @@ class BarDict(TypedDict, total=False):
         | None
     )
     yhoverformat: str | float | None
-    yperiod: Any
     yperiod0: Any
+    yperiod: Any
     yperiodalignment: Literal["start", "middle", "end"] | None
     zorder: int | None
 
@@ -1491,15 +1491,15 @@ class BarpolarDict(TypedDict, total=False):
     name: str | float | None
     offset: SupportsFloat | ArrayLike[SupportsFloat] | None
     opacity: SupportsFloat | None
-    r: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     r0: Any
+    r: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     selected: _go.barpolar.Selected | BarpolarSelectedDict | None
     selectedpoints: Any
     showlegend: bool | None
     subplot: str | None
     text: str | float | ArrayLike[(str | float)] | None
-    theta: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     theta0: Any
+    theta: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     thetaunit: Literal["radians", "degrees", "gradians"] | None
     uid: str | float | None
     uirevision: Any
@@ -1743,8 +1743,8 @@ class BoxDict(TypedDict, total=False):
     visible: Literal[True, False, "legendonly"] | None
     whiskerwidth: SupportsFloat | None
     width: SupportsFloat | None
-    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     x0: Any
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     xaxis: str | None
     xcalendar: (
         Literal[
@@ -1768,11 +1768,11 @@ class BoxDict(TypedDict, total=False):
         | None
     )
     xhoverformat: str | float | None
-    xperiod: Any
     xperiod0: Any
+    xperiod: Any
     xperiodalignment: Literal["start", "middle", "end"] | None
-    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     y0: Any
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     yaxis: str | None
     ycalendar: (
         Literal[
@@ -1796,8 +1796,8 @@ class BoxDict(TypedDict, total=False):
         | None
     )
     yhoverformat: str | float | None
-    yperiod: Any
     yperiod0: Any
+    yperiod: Any
     yperiodalignment: Literal["start", "middle", "end"] | None
     zorder: int | None
 
@@ -1937,8 +1937,8 @@ class CandlestickDict(TypedDict, total=False):
         | None
     )
     xhoverformat: str | float | None
-    xperiod: Any
     xperiod0: Any
+    xperiod: Any
     xperiodalignment: Literal["start", "middle", "end"] | None
     yaxis: str | None
     yhoverformat: str | float | None
@@ -2154,11 +2154,11 @@ CarpetBaxisTitleFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 class CarpetDict(TypedDict, total=False):
     type: Literal["carpet"]
-    a: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     a0: SupportsFloat | None
+    a: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     aaxis: _go.carpet.Aaxis | CarpetAaxisDict | None
-    b: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     b0: SupportsFloat | None
+    b: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     baxis: _go.carpet.Baxis | CarpetBaxisDict | None
     carpet: str | float | None
     cheaterslope: SupportsFloat | None
@@ -2952,8 +2952,8 @@ class ContourDict(TypedDict, total=False):
     uid: str | float | None
     uirevision: Any
     visible: Literal[True, False, "legendonly"] | None
-    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     x0: Any
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     xaxis: str | None
     xcalendar: (
         Literal[
@@ -2977,12 +2977,12 @@ class ContourDict(TypedDict, total=False):
         | None
     )
     xhoverformat: str | float | None
-    xperiod: Any
     xperiod0: Any
+    xperiod: Any
     xperiodalignment: Literal["start", "middle", "end"] | None
     xtype: Literal["array", "scaled"] | None
-    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     y0: Any
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     yaxis: str | None
     ycalendar: (
         Literal[
@@ -3006,8 +3006,8 @@ class ContourDict(TypedDict, total=False):
         | None
     )
     yhoverformat: str | float | None
-    yperiod: Any
     yperiod0: Any
+    yperiod: Any
     yperiodalignment: Literal["start", "middle", "end"] | None
     ytype: Literal["array", "scaled"] | None
     z: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
@@ -3180,13 +3180,13 @@ ContourcarpetContoursLabelfontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 class ContourcarpetDict(TypedDict, total=False):
     type: Literal["contourcarpet"]
-    a: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     a0: Any
+    a: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     atype: Literal["array", "scaled"] | None
     autocolorscale: bool | None
     autocontour: bool | None
-    b: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     b0: Any
+    b: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     btype: Literal["array", "scaled"] | None
     carpet: str | float | None
     coloraxis: str | None
@@ -3522,19 +3522,19 @@ class FunnelDict(TypedDict, total=False):
     uirevision: Any
     visible: Literal[True, False, "legendonly"] | None
     width: SupportsFloat | None
-    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     x0: Any
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     xaxis: str | None
     xhoverformat: str | float | None
-    xperiod: Any
     xperiod0: Any
+    xperiod: Any
     xperiodalignment: Literal["start", "middle", "end"] | None
-    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     y0: Any
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     yaxis: str | None
     yhoverformat: str | float | None
-    yperiod: Any
     yperiod0: Any
+    yperiod: Any
     yperiodalignment: Literal["start", "middle", "end"] | None
     zorder: int | None
 
@@ -3935,8 +3935,8 @@ class HeatmapDict(TypedDict, total=False):
     uid: str | float | None
     uirevision: Any
     visible: Literal[True, False, "legendonly"] | None
-    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     x0: Any
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     xaxis: str | None
     xcalendar: (
         Literal[
@@ -3961,12 +3961,12 @@ class HeatmapDict(TypedDict, total=False):
     )
     xgap: SupportsFloat | None
     xhoverformat: str | float | None
-    xperiod: Any
     xperiod0: Any
+    xperiod: Any
     xperiodalignment: Literal["start", "middle", "end"] | None
     xtype: Literal["array", "scaled"] | None
-    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     y0: Any
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     yaxis: str | None
     ycalendar: (
         Literal[
@@ -3991,8 +3991,8 @@ class HeatmapDict(TypedDict, total=False):
     )
     ygap: SupportsFloat | None
     yhoverformat: str | float | None
-    yperiod: Any
     yperiod0: Any
+    yperiod: Any
     yperiodalignment: Literal["start", "middle", "end"] | None
     ytype: Literal["array", "scaled"] | None
     z: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
@@ -5839,7 +5839,11 @@ class LayoutColorscaleDict(TypedDict, total=False):
     sequentialminus: Colorscale | None
 
 
-class LayoutDict(TypedDict, total=False):
+class LayoutDict(
+    TypedDict,
+    total=False,
+    extra_items="_go.layout.Coloraxis | LayoutColoraxisDict | None | _go.layout.Geo | LayoutGeoDict | _go.layout.Legend | LayoutLegendDict | _go.layout.Map | LayoutMapDict | _go.layout.Polar | LayoutPolarDict | _go.layout.Scene | LayoutSceneDict | _go.layout.Smith | LayoutSmithDict | _go.layout.Ternary | LayoutTernaryDict | _go.layout.XAxis | LayoutXAxisDict | _go.layout.YAxis | LayoutYAxisDict",
+):
     activeselection: _go.layout.Activeselection | LayoutActiveselectionDict | None
     activeshape: _go.layout.Activeshape | LayoutActiveshapeDict | None
     annotationdefaults: _go.layout.Annotation | LayoutAnnotationDict | None
@@ -5877,6 +5881,10 @@ class LayoutDict(TypedDict, total=False):
     )
     clickanywhere: bool | None
     clickmode: Literal["event", "select", "none"] | str | None
+    coloraxis2: _go.layout.Coloraxis | LayoutColoraxisDict | None
+    coloraxis3: _go.layout.Coloraxis | LayoutColoraxisDict | None
+    coloraxis4: _go.layout.Coloraxis | LayoutColoraxisDict | None
+    coloraxis5: _go.layout.Coloraxis | LayoutColoraxisDict | None
     coloraxis: _go.layout.Coloraxis | LayoutColoraxisDict | None
     colorscale: _go.layout.Colorscale | LayoutColorscaleDict | None
     colorway: ArrayLike[Color] | None
@@ -5910,6 +5918,10 @@ class LayoutDict(TypedDict, total=False):
     funnelgap: SupportsFloat | None
     funnelgroupgap: SupportsFloat | None
     funnelmode: Literal["stack", "group", "overlay"] | None
+    geo2: _go.layout.Geo | LayoutGeoDict | None
+    geo3: _go.layout.Geo | LayoutGeoDict | None
+    geo4: _go.layout.Geo | LayoutGeoDict | None
+    geo5: _go.layout.Geo | LayoutGeoDict | None
     geo: _go.layout.Geo | LayoutGeoDict | None
     grid: _go.layout.Grid | LayoutGridDict | None
     height: SupportsFloat | None
@@ -5923,7 +5935,15 @@ class LayoutDict(TypedDict, total=False):
     iciclecolorway: ArrayLike[Color] | None
     imagedefaults: _go.layout.Image | LayoutImageDict | None
     images: Sequence[_go.layout.Image | LayoutImageDict] | None
+    legend2: _go.layout.Legend | LayoutLegendDict | None
+    legend3: _go.layout.Legend | LayoutLegendDict | None
+    legend4: _go.layout.Legend | LayoutLegendDict | None
+    legend5: _go.layout.Legend | LayoutLegendDict | None
     legend: _go.layout.Legend | LayoutLegendDict | None
+    map2: _go.layout.Map | LayoutMapDict | None
+    map3: _go.layout.Map | LayoutMapDict | None
+    map4: _go.layout.Map | LayoutMapDict | None
+    map5: _go.layout.Map | LayoutMapDict | None
     map: _go.layout.Map | LayoutMapDict | None
     margin: _go.layout.Margin | LayoutMarginDict | None
     meta: Any
@@ -5935,9 +5955,17 @@ class LayoutDict(TypedDict, total=False):
     paper_bgcolor: Color | None
     piecolorway: ArrayLike[Color] | None
     plot_bgcolor: Color | None
+    polar2: _go.layout.Polar | LayoutPolarDict | None
+    polar3: _go.layout.Polar | LayoutPolarDict | None
+    polar4: _go.layout.Polar | LayoutPolarDict | None
+    polar5: _go.layout.Polar | LayoutPolarDict | None
     polar: _go.layout.Polar | LayoutPolarDict | None
     scattergap: SupportsFloat | None
     scattermode: Literal["group", "overlay"] | None
+    scene2: _go.layout.Scene | LayoutSceneDict | None
+    scene3: _go.layout.Scene | LayoutSceneDict | None
+    scene4: _go.layout.Scene | LayoutSceneDict | None
+    scene5: _go.layout.Scene | LayoutSceneDict | None
     scene: _go.layout.Scene | LayoutSceneDict | None
     selectdirection: Literal["h", "v", "d", "any"] | None
     selectiondefaults: _go.layout.Selection | LayoutSelectionDict | None
@@ -5949,10 +5977,18 @@ class LayoutDict(TypedDict, total=False):
     showlegend: bool | None
     sliderdefaults: _go.layout.Slider | LayoutSliderDict | None
     sliders: Sequence[_go.layout.Slider | LayoutSliderDict] | None
+    smith2: _go.layout.Smith | LayoutSmithDict | None
+    smith3: _go.layout.Smith | LayoutSmithDict | None
+    smith4: _go.layout.Smith | LayoutSmithDict | None
+    smith5: _go.layout.Smith | LayoutSmithDict | None
     smith: _go.layout.Smith | LayoutSmithDict | None
     spikedistance: int | None
     sunburstcolorway: ArrayLike[Color] | None
     template: _go.layout.Template | LayoutTemplateDict | str | None
+    ternary2: _go.layout.Ternary | LayoutTernaryDict | None
+    ternary3: _go.layout.Ternary | LayoutTernaryDict | None
+    ternary4: _go.layout.Ternary | LayoutTernaryDict | None
+    ternary5: _go.layout.Ternary | LayoutTernaryDict | None
     ternary: _go.layout.Ternary | LayoutTernaryDict | None
     title: _go.layout.Title | LayoutTitleDict | str | float | None
     transition: _go.layout.Transition | LayoutTransitionDict | None
@@ -5968,7 +6004,15 @@ class LayoutDict(TypedDict, total=False):
     waterfallgroupgap: SupportsFloat | None
     waterfallmode: Literal["group", "overlay"] | None
     width: SupportsFloat | None
+    xaxis2: _go.layout.XAxis | LayoutXAxisDict | None
+    xaxis3: _go.layout.XAxis | LayoutXAxisDict | None
+    xaxis4: _go.layout.XAxis | LayoutXAxisDict | None
+    xaxis5: _go.layout.XAxis | LayoutXAxisDict | None
     xaxis: _go.layout.XAxis | LayoutXAxisDict | None
+    yaxis2: _go.layout.YAxis | LayoutYAxisDict | None
+    yaxis3: _go.layout.YAxis | LayoutYAxisDict | None
+    yaxis4: _go.layout.YAxis | LayoutYAxisDict | None
+    yaxis5: _go.layout.YAxis | LayoutYAxisDict | None
     yaxis: _go.layout.YAxis | LayoutYAxisDict | None
 
 
@@ -7600,10 +7644,6 @@ class LayoutTemplateDataDict(TypedDict, total=False):
         Sequence[_go.layout.template.data.Heatmap | LayoutTemplateDataHeatmapDict]
         | None
     )
-    histogram: (
-        Sequence[_go.layout.template.data.Histogram | LayoutTemplateDataHistogramDict]
-        | None
-    )
     histogram2d: (
         Sequence[
             _go.layout.template.data.Histogram2d | LayoutTemplateDataHistogram2dDict
@@ -7615,6 +7655,10 @@ class LayoutTemplateDataDict(TypedDict, total=False):
             _go.layout.template.data.Histogram2dContour
             | LayoutTemplateDataHistogram2dContourDict
         ]
+        | None
+    )
+    histogram: (
+        Sequence[_go.layout.template.data.Histogram | LayoutTemplateDataHistogramDict]
         | None
     )
     icicle: (
@@ -7648,12 +7692,12 @@ class LayoutTemplateDataDict(TypedDict, total=False):
     sankey: (
         Sequence[_go.layout.template.data.Sankey | LayoutTemplateDataSankeyDict] | None
     )
-    scatter: (
-        Sequence[_go.layout.template.data.Scatter | LayoutTemplateDataScatterDict]
-        | None
-    )
     scatter3d: (
         Sequence[_go.layout.template.data.Scatter3d | LayoutTemplateDataScatter3dDict]
+        | None
+    )
+    scatter: (
+        Sequence[_go.layout.template.data.Scatter | LayoutTemplateDataScatterDict]
         | None
     )
     scattercarpet: (
@@ -8161,8 +8205,8 @@ class LayoutUniformtextDict(TypedDict, total=False):
 
 
 class LayoutUpdatemenuButtonDict(TypedDict, total=False):
-    args: ArrayLike[Any] | None
     args2: ArrayLike[Any] | None
+    args: ArrayLike[Any] | None
     execute: bool | None
     label: str | float | None
     method: Literal["restyle", "relayout", "animate", "update", "skip"] | None
@@ -8441,7 +8485,11 @@ class LayoutXAxisRangeselectorDict(TypedDict, total=False):
 LayoutXAxisRangeselectorFontDict: TypeAlias = BarLegendgrouptitleFontDict
 
 
-class LayoutXAxisRangesliderDict(TypedDict, total=False):
+class LayoutXAxisRangesliderDict(
+    TypedDict,
+    total=False,
+    extra_items="_go.layout.xaxis.rangeslider.YAxis | LayoutXAxisRangesliderYAxisDict | None",
+):
     autorange: bool | None
     bgcolor: Color | None
     bordercolor: Color | None
@@ -8449,6 +8497,10 @@ class LayoutXAxisRangesliderDict(TypedDict, total=False):
     range: ArrayLike[Any] | None
     thickness: SupportsFloat | None
     visible: bool | None
+    yaxis2: _go.layout.xaxis.rangeslider.YAxis | LayoutXAxisRangesliderYAxisDict | None
+    yaxis3: _go.layout.xaxis.rangeslider.YAxis | LayoutXAxisRangesliderYAxisDict | None
+    yaxis4: _go.layout.xaxis.rangeslider.YAxis | LayoutXAxisRangesliderYAxisDict | None
+    yaxis5: _go.layout.xaxis.rangeslider.YAxis | LayoutXAxisRangesliderYAxisDict | None
     yaxis: _go.layout.xaxis.rangeslider.YAxis | LayoutXAxisRangesliderYAxisDict | None
 
 
@@ -8989,8 +9041,8 @@ class OhlcDict(TypedDict, total=False):
         | None
     )
     xhoverformat: str | float | None
-    xperiod: Any
     xperiod0: Any
+    xperiod: Any
     xperiodalignment: Literal["start", "middle", "end"] | None
     yaxis: str | None
     yhoverformat: str | float | None
@@ -9584,12 +9636,12 @@ class QuiverDict(TypedDict, total=False):
     v: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     vhoverformat: str | float | None
     visible: Literal[True, False, "legendonly"] | None
-    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     x0: Any
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     xaxis: str | None
     xhoverformat: str | float | None
-    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     y0: Any
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     yaxis: str | None
     yhoverformat: str | float | None
 
@@ -10478,8 +10530,8 @@ class ScatterDict(TypedDict, total=False):
     uirevision: Any
     unselected: _go.scatter.Unselected | ScatterUnselectedDict | None
     visible: Literal[True, False, "legendonly"] | None
-    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     x0: Any
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     xaxis: str | None
     xcalendar: (
         Literal[
@@ -10503,11 +10555,11 @@ class ScatterDict(TypedDict, total=False):
         | None
     )
     xhoverformat: str | float | None
-    xperiod: Any
     xperiod0: Any
+    xperiod: Any
     xperiodalignment: Literal["start", "middle", "end"] | None
-    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     y0: Any
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     yaxis: str | None
     ycalendar: (
         Literal[
@@ -10531,8 +10583,8 @@ class ScatterDict(TypedDict, total=False):
         | None
     )
     yhoverformat: str | float | None
-    yperiod: Any
     yperiod0: Any
+    yperiod: Any
     yperiodalignment: Literal["start", "middle", "end"] | None
     zorder: int | None
 
@@ -11403,8 +11455,8 @@ class ScatterglDict(TypedDict, total=False):
     uirevision: Any
     unselected: _go.scattergl.Unselected | ScatterglUnselectedDict | None
     visible: Literal[True, False, "legendonly"] | None
-    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     x0: Any
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     xaxis: str | None
     xcalendar: (
         Literal[
@@ -11428,11 +11480,11 @@ class ScatterglDict(TypedDict, total=False):
         | None
     )
     xhoverformat: str | float | None
-    xperiod: Any
     xperiod0: Any
+    xperiod: Any
     xperiodalignment: Literal["start", "middle", "end"] | None
-    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     y0: Any
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     yaxis: str | None
     ycalendar: (
         Literal[
@@ -11456,8 +11508,8 @@ class ScatterglDict(TypedDict, total=False):
         | None
     )
     yhoverformat: str | float | None
-    yperiod: Any
     yperiod0: Any
+    yperiod: Any
     yperiodalignment: Literal["start", "middle", "end"] | None
 
 
@@ -11945,8 +11997,8 @@ class ScatterpolarDict(TypedDict, total=False):
     mode: Literal["lines", "markers", "text", "none"] | str | None
     name: str | float | None
     opacity: SupportsFloat | None
-    r: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     r0: Any
+    r: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     selected: _go.scatterpolar.Selected | ScatterpolarSelectedDict | None
     selectedpoints: Any
     showlegend: bool | None
@@ -11982,8 +12034,8 @@ class ScatterpolarDict(TypedDict, total=False):
     )
     texttemplate: str | float | ArrayLike[(str | float)] | None
     texttemplatefallback: Any
-    theta: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     theta0: Any
+    theta: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     thetaunit: Literal["radians", "degrees", "gradians"] | None
     uid: str | float | None
     uirevision: Any
@@ -12225,8 +12277,8 @@ class ScatterpolarglDict(TypedDict, total=False):
     mode: Literal["lines", "markers", "text", "none"] | str | None
     name: str | float | None
     opacity: SupportsFloat | None
-    r: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     r0: Any
+    r: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     selected: _go.scatterpolargl.Selected | ScatterpolarglSelectedDict | None
     selectedpoints: Any
     showlegend: bool | None
@@ -12262,8 +12314,8 @@ class ScatterpolarglDict(TypedDict, total=False):
     )
     texttemplate: str | float | ArrayLike[(str | float)] | None
     texttemplatefallback: Any
-    theta: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     theta0: Any
+    theta: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     thetaunit: Literal["radians", "degrees", "gradians"] | None
     uid: str | float | None
     uirevision: Any
@@ -14490,12 +14542,12 @@ class ViolinDict(TypedDict, total=False):
     unselected: _go.violin.Unselected | ViolinUnselectedDict | None
     visible: Literal[True, False, "legendonly"] | None
     width: SupportsFloat | None
-    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     x0: Any
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     xaxis: str | None
     xhoverformat: str | float | None
-    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     y0: Any
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     yaxis: str | None
     yhoverformat: str | float | None
     zorder: int | None
@@ -14874,19 +14926,19 @@ class WaterfallDict(TypedDict, total=False):
     uirevision: Any
     visible: Literal[True, False, "legendonly"] | None
     width: SupportsFloat | ArrayLike[SupportsFloat] | None
-    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     x0: Any
+    x: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     xaxis: str | None
     xhoverformat: str | float | None
-    xperiod: Any
     xperiod0: Any
+    xperiod: Any
     xperiodalignment: Literal["start", "middle", "end"] | None
-    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     y0: Any
+    y: ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]] | None
     yaxis: str | None
     yhoverformat: str | float | None
-    yperiod: Any
     yperiod0: Any
+    yperiod: Any
     yperiodalignment: Literal["start", "middle", "end"] | None
     zorder: int | None
 

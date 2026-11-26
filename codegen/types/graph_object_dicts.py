@@ -244,12 +244,34 @@ def build_field_line(node: SchemaNode) -> str:
     return f"    {name}: {annotate_field(node)}"
 
 
+# A layout key such as xaxis can be repeated as xaxis2, xaxis3, and so on without limit.
+# Keys up to this number are listed, and higher ones are covered by `extra_items`, which mypy does not support yet (python/mypy#18176).
+LAST_LISTED_NUMBERED_KEY = 5
+
+
 def build_graph_object_dict(node: SchemaNode, trace_type: str | None) -> str:
     children = sorted(node.child_datatypes, key=lambda child: child.name_property)
+    numbered = [child for child in children if child.node_data.get("_isSubplotObj")]
     lines = [build_field_line(child) for child in children]
+    lines += [
+        f"    {child.name_property}{number}: {annotate_field(child)}"
+        for child in numbered
+        for number in range(2, LAST_LISTED_NUMBERED_KEY + 1)
+    ]
+    lines.sort()
     if trace_type is not None:
         lines.insert(0, f'    type: Literal["{trace_type}"]')
-    header = f"class {get_graph_object_dict_name(node)}(TypedDict, total=False):"
+    extra_items = join_union(
+        *dict.fromkeys(
+            member
+            for child in numbered
+            for member in annotate_field(child).split(" | ")
+        )
+    )
+    options = f', extra_items="{extra_items}"' if numbered else ""
+    header = (
+        f"class {get_graph_object_dict_name(node)}(TypedDict, total=False{options}):"
+    )
     return "\n".join([header, *(lines or ["    pass"])])
 
 
