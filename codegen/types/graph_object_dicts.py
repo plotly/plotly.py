@@ -30,6 +30,12 @@ Params: TypeAlias = Mapping[str, SchemaValue]
 TypeAnnotator: TypeAlias = Callable[[Params], str]
 
 
+class Validator(Protocol):
+    """The plotly.py class that checks an attribute's value at runtime."""
+
+    def type_annotation(self, schema_annotation: str) -> str: ...
+
+
 class SchemaNode(Protocol):
     """The parts of a PlotlyNode (codegen/utils.py) that the type generators read."""
 
@@ -63,6 +69,8 @@ class SchemaNode(Protocol):
     def name_base_validator(self) -> str: ...
 
     def get_validator_params(self) -> dict[str, str]: ...
+
+    def get_validator_instance(self) -> Validator | None: ...
 
 
 # Attributes whose type is looser than the schema on purpose.
@@ -159,18 +167,6 @@ ARRAY_ANNOTATORS: dict[str, TypeAnnotator] = {
     "info_array": annotate_info_array,
 }
 
-# A validator is the plotly.py class that checks an attribute's value at runtime.
-VALIDATOR_TYPE = {
-    "ImageUriValidator": "str | ImageLike",
-    "DataValidator": "Sequence[Trace | TraceDict]",
-    "LayoutValidator": "_go.Layout | LayoutDict",
-}
-
-COMPOUND_SHORTHAND = {
-    "TitleValidator": " | str | float",
-    "BaseTemplateValidator": " | str",
-}
-
 
 def get_validator_name(node: SchemaNode) -> str:
     return node.name_base_validator.split(".")[-1]
@@ -190,10 +186,15 @@ def get_graph_object_dict_name(node: SchemaNode) -> str:
     return "".join(classes) + "Dict"
 
 
+def annotate_with_validator(node: SchemaNode, schema_annotation: str) -> str:
+    validator = node.get_validator_instance()
+    assert validator is not None, node.path_str
+    return validator.type_annotation(schema_annotation)
+
+
 def annotate_compound(node: SchemaNode) -> str:
-    shorthand = COMPOUND_SHORTHAND.get(get_validator_name(node), "")
-    return (
-        f"{get_class_reference(node)} | {get_graph_object_dict_name(node)}{shorthand}"
+    return annotate_with_validator(
+        node, f"{get_class_reference(node)} | {get_graph_object_dict_name(node)}"
     )
 
 
@@ -208,13 +209,13 @@ def parse_validator_params(node: SchemaNode) -> dict[str, SchemaValue]:
     return params
 
 
-def annotate_leaf(node: SchemaNode) -> str:
+def annotate_leaf(node: SchemaNode, figure_annotations: Mapping[str, str]) -> str:
     validator = get_validator_name(node)
-    if validator in VALIDATOR_TYPE:
-        return VALIDATOR_TYPE[validator]
+    if validator in figure_annotations:
+        return figure_annotations[validator]
     params = parse_validator_params(node)
     if node.datatype in ARRAY_ANNOTATORS:
-        return ARRAY_ANNOTATORS[node.datatype](params)
+        return annotate_with_validator(node, ARRAY_ANNOTATORS[node.datatype](params))
     override = next(
         (
             t
@@ -225,23 +226,23 @@ def annotate_leaf(node: SchemaNode) -> str:
     )
     element = override or SCALAR_ANNOTATORS[node.datatype](params)
     if params.get("array_ok") and node.datatype != "any":
-        return wrap_in_array(element)
-    return element
+        element = wrap_in_array(element)
+    return annotate_with_validator(node, element)
 
 
-def annotate_field(node: SchemaNode) -> str:
+def annotate_field(node: SchemaNode, figure_annotations: Mapping[str, str]) -> str:
     if node.is_array_element:
         return f"Sequence[{annotate_compound(node)}] | None"
     if node.is_compound:
         return f"{annotate_compound(node)} | None"
-    kind = annotate_leaf(node)
+    kind = annotate_leaf(node, figure_annotations)
     return kind if node.datatype == "any" else f"{kind} | None"
 
 
-def build_field_line(node: SchemaNode) -> str:
+def build_field_line(node: SchemaNode, figure_annotations: Mapping[str, str]) -> str:
     name = node.name_property
     assert name.isidentifier() and not keyword.iskeyword(name), name
-    return f"    {name}: {annotate_field(node)}"
+    return f"    {name}: {annotate_field(node, figure_annotations)}"
 
 
 # A layout key such as xaxis can be repeated as xaxis2, xaxis3, and so on without limit.
@@ -249,12 +250,14 @@ def build_field_line(node: SchemaNode) -> str:
 LAST_LISTED_NUMBERED_KEY = 5
 
 
-def build_graph_object_dict(node: SchemaNode, trace_type: str | None) -> str:
+def build_graph_object_dict(
+    node: SchemaNode, trace_type: str | None, figure_annotations: Mapping[str, str]
+) -> str:
     children = sorted(node.child_datatypes, key=lambda child: child.name_property)
     numbered = [child for child in children if child.node_data.get("_isSubplotObj")]
-    lines = [build_field_line(child) for child in children]
+    lines = [build_field_line(child, figure_annotations) for child in children]
     lines += [
-        f"    {child.name_property}{number}: {annotate_field(child)}"
+        f"    {child.name_property}{number}: {annotate_field(child, figure_annotations)}"
         for child in numbered
         for number in range(2, LAST_LISTED_NUMBERED_KEY + 1)
     ]
@@ -265,7 +268,7 @@ def build_graph_object_dict(node: SchemaNode, trace_type: str | None) -> str:
         *dict.fromkeys(
             member
             for child in numbered
-            for member in annotate_field(child).split(" | ")
+            for member in annotate_field(child, figure_annotations).split(" | ")
         )
     )
     options = f', extra_items="{extra_items}"' if numbered else ""
@@ -280,8 +283,9 @@ def build_trace_dict(trace_nodes: Sequence[SchemaNode]) -> str:
     return f'TraceDict: TypeAlias = "{" | ".join(names)}"'
 
 
-FIGURE_DICT = """\
+def build_figure_dict(figure_annotations: Mapping[str, str]) -> str:
+    return f"""\
 class FigureDict(TypedDict, total=False):
-    data: Sequence[Trace | TraceDict] | None
-    layout: _go.Layout | LayoutDict | None
+    data: {figure_annotations["DataValidator"]} | None
+    layout: {figure_annotations["LayoutValidator"]} | None
     frames: Sequence[_go.Frame | FrameDict] | None"""

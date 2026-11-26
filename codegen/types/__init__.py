@@ -9,9 +9,11 @@ from collections.abc import Callable, Mapping, Sequence
 from typing_extensions import TypeAlias
 
 from codegen.types.graph_object_dicts import (
-    FIGURE_DICT,
     SchemaValue,
     SchemaNode,
+    Validator,
+    annotate_compound,
+    build_figure_dict,
     build_trace_dict,
     build_graph_object_dict,
     get_graph_object_dict_name,
@@ -123,12 +125,21 @@ Trace: TypeAlias = "{" | ".join(trace_classes)}"
 
 
 def build_graph_object_dicts_py(
-    base_traces_node: SchemaNode, compound_nodes: Sequence[SchemaNode]
+    base_traces_node: SchemaNode,
+    layout_node: SchemaNode,
+    data_validator: Validator,
+    compound_nodes: Sequence[SchemaNode],
 ) -> str:
     """
     Builds the source code in plotly/types/_generated/_graph_object_dicts.py
     """
     trace_nodes = base_traces_node.child_compound_datatypes
+    # A frame's data and layout are checked by the validators of a figure's data and layout.
+    # These names for them come from DERIVED_CLASSES in plotly/validator_cache.py.
+    figure_annotations = {
+        "DataValidator": data_validator.type_annotation("Trace | TraceDict"),
+        "LayoutValidator": annotate_compound(layout_node),
+    }
     trace_types = {
         get_graph_object_dict_name(node): node.name_property for node in trace_nodes
     }
@@ -139,7 +150,9 @@ def build_graph_object_dicts_py(
     blocks: list[str] = []
     for node in sorted(compound_nodes, key=get_graph_object_dict_name):
         name = get_graph_object_dict_name(node)
-        definition = build_graph_object_dict(node, trace_types.get(name))
+        definition = build_graph_object_dict(
+            node, trace_types.get(name), figure_annotations
+        )
         _, _, body = definition.partition("\n")
         if body in definitions:
             blocks.append(f"{name}: TypeAlias = {definitions[body]}")
@@ -171,7 +184,7 @@ __all__ = {["TraceDict", "FigureDict", *graph_object_dict_names]!r}
 {graph_object_dicts}
 
 
-{FIGURE_DICT}
+{build_figure_dict(figure_annotations)}
 """
 
 
@@ -197,6 +210,8 @@ def write_types_py(
     outdir: str,
     plotly_schema: Mapping[str, Mapping[str, SchemaValue]],
     base_traces_node: SchemaNode,
+    layout_node: SchemaNode,
+    data_validator: Validator,
     all_datatype_nodes: Sequence[SchemaNode],
     compound_nodes: Sequence[SchemaNode],
 ) -> None:
@@ -207,7 +222,9 @@ def write_types_py(
         opath.join(generated_dir, "_vocabulary.py"),
     )
     write_source_py(
-        build_graph_object_dicts_py(base_traces_node, compound_nodes),
+        build_graph_object_dicts_py(
+            base_traces_node, layout_node, data_validator, compound_nodes
+        ),
         opath.join(generated_dir, "_graph_object_dicts.py"),
     )
     write_source_py(GENERATED_INIT, opath.join(generated_dir, "__init__.py"))
