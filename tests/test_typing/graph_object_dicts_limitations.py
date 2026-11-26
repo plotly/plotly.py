@@ -8,7 +8,7 @@ As types are added or improved, lines here can be removed.
 from plotly.types import LayoutDict, ScatterDict, ScatterMarkerDict
 
 # The schema lists 486 symbols, so a symbol is typed as any string or number, as in plotly.js.
-unchecked_marker_symbol: ScatterMarkerDict = {"symbol": "hexagram-shaped"}
+unchecked_marker_symbol: ScatterMarkerDict = {"symbol": "not-a-symbol"}
 
 # A color is typed as any string, because Python types cannot describe a string format.
 unchecked_color: ScatterMarkerDict = {"color": "not-a-color"}
@@ -17,7 +17,7 @@ unchecked_color: ScatterMarkerDict = {"color": "not-a-color"}
 unchecked_number_range: ScatterMarkerDict = {"opacity": 5}
 
 # The schema sets a minimum width of 10, and Python types cannot describe a range of numbers.
-unchecked_minimum: LayoutDict = {"width": 1}
+unchecked_minimum: LayoutDict = {"width": -3.14}
 
 # Flags combine with `+` in any order, which is too many spellings to list, so any string is accepted, as in plotly.js.
 unchecked_flag_combination: ScatterDict = {"mode": "lines+sparkles"}
