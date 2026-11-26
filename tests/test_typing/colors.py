@@ -1,3 +1,5 @@
+"""The built-in color palettes are lists of color strings."""
+
 import plotly.colors
 import plotly.express as px
 import plotly.graph_objects as go

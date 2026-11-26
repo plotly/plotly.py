@@ -1,3 +1,5 @@
+"""Plotly's main entry points can be imported and used without type errors."""
+
 import plotly.colors
 import plotly.express as px
 import plotly.graph_objects as go

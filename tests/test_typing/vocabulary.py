@@ -1,3 +1,5 @@
+"""Color, Colorscale, Datum, and ArrayLike can annotate a user's own functions."""
+
 from datetime import datetime
 
 import plotly.graph_objects as go

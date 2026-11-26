@@ -427,23 +427,23 @@ def bump_version(args):
     )
 
 
-def typecheck():
-    """Type-check the annotated modules and the typing examples."""
+def typecheck_internal_code():
+    """Type-check plotly's own source files in place."""
 
     check_call(["mypy"], cwd=PROJECT_ROOT)
     check_call(["pyright"], cwd=PROJECT_ROOT)
 
+
+def typecheck_example_apps():
+    """Type-check the test_typing example apps against an installed build of plotly."""
+
     examples_dir = os.path.join(PROJECT_ROOT, "tests", "test_typing")
-    examples = [
-        path
-        for path in sorted(glob.glob(os.path.join(examples_dir, "*.py")))
-        if not os.path.basename(path).startswith("test_")
-    ]
+    examples = sorted(glob.glob(os.path.join(examples_dir, "*.py")))
     with tempfile.TemporaryDirectory() as workdir:
         check_call(["uv", "build", "--wheel", "--out-dir", workdir], cwd=PROJECT_ROOT)
         (wheel,) = glob.glob(os.path.join(workdir, "*.whl"))
         venv = os.path.join(workdir, "venv")
-        check_call(["uv", "venv", venv])
+        check_call(["uv", "venv", "--python", sys.executable, venv])
         python = os.path.join(venv, "Scripts" if os.name == "nt" else "bin", "python")
         check_call(["uv", "pip", "install", "--python", python, wheel])
 
@@ -459,6 +459,13 @@ def typecheck():
             + ["--python-executable", python, *scripts],
             cwd=user_project,
         )
+
+
+def typecheck():
+    """Type-check both the internal codebase and the test_typing example apps."""
+
+    typecheck_internal_code()
+    typecheck_example_apps()
 
 
 def make_parser():

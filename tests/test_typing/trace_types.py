@@ -1,3 +1,5 @@
+"""TraceType, Trace, AxisType, Calendar, and Dash can annotate a user's own functions."""
+
 import plotly.graph_objects as go
 
 from plotly.types import AxisType, Calendar, Dash, Trace, TraceType
