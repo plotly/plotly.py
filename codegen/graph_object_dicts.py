@@ -11,6 +11,7 @@ SchemaValue: TypeAlias = (
     "str | int | float | bool | None | list[SchemaValue] | dict[str, SchemaValue]"
 )
 Params: TypeAlias = Mapping[str, SchemaValue]
+
 # A function that takes one attribute's settings from the schema and returns its type annotation as text.
 # For example, annotate_enumerated({"values": ["v", "h"]}) returns "Literal['v', 'h']".
 TypeAnnotator: TypeAlias = Callable[[Params], str]
@@ -51,7 +52,7 @@ class SchemaNode(Protocol):
     def get_validator_params(self) -> dict[str, str]: ...
 
 
-# Attributes whose type is looser than the schema on purpose, matched by the end of their path.
+# Attributes whose type is looser than the schema on purpose.
 # The schema lists 486 values for marker.symbol, so it is typed as any string or number, as in plotly.js.
 ELEMENT_OVERRIDES = {"marker.symbol": "str | float"}
 
@@ -149,14 +150,15 @@ ARRAY_ANNOTATORS: dict[str, TypeAnnotator] = {
     "info_array": annotate_info_array,
 }
 
-SCALAR_ANNOTATORS_BY_VALIDATOR: dict[str, TypeAnnotator] = {
-    "DashValidator": annotate_line_style
-}
-
+# A validator is the plotly.py class that checks an attribute's value at runtime.
 VALIDATOR_TYPE = {
     "ImageUriValidator": "str | ImageLike",
     "DataValidator": "Sequence[Trace | TraceDict]",
     "LayoutValidator": "_go.Layout | LayoutDict",
+}
+
+SCALAR_ANNOTATORS_BY_VALIDATOR: dict[str, TypeAnnotator] = {
+    "DashValidator": annotate_line_style
 }
 
 COMPOUND_SHORTHAND = {
