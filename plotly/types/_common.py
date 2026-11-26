@@ -15,8 +15,7 @@ if TYPE_CHECKING:
 
 Color: TypeAlias = str
 """
-A CSS colour string: a hex code, a named colour, or a function such as rgb(),
-hsl(), hwb(), lab(), lch() or var(--name).
+A CSS colour string: a hex code, a named colour, or a function such as rgb(), hsl(), hwb(), lab(), lch() or var(--name).
 
 Invalid colours are rejected at runtime, rather than by the type checker.
 """
@@ -27,8 +26,7 @@ A way to map numbers to colours. Any one of:
 
 - a built-in name such as "Viridis"; append _r to reverse it ("Viridis_r")
 - a list of colours, spread evenly: ["red", "white", "blue"]
-- a list of [position, colour] pairs with positions from 0 to 1:
-  [[0, "red"], [0.5, "white"], [1, "blue"]]
+- a list of [position, colour] pairs with positions from 0 to 1: [[0, "red"], [0.5, "white"], [1, "blue"]]
 """
 
 Datum: TypeAlias = str | float | datetime | None
@@ -47,11 +45,9 @@ T_co = TypeVar("T_co", covariant=True)
 
 class ArrayLike(Protocol[T_co]):
     """
-    Anything with a length and integer indexing: a list, a tuple, a numpy
-    array or a pandas Series.
+    Anything with a length and integer indexing: a list, a tuple, a numpy array or a pandas Series.
 
-    A plain Sequence rejects numpy arrays and pandas Series in both type
-    checkers, so this protocol stands in for it without importing numpy.
+    A plain Sequence rejects numpy arrays and pandas Series in type checkers, so this protocol stands in for it without importing numpy.
     """
 
     def __len__(self) -> int: ...

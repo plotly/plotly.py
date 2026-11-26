@@ -1,13 +1,13 @@
 import os.path as opath
 import re
 
-from codegen.utils import write_init_py, write_source_py
+from codegen.utils import CAVEAT, write_init_py, write_source_py
 
 
-# Ported from COMMON_TYPE_ANCHORS in plotly.js tasks/generate_schema_types.mjs.
-# Each anchor names an enumerated attribute whose value set repeats across the
-# schema; the largest matching value set becomes the alias body, and a missing
-# match fails code generation rather than silently dropping the alias.
+# Named types for lists of allowed values that are used throughout the codebase.
+# Each entry is a type name and a function that selects the schema attributes it covers.
+# Copied by hand from COMMON_TYPE_ANCHORS in plotly.js tasks/generate_schema_types.mjs.
+# Nothing keeps the two lists in sync.
 COMMON_TYPE_ANCHORS = [
     ("Calendar", lambda key, path, values: re.fullmatch(r"[xyz]?calendar", key)),
     ("Dash", lambda key, path, values: key == "dash"),
@@ -38,8 +38,9 @@ COMMON_TYPE_ANCHORS = [
 
 def discover_common_types(nodes):
     """
-    Map each common type name to the largest enumerated value set matching
-    its anchor among the given schema nodes
+    Find the list of allowed values for each type named in COMMON_TYPE_ANCHORS.
+
+    When several attributes match one type, the longest list is used, as in plotly.js.
     """
     candidates = {name: [] for name, _ in COMMON_TYPE_ANCHORS}
     for node in nodes:
@@ -64,8 +65,7 @@ def discover_common_types(nodes):
 
 def build_types_py(plotly_schema, base_traces_node, all_datatype_nodes):
     """
-    Build the source of plotly/types/_generated/_vocabulary.py: the common enum aliases,
-    the trace type names, and the union of trace classes
+    Builds the source code in plotly/types/_generated/_vocabulary.py
     """
     common_types = discover_common_types(all_datatype_nodes)
     common_types["TraceType"] = sorted(plotly_schema["traces"])
@@ -77,10 +77,7 @@ def build_types_py(plotly_schema, base_traces_node, all_datatype_nodes):
         f"{name}: TypeAlias = Literal[{', '.join(map(repr, values))}]"
         for name, values in common_types.items()
     )
-    return f'''\
-#                   --- THIS FILE IS AUTO-GENERATED ---
-# Modifications will be overwitten the next time code generation run.
-
+    return f'''{CAVEAT}\
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Literal
