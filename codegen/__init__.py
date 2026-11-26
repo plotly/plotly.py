@@ -179,9 +179,6 @@ def perform_codegen(outdir, noformat=False):
         if node.is_compound and not isinstance(node, ElementDefaultsNode)
     ]
 
-    # Write the schema-derived half of plotly.types
-    write_types_py(outdir, plotly_schema, base_traces_node, all_datatype_nodes)
-
     # Write out validators
     validator_params = {}
 
@@ -229,6 +226,9 @@ def perform_codegen(outdir, noformat=False):
         subplot_nodes,
         layout_array_nodes,
     )
+
+    # Write the schema-derived half of plotly.types
+    write_types_py(outdir, plotly_schema, base_traces_node, all_datatype_nodes)
 
     # Write datatype __init__.py files
     datatype_rel_class_imports = {}
