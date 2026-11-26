@@ -44,7 +44,7 @@ def test_lazy_imports():
     assert "linear" in plotly.types.AxisType.__args__
     assert "plotly.types._generated" in sys.modules
 
-    # Check that the generated dict forms load only when one is first accessed
-    assert "plotly.types._generated._dicts" not in sys.modules
+    # Check that the generated graph object dicts load only when one is first accessed
+    assert "plotly.types._generated._graph_object_dicts" not in sys.modules
     assert plotly.types.ScatterDict.__total__ is False
-    assert "plotly.types._generated._dicts" in sys.modules
+    assert "plotly.types._generated._graph_object_dicts" in sys.modules
