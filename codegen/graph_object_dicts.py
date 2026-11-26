@@ -11,7 +11,9 @@ SchemaValue: TypeAlias = (
     "str | int | float | bool | None | list[SchemaValue] | dict[str, SchemaValue]"
 )
 Params: TypeAlias = Mapping[str, SchemaValue]
-Strategy: TypeAlias = Callable[[Params], str]
+# A function that takes one attribute's settings from the schema and returns its type annotation as text.
+# For example, annotate_enumerated({"values": ["v", "h"]}) returns "Literal['v', 'h']".
+TypeAnnotator: TypeAlias = Callable[[Params], str]
 
 
 class SchemaNode(Protocol):
@@ -48,9 +50,6 @@ class SchemaNode(Protocol):
 
     def get_validator_params(self) -> dict[str, str]: ...
 
-
-# One function per kind of plotly attribute.
-# Each returns the type annotation, as text, for the values that kind of attribute accepts.
 
 # Attributes whose type is looser than the schema on purpose, matched by the end of their path.
 # The schema lists 486 values for marker.symbol, so it is typed as any string or number, as in plotly.js.
@@ -93,7 +92,7 @@ def annotate_enumerated(params: Params) -> str:
     )
 
 
-def annotate_dash(params: Params) -> str:
+def annotate_line_style(params: Params) -> str:
     return join_union(format_literal(get_values(params, "values")), "str")
 
 
@@ -120,7 +119,7 @@ def annotate_info_array(params: Params) -> str:
         assert isinstance(spec, dict), spec
         valtype = spec["valType"]
         assert isinstance(valtype, str), valtype
-        elements.append(ELEMENT[valtype](spec))
+        elements.append(SCALAR_ANNOTATORS[valtype](spec))
     one_dimension = f"ArrayLike[{parenthesise(join_union(*dict.fromkeys(elements)))}]"
     dimensions = params.get("dimensions")
     if dimensions == 2:
@@ -130,7 +129,7 @@ def annotate_info_array(params: Params) -> str:
     return one_dimension
 
 
-ELEMENT: dict[str, Strategy] = {
+SCALAR_ANNOTATORS: dict[str, TypeAnnotator] = {
     "boolean": lambda params: "bool",
     "integer": lambda params: join_union("int", format_extras_literal(params)),
     "number": lambda params: join_union("SupportsFloat", format_extras_literal(params)),
@@ -143,14 +142,16 @@ ELEMENT: dict[str, Strategy] = {
     "any": lambda params: "Any",
 }
 
-WHOLE: dict[str, Strategy] = {
+ARRAY_ANNOTATORS: dict[str, TypeAnnotator] = {
     "colorlist": lambda params: "ArrayLike[Color]",
     "colorscale": lambda params: "Colorscale",
     "data_array": lambda params: "ArrayLike[Datum] | TypedArraySpec",
     "info_array": annotate_info_array,
 }
 
-VALIDATOR_ELEMENT: dict[str, Strategy] = {"DashValidator": annotate_dash}
+SCALAR_ANNOTATORS_BY_VALIDATOR: dict[str, TypeAnnotator] = {
+    "DashValidator": annotate_line_style
+}
 
 VALIDATOR_TYPE = {
     "ImageUriValidator": "str | ImageLike",
@@ -172,7 +173,7 @@ def get_class_reference(node: SchemaNode) -> str:
     return ".".join(("_go", *node.parent_path_parts, node.name_datatype_class))
 
 
-def get_dict_name(node: SchemaNode) -> str:
+def get_graph_object_dict_name(node: SchemaNode) -> str:
     ancestors: list[SchemaNode] = []
     current: SchemaNode | None = node
     while current is not None and current.plotly_name:
@@ -184,7 +185,9 @@ def get_dict_name(node: SchemaNode) -> str:
 
 def annotate_compound(node: SchemaNode) -> str:
     shorthand = COMPOUND_SHORTHAND.get(get_validator_name(node), "")
-    return f"{get_class_reference(node)} | {get_dict_name(node)}{shorthand}"
+    return (
+        f"{get_class_reference(node)} | {get_graph_object_dict_name(node)}{shorthand}"
+    )
 
 
 def wrap_in_array(element: str) -> str:
@@ -203,8 +206,8 @@ def annotate_leaf(node: SchemaNode) -> str:
     if validator in VALIDATOR_TYPE:
         return VALIDATOR_TYPE[validator]
     params = parse_validator_params(node)
-    if node.datatype in WHOLE:
-        return WHOLE[node.datatype](params)
+    if node.datatype in ARRAY_ANNOTATORS:
+        return ARRAY_ANNOTATORS[node.datatype](params)
     override = next(
         (
             t
@@ -213,8 +216,10 @@ def annotate_leaf(node: SchemaNode) -> str:
         ),
         None,
     )
-    strategy = VALIDATOR_ELEMENT.get(validator, ELEMENT[node.datatype])
-    element = override or strategy(params)
+    annotate = SCALAR_ANNOTATORS_BY_VALIDATOR.get(
+        validator, SCALAR_ANNOTATORS[node.datatype]
+    )
+    element = override or annotate(params)
     if params.get("array_ok") and node.datatype != "any":
         return wrap_in_array(element)
     return element
@@ -235,17 +240,17 @@ def build_field_line(node: SchemaNode) -> str:
     return f"    {name}: {annotate_field(node)}"
 
 
-def build_typeddict(node: SchemaNode, trace_type: str | None) -> str:
+def build_graph_object_dict(node: SchemaNode, trace_type: str | None) -> str:
     children = sorted(node.child_datatypes, key=lambda child: child.name_property)
     lines = [build_field_line(child) for child in children]
     if trace_type is not None:
         lines.insert(0, f'    type: Literal["{trace_type}"]')
-    header = f"class {get_dict_name(node)}(TypedDict, total=False):"
+    header = f"class {get_graph_object_dict_name(node)}(TypedDict, total=False):"
     return "\n".join([header, *(lines or ["    pass"])])
 
 
 def build_trace_dict(trace_nodes: Sequence[SchemaNode]) -> str:
-    names = sorted(get_dict_name(node) for node in trace_nodes)
+    names = sorted(get_graph_object_dict_name(node) for node in trace_nodes)
     return f'TraceDict: TypeAlias = "{" | ".join(names)}"'
 
 

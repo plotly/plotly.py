@@ -8,23 +8,23 @@ from collections.abc import Callable, Mapping, Sequence
 
 from typing_extensions import TypeAlias
 
-from codegen.typedicts import (
+from codegen.graph_object_dicts import (
     FIGURE_DICT,
     SchemaValue,
     SchemaNode,
     build_trace_dict,
-    build_typeddict,
-    get_dict_name,
+    build_graph_object_dict,
+    get_graph_object_dict_name,
 )
 from codegen.utils import CAVEAT, write_source_py
 
-Anchor: TypeAlias = Callable[[str, str, Sequence[str]], bool]
+AttributeMatcher: TypeAlias = Callable[[str, str, Sequence[str]], bool]
 
 # Named types for lists of allowed values that are used throughout the codebase.
 # Each entry is a type name and a function that selects the schema attributes it covers.
 # Copied by hand from COMMON_TYPE_ANCHORS in plotly.js tasks/generate_schema_types.mjs.
 # Nothing keeps the two lists in sync.
-COMMON_TYPE_ANCHORS: list[tuple[str, Anchor]] = [
+COMMON_TYPE_ANCHORS: list[tuple[str, AttributeMatcher]] = [
     (
         "Calendar",
         lambda key, path, values: re.fullmatch(r"[xyz]?calendar", key) is not None,
@@ -122,18 +122,22 @@ Trace: TypeAlias = "{" | ".join(trace_classes)}"
 '''
 
 
-def build_dicts_py(
+def build_graph_object_dicts_py(
     base_traces_node: SchemaNode, compound_nodes: Sequence[SchemaNode]
 ) -> str:
     """
-    Builds the source code in plotly/types/_generated/_dicts.py
+    Builds the source code in plotly/types/_generated/_graph_object_dicts.py
     """
     trace_nodes = base_traces_node.child_compound_datatypes
-    trace_types = {get_dict_name(node): node.name_property for node in trace_nodes}
-    dict_names = sorted(get_dict_name(node) for node in compound_nodes)
-    typeddicts = "\n\n\n".join(
-        build_typeddict(node, trace_types.get(get_dict_name(node)))
-        for node in sorted(compound_nodes, key=get_dict_name)
+    trace_types = {
+        get_graph_object_dict_name(node): node.name_property for node in trace_nodes
+    }
+    graph_object_dict_names = sorted(
+        get_graph_object_dict_name(node) for node in compound_nodes
+    )
+    graph_object_dicts = "\n\n\n".join(
+        build_graph_object_dict(node, trace_types.get(get_graph_object_dict_name(node)))
+        for node in sorted(compound_nodes, key=get_graph_object_dict_name)
     )
     return f"""{CAVEAT}\
 from __future__ import annotations
@@ -151,12 +155,12 @@ if TYPE_CHECKING:
     from .._common import ArrayLike, Color, Colorscale, Datum, ImageLike, TypedArraySpec
     from ._vocabulary import Trace
 
-__all__ = {["TraceDict", "FigureDict", *dict_names]!r}
+__all__ = {["TraceDict", "FigureDict", *graph_object_dict_names]!r}
 
 {build_trace_dict(trace_nodes)}
 
 
-{typeddicts}
+{graph_object_dicts}
 
 
 {FIGURE_DICT}
@@ -168,12 +172,12 @@ import importlib as _importlib
 import typing as _typing
 
 if _typing.TYPE_CHECKING:
-    from ._dicts import *  # noqa: F403
+    from ._graph_object_dicts import *  # noqa: F403
     from ._vocabulary import *  # noqa: F403
 else:
 
     def __getattr__(name):
-        for module_name in ("._vocabulary", "._dicts"):
+        for module_name in ("._vocabulary", "._graph_object_dicts"):
             module = _importlib.import_module(module_name, __name__)
             if name in module.__all__:
                 return getattr(module, name)
@@ -195,7 +199,7 @@ def write_types_py(
         opath.join(generated_dir, "_vocabulary.py"),
     )
     write_source_py(
-        build_dicts_py(base_traces_node, compound_nodes),
-        opath.join(generated_dir, "_dicts.py"),
+        build_graph_object_dicts_py(base_traces_node, compound_nodes),
+        opath.join(generated_dir, "_graph_object_dicts.py"),
     )
     write_source_py(GENERATED_INIT, opath.join(generated_dir, "__init__.py"))

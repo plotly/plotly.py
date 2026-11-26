@@ -131,7 +131,7 @@ follow_imports = "silent"
 warn_unused_ignores = true
 # Fully annotated modules only. Keep in sync with `include` under [tool.pyright] and [tool.ty.src].
 files = [
-    "codegen/typedicts.py",
+    "codegen/graph_object_dicts.py",
     "codegen/types.py",
     "plotly/colors",
     "plotly/types",
@@ -145,7 +145,7 @@ venvPath = "."
 venv = ".venv"
 # Keep in sync with `files` under [tool.mypy] and `include` under [tool.ty.src].
 include = [
-    "codegen/typedicts.py",
+    "codegen/graph_object_dicts.py",
     "codegen/types.py",
     "plotly/colors",
     "plotly/types",
