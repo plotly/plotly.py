@@ -7,7 +7,7 @@ functions, and to be used with the `color_continuous_midpoint` argument.
 """
 
 # `x as x` tells type checkers that the import is a public re-export
-from .colorbrewer import (  # noqa: F401
+from .colorbrewer import (
     BrBG as BrBG,
     PRGn as PRGn,
     PiYG as PiYG,
@@ -27,7 +27,7 @@ from .colorbrewer import (  # noqa: F401
     RdYlGn_r as RdYlGn_r,
     Spectral_r as Spectral_r,
 )
-from .cmocean import (  # noqa: F401
+from .cmocean import (
     balance as balance,
     delta as delta,
     curl as curl,
@@ -37,7 +37,7 @@ from .cmocean import (  # noqa: F401
     curl_r as curl_r,
     oxy_r as oxy_r,
 )
-from .carto import (  # noqa: F401
+from .carto import (
     Armyrose as Armyrose,
     Fall as Fall,
     Geyser as Geyser,
@@ -54,7 +54,7 @@ from .carto import (  # noqa: F401
     Earth_r as Earth_r,
 )
 
-from .plotlyjs import (  # noqa: F401
+from .plotlyjs import (
     Picnic as Picnic,
     Portland as Portland,
     Picnic_r as Picnic_r,

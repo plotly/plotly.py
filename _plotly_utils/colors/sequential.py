@@ -130,7 +130,7 @@ Plotly3_r = Plotly3[::-1]
 Turbo_r = Turbo[::-1]
 Viridis_r = Viridis[::-1]
 
-from .plotlyjs import (  # noqa: E402 F401
+from .plotlyjs import (  # noqa: E402
     Blackbody as Blackbody,
     Bluered as Bluered,
     Electric as Electric,
@@ -145,7 +145,7 @@ from .plotlyjs import (  # noqa: E402 F401
     Rainbow_r as Rainbow_r,
 )
 
-from .colorbrewer import (  # noqa: E402 F401
+from .colorbrewer import (  # noqa: E402
     Blues as Blues,
     BuGn as BuGn,
     BuPu as BuPu,
@@ -186,7 +186,7 @@ from .colorbrewer import (  # noqa: E402 F401
     YlOrRd_r as YlOrRd_r,
 )
 
-from .cmocean import (  # noqa: E402 F401
+from .cmocean import (  # noqa: E402
     turbid as turbid,
     thermal as thermal,
     haline as haline,
@@ -215,7 +215,7 @@ from .cmocean import (  # noqa: E402 F401
     tempo_r as tempo_r,
 )
 
-from .carto import (  # noqa: E402 F401
+from .carto import (  # noqa: E402
     Burg as Burg,
     Burgyl as Burgyl,
     Redor as Redor,
