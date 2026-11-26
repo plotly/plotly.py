@@ -6,12 +6,15 @@ import plotly.graph_objects as go
 
 from plotly.types import (
     BarDict,
+    BarHoverlabelDict,
     FigureDict,
     FrameDict,
+    HeatmapDict,
     LayoutAnnotationDict,
     LayoutDict,
     LayoutXAxisDict,
     ScatterDict,
+    ScatterHoverlabelFontDict,
     ScatterMarkerDict,
     TraceDict,
 )
@@ -35,7 +38,7 @@ revenue: ScatterDict = {
     "yaxis": "y2",
 }
 forecast: ScatterDict = {
-    "y": {"bdata": "AQID", "dtype": "i1"},
+    "y": [9.0, 12.0, 11.0],
     "name": 2025,
     "marker": {"color": [0.1, 0.5, 0.9], "line": {"width": 2}},
     "showlegend": False,
@@ -46,6 +49,11 @@ costs: BarDict = {
     "y": [5, 6, 7],
     "orientation": "v",
     "marker": go.bar.Marker(color="gray"),
+}
+grid: HeatmapDict = {
+    "type": "heatmap",
+    "z": [[1, 2, 3], [4, 5, 6]],
+    "customdata": [["north", "a"], ["south", "b"]],
 }
 extra_traces: list[TraceDict] = [
     {"type": "scatter", "mode": "lines", "y": [1, 2, 3]},
@@ -65,11 +73,16 @@ layout: LayoutDict = {
 }
 frame: FrameDict = {"name": "f1", "data": [{"type": "bar"}], "layout": {"width": 640}}
 figure: FigureDict = {
-    "data": [revenue, forecast, costs, *extra_traces, go.Scatter(y=[1, 2, 3])],
+    "data": [revenue, forecast, costs, grid, *extra_traces, go.Scatter(y=[1, 2, 3])],
     "layout": layout,
     "frames": [frame],
 }
 fig = go.Figure(figure)
+
+bar_font = go.bar.hoverlabel.Font(size=12)
+scatter_font = go.scatter.hoverlabel.Font(size=12)
+bar_hover: BarHoverlabelDict = {"font": bar_font}
+scatter_hover_font: ScatterHoverlabelFontDict = {"size": 12, "color": "red"}
 
 hidden_marker: ScatterDict = {"marker": None, "name": None}
 empty_figure: FigureDict = {}
@@ -86,3 +99,7 @@ invalid_number_as_color: ScatterDict = {"fillcolor": 1}  # type: ignore[typeddic
 invalid_scalar_as_array: ScatterDict = {"x": 1}  # type: ignore[typeddict-item]
 invalid_array_elements: ScatterMarkerDict = {"size": ["big", "small"]}  # type: ignore[list-item]
 invalid_number_as_dict: ScatterDict = {"marker": 5}  # type: ignore[typeddict-item]
+invalid_line_dash: ScatterDict = {"line": {"dash": "wavy"}}  # type: ignore[typeddict-item]
+invalid_object_from_other_trace: BarHoverlabelDict = {"font": scatter_font}  # type: ignore[typeddict-item]
+invalid_nested_object_from_other_trace: BarDict = {"hoverlabel": {"font": scatter_font}}  # type: ignore[typeddict-item]
+invalid_key_in_shared_dict: ScatterHoverlabelFontDict = {"sizee": 12}  # type: ignore[typeddict-unknown-key]

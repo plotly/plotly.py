@@ -106,10 +106,6 @@ def annotate_enumerated(params: Params) -> str:
     )
 
 
-def annotate_line_style(params: Params) -> str:
-    return join_union(format_literal(get_values(params, "values")), "str")
-
-
 def annotate_string(params: Params) -> str:
     if get_values(params, "values"):
         return format_literal(get_values(params, "values"))
@@ -159,7 +155,7 @@ SCALAR_ANNOTATORS: dict[str, TypeAnnotator] = {
 ARRAY_ANNOTATORS: dict[str, TypeAnnotator] = {
     "colorlist": lambda params: "ArrayLike[Color]",
     "colorscale": lambda params: "Colorscale",
-    "data_array": lambda params: "ArrayLike[Datum] | TypedArraySpec",
+    "data_array": lambda params: "ArrayLike[Datum] | ArrayLike[ArrayLike[Datum]]",
     "info_array": annotate_info_array,
 }
 
@@ -168,10 +164,6 @@ VALIDATOR_TYPE = {
     "ImageUriValidator": "str | ImageLike",
     "DataValidator": "Sequence[Trace | TraceDict]",
     "LayoutValidator": "_go.Layout | LayoutDict",
-}
-
-SCALAR_ANNOTATORS_BY_VALIDATOR: dict[str, TypeAnnotator] = {
-    "DashValidator": annotate_line_style
 }
 
 COMPOUND_SHORTHAND = {
@@ -206,7 +198,7 @@ def annotate_compound(node: SchemaNode) -> str:
 
 
 def wrap_in_array(element: str) -> str:
-    return f"{element} | ArrayLike[{parenthesise(element)}] | TypedArraySpec"
+    return f"{element} | ArrayLike[{parenthesise(element)}]"
 
 
 def parse_validator_params(node: SchemaNode) -> dict[str, SchemaValue]:
@@ -231,10 +223,7 @@ def annotate_leaf(node: SchemaNode) -> str:
         ),
         None,
     )
-    annotate = SCALAR_ANNOTATORS_BY_VALIDATOR.get(
-        validator, SCALAR_ANNOTATORS[node.datatype]
-    )
-    element = override or annotate(params)
+    element = override or SCALAR_ANNOTATORS[node.datatype](params)
     if params.get("array_ok") and node.datatype != "any":
         return wrap_in_array(element)
     return element
