@@ -4,6 +4,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Fixed
+- Fix `plotly.colors.sample_colorscale` raising opaque errors for sample points outside the colorscale's range; out-of-range points now raise a clear `PlotlyError`.
 
 ## [7.2.0] - 2026-11-24
 

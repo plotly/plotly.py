@@ -911,6 +911,11 @@ def sample_colorscale(colorscale, samplepoints, low=0.0, high=1.0, colortype="rg
         ]
     elif isinstance(samplepoints, float):
         samplepoints = [samplepoints]
+    else:
+        samplepoints = list(samplepoints)
+
+    if any(point < 0 or point > 1 for point in samplepoints):
+        raise exceptions.PlotlyError("Samplepoints must be between 0 and 1.")
 
     sampled_colors = []
     for point in samplepoints:
