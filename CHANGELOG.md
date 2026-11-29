@@ -4,6 +4,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Fixed
+- Fix `plotly.utils.node_generator` skipping dictionaries nested inside lists, so figure comparison helpers now visit dictionaries in `data` and other list-valued properties.
 
 ## [7.2.0] - 2026-11-24
 
