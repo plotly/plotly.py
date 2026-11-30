@@ -5,7 +5,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ## Unreleased
 
 ### Fixed
-- Fix `px.imshow` not recognising `int32`/`uint32` images as integer data on Windows with NumPy 2, which made `contrast_rescaling="infer"` use a value-based range (e.g. 255) instead of the dtype range [[#PRNUM](https://github.com/plotly/plotly.py/pull/PRNUM)]
+- Fix `px.imshow` not recognising `int32`/`uint32` images as integer data on Windows with NumPy 2, which made `contrast_rescaling="infer"` use a value-based range (e.g. 255) instead of the dtype range [[#5917](https://github.com/plotly/plotly.py/pull/5917)]
 
 
 ## [7.2.0] - 2026-11-24
