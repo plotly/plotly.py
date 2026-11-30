@@ -4,8 +4,10 @@ import collections
 from collections import OrderedDict
 import re
 import warnings
+from collections.abc import Callable, Mapping
 from contextlib import contextmanager
 from copy import deepcopy, copy
+from datetime import datetime
 import itertools
 from functools import reduce as _functools_reduce
 from typing import (
@@ -38,8 +40,6 @@ from . import shapeannotation
 from . import _subplots
 
 if TYPE_CHECKING:
-    from datetime import datetime
-
     from plotly.callbacks import BoxSelector, InputDeviceState, LassoSelector, Points
     from plotly.graph_objs import Frame, Layout
 
@@ -50,14 +50,7 @@ if TYPE_CHECKING:
         TraceDict,
         TransitionEasing,
     )
-    from collections.abc import (
-        Callable,
-        Generator,
-        Iterable,
-        Iterator,
-        Mapping,
-        Sequence,
-    )
+    from collections.abc import Generator, Iterable, Iterator, Sequence
 
 T = TypeVar("T")
 DictT = TypeVar("DictT")
@@ -67,13 +60,13 @@ reduce: Callable[
     [Callable[[Any, Any], Any], Iterable[Any], Any],
     Any,
 ] = _functools_reduce
-PropTree: TypeAlias = "dict[str, Any]"
-PropPath: TypeAlias = "tuple[str | int, ...]"
-Selector: TypeAlias = "Mapping[str, Any] | Callable[[Any], bool] | int | str | None"
-GridIndex: TypeAlias = "int | list[int] | Literal['all']"
-TraceIndexes: TypeAlias = "int | list[int] | tuple[int, ...] | None"
-AxisValue: TypeAlias = "SupportsFloat | str | datetime"
-DispatchPlan: TypeAlias = "dict[tuple[Any, ...], set[tuple[Any, ...]]]"
+PropTree: TypeAlias = dict[str, Any]
+PropPath: TypeAlias = tuple[str | int, ...]
+Selector: TypeAlias = Mapping[str, Any] | Callable[[Any], bool] | int | str | None
+GridIndex: TypeAlias = int | list[int] | Literal["all"]
+TraceIndexes: TypeAlias = int | list[int] | tuple[int, ...] | None
+AxisValue: TypeAlias = SupportsFloat | str | datetime
+DispatchPlan: TypeAlias = dict[tuple[Any, ...], set[tuple[Any, ...]]]
 
 # Create Undefined sentinel value
 #   - Setting a property to None removes any existing value
