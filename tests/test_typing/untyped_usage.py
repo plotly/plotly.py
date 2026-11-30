@@ -13,7 +13,6 @@ other_trace = {"type": "scatter", "mode": "lines", "y": [3, 2, 1]}
 layout = {"title": {"text": "Sales"}, "barmode": "group", "xaxis": {"type": "category"}}
 frame = {"name": "f1", "data": [{"type": "bar"}], "layout": {"width": 640}}
 figure = {"data": [trace, other_trace], "layout": layout, "frames": [frame]}
-patch = {"layout": {"title": {"text": "Revenue"}}}
 restyle = {"marker": {"color": "blue"}}
 loaded = json.loads('{"data": [{"type": "bar", "y": [1, 2]}]}')
 
@@ -37,8 +36,8 @@ built.add_traces(
         {"type": "scatter", "mode": "lines", "y": [3, 2, 1]},
     ]
 )
-built.update(patch)
-go.Figure().update(figure)
+built.update({"layout": {"title": {"text": "Revenue"}}})
+go.Figure().update({"data": [{"type": "bar", "y": [1, 2]}], "layout": {"width": 640}})
 built.update_layout({"title": {"text": "Sales"}, "barmode": "group"})
 built.update_traces(restyle)
 built["layout"] = layout
