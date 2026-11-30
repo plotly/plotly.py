@@ -5,6 +5,8 @@ from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:
     from collections.abc import Callable
 
+    from plotly.basedatatypes import BasePlotlyType
+
 import base64
 import numbers
 import textwrap
@@ -2449,7 +2451,7 @@ class CompoundValidator(BaseValidator):
         return module_str
 
     @property
-    def data_class(self) -> Callable[..., Any]:
+    def data_class(self) -> Callable[..., BasePlotlyType[Any]]:
         if self._data_class is None:
             module = import_module(self.module_str)
             self._data_class = getattr(module, self.data_class_str)
@@ -2474,7 +2476,7 @@ class CompoundValidator(BaseValidator):
 
     def validate_coerce(
         self, v: Any, skip_invalid: bool = False, _validate: bool = True
-    ) -> Any:
+    ) -> BasePlotlyType[Any]:
         if v is None:
             v = self.data_class()
 
@@ -2553,14 +2555,16 @@ class CompoundArrayValidator(BaseValidator):
         return desc
 
     @property
-    def data_class(self) -> Callable[..., Any]:
+    def data_class(self) -> Callable[..., BasePlotlyType[Any]]:
         if self._data_class is None:
             module = import_module(self.module_str)
             self._data_class = getattr(module, self.data_class_str)
 
         return self._data_class
 
-    def validate_coerce(self, v: Any, skip_invalid: bool = False) -> Any:
+    def validate_coerce(
+        self, v: Any, skip_invalid: bool = False
+    ) -> list[BasePlotlyType[Any]]:
         if v is None:
             v = []
 
@@ -2591,7 +2595,7 @@ class CompoundArrayValidator(BaseValidator):
 
         return v
 
-    def present(self, v: Any) -> Any:
+    def present(self, v: Any) -> tuple[BasePlotlyType[Any], ...]:
         # Return compound object as tuple
         return tuple(v)
 

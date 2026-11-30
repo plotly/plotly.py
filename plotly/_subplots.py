@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING, Any, Literal
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
 
-    from plotly.basedatatypes import BaseFigure
+    from plotly.basedatatypes import BaseFigure, BaseLayoutType
 
 import collections
 
@@ -1409,7 +1409,7 @@ def _build_grid_str(specs, grid_ref, insets, insets_ref, row_seq):
 
 def _set_trace_grid_reference(
     trace: Any,
-    layout: Any,
+    layout: BaseLayoutType[Any],
     grid_ref: Any,
     row: int,
     col: int,
@@ -1467,7 +1467,9 @@ for more information on subplot types""".format(
     trace.update(trace_kwargs)
 
 
-def _get_grid_subplot(fig: Any, row: int, col: int, secondary_y: bool = False) -> Any:
+def _get_grid_subplot(
+    fig: BaseFigure, row: int, col: int, secondary_y: bool = False
+) -> Any:
     try:
         grid_ref = fig._grid_ref
     except AttributeError:

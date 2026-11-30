@@ -53,7 +53,11 @@ if TYPE_CHECKING:
     from collections.abc import Generator, Iterable, Iterator, Sequence
 
 T = TypeVar("T")
-DictT = TypeVar("DictT")
+BasePlotlyDict = TypeVar("BasePlotlyDict")
+"""
+The dict form of a BasePlotlyType object: for go.Scatter it is ScatterDict.
+Each generated class names its own, and methods such as update() accept it.
+"""
 
 # functools.reduce, typed for the untyped property trees that every call here folds over
 reduce: Callable[
@@ -945,7 +949,7 @@ class BaseFigure(object):
 
     def update(
         self,
-        dict1: Mapping[str, Any] | None = None,
+        dict1: FigureDict | None = None,
         overwrite: bool = False,
         **kwargs: Any,
     ) -> Self:
@@ -1572,10 +1576,12 @@ class BaseFigure(object):
 
         layout_keys_filters: list[Callable[[str], bool]] = [
             lambda k: k.startswith(prefix) and self.layout[k] is not None,
-            lambda k: row is None
-            or container_to_row_col.get(k, (None, None, None))[0] == row,
-            lambda k: col is None
-            or container_to_row_col.get(k, (None, None, None))[1] == col,
+            lambda k: (
+                row is None or container_to_row_col.get(k, (None, None, None))[0] == row
+            ),
+            lambda k: (
+                col is None or container_to_row_col.get(k, (None, None, None))[1] == col
+            ),
             lambda k: (
                 secondary_y is None
                 or container_to_row_col.get(k, (None, None, None))[2] == secondary_y
@@ -2601,7 +2607,7 @@ Please use the add_trace method with the row and col parameters.
 
     # Child property operations
     # -------------------------
-    def _get_child_props(self, child: Any) -> Any:
+    def _get_child_props(self, child: BasePlotlyType[Any]) -> Any:
         """
         Return the properties dict for a child trace or child layout
 
@@ -2633,7 +2639,7 @@ Please use the add_trace method with the row and col parameters.
         else:
             raise ValueError("Unrecognized child: %s" % child)
 
-    def _get_child_prop_defaults(self, child: Any) -> Any:
+    def _get_child_prop_defaults(self, child: BasePlotlyType[Any]) -> Any:
         """
         Return the default properties dict for a child trace or child layout
 
@@ -2664,7 +2670,7 @@ Please use the add_trace method with the row and col parameters.
         else:
             raise ValueError("Unrecognized child: %s" % child)
 
-    def _init_child_props(self, child: Any) -> None:
+    def _init_child_props(self, child: BasePlotlyType[Any]) -> None:
         """
         Initialize the properties dict for a child trace or layout
 
@@ -2849,7 +2855,9 @@ Invalid property path '{key_path_str}' for layout
         # Test whether modified key path tuple is in plotly_obj
         return key_path_tuple in plotly_obj
 
-    def _relayout_child(self, child: Any, key_path_str: str, val: Any) -> None:
+    def _relayout_child(
+        self, child: BasePlotlyType[Any], key_path_str: str, val: Any
+    ) -> None:
         """
         Process relayout operation on child layout object
 
@@ -4429,7 +4437,7 @@ Invalid property path '{key_path_str}' for layout
         return _subplots.make_subplots(figure=self, **make_subplots_args)
 
 
-class BasePlotlyType(Generic[DictT]):
+class BasePlotlyType(Generic[BasePlotlyDict]):
     """
     BasePlotlyType is the base class for all objects in the trace, layout,
     and frame object hierarchies
@@ -4623,7 +4631,7 @@ class BasePlotlyType(Generic[DictT]):
             # Get data from parent's dict
             return self.parent._get_child_props(self)
 
-    def _get_child_props(self, child: Any) -> Any:
+    def _get_child_props(self, child: BasePlotlyType[Any]) -> Any:
         """
         Return properties dict for child
 
@@ -4686,7 +4694,7 @@ class BasePlotlyType(Generic[DictT]):
         else:
             self._parent._init_child_props(self)
 
-    def _init_child_props(self, child: Any) -> None:
+    def _init_child_props(self, child: BasePlotlyType[Any]) -> None:
         """
         Ensure that a properties dict has been initialized for a child object
 
@@ -4729,7 +4737,7 @@ class BasePlotlyType(Generic[DictT]):
         else:
             raise ValueError("Invalid child with name: %s" % child.plotly_name)
 
-    def _get_child_prop_defaults(self, child: Any) -> Any:
+    def _get_child_prop_defaults(self, child: BasePlotlyType[Any]) -> Any:
         """
         Return default properties dict for child
 
@@ -5308,7 +5316,7 @@ class BasePlotlyType(Generic[DictT]):
 
     def update(
         self,
-        dict1: DictT | None = None,
+        dict1: BasePlotlyDict | None = None,
         overwrite: bool = False,
         **kwargs: Any,
     ) -> Self:
@@ -5621,7 +5629,9 @@ class BasePlotlyType(Generic[DictT]):
         """
         raise NotImplementedError()
 
-    def _prop_set_child(self, child: Any, prop_path_str: str, val: Any) -> None:
+    def _prop_set_child(
+        self, child: BasePlotlyType[Any], prop_path_str: str, val: Any
+    ) -> None:
         """
         Propagate property setting notification from child to parent
 
@@ -5661,7 +5671,7 @@ class BasePlotlyType(Generic[DictT]):
         # -------------------
         self._send_prop_set(obj_path, val)
 
-    def _restyle_child(self, child: Any, prop: str, val: Any) -> None:
+    def _restyle_child(self, child: BasePlotlyType[Any], prop: str, val: Any) -> None:
         """
         Propagate _restyle_child to parent
 
@@ -5670,7 +5680,7 @@ class BasePlotlyType(Generic[DictT]):
         """
         self._prop_set_child(child, prop, val)
 
-    def _relayout_child(self, child: Any, prop: str, val: Any) -> None:
+    def _relayout_child(self, child: BasePlotlyType[Any], prop: str, val: Any) -> None:
         """
         Propagate _relayout_child to parent
 
@@ -5885,7 +5895,7 @@ on_change callbacks are not supported in this case.
             return v1 == v2
 
 
-class BaseLayoutHierarchyType(BasePlotlyType[DictT]):
+class BaseLayoutHierarchyType(BasePlotlyType[BasePlotlyDict]):
     """
     Base class for all types in the layout hierarchy
     """
@@ -5903,7 +5913,7 @@ class BaseLayoutHierarchyType(BasePlotlyType[DictT]):
             self.parent._relayout_child(self, prop_path_str, val)
 
 
-class BaseLayoutType(BaseLayoutHierarchyType[DictT]):
+class BaseLayoutType(BaseLayoutHierarchyType[BasePlotlyDict]):
     """
     Base class for the layout type. The Layout class itself is a
     code-generated subclass.
@@ -6025,7 +6035,7 @@ class BaseLayoutType(BaseLayoutHierarchyType[DictT]):
         self._set_compound_prop(prop, value)
         self._subplotid_props.add(prop)
 
-    def _strip_subplot_suffix_of_1(self, prop: Any) -> Any:
+    def _strip_subplot_suffix_of_1(self, prop: str) -> str:
         """
         Strip the suffix for subplot property names that have a suffix of 1.
         All other properties are returned unchanged
@@ -6156,7 +6166,7 @@ class BaseLayoutType(BaseLayoutHierarchyType[DictT]):
         )
 
 
-class BaseTraceHierarchyType(BasePlotlyType[DictT]):
+class BaseTraceHierarchyType(BasePlotlyType[BasePlotlyDict]):
     """
     Base class for all types in the trace hierarchy
     """
@@ -6170,7 +6180,7 @@ class BaseTraceHierarchyType(BasePlotlyType[DictT]):
             self.parent._restyle_child(self, prop_path_str, val)
 
 
-class BaseTraceType(BaseTraceHierarchyType[DictT]):
+class BaseTraceType(BaseTraceHierarchyType[BasePlotlyDict]):
     """
     Base class for the all trace types.
 
@@ -6207,11 +6217,11 @@ class BaseTraceType(BaseTraceHierarchyType[DictT]):
     # ---
     # All trace types must have a top-level UID
     @property
-    def uid(self) -> Any:
+    def uid(self) -> str | None:
         raise NotImplementedError
 
     @uid.setter
-    def uid(self, val: Any) -> None:
+    def uid(self, val: str | None) -> None:
         raise NotImplementedError
 
     # Hover
@@ -6557,7 +6567,7 @@ class BaseTraceType(BaseTraceHierarchyType[DictT]):
             callback(self, points)
 
 
-class BaseFrameHierarchyType(BasePlotlyType[DictT]):
+class BaseFrameHierarchyType(BasePlotlyType[BasePlotlyDict]):
     """
     Base class for all types in the trace hierarchy
     """
@@ -6573,7 +6583,7 @@ class BaseFrameHierarchyType(BasePlotlyType[DictT]):
         # propagated to parents
         pass
 
-    def _restyle_child(self, child: Any, prop: str, val: Any) -> None:
+    def _restyle_child(self, child: BasePlotlyType[Any], prop: str, val: Any) -> None:
         # Note: Frames are not supported by FigureWidget, and updates are not
         # propagated to parents
         pass
@@ -6581,7 +6591,7 @@ class BaseFrameHierarchyType(BasePlotlyType[DictT]):
     def on_change(self, callback: Callable[..., object], *args: Any) -> None:  # type: ignore[override]
         raise NotImplementedError("Change callbacks are not supported on Frames")
 
-    def _get_child_props(self, child: Any) -> Any:
+    def _get_child_props(self, child: BasePlotlyType[Any]) -> Any:
         """
         Return the properties dict for a child trace or child layout
 
