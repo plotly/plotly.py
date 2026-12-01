@@ -1391,7 +1391,7 @@ class BaseFigure(object):
 
     def _filter_by_selector(
         self,
-        objects: Iterable[Any],
+        objects: Iterable[BasePlotlyType[Any]],
         funcs: list[Callable[[AnyGraphObject], bool]],
         selector: ObjectSelector,
     ) -> Iterable[AnyGraphObject]:
@@ -1587,7 +1587,7 @@ class BaseFigure(object):
         row: int | None = None,
         col: int | None = None,
         secondary_y: bool | None = None,
-    ) -> Generator[Any, None, None]:
+    ) -> Generator[AnyGraphObject, None, None]:
         """
         Helper called by code generated select_* methods
         """
@@ -1642,7 +1642,7 @@ class BaseFigure(object):
         row: int | None = None,
         col: int | None = None,
         secondary_y: bool | None = None,
-    ) -> Generator[Any, None, None]:
+    ) -> Generator[AnyGraphObject, None, None]:
         """
         Helper to select annotation-like elements from a layout object array.
         Compatible with layout.annotations, layout.shapes, and layout.images
@@ -2946,7 +2946,7 @@ Invalid property path '{key_path_str}' for layout
     @staticmethod
     def _build_dispatch_plan(
         key_path_strs: Iterable[str | PropPath],
-    ) -> dict[tuple[Any, ...], set[tuple[Any, ...]]]:
+    ) -> dict[PropPath, set[PropPath]]:
         """
         Build a dispatch plan for a list of key path strings
 
@@ -2988,11 +2988,11 @@ Invalid property path '{key_path_str}' for layout
                                           ('font', 'color')},
              ('xaxis', 'rangeselector', 'font'): {('color',)}}
         """
-        dispatch_plan: dict[tuple[Any, ...], set[tuple[Any, ...]]] = {}
+        dispatch_plan: dict[PropPath, set[PropPath]] = {}
 
         for key_path_str in key_path_strs:
             key_path = BaseFigure._str_to_dict_path(key_path_str)
-            key_path_so_far: tuple[Any, ...] = ()
+            key_path_so_far: PropPath = ()
             keys_left = key_path
 
             # Iterate down the key path
@@ -4179,7 +4179,7 @@ Invalid property path '{key_path_str}' for layout
             )
 
     @staticmethod
-    def _index_is(iterable: Iterable[Any], val: object) -> int:
+    def _index_is(iterable: Iterable[object], val: object) -> int:
         """
         Return the index of a value in an iterable using object identity
         (not object equality as is the case for list.index)
