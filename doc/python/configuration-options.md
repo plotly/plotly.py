@@ -44,6 +44,11 @@ If you don't set an option's value, it will automatically be set to the default 
 
 For the complete list of configuration options and their defaults see: https://github.com/plotly/plotly.js/blob/master/src/plot_api/plot_config.js
 
+To let viewers edit titles, annotations, shapes, the legend, and related layout
+fields on the chart itself, set `editable` to `True` in the figure config. See
+[Editable Charts](/python/editable/) for the full list of properties that
+mode enables.
+
 ### Enabling Scroll Zoom
 
 This option allows users to zoom in and out of figures using the scroll wheel on their mouse and/or a two-finger scroll.

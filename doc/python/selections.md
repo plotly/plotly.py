@@ -27,7 +27,7 @@ jupyter:
     language: python
     layout: base
     name: Selections
-    order: 39
+    order: 40
     permalink: python/selections/
     thumbnail: thumbnail/ml_apps.png
 ---

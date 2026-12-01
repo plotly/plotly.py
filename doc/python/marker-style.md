@@ -27,7 +27,7 @@ jupyter:
     language: python
     layout: base
     name: Styling Markers
-    order: 21
+    order: 22
     permalink: python/marker-style/
     thumbnail: thumbnail/marker-style.gif
 ---

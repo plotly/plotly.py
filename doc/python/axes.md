@@ -28,7 +28,7 @@ jupyter:
     language: python
     layout: base
     name: Axes
-    order: 15
+    order: 16
     permalink: python/axes/
     thumbnail: thumbnail/axes.png
 ---

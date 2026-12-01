@@ -27,7 +27,7 @@ jupyter:
     language: python
     layout: base
     name: Static Image Generation Changes in Plotly.py 6.1
-    order: 41
+    order: 42
     page_type: u-guide
     permalink: python/static-image-generation-changes/
     thumbnail: thumbnail/static-image-export.png
