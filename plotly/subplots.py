@@ -83,6 +83,7 @@ def make_subplots(
         is desired in that space so that the titles are properly indexed.
 
     specs: list of lists of dict or None (default None)
+        The input dictionaries are not modified.
         Per subplot specifications of subplot type, row/column spanning, and
         spacing.
 
@@ -136,6 +137,7 @@ def make_subplots(
           the spacing in between the subplots.
 
     insets: list of dict or None (default None):
+        The input dictionaries are not modified.
         Inset specifications.  Insets are subplots that overlay grid subplots
 
         - Each item in 'insets' is a dictionary.

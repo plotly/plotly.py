@@ -16,6 +16,25 @@ import plotly.tools as tls
 from plotly import subplots
 
 
+@pytest.mark.parametrize("key", ["specs", "insets"])
+@pytest.mark.parametrize("invalid", [False, True])
+def test_make_subplots_preserves_input_dicts(key, invalid):
+    config = {"is_3d": True}
+    if invalid:
+        config["unknown"] = True
+    before = config.copy()
+    kwargs = {key: ((config,),) if key == "specs" else (config,)}
+
+    if invalid:
+        with pytest.raises(ValueError, match="Invalid key"):
+            subplots.make_subplots(**kwargs)
+    else:
+        fig = subplots.make_subplots(**kwargs)
+        assert fig.layout.scene.domain.x is not None
+
+    assert config == before
+
+
 class TestMakeSubplots(TestCase):
     """
     Test plotly.tools.make_subplots in v4_subplots mode
