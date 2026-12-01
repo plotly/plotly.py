@@ -451,7 +451,7 @@ def _generator(i: Iterable[T]) -> Generator[T, None, None]:
 
 
 def _set_property_provided_value(
-    obj: Any, name: str, arg: PropTree, provided: Any
+    obj: Any, name: str, arg: PropTree, provided: object
 ) -> None:
     """
     Initialize a property of this object using the provided value
@@ -748,9 +748,9 @@ class BaseFigure(object):
         return (self.__class__, (props,))
 
     @overload
-    def __setitem__(self, prop: str, value: Any) -> None: ...
+    def __setitem__(self, prop: str, value: object) -> None: ...
     @overload
-    def __setitem__(self, prop: PropPath, value: Any) -> None: ...
+    def __setitem__(self, prop: PropPath, value: object) -> None: ...
     def __setitem__(self, prop: Any, value: Any) -> None:
         # Normalize prop
         # --------------
@@ -794,7 +794,7 @@ class BaseFigure(object):
 
             res[prop[-1]] = value
 
-    def __setattr__(self, prop: str, value: Any) -> None:
+    def __setattr__(self, prop: str, value: object) -> None:
         """
         Parameters
         ----------
@@ -944,7 +944,7 @@ class BaseFigure(object):
         else:
             print(repr(self))
 
-    def _set_property(self, name: str, arg: PropTree, provided: Any) -> None:
+    def _set_property(self, name: str, arg: PropTree, provided: object) -> None:
         """
         Initialize a property of this object using the provided value
         or a value popped from the arguments dictionary. If neither
@@ -1923,7 +1923,7 @@ Invalid property path '{key_path_str}' for trace class {trace_class}
 
         return restyle_changes
 
-    def _restyle_child(self, child: Any, key_path_str: str, val: Any) -> None:
+    def _restyle_child(self, child: Any, key_path_str: str, val: object) -> None:
         """
         Process restyle operation on a child trace object
 
@@ -2017,7 +2017,7 @@ Invalid property path '{key_path_str}' for trace class {trace_class}
             return ret
 
     @staticmethod
-    def _set_in(d: Any, key_path_str: str | PropPath, v: Any) -> bool:
+    def _set_in(d: Any, key_path_str: str | PropPath, v: object) -> bool:
         """
         Set a value in a nested dict using a key path string
         (e.g. 'foo.bar[0]')
@@ -2859,7 +2859,7 @@ Invalid property path '{key_path_str}' for layout
         return key_path_tuple in plotly_obj
 
     def _relayout_child(
-        self, child: BasePlotlyType[Any], key_path_str: str, val: Any
+        self, child: BasePlotlyType[Any], key_path_str: str, val: object
     ) -> None:
         """
         Process relayout operation on child layout object
@@ -4014,7 +4014,7 @@ Invalid property path '{key_path_str}' for layout
     # Static helpers
     # --------------
     @staticmethod
-    def _is_dict_list(v: Any) -> bool:
+    def _is_dict_list(v: object) -> bool:
         """
         Return true of the input object is a list of dicts
         """
@@ -4130,7 +4130,7 @@ Invalid property path '{key_path_str}' for layout
             )
 
     @staticmethod
-    def _index_is(iterable: Iterable[Any], val: Any) -> int:
+    def _index_is(iterable: Iterable[Any], val: object) -> int:
         """
         Return the index of a value in an iterable using object identity
         (not object equality as is the case for list.index)
@@ -4529,7 +4529,7 @@ class BasePlotlyType(Generic[BasePlotlyDict]):
 
         return ValidatorCache.get_validator(self._path_str, prop)
 
-    def _set_property(self, name: str, arg: PropTree, provided: Any) -> None:
+    def _set_property(self, name: str, arg: PropTree, provided: object) -> None:
         """
         Initialize a property of this object using the provided value
         or a value popped from the arguments dictionary. If neither
@@ -5014,10 +5014,10 @@ class BasePlotlyType(Generic[BasePlotlyDict]):
         return True
 
     @overload
-    def __setitem__(self, prop: str, value: Any) -> None: ...
+    def __setitem__(self, prop: str, value: object) -> None: ...
     @overload
-    def __setitem__(self, prop: PropPath, value: Any) -> None: ...
-    def __setitem__(self, prop: Any, value: Any) -> None:
+    def __setitem__(self, prop: PropPath, value: object) -> None: ...
+    def __setitem__(self, prop: Any, value: object) -> None:
         """
         Parameters
         ----------
@@ -5121,7 +5121,7 @@ class BasePlotlyType(Generic[BasePlotlyDict]):
 
             res[prop[-1]] = value
 
-    def __setattr__(self, prop: str, value: Any) -> None:
+    def __setattr__(self, prop: str, value: object) -> None:
         """
         Parameters
         ----------
@@ -5399,7 +5399,7 @@ class BasePlotlyType(Generic[BasePlotlyDict]):
         """
         return self.parent and self.parent._in_batch_mode
 
-    def _set_prop(self, prop: str, val: Any) -> Any:
+    def _set_prop(self, prop: str, val: object) -> Any:
         """
         Set the value of a simple property
 
@@ -5615,7 +5615,7 @@ class BasePlotlyType(Generic[BasePlotlyDict]):
         self._compound_array_props[prop] = val
         return val
 
-    def _send_prop_set(self, prop_path_str: str, val: Any) -> None:
+    def _send_prop_set(self, prop_path_str: str, val: object) -> None:
         """
         Notify parent that a property has been set to a new value
 
@@ -5635,7 +5635,7 @@ class BasePlotlyType(Generic[BasePlotlyDict]):
         raise NotImplementedError()
 
     def _prop_set_child(
-        self, child: BasePlotlyType[Any], prop_path_str: str, val: Any
+        self, child: BasePlotlyType[Any], prop_path_str: str, val: object
     ) -> None:
         """
         Propagate property setting notification from child to parent
@@ -5676,7 +5676,9 @@ class BasePlotlyType(Generic[BasePlotlyDict]):
         # -------------------
         self._send_prop_set(obj_path, val)
 
-    def _restyle_child(self, child: BasePlotlyType[Any], prop: str, val: Any) -> None:
+    def _restyle_child(
+        self, child: BasePlotlyType[Any], prop: str, val: object
+    ) -> None:
         """
         Propagate _restyle_child to parent
 
@@ -5685,7 +5687,9 @@ class BasePlotlyType(Generic[BasePlotlyDict]):
         """
         self._prop_set_child(child, prop, val)
 
-    def _relayout_child(self, child: BasePlotlyType[Any], prop: str, val: Any) -> None:
+    def _relayout_child(
+        self, child: BasePlotlyType[Any], prop: str, val: object
+    ) -> None:
         """
         Propagate _relayout_child to parent
 
@@ -5862,7 +5866,7 @@ on_change callbacks are not supported in this case.
         return pio.to_json(self, *args, **kwargs)
 
     @staticmethod
-    def _vals_equal(v1: Any, v2: Any) -> Any:
+    def _vals_equal(v1: object, v2: object) -> Any:
         """
         Recursive equality function that handles nested dicts / tuples / lists
         that contain numpy arrays.
@@ -5912,7 +5916,7 @@ class BaseLayoutHierarchyType(BasePlotlyType[BasePlotlyDict]):
     def __init__(self, plotly_name: str, **kwargs: Any) -> None:
         super(BaseLayoutHierarchyType, self).__init__(plotly_name, **kwargs)
 
-    def _send_prop_set(self, prop_path_str: str, val: Any) -> None:
+    def _send_prop_set(self, prop_path_str: str, val: object) -> None:
         if self.parent:
             # ### Inform parent of relayout operation ###
             self.parent._relayout_child(self, prop_path_str, val)
@@ -5994,7 +5998,7 @@ class BaseLayoutType(BaseLayoutHierarchyType[BasePlotlyDict]):
         for prop, value in subplot_kwargs.items():
             self._set_subplotid_prop(prop, value)
 
-    def _set_subplotid_prop(self, prop: str, value: Any) -> None:
+    def _set_subplotid_prop(self, prop: str, value: object) -> None:
         """
         Set a subplot property on the layout
 
@@ -6119,10 +6123,10 @@ class BaseLayoutType(BaseLayoutHierarchyType[BasePlotlyDict]):
         return super(BaseLayoutHierarchyType, self).__contains__(prop)
 
     @overload
-    def __setitem__(self, prop: str, value: Any) -> None: ...
+    def __setitem__(self, prop: str, value: object) -> None: ...
     @overload
-    def __setitem__(self, prop: PropPath, value: Any) -> None: ...
-    def __setitem__(self, prop: Any, value: Any) -> None:
+    def __setitem__(self, prop: PropPath, value: object) -> None: ...
+    def __setitem__(self, prop: Any, value: object) -> None:
         """
         Custom __setitem__ that handles dynamic subplot properties
         """
@@ -6147,7 +6151,7 @@ class BaseLayoutType(BaseLayoutHierarchyType[BasePlotlyDict]):
             # Set as subplotid property
             self._set_subplotid_prop(prop, value)
 
-    def __setattr__(self, prop: str, value: Any) -> None:
+    def __setattr__(self, prop: str, value: object) -> None:
         """
         Custom __setattr__ that handles dynamic subplot properties
         """
@@ -6179,7 +6183,7 @@ class BaseTraceHierarchyType(BasePlotlyType[BasePlotlyDict]):
     def __init__(self, plotly_name: str, **kwargs: Any) -> None:
         super(BaseTraceHierarchyType, self).__init__(plotly_name, **kwargs)
 
-    def _send_prop_set(self, prop_path_str: str, val: Any) -> None:
+    def _send_prop_set(self, prop_path_str: str, val: object) -> None:
         if self.parent:
             # ### Inform parent of restyle operation ###
             self.parent._restyle_child(self, prop_path_str, val)
@@ -6583,12 +6587,14 @@ class BaseFrameHierarchyType(BasePlotlyType[BasePlotlyDict]):
     def __init__(self, plotly_name: str, **kwargs: Any) -> None:
         super(BaseFrameHierarchyType, self).__init__(plotly_name, **kwargs)
 
-    def _send_prop_set(self, prop_path_str: str, val: Any) -> None:
+    def _send_prop_set(self, prop_path_str: str, val: object) -> None:
         # Note: Frames are not supported by FigureWidget, and updates are not
         # propagated to parents
         pass
 
-    def _restyle_child(self, child: BasePlotlyType[Any], prop: str, val: Any) -> None:
+    def _restyle_child(
+        self, child: BasePlotlyType[Any], prop: str, val: object
+    ) -> None:
         # Note: Frames are not supported by FigureWidget, and updates are not
         # propagated to parents
         pass
