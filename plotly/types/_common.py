@@ -57,6 +57,13 @@ The value of a property that is named by a string or by a keyword argument, as i
 This value is unable to be checked by type checkers, but is validated at runtime.
 """
 
+Incomplete: TypeAlias = Any
+"""
+Marks a type that is expected but not yet implemented.
+
+Each use is intended to be replaced by a real type in a later change.
+"""
+
 DataFrame: TypeAlias = "IntoDataFrame"
 """
 Any dataframe that narwhals can read, such as pandas, polars or pyarrow.

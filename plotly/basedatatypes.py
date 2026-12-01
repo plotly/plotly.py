@@ -51,6 +51,7 @@ if TYPE_CHECKING:
         TraceDict,
         TransitionEasing,
     )
+    from plotly.types._common import Incomplete
     from collections.abc import Generator, Iterable, Iterator, Sequence
 
 T = TypeVar("T")
@@ -2578,7 +2579,9 @@ Please use the add_trace method with the row and col parameters.
         t = list(filter(lambda u: grid_ref[u[0] - 1][u[1] - 1] is not None, t))
         return t
 
-    def get_subplot(self, row: int, col: int, secondary_y: bool = False) -> Any:
+    def get_subplot(
+        self, row: int, col: int, secondary_y: bool = False
+    ) -> Incomplete | None:
         """
         Return an object representing the subplot at the specified row
         and column.  May only be used on Figures created using

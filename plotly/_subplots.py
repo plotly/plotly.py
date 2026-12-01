@@ -14,6 +14,7 @@ if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
 
     from plotly.basedatatypes import BaseFigure, BaseLayoutType
+    from plotly.types._common import Incomplete
 
 import collections
 
@@ -1469,7 +1470,7 @@ for more information on subplot types""".format(
 
 def _get_grid_subplot(
     fig: BaseFigure, row: int, col: int, secondary_y: bool = False
-) -> Any:
+) -> Incomplete | None:
     try:
         grid_ref = fig._grid_ref
     except AttributeError:
