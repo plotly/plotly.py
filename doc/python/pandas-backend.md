@@ -27,7 +27,7 @@ jupyter:
     language: python
     layout: base
     name: Pandas Plotting Backend
-    order: 33
+    order: 34
     permalink: python/pandas-backend/
     redirect_from: python/cufflinks/
     thumbnail: thumbnail/plotly-express.png

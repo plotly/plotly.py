@@ -28,7 +28,7 @@ jupyter:
     language: python
     layout: base
     name: Editable Charts
-    order: 11.5
+    order: 12
     page_type: u-guide
     permalink: python/editable/
     thumbnail: thumbnail/modebar-icons.png

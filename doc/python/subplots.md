@@ -28,7 +28,7 @@ jupyter:
     language: python
     layout: base
     name: Subplots
-    order: 18
+    order: 19
     page_type: u-guide
     permalink: python/subplots/
     redirect_from: ipython-notebooks/subplots/

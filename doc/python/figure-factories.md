@@ -28,7 +28,7 @@ jupyter:
     language: python
     layout: base
     name: Figure Factories
-    order: 34
+    order: 35
     permalink: python/figure-factories/
     thumbnail: thumbnail/streamline.jpg
 ---
