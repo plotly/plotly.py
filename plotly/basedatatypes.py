@@ -59,18 +59,23 @@ The dict form of a BasePlotlyType object: for go.Scatter it is ScatterDict.
 Each generated class names its own, and methods such as update() accept it.
 """
 
-# functools.reduce, typed for the untyped property trees that every call here folds over
-reduce: Callable[
-    [Callable[[Any, Any], Any], Iterable[Any], Any],
-    Any,
-] = _functools_reduce
+# Temporary: two calls below do not fit the real signature of functools.reduce, so it is unchecked here until their bodies are fixed.
+reduce: Any = _functools_reduce
 PropTree: TypeAlias = dict[str, Any]
 PropPath: TypeAlias = tuple[str | int, ...]
-Selector: TypeAlias = Mapping[str, Any] | Callable[[Any], bool] | int | str | None
+ObjectSelector: TypeAlias = Mapping[str, Any] | Callable[[Any], bool] | int | str | None
+"""
+Which traces, axes, annotations or shapes a call applies to.
+A dict of property values to match, a function that returns True for a match, a position among the matches, or a trace type name.
+"""
+ValuesByPropertyPath: TypeAlias = Mapping[str, Any]
+"""
+New values keyed by the path of the property they belong to, such as {"marker.color": "red", "xaxis.range[0]": 0}.
+A path is not a key of any graph object dict, so these cannot be typed as one.
+"""
 GridIndex: TypeAlias = int | list[int] | Literal["all"]
 TraceIndexes: TypeAlias = int | list[int] | tuple[int, ...] | None
 AxisValue: TypeAlias = SupportsFloat | str | datetime
-DispatchPlan: TypeAlias = dict[tuple[Any, ...], set[tuple[Any, ...]]]
 
 # Create Undefined sentinel value
 #   - Setting a property to None removes any existing value
@@ -911,8 +916,8 @@ class BaseFigure(object):
 
     def _repr_mimebundle_(
         self,
-        include: Any = None,
-        exclude: Any = None,
+        include: object = None,
+        exclude: object = None,
         validate: bool = True,
         **kwargs: Any,
     ) -> dict[str, str]:
@@ -1070,7 +1075,7 @@ class BaseFigure(object):
         return self["data"]
 
     @data.setter
-    def data(self, new_data: Sequence[Any] | None) -> None:
+    def data(self, new_data: list[Trace] | tuple[Trace, ...] | None) -> None:
         # Validate new_data
         # -----------------
         err_header = (
@@ -1207,7 +1212,7 @@ class BaseFigure(object):
 
     def select_traces(
         self,
-        selector: Selector = None,
+        selector: ObjectSelector = None,
         row: int | None = None,
         col: int | None = None,
         secondary_y: bool | None = None,
@@ -1299,7 +1304,7 @@ class BaseFigure(object):
         self,
         filter_by_subplot: bool,
         grid_subplot_refs: Any,
-        selector: Selector,
+        selector: ObjectSelector,
     ) -> Generator[Trace, None, None]:
         from plotly._subplots import _get_subplot_ref_for_trace
 
@@ -1386,7 +1391,7 @@ class BaseFigure(object):
     def for_each_trace(
         self,
         fn: Callable[[Trace], object],
-        selector: Selector = None,
+        selector: ObjectSelector = None,
         row: int | None = None,
         col: int | None = None,
         secondary_y: bool | None = None,
@@ -1441,8 +1446,8 @@ class BaseFigure(object):
 
     def update_traces(
         self,
-        patch: Mapping[str, Any] | None = None,
-        selector: Selector = None,
+        patch: TraceDict | None = None,
+        selector: ObjectSelector = None,
         row: int | None = None,
         col: int | None = None,
         secondary_y: bool | None = None,
@@ -1542,7 +1547,7 @@ class BaseFigure(object):
     def _select_layout_subplots_by_prefix(
         self,
         prefix: str,
-        selector: Selector = None,
+        selector: ObjectSelector = None,
         row: int | None = None,
         col: int | None = None,
         secondary_y: bool | None = None,
@@ -1576,12 +1581,10 @@ class BaseFigure(object):
 
         layout_keys_filters: list[Callable[[str], bool]] = [
             lambda k: k.startswith(prefix) and self.layout[k] is not None,
-            lambda k: (
-                row is None or container_to_row_col.get(k, (None, None, None))[0] == row
-            ),
-            lambda k: (
-                col is None or container_to_row_col.get(k, (None, None, None))[1] == col
-            ),
+            lambda k: row is None
+            or container_to_row_col.get(k, (None, None, None))[0] == row,
+            lambda k: col is None
+            or container_to_row_col.get(k, (None, None, None))[1] == col,
             lambda k: (
                 secondary_y is None
                 or container_to_row_col.get(k, (None, None, None))[2] == secondary_y
@@ -1599,7 +1602,7 @@ class BaseFigure(object):
     def _select_annotations_like(
         self,
         prop: str,
-        selector: Selector = None,
+        selector: ObjectSelector = None,
         row: int | None = None,
         col: int | None = None,
         secondary_y: bool | None = None,
@@ -1780,8 +1783,8 @@ is of type {subplot_type}.""".format(
     # -------
     def plotly_restyle(
         self,
-        restyle_data: Mapping[str, Any],
-        trace_indexes: int | list[int] | tuple[int, ...] | None = None,
+        restyle_data: ValuesByPropertyPath,
+        trace_indexes: TraceIndexes = None,
         **kwargs: Any,
     ) -> None:
         """
@@ -1853,7 +1856,7 @@ is of type {subplot_type}.""".format(
             self._dispatch_trace_change_callbacks(restyle_changes, trace_indexes)
 
     def _perform_plotly_restyle(
-        self, restyle_data: Mapping[str, Any], trace_indexes: Sequence[int]
+        self, restyle_data: ValuesByPropertyPath, trace_indexes: Sequence[int]
     ) -> PropTree:
         """
         Perform a restyle operation on the figure's traces data and return
@@ -1964,9 +1967,7 @@ Invalid property path '{key_path_str}' for trace class {trace_class}
                 self._batch_trace_edits[trace_index] = OrderedDict()
             self._batch_trace_edits[trace_index][key_path_str] = val
 
-    def _normalize_trace_indexes(
-        self, trace_indexes: int | list[int] | tuple[int, ...] | None
-    ) -> list[int]:
+    def _normalize_trace_indexes(self, trace_indexes: TraceIndexes) -> list[int]:
         """
         Input trace index specification and return list of the specified trace
         indexes
@@ -2750,7 +2751,9 @@ Please use the add_trace method with the row and col parameters.
         # Notify JS side
         self._send_relayout_msg(new_layout_data)
 
-    def plotly_relayout(self, relayout_data: Mapping[str, Any], **kwargs: Any) -> None:
+    def plotly_relayout(
+        self, relayout_data: ValuesByPropertyPath, **kwargs: Any
+    ) -> None:
         """
         Perform a Plotly relayout operation on the figure's layout
 
@@ -2794,7 +2797,7 @@ Please use the add_trace method with the row and col parameters.
 
             self._dispatch_layout_change_callbacks(relayout_changes)
 
-    def _perform_plotly_relayout(self, relayout_data: Mapping[str, Any]) -> PropTree:
+    def _perform_plotly_relayout(self, relayout_data: ValuesByPropertyPath) -> PropTree:
         """
         Perform a relayout operation on the figure's layout data and return
         the changes that were applied
@@ -2896,7 +2899,9 @@ Invalid property path '{key_path_str}' for layout
     # Dispatch change callbacks
     # -------------------------
     @staticmethod
-    def _build_dispatch_plan(key_path_strs: Iterable[str | PropPath]) -> DispatchPlan:
+    def _build_dispatch_plan(
+        key_path_strs: Iterable[str | PropPath],
+    ) -> dict[tuple[Any, ...], set[tuple[Any, ...]]]:
         """
         Build a dispatch plan for a list of key path strings
 
@@ -2938,7 +2943,7 @@ Invalid property path '{key_path_str}' for layout
                                           ('font', 'color')},
              ('xaxis', 'rangeselector', 'font'): {('color',)}}
         """
-        dispatch_plan: DispatchPlan = {}
+        dispatch_plan: dict[tuple[Any, ...], set[tuple[Any, ...]]] = {}
 
         for key_path_str in key_path_strs:
             key_path = BaseFigure._str_to_dict_path(key_path_str)
@@ -2959,7 +2964,7 @@ Invalid property path '{key_path_str}' for layout
         return dispatch_plan
 
     def _dispatch_layout_change_callbacks(
-        self, relayout_data: Mapping[str, Any]
+        self, relayout_data: ValuesByPropertyPath
     ) -> None:
         """
         Dispatch property change callbacks given relayout_data
@@ -2987,7 +2992,7 @@ Invalid property path '{key_path_str}' for layout
                     dispatch_obj._dispatch_change_callbacks(changed_paths)
 
     def _dispatch_trace_change_callbacks(
-        self, restyle_data: Mapping[str, Any], trace_indexes: Any
+        self, restyle_data: ValuesByPropertyPath, trace_indexes: Any
     ) -> None:
         """
         Dispatch property change callbacks given restyle_data
@@ -3046,8 +3051,8 @@ Invalid property path '{key_path_str}' for layout
     # ------
     def plotly_update(
         self,
-        restyle_data: Mapping[str, Any] | None = None,
-        relayout_data: Mapping[str, Any] | None = None,
+        restyle_data: ValuesByPropertyPath | None = None,
+        relayout_data: ValuesByPropertyPath | None = None,
         trace_indexes: TraceIndexes = None,
         **kwargs: Any,
     ) -> None:
@@ -3124,8 +3129,8 @@ Invalid property path '{key_path_str}' for layout
 
     def _perform_plotly_update(
         self,
-        restyle_data: Mapping[str, Any] | None = None,
-        relayout_data: Mapping[str, Any] | None = None,
+        restyle_data: ValuesByPropertyPath | None = None,
+        relayout_data: ValuesByPropertyPath | None = None,
         trace_indexes: TraceIndexes = None,
     ) -> tuple[PropTree | None, PropTree | None, Any]:
         # Check for early exist
@@ -4168,10 +4173,10 @@ Invalid property path '{key_path_str}' for layout
 
     def _process_multiple_axis_spanning_shapes(
         self,
-        shape_args: Any,
-        row: Any,
-        col: Any,
-        shape_type: str,
+        shape_args: dict[str, Any],
+        row: GridIndex | None,
+        col: GridIndex | None,
+        shape_type: Literal["vline", "hline", "vrect", "hrect"],
         exclude_empty_subplots: bool = True,
         annotation: Any = None,
         **kwargs: Any,
