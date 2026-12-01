@@ -6,6 +6,7 @@ Fails if the typed parts of plotly silence a type error instead of fixing it.
 
 from __future__ import annotations
 
+import ast
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -25,4 +26,23 @@ def test_typed_code_does_not_silence_type_errors() -> None:
         for number, line in enumerate(path.read_text().splitlines(), start=1)
         if any(directive in line for directive in DIRECTIVES)
     ]
+    assert offenders == []
+
+
+def test_unverified_marker_stays_out_of_signatures() -> None:
+    tree = ast.parse((REPO_ROOT / "plotly/basedatatypes.py").read_text())
+    offenders = []
+    for function in ast.walk(tree):
+        if not isinstance(function, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        arguments = function.args
+        parameters = [
+            *arguments.posonlyargs,
+            *arguments.args,
+            *arguments.kwonlyargs,
+            *filter(None, [arguments.vararg, arguments.kwarg]),
+        ]
+        annotations = [p.annotation for p in parameters] + [function.returns]
+        if any("_Unverified" in ast.unparse(a) for a in annotations if a is not None):
+            offenders.append(f"{function.name}:{function.lineno}")
     assert offenders == []
