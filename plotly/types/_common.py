@@ -26,7 +26,7 @@ __all__ = [
     "Datum",
     "FigureLike",
     "ImageLike",
-    "SupportsToPlotlyJson",
+    "SupportsPlotlyJson",
 ]
 
 Color: TypeAlias = str
@@ -103,17 +103,15 @@ class ImageLike(Protocol):
     ) -> None: ...
 
 
-class SupportsToPlotlyJson(Protocol):
+class SupportsPlotlyJson(Protocol):
     """
-    Any plotly object that can describe itself as a plain dict: a figure, a
-    trace, a layout, or any other graph object.
+    Any plotly object that can describe itself as a plain dict: a figure, a trace, a layout, or any other graph object.
     """
 
     def to_plotly_json(self) -> Mapping[str, object]: ...
 
 
-FigureLike: TypeAlias = "FigureDict | SupportsToPlotlyJson"
+FigureLike: TypeAlias = "FigureDict | SupportsPlotlyJson"
 """
-What the plotly.io functions accept for a figure: a figure dict, or any plotly
-object, such as a Figure or a single trace, that has a to_plotly_json method.
+What the plotly.io functions accept for a figure: a figure dict, or any plotly object, such as a Figure or a single trace, that has a to_plotly_json method.
 """
