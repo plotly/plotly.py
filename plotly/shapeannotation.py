@@ -7,6 +7,8 @@ from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
+    from plotly.types._common import Incomplete
+
 import datetime
 
 
@@ -216,8 +218,8 @@ def annotation_params_for_rect(shape_type, shape_args, position):
 
 
 def axis_spanning_shape_annotation(
-    annotation: Any, shape_type: str, shape_args: Any, kwargs: Any
-) -> Any:
+    annotation: Incomplete, shape_type: str, shape_args: Incomplete, kwargs: Incomplete
+) -> Incomplete:
     """
     annotation: a go.layout.Annotation object, a dict describing an annotation, or None
     shape_type: one of 'vline', 'hline', 'vrect', 'hrect' and determines how the

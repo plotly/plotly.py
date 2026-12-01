@@ -6,6 +6,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
     from plotly.basedatatypes import BasePlotlyType
+    from plotly.types._common import Incomplete
 
 import base64
 import numbers
@@ -377,7 +378,7 @@ class BaseValidator(object):
         """
         raise NotImplementedError()
 
-    def present(self, v: Any) -> Any:
+    def present(self, v: Incomplete) -> Incomplete:
         """
         Convert output value of a previous call to `validate_coerce` into a
         form suitable to be returned to the user on upon property
@@ -2475,7 +2476,7 @@ class CompoundValidator(BaseValidator):
         return desc
 
     def validate_coerce(
-        self, v: Any, skip_invalid: bool = False, _validate: bool = True
+        self, v: Incomplete, skip_invalid: bool = False, _validate: bool = True
     ) -> BasePlotlyType[Any]:
         if v is None:
             v = self.data_class()
@@ -2563,7 +2564,7 @@ class CompoundArrayValidator(BaseValidator):
         return self._data_class
 
     def validate_coerce(
-        self, v: Any, skip_invalid: bool = False
+        self, v: Incomplete, skip_invalid: bool = False
     ) -> list[BasePlotlyType[Any]]:
         if v is None:
             v = []
@@ -2595,7 +2596,7 @@ class CompoundArrayValidator(BaseValidator):
 
         return v
 
-    def present(self, v: Any) -> tuple[BasePlotlyType[Any], ...]:
+    def present(self, v: Incomplete) -> tuple[BasePlotlyType[Any], ...]:
         # Return compound object as tuple
         return tuple(v)
 
@@ -2659,8 +2660,8 @@ class BaseDataValidator(BaseValidator):
         return self._class_map[trace_name]
 
     def validate_coerce(
-        self, v: Any, skip_invalid: bool = False, _validate: bool = True
-    ) -> Any:
+        self, v: Incomplete, skip_invalid: bool = False, _validate: bool = True
+    ) -> Incomplete:
         from plotly.basedatatypes import BaseTraceType
 
         # Import Histogram2dcontour, this is the deprecated name of the
