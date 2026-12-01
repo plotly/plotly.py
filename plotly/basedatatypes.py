@@ -65,6 +65,12 @@ Each generated class names its own, and methods such as update() accept it.
 reduce: Any = _functools_reduce
 PropTree: TypeAlias = dict[str, Any]
 PropPath: TypeAlias = tuple[str | int, ...]
+_Unverified: TypeAlias = Any
+"""
+Marks a local variable whose type the code asserts and type checkers are unable to verify.
+
+It is for use inside function bodies only, never in a parameter or a return type.
+"""
 AnyGraphObject: TypeAlias = Any
 """
 A trace, an axis, an annotation or any other graph object, where the code cannot say which class it is.
@@ -1518,7 +1524,7 @@ class BaseFigure(object):
         self
             Returns the Figure object that the method was called on
         """
-        trace: Any
+        trace: _Unverified
         for trace in self.select_traces(
             selector=selector, row=row, col=col, secondary_y=secondary_y
         ):
@@ -3521,17 +3527,17 @@ Invalid property path '{key_path_str}' for layout
         """
         # Handle data
         # -----------
-        data: Any = deepcopy(self._data)
+        data: _Unverified = deepcopy(self._data)
 
         # Handle layout
         # -------------
-        layout: Any = deepcopy(self._layout)
+        layout: _Unverified = deepcopy(self._layout)
 
         # Handle frames
         # -------------
         # Frame key is only added if there are any frames
         res: FigureDict = {"data": data, "layout": layout}
-        frames: Any = deepcopy([frame._props for frame in self._frame_objs])
+        frames: _Unverified = deepcopy([frame._props for frame in self._frame_objs])
 
         if frames:
             res["frames"] = frames
