@@ -4841,7 +4841,7 @@ class BasePlotlyType(Generic[BasePlotlyDict]):
         return plotly_obj._get_validator(prop)
 
     @property
-    def parent(self) -> Any:
+    def parent(self) -> BasePlotlyType[Any] | BaseFigure | None:
         """
         Return the object's parent, or None if the object has no parent
         Returns
@@ -4851,7 +4851,7 @@ class BasePlotlyType(Generic[BasePlotlyDict]):
         return self._parent
 
     @property
-    def figure(self) -> Any:
+    def figure(self) -> Incomplete | None:
         """
         Reference to the top-level Figure or FigureWidget that this object
         belongs to. None if the object does not belong to a Figure
@@ -4860,7 +4860,7 @@ class BasePlotlyType(Generic[BasePlotlyDict]):
         -------
         Union[BaseFigure, None]
         """
-        top_parent = self
+        top_parent: BasePlotlyType[Any] | BaseFigure | None = self
         while top_parent is not None:
             if isinstance(top_parent, BaseFigure):
                 break
