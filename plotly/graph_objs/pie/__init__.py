@@ -1,4 +1,3 @@
-import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -14,6 +13,21 @@ if TYPE_CHECKING:
     from . import legendgrouptitle
     from . import marker
     from . import title
+
+    __all__ = [
+        "hoverlabel",
+        "legendgrouptitle",
+        "marker",
+        "title",
+        "Domain",
+        "Hoverlabel",
+        "Insidetextfont",
+        "Legendgrouptitle",
+        "Marker",
+        "Outsidetextfont",
+        "Textfont",
+        "Title",
+    ]
 else:
     from _plotly_utils.importers import relative_import
 

@@ -35,7 +35,8 @@ license-files = ["LICENSE.txt"]
 version = "7.2.0"
 dependencies = [
     "narwhals>=1.15.1",
-    "packaging"
+    "packaging",
+    "typing_extensions>=4.13"
 ]
 
 [project.optional-dependencies]
@@ -45,7 +46,10 @@ dev_core = [
     "pytest",
     "requests",
     # pin precise version of ruff to prevent accidental reformatting in case its defaults are updated
-    "ruff==0.11.12"
+    "ruff==0.11.12",
+    # pin precise versions of the type checkers so that a checker upgrade is a deliberate pull request
+    "mypy==2.4.0",
+    "pyright==1.1.414"
 ]
 dev_matplotlib = [
     "plotly[dev_core]",
@@ -118,6 +122,28 @@ plotly_get_chrome = "plotly.io._kaleido:plotly_get_chrome"
 markers = [
     "nodev: mark a test as nodev",
     "matplotlib: mark a test as matplotlib"
+]
+
+[tool.mypy]
+python_version = "3.10"
+follow_imports = "silent"
+warn_unused_ignores = true
+# Fully annotated modules only. Keep in sync with `include` under [tool.pyright].
+files = [
+    "plotly/colors",
+    "plotly/types",
+]
+
+[tool.pyright]
+pythonVersion = "3.10"
+typeCheckingMode = "standard"
+reportUnnecessaryTypeIgnoreComment = "error"
+venvPath = "."
+venv = ".venv"
+# Keep in sync with `files` under [tool.mypy].
+include = [
+    "plotly/colors",
+    "plotly/types",
 ]
 
 [tool.hatch.build]

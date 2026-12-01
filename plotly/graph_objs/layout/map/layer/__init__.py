@@ -1,4 +1,3 @@
-import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -7,6 +6,8 @@ if TYPE_CHECKING:
     from ._line import Line
     from ._symbol import Symbol
     from . import symbol
+
+    __all__ = ["symbol", "Circle", "Fill", "Line", "Symbol"]
 else:
     from _plotly_utils.importers import relative_import
 

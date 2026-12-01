@@ -6,7 +6,13 @@ Learn more at http://colorbrewer2.org
 colorbrewer is made available under an Apache license: http://colorbrewer2.org/export/LICENSE.txt
 """
 
+from __future__ import annotations as _annotations
+from typing import TYPE_CHECKING as _TYPE_CHECKING
+
 from ._swatches import _swatches
+
+if _TYPE_CHECKING:
+    from plotly.types import Color
 
 
 def swatches(template=None):
@@ -15,7 +21,7 @@ def swatches(template=None):
 
 swatches.__doc__ = _swatches.__doc__
 
-BrBG = [
+BrBG: list[Color] = [
     "rgb(84,48,5)",
     "rgb(140,81,10)",
     "rgb(191,129,45)",
@@ -29,7 +35,7 @@ BrBG = [
     "rgb(0,60,48)",
 ]
 
-PRGn = [
+PRGn: list[Color] = [
     "rgb(64,0,75)",
     "rgb(118,42,131)",
     "rgb(153,112,171)",
@@ -43,7 +49,7 @@ PRGn = [
     "rgb(0,68,27)",
 ]
 
-PiYG = [
+PiYG: list[Color] = [
     "rgb(142,1,82)",
     "rgb(197,27,125)",
     "rgb(222,119,174)",
@@ -57,7 +63,7 @@ PiYG = [
     "rgb(39,100,25)",
 ]
 
-PuOr = [
+PuOr: list[Color] = [
     "rgb(127,59,8)",
     "rgb(179,88,6)",
     "rgb(224,130,20)",
@@ -71,7 +77,7 @@ PuOr = [
     "rgb(45,0,75)",
 ]
 
-RdBu = [
+RdBu: list[Color] = [
     "rgb(103,0,31)",
     "rgb(178,24,43)",
     "rgb(214,96,77)",
@@ -85,7 +91,7 @@ RdBu = [
     "rgb(5,48,97)",
 ]
 
-RdGy = [
+RdGy: list[Color] = [
     "rgb(103,0,31)",
     "rgb(178,24,43)",
     "rgb(214,96,77)",
@@ -99,7 +105,7 @@ RdGy = [
     "rgb(26,26,26)",
 ]
 
-RdYlBu = [
+RdYlBu: list[Color] = [
     "rgb(165,0,38)",
     "rgb(215,48,39)",
     "rgb(244,109,67)",
@@ -113,7 +119,7 @@ RdYlBu = [
     "rgb(49,54,149)",
 ]
 
-RdYlGn = [
+RdYlGn: list[Color] = [
     "rgb(165,0,38)",
     "rgb(215,48,39)",
     "rgb(244,109,67)",
@@ -127,7 +133,7 @@ RdYlGn = [
     "rgb(0,104,55)",
 ]
 
-Spectral = [
+Spectral: list[Color] = [
     "rgb(158,1,66)",
     "rgb(213,62,79)",
     "rgb(244,109,67)",
@@ -141,7 +147,7 @@ Spectral = [
     "rgb(94,79,162)",
 ]
 
-Set1 = [
+Set1: list[Color] = [
     "rgb(228,26,28)",
     "rgb(55,126,184)",
     "rgb(77,175,74)",
@@ -154,7 +160,7 @@ Set1 = [
 ]
 
 
-Pastel1 = [
+Pastel1: list[Color] = [
     "rgb(251,180,174)",
     "rgb(179,205,227)",
     "rgb(204,235,197)",
@@ -165,7 +171,7 @@ Pastel1 = [
     "rgb(253,218,236)",
     "rgb(242,242,242)",
 ]
-Dark2 = [
+Dark2: list[Color] = [
     "rgb(27,158,119)",
     "rgb(217,95,2)",
     "rgb(117,112,179)",
@@ -175,7 +181,7 @@ Dark2 = [
     "rgb(166,118,29)",
     "rgb(102,102,102)",
 ]
-Set2 = [
+Set2: list[Color] = [
     "rgb(102,194,165)",
     "rgb(252,141,98)",
     "rgb(141,160,203)",
@@ -187,7 +193,7 @@ Set2 = [
 ]
 
 
-Pastel2 = [
+Pastel2: list[Color] = [
     "rgb(179,226,205)",
     "rgb(253,205,172)",
     "rgb(203,213,232)",
@@ -198,7 +204,7 @@ Pastel2 = [
     "rgb(204,204,204)",
 ]
 
-Set3 = [
+Set3: list[Color] = [
     "rgb(141,211,199)",
     "rgb(255,255,179)",
     "rgb(190,186,218)",
@@ -213,7 +219,7 @@ Set3 = [
     "rgb(255,237,111)",
 ]
 
-Accent = [
+Accent: list[Color] = [
     "rgb(127,201,127)",
     "rgb(190,174,212)",
     "rgb(253,192,134)",
@@ -225,7 +231,7 @@ Accent = [
 ]
 
 
-Paired = [
+Paired: list[Color] = [
     "rgb(166,206,227)",
     "rgb(31,120,180)",
     "rgb(178,223,138)",
@@ -241,7 +247,7 @@ Paired = [
 ]
 
 
-Blues = [
+Blues: list[Color] = [
     "rgb(247,251,255)",
     "rgb(222,235,247)",
     "rgb(198,219,239)",
@@ -253,7 +259,7 @@ Blues = [
     "rgb(8,48,107)",
 ]
 
-BuGn = [
+BuGn: list[Color] = [
     "rgb(247,252,253)",
     "rgb(229,245,249)",
     "rgb(204,236,230)",
@@ -265,7 +271,7 @@ BuGn = [
     "rgb(0,68,27)",
 ]
 
-BuPu = [
+BuPu: list[Color] = [
     "rgb(247,252,253)",
     "rgb(224,236,244)",
     "rgb(191,211,230)",
@@ -277,7 +283,7 @@ BuPu = [
     "rgb(77,0,75)",
 ]
 
-GnBu = [
+GnBu: list[Color] = [
     "rgb(247,252,240)",
     "rgb(224,243,219)",
     "rgb(204,235,197)",
@@ -289,7 +295,7 @@ GnBu = [
     "rgb(8,64,129)",
 ]
 
-Greens = [
+Greens: list[Color] = [
     "rgb(247,252,245)",
     "rgb(229,245,224)",
     "rgb(199,233,192)",
@@ -301,7 +307,7 @@ Greens = [
     "rgb(0,68,27)",
 ]
 
-Greys = [
+Greys: list[Color] = [
     "rgb(255,255,255)",
     "rgb(240,240,240)",
     "rgb(217,217,217)",
@@ -313,7 +319,7 @@ Greys = [
     "rgb(0,0,0)",
 ]
 
-OrRd = [
+OrRd: list[Color] = [
     "rgb(255,247,236)",
     "rgb(254,232,200)",
     "rgb(253,212,158)",
@@ -325,7 +331,7 @@ OrRd = [
     "rgb(127,0,0)",
 ]
 
-Oranges = [
+Oranges: list[Color] = [
     "rgb(255,245,235)",
     "rgb(254,230,206)",
     "rgb(253,208,162)",
@@ -337,7 +343,7 @@ Oranges = [
     "rgb(127,39,4)",
 ]
 
-PuBu = [
+PuBu: list[Color] = [
     "rgb(255,247,251)",
     "rgb(236,231,242)",
     "rgb(208,209,230)",
@@ -349,7 +355,7 @@ PuBu = [
     "rgb(2,56,88)",
 ]
 
-PuBuGn = [
+PuBuGn: list[Color] = [
     "rgb(255,247,251)",
     "rgb(236,226,240)",
     "rgb(208,209,230)",
@@ -361,7 +367,7 @@ PuBuGn = [
     "rgb(1,70,54)",
 ]
 
-PuRd = [
+PuRd: list[Color] = [
     "rgb(247,244,249)",
     "rgb(231,225,239)",
     "rgb(212,185,218)",
@@ -373,7 +379,7 @@ PuRd = [
     "rgb(103,0,31)",
 ]
 
-Purples = [
+Purples: list[Color] = [
     "rgb(252,251,253)",
     "rgb(239,237,245)",
     "rgb(218,218,235)",
@@ -385,7 +391,7 @@ Purples = [
     "rgb(63,0,125)",
 ]
 
-RdPu = [
+RdPu: list[Color] = [
     "rgb(255,247,243)",
     "rgb(253,224,221)",
     "rgb(252,197,192)",
@@ -397,7 +403,7 @@ RdPu = [
     "rgb(73,0,106)",
 ]
 
-Reds = [
+Reds: list[Color] = [
     "rgb(255,245,240)",
     "rgb(254,224,210)",
     "rgb(252,187,161)",
@@ -409,7 +415,7 @@ Reds = [
     "rgb(103,0,13)",
 ]
 
-YlGn = [
+YlGn: list[Color] = [
     "rgb(255,255,229)",
     "rgb(247,252,185)",
     "rgb(217,240,163)",
@@ -421,7 +427,7 @@ YlGn = [
     "rgb(0,69,41)",
 ]
 
-YlGnBu = [
+YlGnBu: list[Color] = [
     "rgb(255,255,217)",
     "rgb(237,248,177)",
     "rgb(199,233,180)",
@@ -433,7 +439,7 @@ YlGnBu = [
     "rgb(8,29,88)",
 ]
 
-YlOrBr = [
+YlOrBr: list[Color] = [
     "rgb(255,255,229)",
     "rgb(255,247,188)",
     "rgb(254,227,145)",
@@ -445,7 +451,7 @@ YlOrBr = [
     "rgb(102,37,6)",
 ]
 
-YlOrRd = [
+YlOrRd: list[Color] = [
     "rgb(255,255,204)",
     "rgb(255,237,160)",
     "rgb(254,217,118)",

@@ -1,4 +1,3 @@
-import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -8,6 +7,8 @@ if TYPE_CHECKING:
     from . import x
     from . import y
     from . import z
+
+    __all__ = ["x", "y", "z", "X", "Y", "Z"]
 else:
     from _plotly_utils.importers import relative_import
 

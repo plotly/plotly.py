@@ -1,8 +1,9 @@
-import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from ._line import Line
+
+    __all__ = ["Line"]
 else:
     from _plotly_utils.importers import relative_import
 
