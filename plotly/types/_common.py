@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from datetime import date
-from typing import TYPE_CHECKING, IO, Protocol, SupportsFloat, TypeVar
+from typing import TYPE_CHECKING, IO, Any, Protocol, SupportsFloat, TypeVar
 
 from typing_extensions import Never, TypeAlias
 
@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     from ._generated import FigureDict
 
 __all__ = [
+    "AnyPropertyValue",
     "ArrayLike",
     "Color",
     "Colorscale",
@@ -47,6 +48,13 @@ A way to map numbers to colours. Any one of:
 Datum: TypeAlias = str | SupportsFloat | date | None
 """
 One data point: a string, a number, a date or datetime, or None for a gap.
+"""
+
+AnyPropertyValue: TypeAlias = Any
+"""
+The value of a property that is named by a string or by a keyword argument, as in fig["layout.title.text"] or fig.update(layout_title_text="Sales").
+
+This value is unable to be checked by type checkers, but is validated at runtime.
 """
 
 DataFrame: TypeAlias = "IntoDataFrame"
