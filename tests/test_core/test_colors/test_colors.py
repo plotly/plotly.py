@@ -224,6 +224,13 @@ class TestColors(TestCase):
             colors.sequential.turbid_r,
         )
 
+    def test_sample_colorscale_single_color(self):
+        # requesting a single color returns the first color of the scale
+        # (this used to raise a ZeroDivisionError)
+        self.assertEqual(
+            colors.sample_colorscale("Viridis", 1), ["rgb(68, 1, 84)"]
+        )
+
     def test_n_colors(self):
         # test that n_colors constrains values to between 0 and 255
         generated_colorscale = colors.n_colors(
@@ -250,3 +257,10 @@ class TestColors(TestCase):
         ]
 
         self.assertEqual(generated_colorscale, expected_colorscale)
+
+    def test_n_colors_single_color(self):
+        # requesting a single color returns the low color
+        # (this used to raise a ZeroDivisionError)
+        self.assertEqual(
+            colors.n_colors((0, 0, 0), (1, 1, 1), 1), [(0.0, 0.0, 0.0)]
+        )
