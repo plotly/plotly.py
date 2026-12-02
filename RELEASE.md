@@ -17,7 +17,7 @@ Ensure you have the following installed:
 
 * `git switch main && git pull`
 * `git status`: ensure your working tree is clean
-* `uv pip install -e ".[dev_optional]"`
+* `uv pip install -e . --group dev_optional`
 * `cd js && npm ci && cd ..`
 
 ### Finalize changelog

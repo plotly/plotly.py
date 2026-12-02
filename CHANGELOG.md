@@ -4,6 +4,10 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Changed
+- Replace the development extras (`dev` and those prefixed with `dev_`) with [dependency groups](https://packaging.python.org/en/latest/specifications/dependency-groups/) of the same names [[#5923](https://github.com/plotly/plotly.py/pull/5923)]
+  - Contributors now install them with `uv sync --group dev` or `pip install -e . --group dev` (pip 25.1.1 or later)
+  - The `express` and `kaleido` extras do not change
 
 ## [7.2.0] - 2026-11-24
 
