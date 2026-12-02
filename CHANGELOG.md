@@ -4,6 +4,9 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Fixed
+- Fix `plotly.io.to_templated` dropping title style properties such as `title.font` instead of moving them to the template; only the title text is kept out of the template now [[#3580](https://github.com/plotly/plotly.py/issues/3580)]
+
 
 ## [7.2.0] - 2026-11-24
 
