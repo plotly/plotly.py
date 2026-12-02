@@ -109,15 +109,15 @@ If you are using `uv`,
 you can install all of the packages needed for developing and testing plotly.py with this command:
 
 ```bash
-uv sync --extra dev
+uv sync --group dev
 ```
 
 If you are using `conda` or `virtualenv`,
 or if `uv sync` does not work as you expect,
-you can install all packages with:
+you can install all packages with pip 25.1.1 or later:
 
 ```bash
-pip install -e '.[dev]'
+pip install -e . --group dev
 ```
 
 If you're testing local changes in Jupyter Lab or Jupyter Notebook, you'll want to run these commands when you're setting up your development environment:

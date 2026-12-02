@@ -31,7 +31,7 @@ jobs:
           uv venv
           source .venv/bin/activate
           uv lock --check
-          uv sync --locked --extra dev_core
+          uv sync --locked --group dev_core
           python --version
       - name: Test core
         run: |
@@ -60,7 +60,7 @@ jobs:
         run: |
           uv venv
           source .venv/bin/activate
-          uv sync --locked --extra dev_optional --extra dev_pandas3
+          uv sync --locked --group dev_optional --group dev_pandas3
           python --version
       - name: Test core
         run: |
@@ -113,7 +113,7 @@ jobs:
         run: |
           uv venv
           source .venv/bin/activate
-          uv sync --locked --extra dev_optional --extra dev_pandas${{ matrix.pandas-version }}
+          uv sync --locked --group dev_optional --group dev_pandas${{ matrix.pandas-version }}
       - name: Test core
         run: |
           source .venv/bin/activate
@@ -158,7 +158,7 @@ jobs:
         run: |
           uv venv
           source .venv/bin/activate
-          uv sync --locked --extra dev_optional
+          uv sync --locked --group dev_optional
           uv pip uninstall kaleido
           uv pip install kaleido==0.2.1
           python --version
@@ -187,7 +187,7 @@ jobs:
           uv venv
           source .venv/bin/activate
           uv lock --check
-          uv sync --locked --extra dev_matplotlib
+          uv sync --locked --group dev_matplotlib
           python --version
       - name: Test matplotlylib
         run: |

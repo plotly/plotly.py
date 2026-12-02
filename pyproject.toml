@@ -41,6 +41,8 @@ dependencies = [
 [project.optional-dependencies]
 express = ["numpy>=1.22"]
 kaleido = ["kaleido>=1.3.0"]
+
+[dependency-groups]
 dev_core = [
     "pytest",
     "requests",
@@ -48,26 +50,25 @@ dev_core = [
     "ruff==0.11.12"
 ]
 dev_matplotlib = [
-    "plotly[dev_core]",
+    {include-group = "dev_core"},
     "matplotlib",
     # Ensure we use a new-enough version that a pre-built Python 3.14 whl exists
     "contourpy>=1.3.3; python_version>='3.14'",
     "kiwisolver>=1.4.9"
 ]
 dev_build = [
-    "plotly[dev_core]",
+    {include-group = "dev_core"},
     "build",
     "jupyter-builder"
 ]
 dev_codegen = [             # Dependencies for running Python codegen
-    "plotly[dev_core]",
+    {include-group = "dev_core"},
     "inflect"
 ]
 dev_optional = [
-    "plotly[dev_build]",
-    "plotly[dev_codegen]",
-    "plotly[express]",
-    "plotly[kaleido]",
+    {include-group = "dev_build"},
+    {include-group = "dev_codegen"},
+    "plotly[express,kaleido]",
     "anywidget",
     "colorcet",
     "geopandas",
@@ -86,10 +87,10 @@ dev_optional = [
     "xarray"
 ]
 dev = [
-    "plotly[dev_optional]"
+    {include-group = "dev_optional"}
 ]
 
-# The following extras are intended for use in CI only
+# The following groups are intended for use in CI only
 dev_pandas1 = [
     "pandas>=1,<2",
     "numpy>=1,<2",
@@ -103,12 +104,14 @@ dev_pandas3 = [
 ]
 
 [tool.uv]
+# Install no group unless asked, so that `uv sync` does not install the `dev` group
+default-groups = []
 exclude-newer = "72 hours"
 exclude-newer-package = { plotly = false }
 conflicts = [
-    [{ extra = "dev_pandas1" }, { extra = "dev_pandas2" }],
-    [{ extra = "dev_pandas1" }, { extra = "dev_pandas3" }],
-    [{ extra = "dev_pandas2" }, { extra = "dev_pandas3" }],
+    [{ group = "dev_pandas1" }, { group = "dev_pandas2" }],
+    [{ group = "dev_pandas1" }, { group = "dev_pandas3" }],
+    [{ group = "dev_pandas2" }, { group = "dev_pandas3" }],
 ]
 
 [project.scripts]
