@@ -4,6 +4,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Fixed
+- Resize `FigureWidget` charts in Jupyter when their container changes size, preserving explicit layout dimensions [[#5208](https://github.com/plotly/plotly.py/issues/5208)].
 
 ## [7.2.0] - 2026-11-24
 
