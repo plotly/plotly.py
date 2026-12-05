@@ -14,6 +14,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 - Fix `px.ecdf` drawing steps in the wrong direction when the data is on the y axis, and start every curve at zero (or at the total for `ecdfmode="complementary"`) [[#3407](https://github.com/plotly/plotly.py/pull/3407)], with thanks to @eisenlohr for the contribution!
+- Fix `px.timeline` bar lengths dropping fractional milliseconds, which gave a 500 microsecond task a zero-width bar, and coming out 1 ms short for some durations with pandas, such as 1001 ms drawn as 1000 ms [[#5898](https://github.com/plotly/plotly.py/pull/5898)]
 
 ## [7.3.0] - 2026-12-23
 
