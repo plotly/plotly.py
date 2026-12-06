@@ -1,6 +1,7 @@
 import plotly.graph_objs as go
 import plotly.io as pio
-from collections import namedtuple, OrderedDict
+from collections import defaultdict, namedtuple, OrderedDict
+from collections.abc import Mapping as _Mapping
 from ._special_inputs import IdentityMap, Constant, Range
 from .trendline_functions import ols, lowess, rolling, expanding, ewm
 
@@ -285,7 +286,80 @@ def make_mapping(args, variable):
     )
 
 
-def make_trace_kwargs(args, trace_spec, trace_data, mapping_labels, sizeref):
+def _extract_geojson_feature_id(feature, key_parts):
+    if not isinstance(feature, _Mapping):
+        return None
+    cur = feature
+    for idx, part in enumerate(key_parts):
+        if not isinstance(cur, _Mapping):
+            return None
+        if part in cur:
+            cur = cur[part]
+        else:
+            joined = ".".join(key_parts[idx:])
+            if joined in cur:
+                return cur[joined]
+            return None
+    return cur
+
+
+def _geojson_lookup_keys(value):
+    if value is None:
+        return ()
+    if isinstance(value, bool):
+        return (("bool", value),)
+    if isinstance(value, (int, float)):
+        if isinstance(value, float) and math.isnan(value):
+            return ()
+        keys = [("exact", value), ("str", str(value))]
+        if isinstance(value, float) and value.is_integer():
+            keys.append(("str", str(int(value))))
+        return tuple(keys)
+    if isinstance(value, str):
+        return (("str", value),)
+    try:
+        hash(value)
+    except TypeError:
+        return ()
+    return (("exact", value),)
+
+
+def _build_geojson_feature_index(geojson, featureidkey):
+    """Index GeoJSON FeatureCollection feature positions by lookup key."""
+    if not isinstance(geojson, _Mapping) or geojson.get("type") != "FeatureCollection":
+        return None
+    features = geojson.get("features")
+    if not isinstance(features, (list, tuple)):
+        return None
+    key_parts = ("id",) if featureidkey is None else tuple(str(featureidkey).split("."))
+    index = defaultdict(list)
+    for idx, feature in enumerate(features):
+        if not isinstance(feature, _Mapping):
+            return None
+        fid = _extract_geojson_feature_id(feature, key_parts)
+        for key in _geojson_lookup_keys(fid):
+            index[key].append(idx)
+    return index
+
+
+def _filter_geojson_for_locations(geojson, feature_index, locations):
+    """Return a shallow GeoJSON copy keeping only features referenced by locations."""
+    features = geojson["features"]
+    matched_indices = set()
+    for loc in locations:
+        for key in _geojson_lookup_keys(loc):
+            if key in feature_index:
+                matched_indices.update(feature_index[key])
+    if len(matched_indices) == len(features):
+        return geojson
+    filtered_geojson = dict(geojson)
+    filtered_geojson["features"] = [features[i] for i in sorted(matched_indices)]
+    return filtered_geojson
+
+
+def make_trace_kwargs(
+    args, trace_spec, trace_data, mapping_labels, sizeref, geojson_index=None
+):
     """Populates a dict with arguments to update trace
 
     Parameters
@@ -581,6 +655,23 @@ def make_trace_kwargs(args, trace_spec, trace_data, mapping_labels, sizeref):
             # ensure that stuff like "count" gets into the hoverlabel
             if attr_label is not None:
                 mapping_labels[attr_label] = "%%{%s}" % attr_name
+    if (
+        geojson_index is not None
+        and "geojson" in trace_patch
+        and isinstance(trace_patch["geojson"], _Mapping)
+        and args.get("locations") is not None
+        and args.get("fitbounds") != "geojson"
+    ):
+        locations_col = trace_patch.get("locations")
+        locations = (
+            locations_col.to_list()
+            if locations_col is not None
+            else trace_data.get_column(args["locations"]).to_list()
+        )
+        trace_patch["geojson"] = _filter_geojson_for_locations(
+            trace_patch["geojson"], geojson_index, locations
+        )
+
     if trace_spec.constructor not in [go.Parcoords, go.Parcats]:
         # Modify mapping_labels according to hover_data keys
         # if hover_data is a dict
@@ -2579,6 +2670,21 @@ def make_figure(args, constructor, trace_patch=None, layout_patch=None):
 
     subplot_type = _subplot_type_for_trace_type(constructor().type)
 
+    geojson_index = None
+    if (
+        args.get("geojson") is not None
+        and args.get("locations") is not None
+        and args.get("fitbounds") != "geojson"
+    ):
+        for spec in trace_specs:
+            if "geojson" in spec.trace_patch:
+                geojson_index = _build_geojson_feature_index(
+                    spec.trace_patch["geojson"],
+                    spec.trace_patch.get("featureidkey"),
+                )
+                if geojson_index is not None:
+                    break
+
     trace_names_by_frame = {}
     frames = OrderedDict()
     trendline_rows = []
@@ -2727,7 +2833,12 @@ def make_figure(args, constructor, trace_patch=None, layout_patch=None):
                     group = group.with_columns((nw.col(var) / group_sum) * 100.0)
 
             patch, fit_results = make_trace_kwargs(
-                args, trace_spec, group, mapping_labels.copy(), sizeref
+                args,
+                trace_spec,
+                group,
+                mapping_labels.copy(),
+                sizeref,
+                geojson_index=geojson_index,
             )
             trace.update(patch)
             if fit_results is not None:

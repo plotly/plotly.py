@@ -473,3 +473,167 @@ def test_no_warn_on_update_template():
     with warnings.catch_warnings():
         warnings.simplefilter("error")
         fig.update_layout(template="plotly_white")
+
+
+def _sample_geojson():
+    return {
+        "type": "FeatureCollection",
+        "name": "regions",
+        "features": [
+            {
+                "type": "Feature",
+                "id": "A",
+                "properties": {"code": "01", "a.b": "dot_a"},
+                "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]]],
+                },
+            },
+            {
+                "type": "Feature",
+                "id": "B",
+                "properties": {"code": "02", "a.b": "dot_b"},
+                "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[2, 0], [3, 0], [3, 1], [2, 1], [2, 0]]],
+                },
+            },
+            {
+                "type": "Feature",
+                "id": "C",
+                "properties": {"code": "03", "a.b": "dot_c"},
+                "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[4, 0], [5, 0], [5, 1], [4, 1], [4, 0]]],
+                },
+            },
+        ],
+    }
+
+
+@pytest.mark.parametrize("px_fn", [px.choropleth, px.choropleth_map, px.scatter_geo])
+def test_categorical_choropleth_filters_geojson_per_trace(px_fn, constructor):
+    gj = _sample_geojson()
+    df = constructor({"loc": ["A", "B", "C"], "cat": ["g1", "g2", "g2"]})
+    fig = px_fn(df, geojson=gj, locations="loc", color="cat")
+    assert [
+        [feat["id"] for feat in trace.geojson["features"]] for trace in fig.data
+    ] == [["A"], ["B", "C"]]
+    assert fig.data[0].geojson["name"] == "regions"
+    assert len(gj["features"]) == 3
+
+
+def test_geojson_filtering_featureidkey_int_match_and_geo_interface():
+    gj = {
+        "type": "FeatureCollection",
+        "features": [
+            {"type": "Feature", "id": "1", "properties": {"code": "r1", "a.b": "k1"}},
+            {"type": "Feature", "id": "2", "properties": {"code": "r2", "a.b": "k2"}},
+        ],
+    }
+
+    class GeoInterfaceObj:
+        @property
+        def __geo_interface__(self):
+            return gj
+
+    df_prop = pd.DataFrame({"code": ["r1", "r2"], "cat": ["c1", "c2"]})
+    fig_prop = px.choropleth_map(
+        df_prop,
+        geojson=GeoInterfaceObj(),
+        locations="code",
+        featureidkey="properties.code",
+        color="cat",
+    )
+    assert [
+        [f["properties"]["code"] for f in t.geojson["features"]] for t in fig_prop.data
+    ] == [
+        ["r1"],
+        ["r2"],
+    ]
+
+    fig_dotted = px.choropleth(
+        pd.DataFrame({"k": ["k1", "k2"], "cat": ["c1", "c2"]}),
+        geojson=gj,
+        locations="k",
+        featureidkey="properties.a.b",
+        color="cat",
+    )
+    assert [[f["id"] for f in t.geojson["features"]] for t in fig_dotted.data] == [
+        ["1"],
+        ["2"],
+    ]
+
+    fig_int = px.choropleth(
+        pd.DataFrame({"loc": [1, 2], "cat": ["c1", "c2"]}),
+        geojson=gj,
+        locations="loc",
+        color="cat",
+    )
+    assert [[f["id"] for f in t.geojson["features"]] for t in fig_int.data] == [
+        ["1"],
+        ["2"],
+    ]
+
+
+def test_geojson_filtering_edge_cases_and_size_reduction():
+    gj = _sample_geojson()
+    df = pd.DataFrame(
+        {
+            "loc": ["A", "B", "A", "C"],
+            "cat": ["c1", "c2", "c1", "c2"],
+            "yr": [2020, 2020, 2021, 2021],
+        }
+    )
+
+    fig_anim = px.choropleth(
+        df, geojson=gj, locations="loc", color="cat", animation_frame="yr"
+    )
+    assert [
+        [[f["id"] for f in t.geojson["features"]] for t in fr.data]
+        for fr in fig_anim.frames
+    ] == [[["A"], ["B"]], [["A"], ["C"]]]
+
+    # fitbounds="geojson" retains all features so bounds match the full geojson
+    fig_fit = px.choropleth(
+        df.iloc[:2], geojson=gj, locations="loc", color="cat", fitbounds="geojson"
+    )
+    assert [[f["id"] for f in t.geojson["features"]] for t in fig_fit.data] == [
+        ["A", "B", "C"],
+        ["A", "B", "C"],
+    ]
+
+    # URL strings pass through untouched
+    url = "https://example.com/regions.json"
+    fig_url = px.choropleth(df.iloc[:2], geojson=url, locations="loc", color="cat")
+    assert [t.geojson for t in fig_url.data] == [url, url]
+
+    # Categorical HTML output should not embed N copies of all large feature geometries
+    large_gj = {
+        "type": "FeatureCollection",
+        "features": [
+            {
+                "type": "Feature",
+                "id": f"id_{i}",
+                "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[j * 0.001, float(i)] for j in range(150)]],
+                },
+            }
+            for i in range(20)
+        ],
+    }
+    df_large = pd.DataFrame(
+        {
+            "loc": [f"id_{i}" for i in range(20)],
+            "val": list(range(20)),
+            "cat": [f"g_{i % 5}" for i in range(20)],
+        }
+    )
+    fig_cont = px.choropleth_map(
+        df_large, geojson=large_gj, locations="loc", color="val"
+    )
+    fig_cat = px.choropleth_map(
+        df_large, geojson=large_gj, locations="loc", color="cat"
+    )
+    assert len(fig_cat.to_json()) < len(fig_cont.to_json()) * 1.5
