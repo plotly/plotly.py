@@ -224,6 +224,35 @@ class TestColors(TestCase):
             colors.sequential.turbid_r,
         )
 
+    def test_sample_colorscale_named_colors(self):
+        # CSS named colors are valid plotly colors, so sampling a colorscale
+        # that uses them gives the same result as the equivalent hex
+        # colorscale (this used to raise a TypeError)
+        expected = ["rgb(255, 0, 0)", "rgb(128, 0, 128)", "rgb(0, 0, 255)"]
+
+        # test the list of [scale, color] pairs form
+        self.assertEqual(
+            colors.sample_colorscale([[0, "red"], [1, "blue"]], [0, 0.5, 1]),
+            expected,
+        )
+
+        # test the list of colors form
+        self.assertEqual(
+            colors.sample_colorscale(["red", "blue"], [0, 0.5, 1]), expected
+        )
+
+        # test named colors mixed with hex and rgba colors
+        self.assertEqual(
+            colors.sample_colorscale([[0, "red"], [1, "#0000ff"]], [0, 0.5, 1]),
+            expected,
+        )
+        self.assertEqual(
+            colors.sample_colorscale(
+                [[0, "rgba(255,0,0,0.5)"], [1, "blue"]], [0, 0.5, 1]
+            ),
+            expected,
+        )
+
     def test_n_colors(self):
         # test that n_colors constrains values to between 0 and 255
         generated_colorscale = colors.n_colors(
