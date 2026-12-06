@@ -341,7 +341,7 @@ class NotEncodable(Exception):
 
 
 def iso_to_plotly_time_string(iso_string):
-    """Remove timezone info and replace 'T' delimeter with ' ' (ws)."""
+    """Remove timezone info and replace 'T' delimiter with ' ' (ws)."""
     # make sure we don't send timezone info to plotly
     if (iso_string.split("-")[:3] == "00:00") or (iso_string.split("+")[0] == "00:00"):
         raise Exception(
@@ -550,7 +550,7 @@ def levenshtein(s1, s2):
 
 def find_closest_string(string, strings):
     def _key(s):
-        # sort by levenshtein distance and lexographically to maintain a stable
+        # sort by levenshtein distance and lexicographically to maintain a stable
         # sort for different keys with the same levenshtein distance
         return (levenshtein(s, string), s)
 

@@ -233,7 +233,7 @@ export class FigureModel {
        * @property {Object} restyle_data
        *  Restyle data as accepted by Plotly.restyle
        * @property {null|Array.<Number>} restyle_traces
-       *  Array of indexes of the traces that the resytle operation applies
+       *  Array of indexes of the traces that the restyle operation applies
        *  to, or null to apply the operation to all traces
        * @property {Number} trace_edit_id
        *  Edit ID to use when returning trace deltas using
@@ -460,7 +460,7 @@ export class FigureModel {
        *
        *  Combinations of buttons are represented by the sum of the codes
        *  above. e.g. a value of 7 indicates buttons 1 (primary),
-       *  2 (secondary), and 4 (auxilary) were pressed during the event
+       *  2 (secondary), and 4 (auxiliary) were pressed during the event
        */
 
       /**
@@ -1762,7 +1762,7 @@ function performRelayoutLike(parentObj: any, relayoutData: any) {
  * @param {Object} restyleData
  *  A restyle object as accepted by Plotly.restyle
  * @param {Array.<Number>} restyleTraces
- *  Array of indexes of the traces that the resytle operation applies to
+ *  Array of indexes of the traces that the restyle operation applies to
  *
  *  Examples:
  *      var d = [{foo: {bar: 1}}, {}, {}]
