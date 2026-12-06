@@ -294,7 +294,7 @@ class PlotlyJSONEncoder(_json.JSONEncoder):
             return float("nan")
         elif isinstance(obj, numpy.ndarray) and obj.dtype.kind == "M":
             try:
-                return numpy.datetime_as_string(obj).tolist()
+                return _datetime64_ndarray_to_json_list(obj, numpy)
             except TypeError:
                 pass
 
@@ -338,6 +338,19 @@ class PlotlyJSONEncoder(_json.JSONEncoder):
 
 class NotEncodable(Exception):
     pass
+
+
+def _datetime64_ndarray_to_json_list(arr, np):
+    """Convert a numpy datetime64 ndarray to JSON-ready lists/strings, mapping NaT to None."""
+    if arr.ndim == 0:
+        return None if np.isnat(arr) else str(np.datetime_as_string(arr))
+    nat_mask = np.isnat(arr)
+    strings = np.datetime_as_string(arr)
+    if nat_mask.any():
+        result = strings.astype(object)
+        result[nat_mask] = None
+        return result.tolist()
+    return strings.tolist()
 
 
 def iso_to_plotly_time_string(iso_string):

@@ -4,6 +4,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Fixed
+- Serialize `NaT` elements inside NumPy `datetime64` arrays (as well as scalar `np.datetime64("NaT")` and `NaT` inside `pd.Series`/`pd.DatetimeIndex` under `orjson`) as JSON `null` instead of `"NaT"` [[#5829](https://github.com/plotly/plotly.py/issues/5829)]
 
 ## [7.2.0] - 2026-11-24
 
