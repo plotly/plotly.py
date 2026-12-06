@@ -95,8 +95,6 @@ def test_marginal_heatmap_uses_histnorm(backend, histnorm):
     assert marginal_y_trace.histnorm == histnorm
 
 
-
-
 def test_marginal_heatmap_without_z(backend):
     df = px.data.tips(return_type=backend)
 
