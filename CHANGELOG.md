@@ -4,6 +4,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Fixed
+- Fix `density_heatmap` marginal heatmaps (`marginal_x`/`marginal_y="heatmap"`) ignoring `histnorm`, which left the shared colour scale mixing raw counts and normalized values [[#5933](https://github.com/plotly/plotly.py/pull/5933)]
 
 ## [7.2.0] - 2026-11-24
 

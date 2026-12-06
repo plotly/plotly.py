@@ -952,7 +952,7 @@ def make_trace_spec(args, constructor, attrs, trace_patch):
                     )
                 other_letter = "y" if letter == "x" else "x"
                 heatmap_trace_patch = dict(
-                    coloraxis="coloraxis1", histfunc=args.get("histfunc"), **axis_map
+                    coloraxis="coloraxis1", histfunc=args.get("histfunc"), histnorm=args.get("histnorm"), **axis_map
                 )
                 # `nbinsx`/`nbinsy` are only a target bin count -- plotly.js's "nice
                 # number" bin-sizing can still round to more than one bin. Force
