@@ -283,7 +283,7 @@ class BaseValidator(object):
         Should start with:
             The '{plotly_name}' property is a...
 
-        For consistancy, string should have leading 4-space indent
+        For consistency, string should have leading 4-space indent
         """
         raise NotImplementedError()
 
@@ -372,7 +372,7 @@ class BaseValidator(object):
         Parameters
         ----------
         v
-            A value that was the ouput of a previous call the
+            A value that was the output of a previous call the
             `validate_coerce` method on the same object
 
         Returns
@@ -1616,7 +1616,7 @@ class ColorscaleValidator(BaseValidator):
                 v = [[(1.0 * i) / (1.0 * d), x] for i, x in enumerate(v)]
 
         elif is_array(v) and len(v) > 0:
-            # If firset element is a string, treat as colorsequence
+            # If first element is a string, treat as colorsequence
             if isinstance(v[0], str):
                 invalid_els = [
                     e for e in v if ColorValidator.perform_validate_coerce(e) is None
