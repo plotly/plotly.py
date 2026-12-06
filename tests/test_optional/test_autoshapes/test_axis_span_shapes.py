@@ -542,3 +542,49 @@ def test_explicit_empty_facet_gets_shape(subplot_empty_traces_fig_fixture):
 def _xy_refs(fig, row, col):
     xaxis, yaxis = fig._grid_ref[row - 1][col - 1][0].layout_keys
     return xaxis.replace("axis", ""), yaxis.replace("axis", "")
+
+
+def test_update_traces_xaxis_keeps_hline_and_vline_attached():
+    fig = make_subplots(rows=3, cols=1)
+    fig.add_trace(go.Scatter(x=[1, 2], y=[1, 2]), row=1, col=1)
+    fig.add_trace(go.Scatter(x=[1, 2], y=[2, 3]), row=2, col=1)
+    fig.add_trace(go.Scatter(x=[1, 2], y=[3, 4]), row=3, col=1)
+    fig.add_hline(y=0.0, row=1, col=1, annotation_text="Break-even")
+    fig.add_vline(x=1.5, row=2, col=1, annotation_text="Mid")
+    fig.add_hrect(y0=0.5, y1=1.5, row=1, col=1)
+
+    fig.update_traces(xaxis="x3")
+
+    assert fig.layout.shapes[0].xref == "x3 domain"
+    assert fig.layout.shapes[0].yref == "y"
+    assert fig.layout.shapes[1].xref == "x3"
+    assert fig.layout.shapes[1].yref == "y2 domain"
+    assert fig.layout.shapes[2].xref == "x3 domain"
+    assert fig.layout.shapes[2].yref == "y"
+    assert fig.layout.annotations[0].xref == "x3 domain"
+    assert fig.layout.annotations[0].yref == "y"
+    assert fig.layout.annotations[1].xref == "x3"
+    assert fig.layout.annotations[1].yref == "y2 domain"
+
+
+def test_update_traces_before_add_hline_resolves_active_axis():
+    fig = make_subplots(rows=3, cols=1)
+    fig.add_trace(go.Scatter(x=[1, 2], y=[1, 2]), row=1, col=1)
+    fig.add_trace(go.Scatter(x=[1, 2], y=[2, 3]), row=2, col=1)
+    fig.add_trace(go.Scatter(x=[1, 2], y=[3, 4]), row=3, col=1)
+
+    fig.update_traces(xaxis="x3")
+    fig.add_hline(y=0.0, row=1, col=1, annotation_text="Break-even")
+    assert fig.layout.shapes[0].xref == "x3 domain"
+    assert fig.layout.shapes[0].yref == "y"
+    assert fig.layout.annotations[0].xref == "x3 domain"
+
+    fig2 = make_subplots(rows=2, cols=1)
+    fig2.add_trace(go.Scatter(x=[1, 2], y=[1, 2]), row=1, col=1)
+    fig2.add_trace(go.Scatter(x=[1, 2], y=[2, 3]), row=2, col=1)
+    fig2.update_traces(xaxis="x2")
+    fig2.add_hline(y=0.0)
+    assert [(s.xref, s.yref) for s in fig2.layout.shapes] == [
+        ("x2 domain", "y"),
+        ("x2 domain", "y2"),
+    ]

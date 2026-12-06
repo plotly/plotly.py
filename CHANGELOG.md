@@ -4,6 +4,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Fixed
+- Keep `add_hline`, `add_vline`, `add_hrect`, `add_vrect`, and other subplot layout overlays attached to active trace axes when `Figure.update_traces(xaxis=...)` or `update_traces(yaxis=...)` reassigns all traces off a subplot's axis [[#4904](https://github.com/plotly/plotly.py/issues/4904)]
 
 ## [7.2.0] - 2026-11-24
 
