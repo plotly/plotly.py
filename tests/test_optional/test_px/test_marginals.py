@@ -77,6 +77,26 @@ def test_marginal_heatmap_uses_z_and_histfunc(backend):
     assert (marginal_y_trace.z == main_trace.z).all()
 
 
+@pytest.mark.parametrize("histnorm", ["percent", "probability"])
+def test_marginal_heatmap_uses_histnorm(backend, histnorm):
+    df = px.data.tips(return_type=backend)
+    fig = px.density_heatmap(
+        df,
+        x="total_bill",
+        y="tip",
+        histnorm=histnorm,
+        marginal_x="heatmap",
+        marginal_y="heatmap",
+    )
+    assert len(fig.data) == 3
+    main_trace, marginal_x_trace, marginal_y_trace = fig.data
+    assert main_trace.histnorm == histnorm
+    assert marginal_x_trace.histnorm == histnorm
+    assert marginal_y_trace.histnorm == histnorm
+
+
+
+
 def test_marginal_heatmap_without_z(backend):
     df = px.data.tips(return_type=backend)
 
