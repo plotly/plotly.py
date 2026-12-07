@@ -475,3 +475,32 @@ def test_select_traces_string(select_traces_fixture):
     # check that if selector matches no trace types then no traces are returned
     trs = list(fig.select_traces(selector="bogus"))
     assert len(trs) == 0
+
+
+def test_update_traces_axis_syncs_shapes_and_annotations():
+    fig = make_subplots(rows=3, cols=1)
+    fig.add_trace(go.Scatter(x=[1, 2], y=[1, 2]), row=1, col=1)
+    fig.add_trace(go.Scatter(x=[1, 2], y=[2, 3]), row=1, col=1)
+    fig.add_trace(go.Scatter(x=[1, 2], y=[3, 4]), row=3, col=1)
+    fig.add_hline(y=0, row=1, col=1, annotation_text="line")
+
+    # Moving only one of two traces leaves 'x' active, so overlay stays on 'x domain'.
+    fig.update_traces(selector=0, xaxis="x3")
+    assert fig.layout.shapes[0].xref == "x domain"
+    assert fig.layout.annotations[0].xref == "x domain"
+
+    # Moving the remaining trace off 'x' updates orphaned overlay refs to 'x3 domain'.
+    fig.update_traces(patch={"xaxis": "x3"})
+    assert fig.layout.shapes[0].xref == "x3 domain"
+    assert fig.layout.shapes[0].yref == "y"
+    assert fig.layout.annotations[0].xref == "x3 domain"
+    assert fig.layout.annotations[0].yref == "y"
+
+    # Symmetric yaxis move on a subplot with row/col addressing
+    fig_y = make_subplots(rows=3, cols=1)
+    fig_y.add_trace(go.Scatter(x=[1, 2], y=[1, 2]), row=1, col=1)
+    fig_y.add_trace(go.Scatter(x=[1, 2], y=[3, 4]), row=3, col=1)
+    fig_y.add_vline(x=1.5, row=1, col=1)
+    fig_y.update_traces(yaxis="y3", row=1, col=1)
+    assert fig_y.layout.shapes[0].yref == "y3 domain"
+    assert fig_y.layout.shapes[0].xref == "x"

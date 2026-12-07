@@ -1382,11 +1382,108 @@ class BaseFigure(object):
         self
             Returns the Figure object that the method was called on
         """
-        for trace in self.select_traces(
-            selector=selector, row=row, col=col, secondary_y=secondary_y
-        ):
+        selected_traces = list(
+            self.select_traces(
+                selector=selector, row=row, col=col, secondary_y=secondary_y
+            )
+        )
+        has_layout_overlays = bool(
+            self.layout.shapes or self.layout.annotations or self.layout.images
+        )
+        before_axes = (
+            {
+                id(trace): (
+                    (trace.xaxis or "x") if "xaxis" in trace._valid_props else None,
+                    (trace.yaxis or "y") if "yaxis" in trace._valid_props else None,
+                )
+                for trace in selected_traces
+            }
+            if has_layout_overlays
+            else None
+        )
+        for trace in selected_traces:
             trace.update(patch, overwrite=overwrite, **kwargs)
+        if before_axes:
+            self._sync_layout_axis_refs(before_axes, selected_traces)
         return self
+
+    def _sync_layout_axis_refs(self, before_axes, updated_traces):
+        """Reassign layout overlay axis refs when update_traces moves all traces off an axis."""
+        x_moves = collections.defaultdict(set)
+        y_moves = collections.defaultdict(set)
+        for trace in updated_traces:
+            old_x, old_y = before_axes[id(trace)]
+            if old_x is not None:
+                new_x = trace.xaxis or "x"
+                if new_x != old_x:
+                    x_moves[old_x].add(new_x)
+            if old_y is not None:
+                new_y = trace.yaxis or "y"
+                if new_y != old_y:
+                    y_moves[old_y].add(new_y)
+        if not x_moves and not y_moves:
+            return
+
+        remaining_x = set()
+        remaining_y = set()
+        for trace in self.data:
+            if "xaxis" in trace._valid_props:
+                remaining_x.add(trace.xaxis or "x")
+            if "yaxis" in trace._valid_props:
+                remaining_y.add(trace.yaxis or "y")
+
+        x_remap = {
+            old_ax: next(iter(targets))
+            for old_ax, targets in x_moves.items()
+            if len(targets) == 1 and old_ax not in remaining_x
+        }
+        y_remap = {
+            old_ax: next(iter(targets))
+            for old_ax, targets in y_moves.items()
+            if len(targets) == 1 and old_ax not in remaining_y
+        }
+        if not x_remap and not y_remap:
+            return
+
+        for prop_plural in ("shapes", "annotations", "images"):
+            for obj in self.layout[prop_plural]:
+                updates = {}
+                for prop, remap in (
+                    ("xref", x_remap),
+                    ("yref", y_remap),
+                    ("axref", x_remap),
+                    ("ayref", y_remap),
+                ):
+                    if remap and prop in obj._valid_props:
+                        cur = getattr(obj, prop)
+                        new_ref = _remap_axis_ref(cur, remap)
+                        if new_ref != cur:
+                            updates[prop] = new_ref
+                if updates:
+                    obj.update(**updates)
+
+    def _resolve_subplot_axis_refs(self, xref, yref):
+        """Follow active trace axis assignment when all traces left nominal subplot x/y axis."""
+        cartesian_axes = [
+            (trace.xaxis or "x", trace.yaxis or "y")
+            for trace in self.data
+            if "xaxis" in trace._valid_props and "yaxis" in trace._valid_props
+        ]
+        if not cartesian_axes:
+            return xref, yref
+
+        active_x = {x for x, _ in cartesian_axes}
+        active_y = {y for _, y in cartesian_axes}
+        resolved_x, resolved_y = xref, yref
+        if xref not in active_x:
+            y_trace_axes = {x for x, y in cartesian_axes if y == yref}
+            if len(y_trace_axes) == 1:
+                resolved_x = next(iter(y_trace_axes))
+        if yref not in active_y:
+            x_trace_axes = {y for x, y in cartesian_axes if x == xref}
+            if len(x_trace_axes) == 1:
+                resolved_y = next(iter(x_trace_axes))
+        return resolved_x, resolved_y
 
     def update_layout(self, dict1=None, overwrite=False, **kwargs):
         """
@@ -1606,6 +1703,7 @@ is of type {subplot_type}.""".format(
                 yref = new_obj.yref
                 xaxis = refs[0].layout_keys[0]
                 xref = xaxis.replace("axis", "")
+            xref, yref = self._resolve_subplot_axis_refs(xref, yref)
             # if exclude_empty_subplots is True, check to see if subplot is
             # empty and return if it is
             if exclude_empty_subplots and (
@@ -4226,6 +4324,18 @@ Invalid property path '{key_path_str}' for layout
         if self._has_subplots():
             raise ValueError("This figure already has subplots.")
         return _subplots.make_subplots(figure=self, **make_subplots_args)
+
+
+def _remap_axis_ref(ref, remap):
+    if not ref or not remap:
+        return ref
+    if ref in remap:
+        return remap[ref]
+    if ref.endswith(" domain"):
+        base = ref[: -len(" domain")]
+        if base in remap:
+            return remap[base] + " domain"
+    return ref
 
 
 class BasePlotlyType(object):
