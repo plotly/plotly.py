@@ -4023,6 +4023,7 @@ Invalid property path '{key_path_str}' for layout
                 augmented_annotation,
                 row=row,
                 col=col,
+                secondary_y=shape_kwargs.get("secondary_y"),
                 exclude_empty_subplots=exclude_empty_subplots,
                 yref=shape_kwargs.get("yref", "y"),
             )

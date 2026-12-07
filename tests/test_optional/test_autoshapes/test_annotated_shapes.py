@@ -503,3 +503,28 @@ def test_vrect_datetime_object_annotation():
     assert len(fig.layout.annotations) == 1
     assert fig.layout.annotations[0].text == "rect dt test"
     assert fig.layout.annotations[0].x == datetime.datetime(2018, 9, 1)
+
+
+@pytest.mark.parametrize("shape_type", ["hline", "hrect"])
+def test_annotation_follows_shape_to_secondary_y(shape_type):
+    """The annotation of an axis-spanning shape added with secondary_y=True
+    should be placed on the secondary y-axis, like the shape itself."""
+    fig = make_subplots(rows=1, cols=2, specs=[[{"secondary_y": True}] * 2])
+    fig.add_trace(go.Scatter(x=[1, 2], y=[1, 2]), row=1, col=1)
+    fig.add_trace(go.Scatter(x=[1, 2], y=[100, 200]), row=1, col=2, secondary_y=True)
+    if shape_type == "hline":
+        fig.add_hline(y=150, secondary_y=True, annotation_text="A")
+    else:
+        fig.add_hrect(y0=120, y1=150, secondary_y=True, annotation_text="A")
+    # only the second subplot has data on its secondary y-axis
+    assert [(s.xref, s.yref) for s in fig.layout.shapes] == [("x2 domain", "y4")]
+    assert [(a.xref, a.yref) for a in fig.layout.annotations] == [("x2 domain", "y4")]
+
+
+def test_annotation_follows_shape_to_secondary_y_single_subplot():
+    fig = make_subplots(specs=[[{"secondary_y": True}]])
+    fig.add_trace(go.Scatter(x=[1, 2], y=[1, 2]))
+    fig.add_trace(go.Scatter(x=[1, 2], y=[100, 200]), secondary_y=True)
+    fig.add_hline(y=150, row=1, col=1, secondary_y=True, annotation_text="A")
+    assert (fig.layout.shapes[0].yref, fig.layout.annotations[0].yref) == ("y2", "y2")
+    assert fig.layout.annotations[0].y == 150
