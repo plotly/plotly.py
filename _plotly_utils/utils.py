@@ -387,7 +387,7 @@ def _natural_sort_strings(vals: Iterable[str], reverse: bool = False) -> list[st
     return sorted(vals, key=key, reverse=reverse)
 
 
-def _get_int_type() -> tuple[type, ...]:
+def _get_int_type():
     np = get_module("numpy", should_load=False)
     if np:
         int_type = (int, np.integer)
