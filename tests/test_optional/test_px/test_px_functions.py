@@ -374,6 +374,23 @@ def test_sunburst_treemap_with_path_color(constructor):
     colors = fig.data[0].marker.colors
     assert np.all(np.sort(colors[:8]) == sorted(calls))
 
+    # Missing color values stay missing and are left out of the parent's mean
+    data = dict(
+        regions=["North", "North", "South"],
+        vendors=["A", "B", "C"],
+        values=[1, 3, 2],
+        calls=[8.0, None, 2.0],
+    )
+    df = constructor(data)
+    path = ["regions", "vendors"]
+    for values in ["values", None]:
+        fig = px.sunburst(df, path=path, values=values, color="calls")
+        colors = dict(zip(fig.data[0].ids, fig.data[0].marker.colors))
+        assert colors["North/A"] == 8.0
+        assert np.isnan(colors["North/B"])
+        assert colors["North"] == 8.0
+        assert colors["South"] == 2.0
+
 
 def test_sunburst_treemap_column_parent(constructor):
     if _pandas_version_at_least("3.0.0") and constructor == pandas_pyarrow_constructor:

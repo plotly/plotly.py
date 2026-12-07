@@ -2054,6 +2054,12 @@ def process_dataframe_hierarchy(args):
             continuous_aggs.append(args["color"])
 
             agg_f[args["color"]] = nw.sum(args["color"])
+            # The sum above skips missing colors, so the weights of those rows
+            # must be left out of the denominator of the weighted mean too
+            color_weight_colname = _generate_temporary_column_name(
+                n_bytes=16, columns=df.collect_schema().names()
+            )
+            agg_f[color_weight_colname] = nw.sum(color_weight_colname)
 
     #  Other columns (for color, hover_data, custom_data etc.)
     cols = list(set(df.collect_schema().names()).difference([*path, row_index_colname]))
@@ -2074,7 +2080,11 @@ def process_dataframe_hierarchy(args):
 
     if args["color"] and not discrete_color:
         df = df.with_columns(
-            (nw.col(args["color"]) * nw.col(count_colname)).alias(args["color"])
+            (nw.col(args["color"]) * nw.col(count_colname)).alias(args["color"]),
+            nw.when(nw.col(args["color"]).is_null())
+            .then(0)
+            .otherwise(nw.col(count_colname))
+            .alias(color_weight_colname),
         )
 
     def post_agg(dframe: nw.LazyFrame, continuous_aggs, discrete_aggs) -> nw.LazyFrame:
@@ -2083,7 +2093,7 @@ def process_dataframe_hierarchy(args):
         - discrete_aggs is either [args["color"], <rest_of_cols>] or [<rest_of cols>]
         """
         return dframe.with_columns(
-            *[nw.col(col) / nw.col(count_colname) for col in continuous_aggs],
+            *[nw.col(col) / nw.col(color_weight_colname) for col in continuous_aggs],
             *[
                 (
                     nw.when(nw.col(f"{col}{n_unique_token}") == 1)
