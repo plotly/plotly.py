@@ -4,6 +4,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Fixed
+- Fix `px.sunburst`, `px.treemap` and `px.icicle` showing a missing value of a continuous `color` column as `0` when `path` is used, and pulling the color of its parent sectors towards `0`; the missing value now stays missing and is left out of the weighted mean of its parents [[#XXXX](https://github.com/plotly/plotly.py/pull/XXXX)]
 
 ## [7.2.0] - 2026-11-24
 
