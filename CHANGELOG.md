@@ -5,7 +5,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ## Unreleased
 
 ### Fixed
-- Fix the annotation of `add_hline`, `add_vline`, `add_hrect` and `add_vrect` being placed on the primary y-axis (and on the wrong subplots) when the shape is added with `secondary_y=True`
+- Fix the annotation of `add_hline`, `add_vline`, `add_hrect` and `add_vrect` being placed on the primary y-axis (and on the wrong subplots) when the shape is added with `secondary_y=True` [[#5943](https://github.com/plotly/plotly.py/pull/5943)]
 
 ## [7.2.0] - 2026-11-24
 
