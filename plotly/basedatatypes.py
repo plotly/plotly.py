@@ -17,6 +17,7 @@ from typing import (
     Literal,
     NoReturn,
     SupportsFloat,
+    TypeGuard,
     TypeVar,
     overload,
 )
@@ -157,7 +158,7 @@ def _str_to_dict_path_full(
         key_path2 = split_multichar([key_path_str], list(".[]"))
         # Split out underscore
         # e.g. ['foo', 'bar_baz', '1'] -> ['foo', 'bar', 'baz', '1']
-        key_path3: list[Any] = []
+        key_path3: list[str | int] = []
         underscore_props = BaseFigure._valid_underscore_properties
 
         def _make_hyphen_key(key: str) -> str:
@@ -269,7 +270,7 @@ def _check_path_in_prop_tree(
     if isinstance(path, tuple):
         path = _remake_path_from_tuple(path)
     prop, prop_idcs = _str_to_dict_path_full(path)
-    prev_objs: list[Any] = []
+    prev_objs: Incomplete = []
     for i, p in enumerate(prop):
         arg: str = ""
         prev_objs.append(obj)
@@ -340,7 +341,7 @@ Bad property path:
     return None
 
 
-def _combine_dicts(dicts: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
+def _combine_dicts(dicts: Iterable[dict[str, Any]]) -> dict[str, Any]:
     all_args: dict[str, Any] = dict()
     for d in dicts:
         for k in d:
@@ -350,9 +351,9 @@ def _combine_dicts(dicts: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
 
 def _indexing_combinations(
     dims: Sequence[Any],
-    alls: Sequence[Any],
+    alls: Sequence[Sequence[int]],
     product: bool = False,
-) -> Iterable[tuple[Any, ...]]:
+) -> Iterable[tuple[int, ...]]:
     """
     Gives indexing tuples specified by the coordinates in dims.
     If a member of dims is 'all' then it is replaced by the corresponding member
@@ -4057,7 +4058,7 @@ Invalid property path '{key_path_str}' for layout
     # Static helpers
     # --------------
     @staticmethod
-    def _is_dict_list(v: object) -> bool:
+    def _is_dict_list(v: object) -> TypeGuard[list[dict[str, Any]]]:
         """
         Return true of the input object is a list of dicts
         """
