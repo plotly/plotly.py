@@ -1409,9 +1409,9 @@ def _build_grid_str(specs, grid_ref, insets, insets_ref, row_seq):
 
 
 def _set_trace_grid_reference(
-    trace: Incomplete,
+    trace,
     layout: BaseLayoutType[Any],
-    grid_ref: Incomplete,
+    grid_ref,
     row: int,
     col: int,
     secondary_y: bool | None = False,
@@ -1530,7 +1530,7 @@ Unexpected subplot type with layout_keys of {}""".format(layout_keys)
         )
 
 
-def _get_subplot_ref_for_trace(trace: Incomplete) -> SubplotRef:
+def _get_subplot_ref_for_trace(trace) -> SubplotRef:
     if "domain" in trace:
         return SubplotRef(
             subplot_type="domain",
