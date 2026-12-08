@@ -17,12 +17,13 @@ from typing import (
     Literal,
     NoReturn,
     SupportsFloat,
+    TypedDict,
     TypeGuard,
     TypeVar,
     overload,
 )
 
-from typing_extensions import Self, TypeAlias
+from typing_extensions import Self, TypeAlias, Unpack
 
 from _plotly_utils.utils import (
     _natural_sort_strings,
@@ -104,6 +105,18 @@ A dict that maps property paths to the values to assign to them, such as {"marke
 """
 
 GridIndex: TypeAlias = int | list[int] | Literal["all"]
+
+
+class OnChangeOptions(TypedDict, total=False):
+    """
+    The keyword arguments that on_change accepts.
+    """
+
+    append: bool
+    """
+    True to add the callback to those already registered on the same properties, False to replace them.
+    """
+
 
 TraceIndexes: TypeAlias = int | list[int] | tuple[int, ...]
 
@@ -5779,7 +5792,7 @@ class BasePlotlyType(Generic[BasePlotlyDict]):
         self,
         callback: Callable[..., object],
         *args: str | PropPath,
-        **kwargs: bool,
+        **kwargs: Unpack[OnChangeOptions],
     ) -> None:
         """
         Register callback function to be called when certain properties or
@@ -6649,7 +6662,12 @@ class BaseFrameHierarchyType(BasePlotlyType[BasePlotlyDict]):
         # propagated to parents
         pass
 
-    def on_change(self, callback: Callable[..., object], *args: str | PropPath) -> None:  # type: ignore[override]
+    def on_change(
+        self,
+        callback: Callable[..., object],
+        *args: str | PropPath,
+        **kwargs: Unpack[OnChangeOptions],
+    ) -> None:
         raise NotImplementedError("Change callbacks are not supported on Frames")
 
     def _get_child_props(self, child: BasePlotlyType[Any]) -> PropTree | None:
