@@ -266,3 +266,87 @@ def test_sanitize_json(engine):
 def test_na_values(engine, na_value):
     result = pio.to_json_plotly(na_value, engine=engine)
     assert result == "null"
+
+
+# Tests for plotly/plotly.py#5940: one non-orjson-native value must not send
+# the whole payload through the slow Python cleaning path, and serializing
+# a figure must not pay the deepcopy in to_dict().
+def test_to_json_plotly_mixed_non_native_values(engine):
+    # A payload mixing a figure with non-orjson-native values (a
+    # pd.Timestamp, a nested go.Figure) serializes identically on every
+    # engine.
+    fig = go.Figure(data=[go.Scatter(x=[1, 2, 3], y=[4, 5, 6])])
+    mixed = {
+        "figure": fig,
+        "stamp": pd.Timestamp("2024-01-01 12:00:00"),
+        "note": "hi",
+    }
+    result = pio.to_json_plotly(mixed, engine=engine)
+    expected = pio.to_json_plotly(mixed, engine="json")
+    assert result == expected
+    check_roundtrip(result, engine=engine, pretty=False)
+
+
+def test_to_json_plotly_figure_matches_dict_output(engine):
+    fig = go.Figure(data=[go.Scatter(x=[1, 2, 3], y=np.array([4, 5, 6]))])
+    assert pio.to_json_plotly(fig, engine=engine) == pio.to_json_plotly(
+        fig.to_dict(), engine=engine
+    )
+
+
+def test_figure_to_json_dict_matches_to_dict():
+    # _to_json_dict returns the same content as to_dict() without the
+    # deepcopy: large lists are shared with the figure.
+    xs = [datetime.datetime(2024, 1, 1) + datetime.timedelta(days=i) for i in range(5)]
+    fig = go.Figure(data=[go.Scatter(x=xs, y=[1, 2, 3, 4, 5])])
+    assert fig._to_json_dict() == fig.to_dict()
+    assert fig._to_json_dict()["data"][0]["x"] is fig._data[0]["x"]
+
+
+def test_trace_to_json_dict_matches_to_plotly_json():
+    trace = go.Scatter(x=[1, 2, 3], y=[4, 5, 6])
+    assert trace._to_json_dict() == trace.to_plotly_json()
+    assert trace._to_json_dict()["x"] is trace._props["x"]
+
+
+def test_to_json_plotly_does_not_mutate_figure(engine):
+    # Serializing a figure with a numpy array must leave the figure's own
+    # data untouched: the base64 conversion lands in the copy only.
+    fig = go.Figure(data=[go.Scatter(x=np.array([1.0, 2.0]), y=[3, 4])])
+    before = fig.to_dict()
+    pio.to_json_plotly(fig, engine=engine)
+    assert fig.to_dict() == before
+    assert isinstance(fig._data[0]["x"], np.ndarray)
+
+
+@pytest.mark.skipif(orjson is None, reason="orjson is not installed")
+def test_to_json_plotly_skips_slow_path_for_figures(monkeypatch):
+    # With the whole-payload cleaning path disabled, a payload whose only
+    # non-native value is a nested figure still serializes: the figure is
+    # converted by the orjson default callback, not by cleaning.
+    import plotly.io._json as json_module
+
+    def _no_clean(*args, **kwargs):
+        raise AssertionError("slow path must not run")
+
+    monkeypatch.setattr(json_module, "clean_to_json_compatible", _no_clean)
+    fig = go.Figure(data=[go.Scatter(x=[1, 2, 3], y=[4, 5, 6])])
+    result = pio.to_json_plotly({"figure": fig}, engine="orjson")
+    assert json.loads(result)["figure"]["data"][0]["x"] == [1, 2, 3]
+
+
+def test_to_json_plotly_unserializable_still_raises(engine):
+    # A value nothing can convert still raises TypeError, as before.
+    with pytest.raises(TypeError):
+        pio.to_json_plotly({"a": object()}, engine=engine)
+
+
+def test_to_json_plotly_datetime64_array(engine):
+    # Numpy datetime64 arrays use orjson's short form on the orjson engine,
+    # as the fast path already did for orjson-native payloads.
+    value = {"a": np.array(["2024-01-01", "2024-01-02"], dtype="datetime64[D]")}
+    result = pio.to_json_plotly(value, engine=engine)
+    if engine in ("orjson", "auto") and orjson is not None:
+        assert result == '{"a":["2024-01-01T00:00:00","2024-01-02T00:00:00"]}'
+    else:
+        assert json.loads(result) == {"a": ["2024-01-01", "2024-01-02"]}
