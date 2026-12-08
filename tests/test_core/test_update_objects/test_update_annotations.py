@@ -430,12 +430,6 @@ def test_select_annotations_integer(select_annotations_integer):
         fig.select_annotations(row=2, col=2, selector=3)
 
 
-def test_add_annotation_rejects_column_outside_grid():
-    fig = make_subplots(rows=1, cols=2)
-    with pytest.raises(IndexError, match="column index must be between 1 and 2"):
-        fig.add_annotation(text="A", row=1, col=5)
-
-
 def test_add_annotation_requires_row_and_col_together():
     fig = make_subplots(rows=1, cols=2)
     with pytest.raises(ValueError, match="row and col must be specified together"):

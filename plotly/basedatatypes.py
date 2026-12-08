@@ -2441,8 +2441,8 @@ Invalid property path '{key_path_str}' for trace class {trace_class}
             secondary_ys = [None] * len(rows)
 
         # Apply rows / cols
-        if rows is not None:
-            for trace, row, col, secondary_y in zip(data, rows, cols, secondary_ys):  # pyright: ignore[reportArgumentType]
+        if rows is not None and cols is not None and secondary_ys is not None:
+            for trace, row, col, secondary_y in zip(data, rows, cols, secondary_ys):
                 self._set_trace_grid_position(trace, row, col, secondary_y)
 
         if exclude_empty_subplots:
