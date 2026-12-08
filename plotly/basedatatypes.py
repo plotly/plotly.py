@@ -5959,10 +5959,6 @@ class BaseLayoutHierarchyType(BasePlotlyType[BasePlotlyDict]):
     Base class for all types in the layout hierarchy
     """
 
-    @property
-    def _parent_path_str(self) -> None:  # type: ignore[override]
-        pass
-
     def __init__(self, plotly_name: str, **kwargs: AnyPropertyValue) -> None:
         super(BaseLayoutHierarchyType, self).__init__(plotly_name, **kwargs)
 
