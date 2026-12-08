@@ -1,4 +1,5 @@
 import base64
+import datetime
 import decimal
 import json as _json
 import sys
@@ -100,6 +101,29 @@ def is_skipped_key(key):
     return any(skipped_key == key for skipped_key in skipped_keys)
 
 
+def _copy_dicts_only(obj):
+    """
+    Copy every dict in a nested structure, sharing everything else.
+
+    Used to prepare a figure dict for convert_to_base64 without a full
+    deepcopy: convert_to_base64 only ever assigns into dicts, never into
+    lists, so copying the dicts is enough to keep the original untouched.
+    The result must only be read (e.g. by a JSON encoder) and never mutated.
+    """
+    if isinstance(obj, dict):
+        return {k: _copy_dicts_only(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        # Fast path: a list of scalars contains no dict to copy, and the
+        # list itself is never assigned into by convert_to_base64, so it
+        # can be shared as-is. One C-level pass over the types instead of
+        # a Python call per element.
+        if not any(issubclass(t, (dict, list, tuple)) for t in set(map(type, obj))):
+            return obj
+        copied = [_copy_dicts_only(v) for v in obj]
+        return copied if isinstance(obj, list) else tuple(copied)
+    return obj
+
+
 def convert_to_base64(obj):
     if isinstance(obj, dict):
         for key, value in obj.items():
@@ -110,6 +134,14 @@ def convert_to_base64(obj):
             else:
                 convert_to_base64(value)
     elif isinstance(obj, list) or isinstance(obj, tuple):
+        # Fast path: a list of scalars (e.g. a long list of datetimes)
+        # contains nothing convert_to_base64 could change, so skip the
+        # per-element walk. Only dicts, lists and tuples can hold a value
+        # that needs converting; the check is over the distinct types, so
+        # it costs one C-level pass over the list instead of a Python call
+        # per element.
+        if not any(issubclass(t, (dict, list, tuple)) for t in set(map(type, obj))):
+            return
         for value in obj:
             convert_to_base64(value)
 
@@ -218,6 +250,15 @@ class PlotlyJSONEncoder(_json.JSONEncoder):
         Therefore, we only anticipate either unknown iterables or values here.
 
         """
+        # Fast path: exact datetime/date objects are by far the most common
+        # non-native values here, and isoformat() is exactly what
+        # encode_as_datetime returns for them. Check them first instead of
+        # trying (and failing) the plotly, sage, numpy and pandas encoders.
+        # Exact-type check so subclasses (e.g. pd.Timestamp) still go
+        # through the encoders below, exactly as before.
+        if type(obj) is datetime.datetime or type(obj) is datetime.date:
+            return obj.isoformat()
+
         # TODO: The ordering if these methods is *very* important. Is this OK?
         encoding_methods = (
             self.encode_as_plotly,
