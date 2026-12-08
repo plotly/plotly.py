@@ -157,7 +157,7 @@ def get_subplots(rows=1, columns=1, print_grid=False, **kwargs):
     from plotly.graph_objs import graph_objs
 
     warnings.warn(
-        "tools.get_subplots is depreciated. Please use tools.make_subplots instead."
+        "tools.get_subplots is deprecated. Please use tools.make_subplots instead."
     )
 
     # Throw exception for non-integer rows and columns
@@ -437,7 +437,7 @@ def make_subplots(
           domains take along the full vertical domain excluding padding.
 
         - For example, if row_width=[3, 1], vertical_spacing=0, and
-          cols=2, the domains for each row from top to botton would be
+          cols=2, the domains for each row from top to bottom would be
           [0. 0.75] and [0.75, 1]
     """
     import plotly.subplots

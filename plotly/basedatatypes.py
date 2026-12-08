@@ -1251,7 +1251,7 @@ class BaseFigure(object):
         otherwise and selector is an argument to the self._selector_matches
         function.
         If selector is an integer, the resulting sequence obtained after
-        sucessively filtering by each function in funcs is indexed by this
+        successively filtering by each function in funcs is indexed by this
         integer.
         Otherwise selector is used as the selector argument to
         self._selector_matches which is used to filter down the sequence.
@@ -2672,7 +2672,7 @@ Invalid property path '{key_path_str}' for layout
     @staticmethod
     def _is_key_path_compatible(key_path_str, plotly_obj):
         """
-        Return whether the specifieid key path string is compatible with
+        Return whether the specified key path string is compatible with
         the specified plotly object for the purpose of relayout/restyle
         operation
         """
@@ -3012,7 +3012,7 @@ Invalid property path '{key_path_str}' for layout
     def batch_update(self):
         """
         A context manager that batches up trace and layout assignment
-        operations into a singe plotly_update message that is executed when
+        operations into a single plotly_update message that is executed when
         the context exits.
 
         Examples
@@ -4388,7 +4388,7 @@ class BasePlotlyType(object):
     @property
     def _prop_descriptions(self):
         """
-        Formatted string containing all of this obejcts child properties
+        Formatted string containing all of this object's child properties
         and their descriptions
 
         Returns
@@ -4757,7 +4757,7 @@ class BasePlotlyType(object):
             object contains an element named 'foo'
 
             If prop is a property path string (e.g. 'foo[0].bar'),
-            then return true if the obejct contains the nested elements for
+            then return true if the object contains the nested elements for
             each entry in the path string (e.g. 'bar' in obj['foo'][0])
 
             If prop is a property path tuple (e.g. ('foo', 0, 'bar')),
