@@ -16,6 +16,7 @@ from _plotly_utils.utils import (
     chomp_empty_strings,
     find_closest_string,
     convert_to_base64,
+    _copy_dicts_only,
 )
 from _plotly_utils.exceptions import PlotlyKeyError
 from .optional_imports import get_module
@@ -3323,6 +3324,30 @@ Invalid property path '{key_path_str}' for layout
 
         return res
 
+    def _to_json_dict(self):
+        """
+        Like to_dict(), but without the deepcopy.
+
+        Only the dicts are copied (convert_to_base64 only ever assigns into
+        dicts); lists and leaf values are shared with the figure, so this is
+        much cheaper than to_dict() for figures with large data arrays. The
+        result must only be read (e.g. by a JSON encoder) and never mutated,
+        and the figure must not be mutated while the result is in use.
+        """
+        res = {
+            "data": _copy_dicts_only(self._data),
+            "layout": _copy_dicts_only(self._layout),
+        }
+        frames = _copy_dicts_only([frame._props for frame in self._frame_objs])
+
+        if frames:
+            res["frames"] = frames
+
+        # Add base64 conversion before sending to the front-end
+        convert_to_base64(res)
+
+        return res
+
     def to_plotly_json(self):
         """
         Convert figure to a JSON representation as a Python dict
@@ -5583,6 +5608,17 @@ on_change callbacks are not supported in this case.
         dict
         """
         return deepcopy(self._props if self._props is not None else {})
+
+    def _to_json_dict(self):
+        """
+        Like to_plotly_json(), but without the deepcopy.
+
+        Only the dicts are copied; lists and leaf values are shared with the
+        object. The result must only be read (e.g. by a JSON encoder) and
+        never mutated, and the object must not be mutated while the result
+        is in use.
+        """
+        return _copy_dicts_only(self._props if self._props is not None else {})
 
     def to_json(self, *args, **kwargs):
         """

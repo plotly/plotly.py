@@ -74,6 +74,40 @@ def _safe(json_str, _swap):
     return out
 
 
+def _orjson_default(obj, modules):
+    """
+    Convert a single value orjson cannot serialize natively, for use as the
+    ``default`` callback of ``orjson.dumps``.
+
+    Only the offending values go through Python conversion; the rest of the
+    payload is serialized by orjson directly. Returns a JSON-native value
+    (orjson serializes the return value recursively, calling this again for
+    any non-native values inside it). Raises TypeError for values that
+    cannot be converted, so the caller falls back to the slow whole-payload
+    cleaning path exactly as before.
+    """
+    # Plotly objects: use the no-deepcopy form when available, so a figure
+    # nested in a larger payload does not pay the deepcopy in to_dict().
+    to_json_dict = getattr(obj, "_to_json_dict", None)
+    if to_json_dict is not None:
+        return to_json_dict()
+    to_plotly_json = getattr(obj, "to_plotly_json", None)
+    if to_plotly_json is not None:
+        return to_plotly_json()
+
+    # Everything else: convert this one value the same way
+    # clean_to_json_compatible would.
+    cleaned = clean_to_json_compatible(
+        obj,
+        numpy_allowed=True,
+        datetime_allowed=True,
+        modules=modules,
+    )
+    if cleaned is obj:
+        raise TypeError("Type is not JSON serializable: {}".format(type(obj).__name__))
+    return cleaned
+
+
 def to_json_plotly(plotly_object, pretty=False, engine=None):
     """
     Convert a plotly/Dash object to a JSON string representation
@@ -147,16 +181,29 @@ def to_json_plotly(plotly_object, pretty=False, engine=None):
         if pretty:
             opts |= orjson.OPT_INDENT_2
 
-        # Plotly
-        try:
-            plotly_object = plotly_object.to_plotly_json()
-        except AttributeError:
-            pass
+        # Plotly objects: use the no-deepcopy form when available, so a
+        # figure does not pay the deepcopy in to_dict() on this path.
+        to_json_dict = getattr(plotly_object, "_to_json_dict", None)
+        if to_json_dict is not None:
+            plotly_object = to_json_dict()
+        else:
+            try:
+                plotly_object = plotly_object.to_plotly_json()
+            except AttributeError:
+                pass
 
-        # Try without cleaning
+        # Try without cleaning. The default callback converts only the
+        # values orjson cannot serialize natively (a Dash component, a
+        # go.Figure, a pd.Timestamp, ...); without it, one such value
+        # sends the whole payload through clean_to_json_compatible below.
         try:
             return _safe(
-                orjson.dumps(plotly_object, option=opts).decode("utf8"), _swap_orjson
+                orjson.dumps(
+                    plotly_object,
+                    option=opts,
+                    default=lambda obj: _orjson_default(obj, modules),
+                ).decode("utf8"),
+                _swap_orjson,
             )
         except TypeError:
             pass
@@ -485,6 +532,12 @@ def clean_to_json_compatible(obj, **kwargs):
         return {k: clean_to_json_compatible(v, **kwargs) for k, v in obj.items()}
     elif isinstance(obj, (list, tuple)):
         if obj:
+            # Fast path: a homogeneous list of JSON-native scalars needs no
+            # per-element work, since clean_to_json_compatible returns each
+            # of them unchanged. One C-level pass over the types instead of
+            # a Python call per element.
+            if set(map(type, obj)) <= {int, float, str, bool, type(None)}:
+                return list(obj)
             # Must process list recursively even though it may be slow
             return [clean_to_json_compatible(v, **kwargs) for v in obj]
 
@@ -590,6 +643,12 @@ def clean_to_json_compatible(obj, **kwargs):
         return {k: clean_to_json_compatible(v, **kwargs) for k, v in obj.items()}
     elif isinstance(obj, (list, tuple)):
         if obj:
+            # Fast path: a homogeneous list of JSON-native scalars needs no
+            # per-element work, since clean_to_json_compatible returns each
+            # of them unchanged. One C-level pass over the types instead of
+            # a Python call per element.
+            if set(map(type, obj)) <= {int, float, str, bool, type(None)}:
+                return list(obj)
             # Must process list recursively even though it may be slow
             return [clean_to_json_compatible(v, **kwargs) for v in obj]
 
