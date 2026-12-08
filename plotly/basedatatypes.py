@@ -4454,7 +4454,7 @@ Invalid property path '{key_path_str}' for layout
                 xaxiskw = "xref"
                 yaxiskw = "yref"
             else:
-                obj = None
+                continue
             if obj:
                 ret |= any(
                     t == (xref, yref)
@@ -4462,8 +4462,8 @@ Invalid property path '{key_path_str}' for layout
                         # if an object exists but has no xaxis or yaxis keys, then it
                         # is plotted with xaxis/xref 'x' and yaxis/yref 'y'
                         (
-                            "x" if d[xaxiskw] is None else d[xaxiskw],  # pyright: ignore[reportPossiblyUnboundVariable]
-                            "y" if d[yaxiskw] is None else d[yaxiskw],  # pyright: ignore[reportPossiblyUnboundVariable]
+                            "x" if d[xaxiskw] is None else d[xaxiskw],
+                            "y" if d[yaxiskw] is None else d[yaxiskw],
                         )
                         for d in obj
                     ]
