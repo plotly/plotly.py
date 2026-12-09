@@ -26,7 +26,7 @@ unchecked_flag_combination: ScatterDict = {"mode": "lines+sparkles"}
 unchecked_axis_reference: ScatterDict = {"xaxis": "banana"}
 
 # The schema lists six dash names and mentions custom patterns only in its description, so only the six names are typed, as in plotly.js.
-flagged_custom_dash_pattern: ScatterDict = {"line": {"dash": "5px,10px"}}  # type: ignore[typeddict-item]
+flagged_custom_dash_pattern: ScatterDict = {"line": {"dash": "5px,10px"}}  # type: ignore[typeddict-item]  # ty: ignore[invalid-argument-type]
 
 # The schema mentions this encoded form of an array only in a description, and plotly.js does not type it either.
 flagged_encoded_array: ScatterDict = {"y": {"dtype": "f8", "bdata": "AAAAAAAA8D8="}}  # type: ignore[typeddict-item]

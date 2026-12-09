@@ -160,6 +160,7 @@ python-version = "3.10"
 [tool.ty.src]
 # Keep in sync with `files` under [tool.mypy] and `include` under [tool.pyright].
 include = [
+    "codegen/types",
     "plotly/colors",
     "plotly/types",
 ]
