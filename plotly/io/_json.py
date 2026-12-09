@@ -7,6 +7,7 @@ from pathlib import Path
 from plotly.io._utils import validate_coerce_fig_to_dict, validate_coerce_output_type
 from _plotly_utils.optional_imports import get_module
 from _plotly_utils.basevalidators import ImageUriValidator
+from _plotly_utils.utils import _datetime64_ndarray_to_json_list
 
 
 class JsonConfig(object):
@@ -64,6 +65,53 @@ _swap_orjson = _swap_json + (
     ("\u2028", "\\u2028"),
     ("\u2029", "\\u2029"),
 )
+
+
+_JSON_PRIMITIVE_TYPES = frozenset((str, int, float, bool, type(None)))
+
+
+def _contains_datetime64_nat(obj, np_mod):
+    """Return True if obj contains any NumPy datetime64 NaT scalar or array element."""
+    ndarray = np_mod.ndarray
+    datetime64 = np_mod.datetime64
+    isnat = np_mod.isnat
+    primitives = _JSON_PRIMITIVE_TYPES
+    stack = [obj]
+    while stack:
+        cur = stack.pop()
+        if isinstance(cur, dict):
+            values = cur.values()
+        elif isinstance(cur, (list, tuple)):
+            # Skip large lists/tuples of plain JSON scalars in C without a Python loop
+            if (
+                len(cur) > 32
+                and type(cur[0]) in primitives
+                and set(map(type, cur)) <= primitives
+            ):
+                continue
+            values = cur
+        elif isinstance(cur, ndarray):
+            if cur.dtype.kind == "M" and isnat(cur).any():
+                return True
+            continue
+        elif isinstance(cur, datetime64):
+            if isnat(cur):
+                return True
+            continue
+        else:
+            continue
+
+        for val in values:
+            if type(val) in primitives:
+                continue
+            if isinstance(val, (dict, list, tuple)):
+                stack.append(val)
+            elif isinstance(val, ndarray):
+                if val.dtype.kind == "M" and isnat(val).any():
+                    return True
+            elif isinstance(val, datetime64) and isnat(val):
+                return True
+    return False
 
 
 def _safe(json_str, _swap):
@@ -153,13 +201,27 @@ def to_json_plotly(plotly_object, pretty=False, engine=None):
         except AttributeError:
             pass
 
-        # Try without cleaning
+        # Try without OPT_SERIALIZE_NUMPY first so plain Python JSON and bdata
+        # figures stay at full Rust speed with zero pre-scan; only payloads
+        # containing NumPy/non-native values inspect for datetime64 NaT.
+        fast_opts = opts & ~orjson.OPT_SERIALIZE_NUMPY
         try:
             return _safe(
-                orjson.dumps(plotly_object, option=opts).decode("utf8"), _swap_orjson
+                orjson.dumps(plotly_object, option=fast_opts).decode("utf8"),
+                _swap_orjson,
             )
         except TypeError:
             pass
+
+        np_mod = modules["np"]
+        if np_mod is None or not _contains_datetime64_nat(plotly_object, np_mod):
+            try:
+                return _safe(
+                    orjson.dumps(plotly_object, option=opts).decode("utf8"),
+                    _swap_orjson,
+                )
+            except TypeError:
+                pass
 
         cleaned = clean_to_json_compatible(
             plotly_object,
@@ -514,13 +576,15 @@ def clean_to_json_compatible(obj, **kwargs):
                 return np.ascontiguousarray(obj)
             elif obj.dtype.kind == "M":
                 # datetime64 array
-                return np.datetime_as_string(obj).tolist()
+                return _datetime64_ndarray_to_json_list(obj, np)
             elif obj.dtype.kind == "U":
                 return obj.tolist()
             elif obj.dtype.kind == "O":
                 # Treat object array as a lists, continue processing
                 obj = obj.tolist()
         elif isinstance(obj, np.datetime64):
+            if np.isnat(obj):
+                return None
             return str(obj)
 
     # pandas
@@ -545,7 +609,15 @@ def clean_to_json_compatible(obj, **kwargs):
                     # numpy's datetime64 doesn't support them and pandas's tz_localize
                     # above drops them.
                     for i in range(len(dt_values)):
-                        dt_values[i] = dt_values[i].isoformat()
+                        v = dt_values[i]
+                        dt_values[i] = (
+                            None if (v is pd.NaT or v is pd.NA) else v.isoformat()
+                        )
+                else:
+                    for i in range(len(dt_values)):
+                        v = dt_values[i]
+                        if v is pd.NaT or v is pd.NA:
+                            dt_values[i] = None
 
                 return dt_values
 

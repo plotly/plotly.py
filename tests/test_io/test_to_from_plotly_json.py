@@ -266,3 +266,57 @@ def test_sanitize_json(engine):
 def test_na_values(engine, na_value):
     result = pio.to_json_plotly(na_value, engine=engine)
     assert result == "null"
+
+
+@pytest.mark.parametrize("unit", ["D", "us", "ns"])
+def test_datetime64_array_nat_serializes_as_null(engine, unit):
+    arr = np.array(["2020-01-01", "NaT", "2020-01-03"], dtype=f"datetime64[{unit}]")
+    encoded = json.loads(pio.to_json_plotly(arr, engine=engine))
+    assert encoded == [str(arr[0]), None, str(arr[2])]
+
+    # 2D datetime64 array, 0D datetime64 array, and scalar NaT
+    arr_2d = np.array(
+        [["2020-01-01", "NaT"], ["NaT", "2020-01-02"]], dtype=f"datetime64[{unit}]"
+    )
+    assert json.loads(pio.to_json_plotly(arr_2d, engine=engine)) == [
+        [str(arr_2d[0, 0]), None],
+        [None, str(arr_2d[1, 1])],
+    ]
+    assert (
+        pio.to_json_plotly(np.array("NaT", dtype=f"datetime64[{unit}]"), engine=engine)
+        == "null"
+    )
+    assert pio.to_json_plotly(np.datetime64("NaT", unit), engine=engine) == "null"
+
+
+def test_figure_datetime_nat_json_roundtrip(engine):
+    series = pd.Series(pd.to_datetime(["2020-01-01", None]))
+    fig = go.Figure(go.Scatter(x=series, y=[1, 2]), layout=dict(template="none"))
+    serialized = fig.to_json(engine=engine)
+    parsed = json.loads(serialized)
+    assert parsed["data"][0]["x"][1] is None
+    roundtrip = pio.from_json(serialized, engine=engine)
+    assert roundtrip.data[0].x[1] is None
+
+    # Raw pandas Series and DatetimeIndex with NaT also serialize NaT as null
+    assert json.loads(pio.to_json_plotly(series, engine=engine))[1] is None
+    idx = pd.DatetimeIndex(["2020-01-01", None])
+    assert json.loads(pio.to_json_plotly(idx, engine=engine))[1] is None
+
+
+def test_large_scalar_list_with_or_without_trailing_nat(engine):
+    dates = np.array(["2020-01-01", "2020-01-02"], dtype="datetime64[ns]")
+    plain_text = [f"pt {i}" for i in range(100)]
+    encoded_clean = json.loads(
+        pio.to_json_plotly({"x": dates, "text": plain_text}, engine=engine)
+    )
+    assert encoded_clean["text"] == plain_text
+    assert encoded_clean["x"][0].startswith("2020-01-01T00:00:00")
+    assert encoded_clean["x"][1].startswith("2020-01-02T00:00:00")
+
+    mixed_text = plain_text + [np.datetime64("NaT", "ns")]
+    encoded_mixed = json.loads(
+        pio.to_json_plotly({"x": dates, "text": mixed_text}, engine=engine)
+    )
+    assert encoded_mixed["text"][-1] is None
+

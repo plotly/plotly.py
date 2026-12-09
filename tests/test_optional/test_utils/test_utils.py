@@ -429,6 +429,28 @@ class TestJSONEncoder(TestCase):
                 "2011-07-13T00:00:00.000000000",
             ]
 
+    def test_numpy_datetime64_nat(self):
+        for unit in ("D", "us", "ns"):
+            arr = np.array(
+                ["2011-07-11", "NaT", "2011-07-13"], dtype=f"datetime64[{unit}]"
+            )
+            j1 = _json.dumps(arr, cls=utils.PlotlyJSONEncoder)
+            assert _json.loads(j1) == [str(arr[0]), None, str(arr[2])]
+
+        arr_2d = np.array(
+            [["2011-07-11", "NaT"], ["NaT", "2011-07-13"]], dtype="datetime64[us]"
+        )
+        assert _json.loads(_json.dumps(arr_2d, cls=utils.PlotlyJSONEncoder)) == [
+            [str(arr_2d[0, 0]), None],
+            [None, str(arr_2d[1, 1])],
+        ]
+        assert (
+            _json.dumps(
+                np.array("NaT", dtype="datetime64[us]"), cls=utils.PlotlyJSONEncoder
+            )
+            == "null"
+        )
+
     def test_pil_image_encoding(self):
         img_path = os.path.join(
             os.path.dirname(os.path.abspath(__file__)),
