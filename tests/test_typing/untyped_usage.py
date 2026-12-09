@@ -47,5 +47,5 @@ go.Scatter().update({"type": "scatter", "mode": "lines", "y": [3, 2, 1]})
 as_dict = built.to_dict()
 rebuilt = go.Figure(as_dict)
 
-invalid_unknown_key = go.Scatter().update({"banana": "yellow"})  # type: ignore[arg-type]
-invalid_text_as_number = go.Scatter().update({"opacity": "very transparent"})  # type: ignore[arg-type]
+invalid_unknown_key = go.Scatter().update({"banana": "yellow"})  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type, unknown-typed-dict-constructor-key]
+invalid_text_as_number = go.Scatter().update({"opacity": "very transparent"})  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]

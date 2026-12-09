@@ -45,13 +45,13 @@ cell = grid.get_subplot(1, 1)
 with fig.batch_update():
     fig["layout.title.text"] = "Revenue"
 
-invalid_traces_as_list: list[Trace] = fig.data  # type: ignore[assignment]
-invalid_dict_as_text: str = fig.to_plotly_json()  # type: ignore[assignment]
-invalid_chain_result: go.Scatter = fig.add_trace(line)  # type: ignore[assignment]
-invalid_layout_as_text: str = fig.layout  # type: ignore[assignment]
-invalid_frames_as_list: list[go.Frame] = fig.frames  # type: ignore[assignment]
-invalid_layout_item_as_text: str = fig["layout"]  # type: ignore[assignment]
-invalid_frames_item_as_list: list[go.Frame] = fig["frames"]  # type: ignore[assignment]
-invalid_subplot_row_as_text = grid.get_subplot("1", 1)  # type: ignore[arg-type]
-invalid_selection_row_as_text = grid.select_traces(row="1")  # type: ignore[arg-type]
-invalid_pop_key_as_number = fig.pop(5)  # type: ignore[arg-type]
+invalid_traces_as_list: list[Trace] = fig.data  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+invalid_dict_as_text: str = fig.to_plotly_json()  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+invalid_chain_result: go.Scatter = fig.add_trace(line)  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+invalid_layout_as_text: str = fig.layout  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+invalid_frames_as_list: list[go.Frame] = fig.frames  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+invalid_layout_item_as_text: str = fig["layout"]  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+invalid_frames_item_as_list: list[go.Frame] = fig["frames"]  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+invalid_subplot_row_as_text = grid.get_subplot("1", 1)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+invalid_selection_row_as_text = grid.select_traces(row="1")  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+invalid_pop_key_as_number = fig.pop(5)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
