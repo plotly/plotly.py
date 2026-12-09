@@ -33,5 +33,5 @@ darkest: Color = plotly.colors.sequential.Blues[-1]
 shouted = [color.upper() for color in plotly.colors.cyclical.Twilight]
 earthy = pick(plotly.colors.carto.Burg, 3) + pick(plotly.colors.cmocean.thermal, 3)
 
-invalid_palette_as_int: int = plotly.colors.sequential.Viridis  # type: ignore[assignment]
-invalid_append_to_color = plotly.colors.sequential.Viridis[0].append("#000")  # type: ignore[attr-defined]
+invalid_palette_as_int: int = plotly.colors.sequential.Viridis  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+invalid_append_to_color = plotly.colors.sequential.Viridis[0].append("#000")  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]

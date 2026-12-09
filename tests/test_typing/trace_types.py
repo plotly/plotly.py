@@ -27,6 +27,6 @@ fig = go.Figure(traces)
 style_x_axis(fig, "log", "gregorian", "dashdot")
 summary = ", ".join(describe(trace) for trace in traces)
 
-invalid_trace_type = make_trace("scattr", [1, 2, 3])  # type: ignore[arg-type]
-invalid_axis_type = style_x_axis(fig, "logarithmic", "gregorian", "dashdot")  # type: ignore[arg-type]
-invalid_trace_as_text = describe("scatter")  # type: ignore[arg-type]
+invalid_trace_type = make_trace("scattr", [1, 2, 3])  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+invalid_axis_type = style_x_axis(fig, "logarithmic", "gregorian", "dashdot")  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+invalid_trace_as_text = describe("scatter")  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]

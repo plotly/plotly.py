@@ -432,6 +432,7 @@ def typecheck_internal_code():
 
     check_call(["mypy"], cwd=PROJECT_ROOT)
     check_call(["pyright"], cwd=PROJECT_ROOT)
+    check_call(["ty", "check"], cwd=PROJECT_ROOT)
 
 
 def typecheck_example_apps():
@@ -459,6 +460,12 @@ def typecheck_example_apps():
             + ["--python-executable", python, *scripts],
             cwd=user_project,
         )
+        with open(os.path.join(user_project, "ty.toml"), "w") as f:
+            f.write(
+                '[rules]\nunused-ignore-comment = "error"\n'
+                'unused-type-ignore-comment = "error"\n'
+            )
+        check_call(["ty", "check", "--python", venv, *scripts], cwd=user_project)
 
 
 def typecheck():

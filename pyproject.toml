@@ -49,7 +49,8 @@ dev_core = [
     "ruff==0.11.12",
     # pin precise versions of the type checkers so that a checker upgrade is a deliberate pull request
     "mypy==2.4.0",
-    "pyright==1.1.414"
+    "pyright==1.1.414",
+    "ty==1.2.0"
 ]
 dev_matplotlib = [
     "plotly[dev_core]",
@@ -128,7 +129,7 @@ markers = [
 python_version = "3.10"
 follow_imports = "silent"
 warn_unused_ignores = true
-# Fully annotated modules only. Keep in sync with `include` under [tool.pyright].
+# Fully annotated modules only. Keep in sync with `include` under [tool.pyright] and [tool.ty.src].
 files = [
     "plotly/colors",
     "plotly/types",
@@ -140,11 +141,25 @@ typeCheckingMode = "standard"
 reportUnnecessaryTypeIgnoreComment = "error"
 venvPath = "."
 venv = ".venv"
-# Keep in sync with `files` under [tool.mypy].
+# Keep in sync with `files` under [tool.mypy] and `include` under [tool.ty.src].
 include = [
     "plotly/colors",
     "plotly/types",
 ]
+
+[tool.ty.environment]
+python-version = "3.10"
+
+[tool.ty.src]
+# Keep in sync with `files` under [tool.mypy] and `include` under [tool.pyright].
+include = [
+    "plotly/colors",
+    "plotly/types",
+]
+
+[tool.ty.rules]
+unused-ignore-comment = "error"
+unused-type-ignore-comment = "error"
 
 [tool.hatch.build]
 include = [

@@ -10,7 +10,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 TYPED_DIRECTORIES = ["plotly/colors", "plotly/types"]
-DIRECTIVES = ("type: ignore", "pyright: ignore", "cast(")
+DIRECTIVES = ("type: ignore", "pyright: ignore", "ty: ignore", "cast(")
 
 
 def test_typed_directories_exist() -> None:

@@ -32,6 +32,6 @@ fig.add_trace(heatmap(grid, "Viridis"))
 fig.add_trace(heatmap(grid, ["#440154", "#fde725"]))
 fig.add_trace(heatmap(grid, [[0, "#440154"], [1, "#fde725"]]))
 
-invalid_color_as_number = line_trace(months, revenue, 255)  # type: ignore[arg-type]
-invalid_colorscale_as_number = heatmap(grid, 0.5)  # type: ignore[arg-type]
-invalid_mean_of_text = mean("abc")  # type: ignore[arg-type]
+invalid_color_as_number = line_trace(months, revenue, 255)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+invalid_colorscale_as_number = heatmap(grid, 0.5)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+invalid_mean_of_text = mean("abc")  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
