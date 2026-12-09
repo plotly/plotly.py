@@ -149,3 +149,9 @@ def test_rejection_array(val, validator):
         validator.validate_coerce(val)
 
     assert "Invalid value" in str(validation_failure.value)
+
+
+# Acceptance of a single-color sequence
+def test_acceptance_single_color_sequence(validator):
+    assert validator.validate_coerce(["red"]) == [[0.0, "red"]]
+    assert validator.present(validator.validate_coerce(["red"])) == ((0.0, "red"),)

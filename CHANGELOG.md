@@ -4,6 +4,9 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Fixed
+- Fix a single-color colorscale given as a list of one color (e.g. `colorscale=["red"]` or `color_continuous_scale=["red"]`) raising `ZeroDivisionError`; it is now treated as a one-stop scale, matching the explicit `[[0, "red"]]` form [[#5953](https://github.com/plotly/plotly.py/pull/5953)]
+
 
 ## [7.2.0] - 2026-11-24
 
