@@ -17,13 +17,12 @@ from typing import (
     Literal,
     NoReturn,
     SupportsFloat,
-    TypedDict,
     TypeGuard,
     TypeVar,
     overload,
 )
 
-from typing_extensions import Self, TypeAlias, Unpack
+from typing_extensions import Self, TypeAlias, TypedDict, Unpack
 
 from _plotly_utils.utils import (
     _natural_sort_strings,
@@ -107,7 +106,7 @@ A dict that maps property paths to the values to assign to them, such as {"marke
 GridIndex: TypeAlias = int | list[int] | Literal["all"]
 
 
-class OnChangeOptions(TypedDict, total=False):
+class OnChangeOptions(TypedDict, total=False, closed=True):
     """
     The keyword arguments that on_change accepts.
     """
