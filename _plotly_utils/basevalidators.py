@@ -1612,7 +1612,7 @@ class ColorscaleValidator(BaseValidator):
             #
             if v_valid:
                 # Convert to list of lists colorscale
-                d = len(v) - 1
+                d = max(len(v) - 1, 1)
                 v = [[(1.0 * i) / (1.0 * d), x] for i, x in enumerate(v)]
 
         elif is_array(v) and len(v) > 0:
@@ -1625,8 +1625,10 @@ class ColorscaleValidator(BaseValidator):
                 if len(invalid_els) == 0:
                     v_valid = True
 
-                    # Convert to list of lists colorscale
-                    d = len(v) - 1
+                    # Convert to list of lists colorscale. A single
+                    # color becomes a one-stop scale at 0, matching the
+                    # explicit [[0, color]] form accepted below.
+                    d = max(len(v) - 1, 1)
                     v = [[(1.0 * i) / (1.0 * d), x] for i, x in enumerate(v)]
             else:
                 invalid_els = [
