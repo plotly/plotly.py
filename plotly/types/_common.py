@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from datetime import datetime
-from typing import TYPE_CHECKING, Protocol, TypeVar
+from typing import TYPE_CHECKING, Protocol, TypeVar, Union
 
 from typing_extensions import TypeAlias
 
@@ -42,16 +42,23 @@ Any dataframe that narwhals can read, such as pandas, polars or pyarrow.
 """
 
 
+T = TypeVar("T")
 T_co = TypeVar("T_co", covariant=True)
 
 
-class ArrayLike(Protocol[T_co]):
+class ArrayObject(Protocol[T_co]):
     """
-    Anything with a length and integer indexing: a list, a tuple, a numpy array or a pandas Series.
-
-    A plain Sequence rejects numpy arrays and pandas Series in type checkers, so this protocol stands in for it without importing numpy.
+    This protocol stands in for an array from a library such as numpy, pandas or polars: it has a length, integer indexing and arithmetic.
     """
 
     def __len__(self) -> int: ...
 
     def __getitem__(self, index: int, /) -> T_co: ...
+
+    def __mul__(self, other: int, /) -> object: ...
+
+
+ArrayLike: TypeAlias = Union[Sequence[T], ArrayObject[T]]
+"""
+A list, a tuple, a range, or an array from a library such as numpy, pandas or polars.
+"""

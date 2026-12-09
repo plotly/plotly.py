@@ -26,6 +26,7 @@ fig = go.Figure()
 fig.add_trace(line_trace(months, revenue, "rgb(255, 0, 0)"))
 fig.add_trace(line_trace(("Q1", "Q2", "Q3"), (8.0, 11.5, 10.25), "#00ff00"))
 fig.add_hline(y=mean(revenue))
+fig.add_hline(y=mean(range(3)))
 
 grid = [[1.0, 2.0], [3.0, 4.0]]
 fig.add_trace(heatmap(grid, "Viridis"))
@@ -35,3 +36,4 @@ fig.add_trace(heatmap(grid, [[0, "#440154"], [1, "#fde725"]]))
 invalid_color_as_number = line_trace(months, revenue, 255)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
 invalid_colorscale_as_number = heatmap(grid, 0.5)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
 invalid_mean_of_text = mean("abc")  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+invalid_mean_of_dict = mean({"a": 1.0})  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
