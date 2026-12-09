@@ -67,17 +67,28 @@ _swap_orjson = _swap_json + (
 )
 
 
+_JSON_PRIMITIVE_TYPES = frozenset((str, int, float, bool, type(None)))
+
+
 def _contains_datetime64_nat(obj, np_mod):
     """Return True if obj contains any NumPy datetime64 NaT scalar or array element."""
     ndarray = np_mod.ndarray
     datetime64 = np_mod.datetime64
     isnat = np_mod.isnat
+    primitives = _JSON_PRIMITIVE_TYPES
     stack = [obj]
     while stack:
         cur = stack.pop()
         if isinstance(cur, dict):
             values = cur.values()
         elif isinstance(cur, (list, tuple)):
+            # Skip large lists/tuples of plain JSON scalars in C without a Python loop
+            if (
+                len(cur) > 32
+                and type(cur[0]) in primitives
+                and set(map(type, cur)) <= primitives
+            ):
+                continue
             values = cur
         elif isinstance(cur, ndarray):
             if cur.dtype.kind == "M" and isnat(cur).any():
@@ -91,6 +102,8 @@ def _contains_datetime64_nat(obj, np_mod):
             continue
 
         for val in values:
+            if type(val) in primitives:
+                continue
             if isinstance(val, (dict, list, tuple)):
                 stack.append(val)
             elif isinstance(val, ndarray):

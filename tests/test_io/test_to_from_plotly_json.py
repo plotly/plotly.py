@@ -302,3 +302,21 @@ def test_figure_datetime_nat_json_roundtrip(engine):
     assert json.loads(pio.to_json_plotly(series, engine=engine))[1] is None
     idx = pd.DatetimeIndex(["2020-01-01", None])
     assert json.loads(pio.to_json_plotly(idx, engine=engine))[1] is None
+
+
+def test_large_scalar_list_with_or_without_trailing_nat(engine):
+    dates = np.array(["2020-01-01", "2020-01-02"], dtype="datetime64[ns]")
+    plain_text = [f"pt {i}" for i in range(100)]
+    encoded_clean = json.loads(
+        pio.to_json_plotly({"x": dates, "text": plain_text}, engine=engine)
+    )
+    assert encoded_clean["text"] == plain_text
+    assert encoded_clean["x"][0].startswith("2020-01-01T00:00:00")
+    assert encoded_clean["x"][1].startswith("2020-01-02T00:00:00")
+
+    mixed_text = plain_text + [np.datetime64("NaT", "ns")]
+    encoded_mixed = json.loads(
+        pio.to_json_plotly({"x": dates, "text": mixed_text}, engine=engine)
+    )
+    assert encoded_mixed["text"][-1] is None
+
