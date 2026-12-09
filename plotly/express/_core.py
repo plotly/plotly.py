@@ -1063,6 +1063,14 @@ def apply_default_cascade(args, constructor):
     # see if we can defer to template. Try trace-specific colors first,
     # then layout.colorway, then set reasonable defaults
     if "color_discrete_sequence" in args:
+        # An empty sequence is treated as unset, consistent with
+        # symbol_sequence/line_dash_sequence/pattern_shape_sequence below;
+        # otherwise it crashes later with a modulo-by-zero error.
+        if (
+            args["color_discrete_sequence"] is not None
+            and len(args["color_discrete_sequence"]) == 0
+        ):
+            args["color_discrete_sequence"] = None
         if args["color_discrete_sequence"] is None and constructor is not None:
             if constructor == "timeline":
                 trace_type = "bar"

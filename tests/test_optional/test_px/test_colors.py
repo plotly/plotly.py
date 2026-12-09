@@ -81,3 +81,21 @@ def test_color_continuous_scale_autocolorscale():
         template=dict(layout_coloraxis_autocolorscale=True),
     )
     assert fig2.layout.coloraxis1.autocolorscale is None
+
+
+def test_empty_color_discrete_sequence_falls_back_to_default():
+    # An empty sequence behaves like an unset one (as it already does for
+    # symbol_sequence/line_dash_sequence) instead of raising
+    # ZeroDivisionError from a modulo by the sequence length.
+    fig_empty = px.scatter(
+        x=[1, 2], y=[2, 3], color=["a", "b"], color_discrete_sequence=[]
+    )
+    fig_default = px.scatter(x=[1, 2], y=[2, 3], color=["a", "b"])
+    assert [trace.marker.color for trace in fig_empty.data] == [
+        trace.marker.color for trace in fig_default.data
+    ]
+    # Same for chart types that build their color mapping separately (pie)
+    fig_pie = px.pie(values=[1, 2], names=["a", "b"], color_discrete_sequence=[])
+    assert fig_pie.data[0].marker.colors == (
+        px.pie(values=[1, 2], names=["a", "b"]).data[0].marker.colors
+    )

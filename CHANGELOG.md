@@ -4,6 +4,9 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Fixed
+- Fix Plotly Express raising `ZeroDivisionError` when `color_discrete_sequence=[]` is passed; an empty sequence is now treated as unset and falls back to the template/default colors, consistent with `symbol_sequence` and `line_dash_sequence` [[#5954](https://github.com/plotly/plotly.py/pull/5954)]
+
 
 ## [7.2.0] - 2026-11-24
 
