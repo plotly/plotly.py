@@ -127,6 +127,26 @@ fig.show()
 
 ```
 
+### Targeting a Single Facet
+
+In a Plotly Express facet grid, `row=1` is the **bottom** row and `col=1` is the leftmost column. These coordinates address the subplot grid, not the order in which the facet labels appear. Use `fig.print_grid()` to see the coordinates, especially when `facet_col_wrap` leaves empty cells.
+
+In this two-row grid, `row=2, col=1` adds a line to the upper-left facet, **A**.
+
+```python
+import pandas as pd
+import plotly.express as px
+
+df = pd.DataFrame({
+    "panel": ["A", "A", "B", "B", "C", "C"],
+    "x": [0, 2, 0, 2, 0, 2],
+    "y": [0, 1, 1, 2, 2, 3],
+})
+fig = px.line(df, x="x", y="y", facet_col="panel", facet_col_wrap=2)
+fig.add_vline(x=1, row=2, col=1, line_dash="dot")
+fig.show()
+```
+
 ### Adding the Same Trace to All Facets
 
 *introduced in plotly 4.12*
