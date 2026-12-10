@@ -1,3 +1,4 @@
+import pandas as pd
 import plotly.express as px
 import pytest
 
@@ -204,3 +205,17 @@ def test_unsupported_marginal_raises_clear_error():  # issue 4654
         px.scatter(x=[1, 2, 3], y=[2, 3, 4], marginal_y="density")
     with pytest.raises(ValueError, match="Supported marginal plot types"):
         px.histogram(x=[1, 2, 3], marginal="density")
+
+
+@pytest.mark.parametrize(
+    "kwargs,shape",
+    [
+        (dict(x="v"), "hv"),
+        (dict(y="v"), "vh"),
+        (dict(x="v", ecdfmode="reversed"), "vh"),
+        (dict(y="v", ecdfmode="reversed"), "hv"),
+    ],
+)
+def test_ecdf_line_shape_follows_orientation(kwargs, shape):
+    df = pd.DataFrame(dict(v=[1, 2, 3]))
+    assert px.ecdf(df, **kwargs).data[0].line.shape == shape
