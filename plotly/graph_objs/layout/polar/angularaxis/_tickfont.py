@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutPolarAngularAxisTickfontDict
 
 
-class Tickfont(_BaseLayoutHierarchyType):
+class Tickfont(_BaseLayoutHierarchyType["LayoutPolarAngularAxisTickfontDict"]):
     _parent_path_str = "layout.polar.angularaxis"
     _path_str = "layout.polar.angularaxis.tickfont"
     _valid_props = {

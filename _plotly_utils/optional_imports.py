@@ -3,7 +3,10 @@ Stand-alone module to provide information about whether optional deps exist.
 
 """
 
+from __future__ import annotations
+
 from importlib import import_module
+from types import ModuleType
 import logging
 import sys
 
@@ -11,7 +14,7 @@ logger = logging.getLogger(__name__)
 _not_importable = set()
 
 
-def get_module(name, should_load=True):
+def get_module(name: str, should_load: bool = True) -> ModuleType | None:
     """
     Return module or None. Absolute import is required.
 

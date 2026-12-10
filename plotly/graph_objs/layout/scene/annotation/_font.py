@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutSceneAnnotationFontDict
 
 
-class Font(_BaseLayoutHierarchyType):
+class Font(_BaseLayoutHierarchyType["LayoutSceneAnnotationFontDict"]):
     _parent_path_str = "layout.scene.annotation"
     _path_str = "layout.scene.annotation.font"
     _valid_props = {

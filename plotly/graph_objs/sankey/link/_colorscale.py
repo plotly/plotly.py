@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import SankeyLinkColorscaleDict
 
 
-class Colorscale(_BaseTraceHierarchyType):
+class Colorscale(_BaseTraceHierarchyType["SankeyLinkColorscaleDict"]):
     _parent_path_str = "sankey.link"
     _path_str = "sankey.link.colorscale"
     _valid_props = {"cmax", "cmin", "colorscale", "label", "name", "templateitemname"}

@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutXAxisMinorDict
 
 
-class Minor(_BaseLayoutHierarchyType):
+class Minor(_BaseLayoutHierarchyType["LayoutXAxisMinorDict"]):
     _parent_path_str = "layout.xaxis"
     _path_str = "layout.xaxis.minor"
     _valid_props = {

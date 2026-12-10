@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutGeoCenterDict
 
 
-class Center(_BaseLayoutHierarchyType):
+class Center(_BaseLayoutHierarchyType["LayoutGeoCenterDict"]):
     _parent_path_str = "layout.geo"
     _path_str = "layout.geo.center"
     _valid_props = {"lat", "lon"}

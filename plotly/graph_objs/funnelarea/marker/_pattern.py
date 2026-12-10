@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import FunnelareaMarkerPatternDict
 
 
-class Pattern(_BaseTraceHierarchyType):
+class Pattern(_BaseTraceHierarchyType["FunnelareaMarkerPatternDict"]):
     _parent_path_str = "funnelarea.marker"
     _path_str = "funnelarea.marker.pattern"
     _valid_props = {

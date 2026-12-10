@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import FunnelareaHoverlabelFontDict
 
 
-class Font(_BaseTraceHierarchyType):
+class Font(_BaseTraceHierarchyType["FunnelareaHoverlabelFontDict"]):
     _parent_path_str = "funnelarea.hoverlabel"
     _path_str = "funnelarea.hoverlabel.font"
     _valid_props = {

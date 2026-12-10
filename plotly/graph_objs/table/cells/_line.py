@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import TableCellsLineDict
 
 
-class Line(_BaseTraceHierarchyType):
+class Line(_BaseTraceHierarchyType["TableCellsLineDict"]):
     _parent_path_str = "table.cells"
     _path_str = "table.cells.line"
     _valid_props = {"color", "width"}

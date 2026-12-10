@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ConeColorBarDict
 
 
-class ColorBar(_BaseTraceHierarchyType):
+class ColorBar(_BaseTraceHierarchyType["ConeColorBarDict"]):
     _parent_path_str = "cone"
     _path_str = "cone.colorbar"
     _valid_props = {

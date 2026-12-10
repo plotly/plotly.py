@@ -284,4 +284,6 @@ def build_figure_dict(figure_annotations: Mapping[str, str]) -> str:
 class FigureDict(TypedDict, total=False):
     data: {figure_annotations["DataValidator"]} | None
     layout: {figure_annotations["LayoutValidator"]} | None
-    frames: Sequence[_go.Frame | FrameDict] | None"""
+    frames: Sequence[_go.Frame | FrameDict] | None
+    _grid_str: str | None
+    _grid_ref: Sequence[Sequence[Sequence[object]]] | None"""

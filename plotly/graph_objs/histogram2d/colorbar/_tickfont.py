@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import Histogram2dColorBarTickfontDict
 
 
-class Tickfont(_BaseTraceHierarchyType):
+class Tickfont(_BaseTraceHierarchyType["Histogram2dColorBarTickfontDict"]):
     _parent_path_str = "histogram2d.colorbar"
     _path_str = "histogram2d.colorbar.tickfont"
     _valid_props = {

@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import WaterfallLegendgrouptitleFontDict
 
 
-class Font(_BaseTraceHierarchyType):
+class Font(_BaseTraceHierarchyType["WaterfallLegendgrouptitleFontDict"]):
     _parent_path_str = "waterfall.legendgrouptitle"
     _path_str = "waterfall.legendgrouptitle.font"
     _valid_props = {

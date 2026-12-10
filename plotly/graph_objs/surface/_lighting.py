@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import SurfaceLightingDict
 
 
-class Lighting(_BaseTraceHierarchyType):
+class Lighting(_BaseTraceHierarchyType["SurfaceLightingDict"]):
     _parent_path_str = "surface"
     _path_str = "surface.lighting"
     _valid_props = {"ambient", "diffuse", "fresnel", "roughness", "specular"}

@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import BarpolarMarkerColorBarDict
 
 
-class ColorBar(_BaseTraceHierarchyType):
+class ColorBar(_BaseTraceHierarchyType["BarpolarMarkerColorBarDict"]):
     _parent_path_str = "barpolar.marker"
     _path_str = "barpolar.marker.colorbar"
     _valid_props = {

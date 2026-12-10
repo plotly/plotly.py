@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutSmithDomainDict
 
 
-class Domain(_BaseLayoutHierarchyType):
+class Domain(_BaseLayoutHierarchyType["LayoutSmithDomainDict"]):
     _parent_path_str = "layout.smith"
     _path_str = "layout.smith.domain"
     _valid_props = {"column", "row", "x", "y"}

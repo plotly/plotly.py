@@ -15006,3 +15006,5 @@ class FigureDict(TypedDict, total=False):
     data: Sequence[Trace | TraceDict] | None
     layout: _go.Layout | LayoutDict | None
     frames: Sequence[_go.Frame | FrameDict] | None
+    _grid_str: str | None
+    _grid_ref: Sequence[Sequence[Sequence[object]]] | None

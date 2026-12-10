@@ -1,3 +1,13 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, IO
+
+if TYPE_CHECKING:
+    from collections.abc import Mapping, Sequence
+    from pathlib import Path
+
+    from plotly.types import FigureLike
+
 import uuid
 from pathlib import Path
 import webbrowser
@@ -33,19 +43,19 @@ if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.M
 
 
 def to_html(
-    fig,
-    config=None,
-    auto_play=True,
-    include_plotlyjs=True,
-    include_mathjax=False,
-    post_script=None,
-    full_html=True,
-    animation_opts=None,
-    default_width="100%",
-    default_height="100%",
-    validate=True,
-    div_id=None,
-):
+    fig: FigureLike,
+    config: Mapping[str, object] | None = None,
+    auto_play: bool = True,
+    include_plotlyjs: bool | str = True,
+    include_mathjax: bool | str = False,
+    post_script: str | Sequence[str] | None = None,
+    full_html: bool = True,
+    animation_opts: Mapping[str, object] | None = None,
+    default_width: int | str = "100%",
+    default_height: int | str = "100%",
+    validate: bool = True,
+    div_id: str | None = None,
+) -> str:
     """
     Convert a figure to an HTML string representation.
 
@@ -344,21 +354,21 @@ style="height:100%; width:100%;"></div>\
 
 
 def write_html(
-    fig,
-    file,
-    config=None,
-    auto_play=True,
-    include_plotlyjs=True,
-    include_mathjax=False,
-    post_script=None,
-    full_html=True,
-    animation_opts=None,
-    validate=True,
-    default_width="100%",
-    default_height="100%",
-    auto_open=False,
-    div_id=None,
-):
+    fig: FigureLike,
+    file: str | Path | IO[str],
+    config: Mapping[str, object] | None = None,
+    auto_play: bool = True,
+    include_plotlyjs: bool | str = True,
+    include_mathjax: bool | str = False,
+    post_script: str | Sequence[str] | None = None,
+    full_html: bool = True,
+    animation_opts: Mapping[str, object] | None = None,
+    validate: bool = True,
+    default_width: int | str = "100%",
+    default_height: int | str = "100%",
+    auto_open: bool = False,
+    div_id: str | None = None,
+) -> None:
     """
     Write a figure to an HTML file representation
 

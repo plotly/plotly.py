@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import IndicatorGaugeAxisTickformatstopDict
 
 
-class Tickformatstop(_BaseTraceHierarchyType):
+class Tickformatstop(_BaseTraceHierarchyType["IndicatorGaugeAxisTickformatstopDict"]):
     _parent_path_str = "indicator.gauge.axis"
     _path_str = "indicator.gauge.axis.tickformatstop"
     _valid_props = {"dtickrange", "enabled", "name", "templateitemname", "value"}

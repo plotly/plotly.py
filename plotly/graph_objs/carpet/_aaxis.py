@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import CarpetAaxisDict
 
 
-class Aaxis(_BaseTraceHierarchyType):
+class Aaxis(_BaseTraceHierarchyType["CarpetAaxisDict"]):
     _parent_path_str = "carpet"
     _path_str = "carpet.aaxis"
     _valid_props = {

@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ScattermapMarkerDict
 
 
-class Marker(_BaseTraceHierarchyType):
+class Marker(_BaseTraceHierarchyType["ScattermapMarkerDict"]):
     _parent_path_str = "scattermap"
     _path_str = "scattermap.marker"
     _valid_props = {

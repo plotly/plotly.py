@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import IndicatorNumberDict
 
 
-class Number(_BaseTraceHierarchyType):
+class Number(_BaseTraceHierarchyType["IndicatorNumberDict"]):
     _parent_path_str = "indicator"
     _path_str = "indicator.number"
     _valid_props = {"font", "prefix", "suffix", "valueformat"}

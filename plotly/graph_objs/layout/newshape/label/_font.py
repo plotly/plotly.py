@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutNewshapeLabelFontDict
 
 
-class Font(_BaseLayoutHierarchyType):
+class Font(_BaseLayoutHierarchyType["LayoutNewshapeLabelFontDict"]):
     _parent_path_str = "layout.newshape.label"
     _path_str = "layout.newshape.label.font"
     _valid_props = {

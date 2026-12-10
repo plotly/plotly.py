@@ -1,3 +1,10 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types._common import Incomplete
+
 from _plotly_utils.basevalidators import LiteralValidator
 import _plotly_utils.basevalidators as basevalidators
 import json
@@ -14,7 +21,7 @@ class ValidatorCache(object):
     _json_cache = None
 
     @staticmethod
-    def get_validator(parent_path, prop_name):
+    def get_validator(parent_path: str, prop_name: str) -> Incomplete:
         if ValidatorCache._json_cache is None:
             # Load the JSON validator params from the file
             validator_json_path = opath.join(

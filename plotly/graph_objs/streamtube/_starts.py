@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import StreamtubeStartsDict
 
 
-class Starts(_BaseTraceHierarchyType):
+class Starts(_BaseTraceHierarchyType["StreamtubeStartsDict"]):
     _parent_path_str = "streamtube"
     _path_str = "streamtube.starts"
     _valid_props = {"x", "y", "z"}

@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import SunburstInsidetextfontDict
 
 
-class Insidetextfont(_BaseTraceHierarchyType):
+class Insidetextfont(_BaseTraceHierarchyType["SunburstInsidetextfontDict"]):
     _parent_path_str = "sunburst"
     _path_str = "sunburst.insidetextfont"
     _valid_props = {

@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ViolinBoxDict
 
 
-class Box(_BaseTraceHierarchyType):
+class Box(_BaseTraceHierarchyType["ViolinBoxDict"]):
     _parent_path_str = "violin"
     _path_str = "violin.box"
     _valid_props = {"fillcolor", "line", "visible", "width"}

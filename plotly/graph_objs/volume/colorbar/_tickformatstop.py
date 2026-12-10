@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import VolumeColorBarTickformatstopDict
 
 
-class Tickformatstop(_BaseTraceHierarchyType):
+class Tickformatstop(_BaseTraceHierarchyType["VolumeColorBarTickformatstopDict"]):
     _parent_path_str = "volume.colorbar"
     _path_str = "volume.colorbar.tickformatstop"
     _valid_props = {"dtickrange", "enabled", "name", "templateitemname", "value"}

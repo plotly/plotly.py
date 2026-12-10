@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import StreamtubeLegendgrouptitleDict
 
 
-class Legendgrouptitle(_BaseTraceHierarchyType):
+class Legendgrouptitle(_BaseTraceHierarchyType["StreamtubeLegendgrouptitleDict"]):
     _parent_path_str = "streamtube"
     _path_str = "streamtube.legendgrouptitle"
     _valid_props = {"font", "text"}

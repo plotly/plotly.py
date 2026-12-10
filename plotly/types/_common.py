@@ -6,20 +6,27 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from datetime import datetime
-from typing import TYPE_CHECKING, IO, Protocol, TypeVar, Union
+from typing import TYPE_CHECKING, IO, Any, Protocol, TypeVar, Union
 
 from typing_extensions import TypeAlias
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
     from narwhals.typing import IntoDataFrame
 
+    from ._generated import FigureDict
+
 __all__ = [
+    "AnyPropertyValue",
     "ArrayLike",
     "Color",
     "Colorscale",
     "DataFrame",
     "Datum",
+    "FigureLike",
     "ImageLike",
+    "SupportsPlotlyJson",
 ]
 
 Color: TypeAlias = str
@@ -41,6 +48,20 @@ A way to map numbers to colours. Any one of:
 Datum: TypeAlias = str | float | datetime | None
 """
 One data point: a string, a number, a datetime, or None for a gap.
+"""
+
+AnyPropertyValue: TypeAlias = Any
+"""
+The value of a property that is named by a string or by a keyword argument, as in fig["layout.title.text"] or fig.update(layout_title_text="Sales").
+
+This value is unable to be checked by type checkers, but is validated at runtime.
+"""
+
+Incomplete: TypeAlias = Any
+"""
+Marks a type that is expected but not yet implemented.
+
+Each use is intended to be replaced by a real type in a later change.
 """
 
 DataFrame: TypeAlias = "IntoDataFrame"
@@ -80,3 +101,17 @@ class ImageLike(Protocol):
     def save(
         self, fp: IO[bytes], format: str | None = None, **params: object
     ) -> None: ...
+
+
+class SupportsPlotlyJson(Protocol):
+    """
+    Any plotly object that can describe itself as a plain dict: a figure, a trace, a layout, or any other graph object.
+    """
+
+    def to_plotly_json(self) -> Mapping[str, object]: ...
+
+
+FigureLike: TypeAlias = "FigureDict | SupportsPlotlyJson"
+"""
+What the plotly.io functions accept for a figure: a figure dict, or any plotly object, such as a Figure or a single trace, that has a to_plotly_json method.
+"""

@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import TreemapRootDict
 
 
-class Root(_BaseTraceHierarchyType):
+class Root(_BaseTraceHierarchyType["TreemapRootDict"]):
     _parent_path_str = "treemap"
     _path_str = "treemap.root"
     _valid_props = {"color"}

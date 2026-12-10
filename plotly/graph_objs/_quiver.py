@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceType as _BaseTraceType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import QuiverDict
 
 
-class Quiver(_BaseTraceType):
+class Quiver(_BaseTraceType["QuiverDict"]):
     _parent_path_str = ""
     _path_str = "quiver"
     _valid_props = {

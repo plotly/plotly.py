@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutMapLayerDict
 
 
-class Layer(_BaseLayoutHierarchyType):
+class Layer(_BaseLayoutHierarchyType["LayoutMapLayerDict"]):
     _parent_path_str = "layout.map"
     _path_str = "layout.map.layer"
     _valid_props = {

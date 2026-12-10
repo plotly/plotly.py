@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutGeoProjectionDict
 
 
-class Projection(_BaseLayoutHierarchyType):
+class Projection(_BaseLayoutHierarchyType["LayoutGeoProjectionDict"]):
     _parent_path_str = "layout.geo"
     _path_str = "layout.geo.projection"
     _valid_props = {

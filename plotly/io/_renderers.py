@@ -1,3 +1,10 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from plotly.types import FigureDict, FigureLike
+
 import textwrap
 from copy import copy
 import os
@@ -132,7 +139,7 @@ Renderer must be a subclass of MimetypeRenderer or ExternalRenderer.
 
     # ### Properties ###
     @property
-    def default(self):
+    def default(self) -> str | None:
         """
         The default renderer, or None if no there is no default
 
@@ -162,7 +169,7 @@ Renderer must be a subclass of MimetypeRenderer or ExternalRenderer.
         return self._default_name
 
     @default.setter
-    def default(self, value):
+    def default(self, value: str | None) -> None:
         # Handle None
         if not value:
             # _default_name should always be a string so we can do
@@ -270,7 +277,12 @@ Renderers configuration
         )
         return available
 
-    def _build_mime_bundle(self, fig_dict, renderers_string=None, **kwargs):
+    def _build_mime_bundle(
+        self,
+        fig_dict: FigureDict,
+        renderers_string: str | None = None,
+        **kwargs: object,
+    ) -> dict[str, Any]:
         """
         Build a mime bundle dict containing a kev/value pair for each
         MimetypeRenderer specified in either the default renderer string,
@@ -366,7 +378,12 @@ del RenderersConfig
 
 
 # Show
-def show(fig, renderer=None, validate=True, **kwargs):
+def show(
+    fig: FigureLike,
+    renderer: str | None = None,
+    validate: bool = True,
+    **kwargs: object,
+) -> None:
     """
     Show a figure using either the default renderer(s) or the renderer(s)
     specified by the renderer argument

@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import FunnelInsidetextfontDict
 
 
-class Insidetextfont(_BaseTraceHierarchyType):
+class Insidetextfont(_BaseTraceHierarchyType["FunnelInsidetextfontDict"]):
     _parent_path_str = "funnel"
     _path_str = "funnel.insidetextfont"
     _valid_props = {

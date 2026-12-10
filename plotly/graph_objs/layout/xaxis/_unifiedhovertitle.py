@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutXAxisUnifiedhovertitleDict
 
 
-class Unifiedhovertitle(_BaseLayoutHierarchyType):
+class Unifiedhovertitle(_BaseLayoutHierarchyType["LayoutXAxisUnifiedhovertitleDict"]):
     _parent_path_str = "layout.xaxis"
     _path_str = "layout.xaxis.unifiedhovertitle"
     _valid_props = {"text"}

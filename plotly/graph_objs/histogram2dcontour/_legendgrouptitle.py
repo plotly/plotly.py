@@ -3,9 +3,15 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import Histogram2dContourLegendgrouptitleDict
 
 
-class Legendgrouptitle(_BaseTraceHierarchyType):
+class Legendgrouptitle(
+    _BaseTraceHierarchyType["Histogram2dContourLegendgrouptitleDict"]
+):
     _parent_path_str = "histogram2dcontour"
     _path_str = "histogram2dcontour.legendgrouptitle"
     _valid_props = {"font", "text"}

@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import Scatter3dErrorZDict
 
 
-class ErrorZ(_BaseTraceHierarchyType):
+class ErrorZ(_BaseTraceHierarchyType["Scatter3dErrorZDict"]):
     _parent_path_str = "scatter3d"
     _path_str = "scatter3d.error_z"
     _valid_props = {

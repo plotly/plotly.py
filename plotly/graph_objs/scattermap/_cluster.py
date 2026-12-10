@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ScattermapClusterDict
 
 
-class Cluster(_BaseTraceHierarchyType):
+class Cluster(_BaseTraceHierarchyType["ScattermapClusterDict"]):
     _parent_path_str = "scattermap"
     _path_str = "scattermap.cluster"
     _valid_props = {"color", "enabled", "maxzoom", "opacity", "size", "step"}

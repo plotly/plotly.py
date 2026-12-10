@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceType as _BaseTraceType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ViolinDict
 
 
-class Violin(_BaseTraceType):
+class Violin(_BaseTraceType["ViolinDict"]):
     _parent_path_str = ""
     _path_str = "violin"
     _valid_props = {

@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import SurfaceColorBarTitleDict
 
 
-class Title(_BaseTraceHierarchyType):
+class Title(_BaseTraceHierarchyType["SurfaceColorBarTitleDict"]):
     _parent_path_str = "surface.colorbar"
     _path_str = "surface.colorbar.title"
     _valid_props = {"font", "side", "text"}

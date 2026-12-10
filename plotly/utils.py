@@ -1,3 +1,10 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types._common import Incomplete
+
 import textwrap
 from pprint import PrettyPrinter
 
@@ -114,7 +121,7 @@ class ElidedPrettyPrinter(PrettyPrinter):
     PrettyPrinter subclass that elides long lists/arrays/strings
     """
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args: Incomplete, **kwargs: Incomplete) -> None:
         self.threshold = kwargs.pop("threshold", 200)
         PrettyPrinter.__init__(self, *args, **kwargs)
 

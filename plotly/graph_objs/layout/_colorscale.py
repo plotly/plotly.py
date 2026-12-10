@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutColorscaleDict
 
 
-class Colorscale(_BaseLayoutHierarchyType):
+class Colorscale(_BaseLayoutHierarchyType["LayoutColorscaleDict"]):
     _parent_path_str = "layout"
     _path_str = "layout.colorscale"
     _valid_props = {"diverging", "sequential", "sequentialminus"}

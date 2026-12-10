@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ContourContoursLabelfontDict
 
 
-class Labelfont(_BaseTraceHierarchyType):
+class Labelfont(_BaseTraceHierarchyType["ContourContoursLabelfontDict"]):
     _parent_path_str = "contour.contours"
     _path_str = "contour.contours.labelfont"
     _valid_props = {

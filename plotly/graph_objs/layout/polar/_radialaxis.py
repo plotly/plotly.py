@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutPolarRadialAxisDict
 
 
-class RadialAxis(_BaseLayoutHierarchyType):
+class RadialAxis(_BaseLayoutHierarchyType["LayoutPolarRadialAxisDict"]):
     _parent_path_str = "layout.polar"
     _path_str = "layout.polar.radialaxis"
     _valid_props = {

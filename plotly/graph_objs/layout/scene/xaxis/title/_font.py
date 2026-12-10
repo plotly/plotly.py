@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutSceneXAxisTitleFontDict
 
 
-class Font(_BaseLayoutHierarchyType):
+class Font(_BaseLayoutHierarchyType["LayoutSceneXAxisTitleFontDict"]):
     _parent_path_str = "layout.scene.xaxis.title"
     _path_str = "layout.scene.xaxis.title.font"
     _valid_props = {

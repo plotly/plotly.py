@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import IsosurfaceLegendgrouptitleFontDict
 
 
-class Font(_BaseTraceHierarchyType):
+class Font(_BaseTraceHierarchyType["IsosurfaceLegendgrouptitleFontDict"]):
     _parent_path_str = "isosurface.legendgrouptitle"
     _path_str = "isosurface.legendgrouptitle.font"
     _valid_props = {
