@@ -1,35 +1,34 @@
-# ruff: noqa: F401 F403 F405
+import subprocess
+import sys
+from textwrap import dedent
 
 import pytest
 
-# Use wildcard import to make sure FigureWidget is always included
-from plotly.graph_objects import *
-from plotly.missing_anywidget import FigureWidget as FigureWidgetMissingAnywidget
 
-try:
-    import anywidget as _anywidget
+def test_import_figurewidget_without_anywidget():
+    # A fresh interpreter avoids reusing a widget imported by another test.
+    subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            dedent("""
+                import sys
+                import pytest
 
-    missing_anywidget = False
-except Exception:
-    missing_anywidget = True
+                sys.modules["anywidget"] = None
+                from plotly.graph_objects import *
+
+                with pytest.raises(ImportError, match="anywidget"):
+                    FigureWidget()
+            """),
+        ],
+        check=True,
+    )
 
 
-if missing_anywidget:
+def test_import_figurewidget_with_anywidget():
+    anywidget = pytest.importorskip("anywidget", exc_type=ModuleNotFoundError)
+    from plotly import graph_objects as go
 
-    def test_import_figurewidget_without_anywidget():
-        assert FigureWidget is FigureWidgetMissingAnywidget
-
-        with pytest.raises(ImportError):
-            # anywidget import error raised on construction, not import
-            FigureWidget()
-
-else:
-
-    def test_import_figurewidget_with_anywidget():
-        from plotly.graph_objs._figurewidget import (
-            FigureWidget as FigureWidgetWithAnywidget,
-        )
-
-        assert FigureWidget is FigureWidgetWithAnywidget
-        fig = FigureWidget()
-        assert isinstance(fig, FigureWidgetWithAnywidget)
+    assert "FigureWidget" in go.__all__
+    assert isinstance(go.FigureWidget(), anywidget.AnyWidget)
