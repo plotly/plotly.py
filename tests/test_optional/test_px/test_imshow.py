@@ -202,6 +202,21 @@ def test_imshow_xarray(binary_string):
         assert np.all(np.array(fig.data[0].x) == np.array(da.coords["dim_cols"]))
 
 
+def test_imshow_xarray_preserves_datetime_coordinates():
+    dates = np.array(["2025-01-01", "2025-01-02"], dtype="datetime64[D]")
+    da = xr.DataArray(
+        np.arange(4).reshape(2, 2),
+        dims=["row", "time"],
+        coords={"time": dates},
+    )
+    expected = da.copy(deep=True)
+
+    fig = px.imshow(da)
+
+    xr.testing.assert_identical(da, expected)
+    np.testing.assert_array_equal(fig.data[0].x, expected.coords["time"].astype(str))
+
+
 def test_imshow_xarray_slicethrough():
     img = np.random.random((8, 9, 10))
     da = xr.DataArray(img, dims=["dim_0", "dim_1", "dim_2"])

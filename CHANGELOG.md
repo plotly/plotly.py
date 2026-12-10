@@ -4,6 +4,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Fixed
+- Fix `px.imshow` converting an xarray DataArray's datetime coordinates to strings in place.
 
 ## [7.2.0] - 2026-11-24
 
