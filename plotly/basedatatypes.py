@@ -22,7 +22,7 @@ from typing import (
     overload,
 )
 
-from typing_extensions import Self, TypeAlias
+from typing_extensions import Self, TypeAlias, TypedDict, Unpack
 
 from _plotly_utils.utils import (
     _natural_sort_strings,
@@ -104,6 +104,18 @@ A dict that maps property paths to the values to assign to them, such as {"marke
 """
 
 GridIndex: TypeAlias = int | list[int] | Literal["all"]
+
+
+class OnChangeOptions(TypedDict, total=False, closed=True):
+    """
+    The keyword arguments that on_change accepts.
+    """
+
+    append: bool
+    """
+    True to add the callback to those already registered on the same properties, False to replace them.
+    """
+
 
 TraceIndexes: TypeAlias = int | list[int] | tuple[int, ...]
 
@@ -1729,20 +1741,20 @@ class BaseFigure(object):
             return self
 
         # Get grid_ref if specific row or column requested
-        if row is not None:
+        if row is not None and col is not None:
             grid_ref = self._validate_get_grid_ref()
             if row > len(grid_ref):
                 raise IndexError(
                     "row index %d out-of-bounds, row index must be between 1 and %d, inclusive."
                     % (row, len(grid_ref))
                 )
-            if col > len(grid_ref[row - 1]):  # pyright: ignore[reportOptionalOperand]
+            if col > len(grid_ref[row - 1]):
                 raise IndexError(
                     "column index %d out-of-bounds, "
                     "column index must be between 1 and %d, inclusive."
                     % (row, len(grid_ref[row - 1]))
                 )
-            refs = grid_ref[row - 1][col - 1]  # pyright: ignore[reportOptionalOperand]
+            refs = grid_ref[row - 1][col - 1]
             if not refs:
                 raise ValueError(
                     "No subplot found at position ({r}, {c})".format(r=row, c=col)
@@ -2441,8 +2453,8 @@ Invalid property path '{key_path_str}' for trace class {trace_class}
             secondary_ys = [None] * len(rows)
 
         # Apply rows / cols
-        if rows is not None:
-            for trace, row, col, secondary_y in zip(data, rows, cols, secondary_ys):  # pyright: ignore[reportArgumentType]
+        if rows is not None and cols is not None and secondary_ys is not None:
+            for trace, row, col, secondary_y in zip(data, rows, cols, secondary_ys):
                 self._set_trace_grid_position(trace, row, col, secondary_y)
 
         if exclude_empty_subplots:
@@ -4454,7 +4466,7 @@ Invalid property path '{key_path_str}' for layout
                 xaxiskw = "xref"
                 yaxiskw = "yref"
             else:
-                obj = None
+                continue
             if obj:
                 ret |= any(
                     t == (xref, yref)
@@ -4462,8 +4474,8 @@ Invalid property path '{key_path_str}' for layout
                         # if an object exists but has no xaxis or yaxis keys, then it
                         # is plotted with xaxis/xref 'x' and yaxis/yref 'y'
                         (
-                            "x" if d[xaxiskw] is None else d[xaxiskw],  # pyright: ignore[reportPossiblyUnboundVariable]
-                            "y" if d[yaxiskw] is None else d[yaxiskw],  # pyright: ignore[reportPossiblyUnboundVariable]
+                            "x" if d[xaxiskw] is None else d[xaxiskw],
+                            "y" if d[yaxiskw] is None else d[yaxiskw],
                         )
                         for d in obj
                     ]
@@ -5779,7 +5791,7 @@ class BasePlotlyType(Generic[BasePlotlyDict]):
         self,
         callback: Callable[..., object],
         *args: str | PropPath,
-        **kwargs: bool,
+        **kwargs: Unpack[OnChangeOptions],
     ) -> None:
         """
         Register callback function to be called when certain properties or
@@ -5958,10 +5970,6 @@ class BaseLayoutHierarchyType(BasePlotlyType[BasePlotlyDict]):
     """
     Base class for all types in the layout hierarchy
     """
-
-    @property
-    def _parent_path_str(self) -> None:  # type: ignore[override]
-        pass
 
     def __init__(self, plotly_name: str, **kwargs: AnyPropertyValue) -> None:
         super(BaseLayoutHierarchyType, self).__init__(plotly_name, **kwargs)
@@ -6653,7 +6661,12 @@ class BaseFrameHierarchyType(BasePlotlyType[BasePlotlyDict]):
         # propagated to parents
         pass
 
-    def on_change(self, callback: Callable[..., object], *args: str | PropPath) -> None:  # type: ignore[override]
+    def on_change(
+        self,
+        callback: Callable[..., object],
+        *args: str | PropPath,
+        **kwargs: Unpack[OnChangeOptions],
+    ) -> None:
         raise NotImplementedError("Change callbacks are not supported on Frames")
 
     def _get_child_props(self, child: BasePlotlyType[Any]) -> PropTree | None:

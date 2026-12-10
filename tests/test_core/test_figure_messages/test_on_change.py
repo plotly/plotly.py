@@ -31,6 +31,13 @@ class TestOnChangeCallbacks(TestCase):
         with pytest.raises(ValueError):
             self.figure.frames[0].layout.xaxis.on_change(fn, "range")
 
+    def test_raise_on_frame(self):
+        fn = MagicMock()
+        with pytest.raises(NotImplementedError):
+            self.figure.frames[0].on_change(fn, "layout")
+        with pytest.raises(NotImplementedError):
+            self.figure.frames[0].on_change(fn, "layout", append=True)
+
     def test_validate_property_path_nested_1(self):
         fn = MagicMock()
         with pytest.raises(ValueError):

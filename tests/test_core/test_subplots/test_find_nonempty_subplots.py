@@ -58,3 +58,13 @@ def test_choose_correct_non_empty_subplots():
     for s, spc in zip(selectors, subplot_combos):
         sps = tuple(get_non_empty_subplots(fig, s))
         assert sps == spc
+
+
+def test_unrecognized_selector_names_are_ignored():
+    fig = make_subplots(rows=1, cols=2)
+    fig.add_trace(go.Scatter(y=[1]), row=1, col=1)
+    assert fig._subplot_not_empty("x", "y", selector=["unrecognized"]) is False
+    assert fig._subplot_not_empty("x", "y", selector=["unrecognized", "traces"]) is True
+    assert (
+        fig._subplot_not_empty("x2", "y2", selector=["unrecognized", "traces"]) is False
+    )
