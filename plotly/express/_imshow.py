@@ -307,10 +307,14 @@ def imshow(
         for index in sorted(pop_indexes, reverse=True):
             _ = dims.pop(index)
         y_label, x_label = dims[0], dims[1]
-        # np.datetime64 is not handled correctly by go.Heatmap
-        for ax in [x_label, y_label]:
-            if np.issubdtype(img.coords[ax].dtype, np.datetime64):
-                img.coords[ax] = img.coords[ax].astype(str)
+        # Convert datetime coordinates for go.Heatmap without modifying the input.
+        datetime_coords = {
+            ax: img.coords[ax].astype(str)
+            for ax in (x_label, y_label)
+            if np.issubdtype(img.coords[ax].dtype, np.datetime64)
+        }
+        if datetime_coords:
+            img = img.assign_coords(datetime_coords)
         if x is None:
             x = img.coords[x_label].values
         if y is None:
