@@ -1,4 +1,3 @@
-import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -14,6 +13,21 @@ if TYPE_CHECKING:
     from . import marker
     from . import selected
     from . import unselected
+
+    __all__ = [
+        "colorbar",
+        "hoverlabel",
+        "legendgrouptitle",
+        "marker",
+        "selected",
+        "unselected",
+        "ColorBar",
+        "Hoverlabel",
+        "Legendgrouptitle",
+        "Marker",
+        "Selected",
+        "Unselected",
+    ]
 else:
     from _plotly_utils.importers import relative_import
 

@@ -1,0 +1,64 @@
+"""
+Types written by hand and used across plotly's type annotations.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Sequence
+from datetime import datetime
+from typing import TYPE_CHECKING, Protocol, TypeVar, Union
+
+from typing_extensions import TypeAlias
+
+if TYPE_CHECKING:
+    from narwhals.typing import IntoDataFrame
+
+__all__ = ["ArrayLike", "Color", "Colorscale", "DataFrame", "Datum"]
+
+Color: TypeAlias = str
+"""
+A CSS colour string: a hex code, a named colour, or a function such as rgb(), hsl(), hwb(), lab(), lch() or var(--name).
+
+Invalid colours are rejected at runtime, rather than by the type checker.
+"""
+
+Colorscale: TypeAlias = str | Sequence[Color] | Sequence[Sequence[float | Color]]
+"""
+A way to map numbers to colours. Any one of:
+
+- a built-in name such as "Viridis"; append _r to reverse it ("Viridis_r")
+- a list of colours, spread evenly: ["red", "white", "blue"]
+- a list of [position, colour] pairs with positions from 0 to 1: [[0, "red"], [0.5, "white"], [1, "blue"]]
+"""
+
+Datum: TypeAlias = str | float | datetime | None
+"""
+One data point: a string, a number, a datetime, or None for a gap.
+"""
+
+DataFrame: TypeAlias = "IntoDataFrame"
+"""
+Any dataframe that narwhals can read, such as pandas, polars or pyarrow.
+"""
+
+
+T = TypeVar("T")
+T_co = TypeVar("T_co", covariant=True)
+
+
+class ArrayObject(Protocol[T_co]):
+    """
+    This protocol stands in for an array from a library such as numpy, pandas or polars: it has a length, integer indexing and arithmetic.
+    """
+
+    def __len__(self) -> int: ...
+
+    def __getitem__(self, index: int, /) -> T_co: ...
+
+    def __mul__(self, other: int, /) -> object: ...
+
+
+ArrayLike: TypeAlias = Union[Sequence[T], ArrayObject[T]]
+"""
+A list, a tuple, a range, or an array from a library such as numpy, pandas or polars.
+"""

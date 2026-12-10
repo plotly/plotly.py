@@ -1,10 +1,11 @@
-import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from ._decreasing import Decreasing
     from ._font import Font
     from ._increasing import Increasing
+
+    __all__ = ["Decreasing", "Font", "Increasing"]
 else:
     from _plotly_utils.importers import relative_import
 

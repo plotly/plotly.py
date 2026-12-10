@@ -76,12 +76,13 @@ def build_from_imports_py(rel_modules=(), rel_classes=(), init_extra=""):
         import_lines.append(import_line)
 
     imports_str = "\n    ".join(import_lines)
+    names = [rel.split(".")[-1] for rel in rel_modules + rel_classes]
 
     result = f"""\
-import sys
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     {imports_str}
+    __all__ = {repr(names)}
 else:
     from _plotly_utils.importers import relative_import
     __all__, __getattr__, __dir__ = relative_import(

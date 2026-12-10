@@ -1,4 +1,3 @@
-import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -7,6 +6,8 @@ if TYPE_CHECKING:
     from ._realaxis import Realaxis
     from . import imaginaryaxis
     from . import realaxis
+
+    __all__ = ["imaginaryaxis", "realaxis", "Domain", "Imaginaryaxis", "Realaxis"]
 else:
     from _plotly_utils.importers import relative_import
 

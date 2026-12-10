@@ -1,4 +1,3 @@
-import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -14,6 +13,21 @@ if TYPE_CHECKING:
     from . import xaxis
     from . import yaxis
     from . import zaxis
+
+    __all__ = [
+        "annotation",
+        "camera",
+        "xaxis",
+        "yaxis",
+        "zaxis",
+        "Annotation",
+        "Aspectratio",
+        "Camera",
+        "Domain",
+        "XAxis",
+        "YAxis",
+        "ZAxis",
+    ]
 else:
     from _plotly_utils.importers import relative_import
 

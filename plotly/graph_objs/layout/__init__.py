@@ -1,4 +1,3 @@
-import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -53,6 +52,60 @@ if TYPE_CHECKING:
     from . import updatemenu
     from . import xaxis
     from . import yaxis
+
+    __all__ = [
+        "annotation",
+        "coloraxis",
+        "geo",
+        "grid",
+        "hoverlabel",
+        "legend",
+        "map",
+        "newselection",
+        "newshape",
+        "polar",
+        "scene",
+        "selection",
+        "shape",
+        "slider",
+        "smith",
+        "template",
+        "ternary",
+        "title",
+        "updatemenu",
+        "xaxis",
+        "yaxis",
+        "Activeselection",
+        "Activeshape",
+        "Annotation",
+        "Coloraxis",
+        "Colorscale",
+        "Font",
+        "Geo",
+        "Grid",
+        "Hoverlabel",
+        "Image",
+        "Legend",
+        "Map",
+        "Margin",
+        "Modebar",
+        "Newselection",
+        "Newshape",
+        "Polar",
+        "Scene",
+        "Selection",
+        "Shape",
+        "Slider",
+        "Smith",
+        "Template",
+        "Ternary",
+        "Title",
+        "Transition",
+        "Uniformtext",
+        "Updatemenu",
+        "XAxis",
+        "YAxis",
+    ]
 else:
     from _plotly_utils.importers import relative_import
 
