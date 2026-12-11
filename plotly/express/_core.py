@@ -2394,9 +2394,11 @@ def infer_config(args, constructor, trace_patch, layout_patch):
     if "line_shape" in args:
         trace_patch["line"] = dict(shape=args["line_shape"])
     elif "ecdfmode" in args:
-        trace_patch["line"] = dict(
-            shape="vh" if args["ecdfmode"] == "reversed" else "hv"
-        )
+        # steps run along the data axis, so the shape flips when data is on y
+        reversed_mode = args["ecdfmode"] == "reversed"
+        if args.get("orientation") == "h":
+            reversed_mode = not reversed_mode
+        trace_patch["line"] = dict(shape="vh" if reversed_mode else "hv")
 
     if "geojson" in args:
         trace_patch["featureidkey"] = args["featureidkey"]
