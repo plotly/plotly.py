@@ -599,3 +599,53 @@ class TestSelectForEachUpdateSubplots(TestCase):
             fig.layout.xaxis.to_plotly_json(),
             {"title": {"font": {"family": "Courier"}}},
         )
+
+    def test_update_axes_referenced_by_traces_only(self):
+        # Subplots built by assigning axes directly on traces, without
+        # make_subplots, have no explicit yaxis2/yaxis3 layout objects.
+        # update_yaxes must still reach every axis the traces use.
+        fig = go.Figure(
+            data=[
+                go.Scatter(x=[1, 2], y=[3, 2], xaxis="x", yaxis="y"),
+                go.Scatter(x=[1, 2], y=[3, 2], xaxis="x", yaxis="y2"),
+                go.Scatter(x=[1, 2], y=[3, 2], xaxis="x", yaxis="y3"),
+            ],
+            layout=dict(grid=dict(rows=3, columns=1)),
+        )
+
+        self.assertEqual(len(list(fig.select_yaxes())), 3)
+
+        fig.update_yaxes(dict(rangemode="tozero"))
+
+        layout = fig.to_plotly_json()["layout"]
+        for key in ("yaxis", "yaxis2", "yaxis3"):
+            self.assertEqual(layout[key]["rangemode"], "tozero")
+
+    def test_update_xaxes_referenced_by_traces_only(self):
+        fig = go.Figure(
+            data=[
+                go.Scatter(x=[1], y=[1], xaxis="x", yaxis="y"),
+                go.Scatter(x=[1], y=[1], xaxis="x2", yaxis="y"),
+                # Duplicate and explicit "x1" references select one axis.
+                go.Scatter(x=[1], y=[1], xaxis="x2", yaxis="y"),
+                go.Scatter(x=[1], y=[1], xaxis="x1", yaxis="y"),
+            ]
+        )
+
+        fig.update_xaxes(dict(rangemode="tozero"))
+
+        layout = fig.to_plotly_json()["layout"]
+        self.assertEqual(layout["xaxis"]["rangemode"], "tozero")
+        self.assertEqual(layout["xaxis2"]["rangemode"], "tozero")
+        self.assertNotIn("xaxis1", layout)
+
+    def test_select_axes_ignores_non_axis_traces(self):
+        fig = go.Figure(
+            data=[
+                go.Pie(values=[1, 2]),
+                go.Scatter(x=[1], y=[1], yaxis="y2"),
+            ]
+        )
+
+        self.assertEqual(len(list(fig.select_yaxes())), 2)
+        self.assertEqual(len(list(fig.select_xaxes())), 1)
