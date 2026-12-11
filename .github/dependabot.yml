@@ -31,7 +31,7 @@ updates:
           - "*"
     labels: ["no-changelog"]
     cooldown:
-      default-days: 3
+      default-days: 7
 
   # Update version for JavaScript dependencies for Jupyter widget.
   # Note: If the dependency update results in a changed build artifact,
