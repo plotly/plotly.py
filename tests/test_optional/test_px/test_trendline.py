@@ -1,8 +1,9 @@
 import plotly.express as px
 import narwhals.stable.v1 as nw
 import numpy as np
+import pandas as pd
 import pytest
-from datetime import datetime
+from datetime import date, datetime
 from ...test_optional.test_utils.test_utils import np_nan
 
 
@@ -197,10 +198,10 @@ def test_ols_trendline_slopes():
 def test_trendline_on_timeseries(backend, mode, options):
     df = nw.from_native(px.data.stocks(return_type=backend))
 
-    pd_err_msg = r"Could not convert value of 'x' \('date'\) into a numeric type."
-    pl_err_msg = "conversion from `str` to `f64` failed in column 'date'"
-
-    with pytest.raises(Exception, match=rf"({pd_err_msg}|{pl_err_msg})"):
+    with pytest.raises(
+        ValueError,
+        match=r"Could not convert value of 'x' \('date'\) into a numeric type.",
+    ):
         px.scatter(
             df.to_native(),
             x="date",
@@ -225,6 +226,26 @@ def test_trendline_on_timeseries(backend, mode, options):
     assert isinstance(fig.data[1].x[0], (datetime, np.datetime64))
     assert np.all(fig.data[0].x == fig.data[1].x)
     assert str(fig.data[0].x[0]) == str(fig.data[1].x[0])
+
+
+def test_trendline_non_numeric_y(backend):
+    df = px.data.stocks(return_type=backend)
+    with pytest.raises(
+        ValueError,
+        match=r"Could not convert value of 'y' \('date'\) into a numeric type.",
+    ):
+        px.scatter(df, x="GOOG", y="date", trendline="ols")
+
+
+def test_trendline_on_python_dates():
+    df = pd.DataFrame(
+        {"date": [date(2020, 1, day) for day in range(1, 6)], "y": [1, 2, 3, 4, 5]}
+    )
+    with pytest.raises(
+        ValueError,
+        match=r"Could not convert value of 'x' \('date'\) into a numeric type.",
+    ):
+        px.scatter(df, x="date", y="y", trendline="ols")
 
 
 def test_overall_trendline(backend):
