@@ -311,6 +311,17 @@ class {fig_classname}({base_classname}):\n"""
             secondary_y_2 = ""
             secondary_y_docstring = ""
 
+        if singular_name in ("xaxis", "yaxis"):
+            # update_*/for_each_* modify the figure, so they first create
+            # layout objects for axes referenced by traces but missing
+            # from the layout. select_* is a query and does not.
+            create_missing_axes = (
+                f"        self._create_missing_trace_axes("
+                f'"{singular_name}", row, col{secondary_y_2})\n'
+            )
+        else:
+            create_missing_axes = ""
+
         buffer.write(
             f'''
 
@@ -380,7 +391,7 @@ class {fig_classname}({base_classname}):\n"""
         self
             Returns the {fig_classname} object that the method was called on
         """
-        for obj in self.select_{plural_name}(
+{create_missing_axes}        for obj in self.select_{plural_name}(
                 selector=selector, row=row, col=col{secondary_y_2}):
             fn(obj)
 
@@ -432,7 +443,7 @@ class {fig_classname}({base_classname}):\n"""
         self
             Returns the {fig_classname} object that the method was called on
         """
-        for obj in self.select_{plural_name}(
+{create_missing_axes}        for obj in self.select_{plural_name}(
                 selector=selector, row=row, col=col{secondary_y_2}):
             obj.update(patch, overwrite=overwrite, **kwargs)
 

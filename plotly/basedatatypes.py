@@ -1415,6 +1415,42 @@ class BaseFigure(object):
         self.layout.update(dict1, overwrite=overwrite, **kwargs)
         return self
 
+    def _create_missing_trace_axes(self, prefix, row=None, col=None, secondary_y=None):
+        """
+        Create layout objects for axes referenced by traces but missing
+        from the layout.
+
+        Traces may reference axes (for example yaxis="y2") that were
+        never given an explicit layout object, as happens when subplots
+        are built by assigning axes directly instead of with
+        make_subplots. Called by the code generated update_*/for_each_*
+        axis methods, which modify the figure, so that they cover every
+        axis in use. The select_* methods are queries over existing
+        axes and do not call this.
+        """
+        if prefix not in ("xaxis", "yaxis"):
+            return
+        if row is not None or col is not None or secondary_y is not None:
+            # Row/col/secondary_y selection uses the subplot grid, where
+            # make_subplots has already created the axis objects.
+            return
+        axis_ref_re = re.compile(r"^%s([1-9][0-9]*)?$" % prefix[0])
+        existing_keys = set(self.layout)
+        for trace in self.data:
+            axis_ref = trace._props.get(prefix)
+            if not isinstance(axis_ref, str):
+                continue
+            match = axis_ref_re.match(axis_ref)
+            if match is None:
+                continue
+            suffix = match.group(1) or ""
+            if suffix == "1":
+                suffix = ""
+            layout_key = prefix + suffix
+            if layout_key not in existing_keys:
+                self.layout[layout_key] = {}
+                existing_keys.add(layout_key)
+
     def _select_layout_subplots_by_prefix(
         self, prefix, selector=None, row=None, col=None, secondary_y=None
     ):
@@ -1444,30 +1480,6 @@ class BaseFigure(object):
                                 )
         else:
             container_to_row_col = None
-
-            if prefix in ("xaxis", "yaxis"):
-                # Traces may reference axes (for example yaxis="y2") that
-                # were never given an explicit layout object, as happens
-                # when subplots are built by assigning axes directly
-                # instead of with make_subplots. Materialize those axes
-                # so that select_*/update_* cover every axis in use, not
-                # just the ones already present in the layout.
-                axis_ref_re = re.compile(r"^%s([1-9][0-9]*)?$" % prefix[0])
-                existing_keys = set(self.layout)
-                for trace in self.data:
-                    axis_ref = trace._props.get(prefix)
-                    if not isinstance(axis_ref, str):
-                        continue
-                    match = axis_ref_re.match(axis_ref)
-                    if match is None:
-                        continue
-                    suffix = match.group(1) or ""
-                    if suffix == "1":
-                        suffix = ""
-                    layout_key = prefix + suffix
-                    if layout_key not in existing_keys:
-                        self.layout[layout_key] = {}
-                        existing_keys.add(layout_key)
 
         layout_keys_filters = [
             lambda k: k.startswith(prefix) and self.layout[k] is not None,

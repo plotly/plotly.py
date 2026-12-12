@@ -613,7 +613,10 @@ class TestSelectForEachUpdateSubplots(TestCase):
             layout=dict(grid=dict(rows=3, columns=1)),
         )
 
-        self.assertEqual(len(list(fig.select_yaxes())), 3)
+        # select_yaxes is a query over existing axes: it must not
+        # create the missing yaxis2/yaxis3 layout objects.
+        self.assertEqual(len(list(fig.select_yaxes())), 1)
+        self.assertNotIn("yaxis2", fig.to_plotly_json()["layout"])
 
         fig.update_yaxes(dict(rangemode="tozero"))
 
@@ -639,7 +642,9 @@ class TestSelectForEachUpdateSubplots(TestCase):
         self.assertEqual(layout["xaxis2"]["rangemode"], "tozero")
         self.assertNotIn("xaxis1", layout)
 
-    def test_select_axes_ignores_non_axis_traces(self):
+    def test_for_each_axis_referenced_by_traces_only(self):
+        # for_each_* modifies the figure, so like update_* it creates
+        # missing axis objects; non-axis traces such as pie are ignored.
         fig = go.Figure(
             data=[
                 go.Pie(values=[1, 2]),
@@ -647,5 +652,11 @@ class TestSelectForEachUpdateSubplots(TestCase):
             ]
         )
 
-        self.assertEqual(len(list(fig.select_yaxes())), 2)
+        self.assertEqual(len(list(fig.select_yaxes())), 1)
+
+        fig.for_each_yaxis(lambda axis: axis.update(rangemode="tozero"))
+
+        layout = fig.to_plotly_json()["layout"]
+        self.assertEqual(layout["yaxis"]["rangemode"], "tozero")
+        self.assertEqual(layout["yaxis2"]["rangemode"], "tozero")
         self.assertEqual(len(list(fig.select_xaxes())), 1)
