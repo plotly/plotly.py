@@ -2501,10 +2501,19 @@ def get_groups_and_orders(args, grouper):
         required_grouper = [group for group in orders if group in grouper]
         grouped = dict(df.group_by(required_grouper, drop_null_keys=True).__iter__())
 
+        ranks = {}
+        for group in required_grouper:
+            # Explicit orders were already deduplicated, and inferred orders
+            # come from unique(). Keep the first position for equal values.
+            positions = {}
+            for index, value in enumerate(orders[group]):
+                positions.setdefault(value, index)
+            ranks[group] = positions
+
         sorted_group_names = sorted(
             grouped.keys(),
             key=lambda values: [
-                orders[group].index(value) if value in orders[group] else -1
+                ranks[group].get(value, -1)
                 for group, value in zip(required_grouper, values)
             ],
         )
