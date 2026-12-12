@@ -34,7 +34,7 @@ def create_table(
     **kwargs,
 ):
     """
-    Function that creates data tables.
+    Returns a figure that displays a table as an annotated heatmap.
 
     See also the plotly.graph_objects trace
     :class:`plotly.graph_objects.Table`
@@ -57,6 +57,7 @@ def create_table(
         These kwargs describe other attributes about the annotated Heatmap
         trace such as the colorscale. For more information on valid kwargs
         call help(plotly.graph_objs.Heatmap)
+    :rtype (plotly.graph_objects.Figure): A figure containing the table.
 
     Example 1: Simple Plotly Table
 
