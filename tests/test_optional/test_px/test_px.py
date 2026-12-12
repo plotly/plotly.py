@@ -9,6 +9,12 @@ import numpy as np
 import pytest
 
 
+def test_group_order_with_repeated_categories():
+    df = pd.DataFrame({"group": ["b", "a", "c", "a"], "x": [1, 2, 3, 4]})
+    fig = px.scatter(df, x="x", y="x", color="group", category_orders={"group": ["c", "c", "b"]})
+    assert [trace.name for trace in fig.data] == ["c", "b", "a"]
+
+
 def test_scatter(backend):
     iris = nw.from_native(px.data.iris(return_type=backend))
     fig = px.scatter(iris.to_native(), x="sepal_width", y="sepal_length")
