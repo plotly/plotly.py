@@ -263,7 +263,7 @@ def create_trisurf(
     aspectratio=None,
 ):
     """
-    Returns figure for a triangulated surface plot
+    Returns a figure for a triangulated surface plot.
 
     :param (array) x: data values of x in a 1D array
     :param (array) y: data values of y in a 1D array
@@ -301,6 +301,7 @@ def create_trisurf(
     :param (int|float) width: the width of the plot (in pixels)
     :param (dict) aspectratio: a dictionary of the aspect ratio values for
         the x, y and z axes. 'x', 'y' and 'z' take (int|float) values
+    :rtype (plotly.graph_objects.Figure): A figure containing the triangulated surface.
 
     Example 1: Sphere
 
