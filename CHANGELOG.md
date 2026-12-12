@@ -4,6 +4,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Changed
+- Speed up reordering and removing traces through `Figure.data`.
 
 ## [7.2.0] - 2026-11-24
 
