@@ -4,6 +4,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Fixed
+- Fix `update_xaxes`/`update_yaxes` and `for_each_xaxis`/`for_each_yaxis` missing axes that are referenced by traces but have no explicit layout object, as happens when subplots are built by assigning `xaxis`/`yaxis` directly on traces instead of with `make_subplots`; previously only the first axis was updated. `select_xaxes`/`select_yaxes` remain queries over existing axes and do not create missing ones
 
 ## [7.2.0] - 2026-11-24
 

@@ -599,3 +599,64 @@ class TestSelectForEachUpdateSubplots(TestCase):
             fig.layout.xaxis.to_plotly_json(),
             {"title": {"font": {"family": "Courier"}}},
         )
+
+    def test_update_axes_referenced_by_traces_only(self):
+        # Subplots built by assigning axes directly on traces, without
+        # make_subplots, have no explicit yaxis2/yaxis3 layout objects.
+        # update_yaxes must still reach every axis the traces use.
+        fig = go.Figure(
+            data=[
+                go.Scatter(x=[1, 2], y=[3, 2], xaxis="x", yaxis="y"),
+                go.Scatter(x=[1, 2], y=[3, 2], xaxis="x", yaxis="y2"),
+                go.Scatter(x=[1, 2], y=[3, 2], xaxis="x", yaxis="y3"),
+            ],
+            layout=dict(grid=dict(rows=3, columns=1)),
+        )
+
+        # select_yaxes is a query over existing axes: it must not
+        # create the missing yaxis2/yaxis3 layout objects.
+        self.assertEqual(len(list(fig.select_yaxes())), 1)
+        self.assertNotIn("yaxis2", fig.to_plotly_json()["layout"])
+
+        fig.update_yaxes(dict(rangemode="tozero"))
+
+        layout = fig.to_plotly_json()["layout"]
+        for key in ("yaxis", "yaxis2", "yaxis3"):
+            self.assertEqual(layout[key]["rangemode"], "tozero")
+
+    def test_update_xaxes_referenced_by_traces_only(self):
+        fig = go.Figure(
+            data=[
+                go.Scatter(x=[1], y=[1], xaxis="x", yaxis="y"),
+                go.Scatter(x=[1], y=[1], xaxis="x2", yaxis="y"),
+                # Duplicate and explicit "x1" references select one axis.
+                go.Scatter(x=[1], y=[1], xaxis="x2", yaxis="y"),
+                go.Scatter(x=[1], y=[1], xaxis="x1", yaxis="y"),
+            ]
+        )
+
+        fig.update_xaxes(dict(rangemode="tozero"))
+
+        layout = fig.to_plotly_json()["layout"]
+        self.assertEqual(layout["xaxis"]["rangemode"], "tozero")
+        self.assertEqual(layout["xaxis2"]["rangemode"], "tozero")
+        self.assertNotIn("xaxis1", layout)
+
+    def test_for_each_axis_referenced_by_traces_only(self):
+        # for_each_* modifies the figure, so like update_* it creates
+        # missing axis objects; non-axis traces such as pie are ignored.
+        fig = go.Figure(
+            data=[
+                go.Pie(values=[1, 2]),
+                go.Scatter(x=[1], y=[1], yaxis="y2"),
+            ]
+        )
+
+        self.assertEqual(len(list(fig.select_yaxes())), 1)
+
+        fig.for_each_yaxis(lambda axis: axis.update(rangemode="tozero"))
+
+        layout = fig.to_plotly_json()["layout"]
+        self.assertEqual(layout["yaxis"]["rangemode"], "tozero")
+        self.assertEqual(layout["yaxis2"]["rangemode"], "tozero")
+        self.assertEqual(len(list(fig.select_xaxes())), 1)

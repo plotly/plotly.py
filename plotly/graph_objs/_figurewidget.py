@@ -19995,6 +19995,7 @@ class FigureWidget(BaseFigureWidget):
         self
             Returns the FigureWidget object that the method was called on
         """
+        self._create_missing_trace_axes("xaxis", row, col)
         for obj in self.select_xaxes(selector=selector, row=row, col=col):
             fn(obj)
 
@@ -20041,6 +20042,7 @@ class FigureWidget(BaseFigureWidget):
         self
             Returns the FigureWidget object that the method was called on
         """
+        self._create_missing_trace_axes("xaxis", row, col)
         for obj in self.select_xaxes(selector=selector, row=row, col=col):
             obj.update(patch, overwrite=overwrite, **kwargs)
 
@@ -20135,6 +20137,7 @@ class FigureWidget(BaseFigureWidget):
         self
             Returns the FigureWidget object that the method was called on
         """
+        self._create_missing_trace_axes("yaxis", row, col, secondary_y=secondary_y)
         for obj in self.select_yaxes(
             selector=selector, row=row, col=col, secondary_y=secondary_y
         ):
@@ -20202,6 +20205,7 @@ class FigureWidget(BaseFigureWidget):
         self
             Returns the FigureWidget object that the method was called on
         """
+        self._create_missing_trace_axes("yaxis", row, col, secondary_y=secondary_y)
         for obj in self.select_yaxes(
             selector=selector, row=row, col=col, secondary_y=secondary_y
         ):
