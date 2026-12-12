@@ -378,20 +378,24 @@ def make_trace_kwargs(args, trace_spec, trace_data, mapping_labels, sizeref):
                     elif not x.dtype.is_numeric():
                         try:
                             x = x.cast(nw.Float64())
-                        except ValueError:
+                        except Exception as err:
+                            # The error raised depends on the dataframe library, e.g.
+                            # ValueError for pandas, InvalidOperationError for polars,
+                            # TypeError for pandas object columns of `datetime.date`
                             raise ValueError(
                                 "Could not convert value of 'x' ('%s') into a numeric type. "
                                 "If 'x' contains stringified dates, please convert to a datetime column."
                                 % args["x"]
-                            )
+                            ) from err
 
                     if not y.dtype.is_numeric():
                         try:
                             y = y.cast(nw.Float64())
-                        except ValueError:
+                        except Exception as err:
                             raise ValueError(
-                                "Could not convert value of 'y' into a numeric type."
-                            )
+                                "Could not convert value of 'y' ('%s') into a numeric type."
+                                % args["y"]
+                            ) from err
 
                     # preserve original values of "x" in case they're dates
                     # otherwise numpy/pandas can mess with the timezones
