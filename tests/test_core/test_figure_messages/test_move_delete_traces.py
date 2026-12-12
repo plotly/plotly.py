@@ -66,9 +66,13 @@ class TestMoveDeleteTracesMessages(TestCase):
         self.assertFalse(self.figure._send_moveTraces_msg.called)
 
     def test_move_and_delete_traces(self):
-        # Delete middle trace
         traces = self.figure.data
+        original_data = self.figure._data
+        self.figure._data_defaults = [{"i": i} for i in range(3)]
         self.figure.data = [traces[2], traces[0]]
+        self.assertIs(self.figure._data, original_data)
+        self.assertEqual(self.figure._data_defaults, [{"i": 2}, {"i": 0}])
+        self.assertIsNone(traces[1]._parent)
 
         # Check messages
         self.figure._send_deleteTraces_msg.assert_called_once_with([1])

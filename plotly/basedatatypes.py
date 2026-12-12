@@ -1036,74 +1036,30 @@ class BaseFigure(object):
                 delete_inds.append(i)
 
                 # Unparent trace object to be removed
-                old_trace = self.data[i]
-                old_trace._orphan_props.update(deepcopy(old_trace._props))
-                old_trace._parent = None
-                old_trace._trace_ind = None
+                trace._orphan_props.update(deepcopy(trace._props))
+                trace._parent = None
+                trace._trace_ind = None
 
-        # ### Compute trace props / defaults after removal ###
-        traces_props_post_removal = [t for t in self._data]
-        traces_prop_defaults_post_removal = [t for t in self._data_defaults]
-        uids_post_removal = [id(trace_data) for trace_data in self.data]
-
-        for i in reversed(delete_inds):
-            del traces_props_post_removal[i]
-            del traces_prop_defaults_post_removal[i]
-            del uids_post_removal[i]
-
-            # Modify in-place so we don't trigger serialization
-            del self._data[i]
-
+        # Keep the original indices for defaults and the post-delete indices
+        # for the widget's move message.
+        original = {uid: i for i, uid in enumerate(orig_uids)}
+        defaults = [self._data_defaults[original[uid]] for uid in new_uids]
+        positions = {uid: i for i, uid in enumerate(new_uids)}
+        kept = [uid for uid in orig_uids if uid in positions]
         if delete_inds:
-            # Update widget, if any
+            self._data[:] = [self._data[original[uid]] for uid in kept]
             self._send_deleteTraces_msg(delete_inds)
 
-        # Move traces
-        # -----------
+        if kept != new_uids:
+            new_inds = [positions[uid] for uid in kept]
+            # Preserve list identity to avoid triggering widget serialization.
+            reordered = list(self._data)
+            for index, destination in enumerate(new_inds):
+                reordered[destination] = self._data[index]
+            self._data[:] = reordered
+            self._send_moveTraces_msg(list(range(len(kept))), new_inds)
 
-        # ### Compute new index for each remaining trace ###
-        new_inds = []
-        for uid in uids_post_removal:
-            new_inds.append(new_uids.index(uid))
-
-        # ### Compute current index for each remaining trace ###
-        current_inds = list(range(len(traces_props_post_removal)))
-
-        # ### Check whether a move is needed ###
-        if not all([i1 == i2 for i1, i2 in zip(new_inds, current_inds)]):
-            # #### Save off index lists for moveTraces message ####
-            msg_current_inds = current_inds
-            msg_new_inds = new_inds
-
-            # #### Reorder trace elements ####
-            # We do so in-place so we don't trigger traitlet property
-            # serialization for the FigureWidget case
-            # ##### Remove by curr_inds in reverse order #####
-            moving_traces_data = []
-            for ci in reversed(current_inds):
-                # Push moving traces data to front of list
-                moving_traces_data.insert(0, self._data[ci])
-                del self._data[ci]
-
-            # #### Sort new_inds and moving_traces_data by new_inds ####
-            new_inds, moving_traces_data = zip(
-                *sorted(zip(new_inds, moving_traces_data))
-            )
-
-            # #### Insert by new_inds in forward order ####
-            for ni, trace_data in zip(new_inds, moving_traces_data):
-                self._data.insert(ni, trace_data)
-
-            # #### Update widget, if any ####
-            self._send_moveTraces_msg(msg_current_inds, msg_new_inds)
-
-        # ### Update data defaults ###
-        # There is to front-end syncronization to worry about so this
-        # operations doesn't need to be in-place
-        self._data_defaults = [
-            _trace
-            for i, _trace in sorted(zip(new_inds, traces_prop_defaults_post_removal))
-        ]
+        self._data_defaults = defaults
 
         # Update trace objects tuple
         self._data_objs = list(new_data)
