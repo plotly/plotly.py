@@ -4,6 +4,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Changed
+- Speed up preparing batch updates that change many traces.
 
 ## [7.2.0] - 2026-11-24
 

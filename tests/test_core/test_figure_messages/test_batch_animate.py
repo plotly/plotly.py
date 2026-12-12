@@ -20,6 +20,12 @@ class TestBatchAnimateMessage(TestCase):
         # Mock out the message method
         self.figure._send_animate_msg = MagicMock()
 
+    def test_batch_edits_follow_trace_order(self):
+        self.figure._batch_trace_edits = {1: {"name": "second"}, 0: {"name": "first"}}
+        styles, _, indices = self.figure._build_update_params_from_batch()
+        self.assertEqual(indices, [0, 1])
+        self.assertEqual(styles["name"], ["first", "second"])
+
     def test_batch_animate(self):
         with self.figure.batch_animate(easing="elastic", duration=1200):
             # Assign trace property

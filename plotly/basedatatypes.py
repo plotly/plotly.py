@@ -3109,9 +3109,8 @@ Invalid property path '{key_path_str}' for layout
         }
 
         # Fill in values
-        for trace_ind, trace_style in batch_style_commands.items():
-            for trace_prop, trace_val in trace_style.items():
-                restyle_trace_index = trace_indexes.index(trace_ind)
+        for restyle_trace_index, trace_ind in enumerate(trace_indexes):
+            for trace_prop, trace_val in batch_style_commands[trace_ind].items():
                 restyle_data[trace_prop][restyle_trace_index] = trace_val
 
         # Handle Layout
