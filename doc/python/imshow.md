@@ -231,15 +231,17 @@ fig.show()
 
 ### Automatic contrast rescaling in `px.imshow`
 
-When `zmin` and `zmax` are not specified, the `contrast_rescaling` arguments determines how `zmin` and `zmax` are computed. For `contrast_rescaling='minmax'`, the extrema of the data range are used. For `contrast_rescaling='infer'`, a heuristic based on the data type is used:
-- for integer data types, `zmin` and `zmax` correspond to the extreme values of the data type, for example 0 and 255 for `uint8`, 0 and 65535 for `uint16`, etc.
+When `zmin` and `zmax` are not specified, the `contrast_rescaling` argument determines how they are computed. For `contrast_rescaling='minmax'`, the extrema of the data range are used. For `contrast_rescaling='infer'`, a heuristic based on the data type is used:
+- for `uint8` data, Plotly Express leaves the limits unset and uses the trace defaults. For `uint16` data, it uses 0 and 65535.
 - for float numbers, the maximum value of the data is computed, and zmax is 1 if the max is smaller than 1, 255 if the max is smaller than 255, etc. (with higher thresholds 2**16 - 1 and 2**32 -1).
 
-These two modes can be used for single- and multichannel data. The default value is to use `'minmax'` for single-channel data (as in a Heatmap trace) and `infer` for multi-channel data (which often consist of uint8 data). In the example below we override the default value by setting `contrast_rescaling='infer'` for a single-channel image.
+The default is `'minmax'` for single-channel data and `'infer'` for multichannel data. In this single-channel image, the brightest pixel has a value of 32767. Setting `contrast_rescaling='infer'` uses the full `uint16` range, so the brightest pixel falls halfway up the color scale.
 
 ```python
+import numpy as np
 import plotly.express as px
-img = np.arange(100, dtype=np.uint8).reshape((10, 10))
+
+img = np.linspace(0, 32767, 100, dtype=np.uint16).reshape(10, 10)
 fig = px.imshow(img, contrast_rescaling='infer')
 fig.show()
 ```
