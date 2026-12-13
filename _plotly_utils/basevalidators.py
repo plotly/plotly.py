@@ -2494,6 +2494,42 @@ class TitleValidator(CompoundValidator):
         return super(TitleValidator, self).validate_coerce(v, skip_invalid=skip_invalid)
 
 
+class MethodArgsValidator(InfoArrayValidator):
+    """
+    This is a special validator for the args of updatemenu buttons and slider
+    steps (e.g. layout.updatemenu.button.args). plotly.js passes these to
+    Plotly.restyle, relayout or update as they are, and it no longer accepts
+    a string or number for a title. So, as TitleValidator does for figure
+    properties, a string or number title in these args is moved to title.text
+    """
+
+    def validate_coerce(self, v):
+        v = super(MethodArgsValidator, self).validate_coerce(v)
+        if v is not None:
+            v = [self._move_titles_to_text(el) for el in v]
+        return v
+
+    @staticmethod
+    def _move_titles_to_text(arg, nested=False):
+        # Returns a new dict rather than changing the one passed in
+        if not isinstance(arg, dict):
+            return arg
+        new_arg = {}
+        for key, val in arg.items():
+            if isinstance(val, dict):
+                val = MethodArgsValidator._move_titles_to_text(val, nested=True)
+            elif isinstance(val, (str, int, float)) and isinstance(key, str):
+                if nested and key == "title":
+                    # e.g. {"xaxis": {"title": "x"}}
+                    val = {"text": val}
+                elif not nested and (key == "title" or key.endswith(".title")):
+                    # e.g. {"xaxis.title": "x"}. Setting title.text only
+                    # keeps the rest of the title, such as its font
+                    key = key + ".text"
+            new_arg[key] = val
+        return new_arg
+
+
 class CompoundArrayValidator(BaseValidator):
     def __init__(self, plotly_name, parent_name, data_class_str, data_docs, **kwargs):
         super(CompoundArrayValidator, self).__init__(
