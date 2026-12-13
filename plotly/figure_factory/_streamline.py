@@ -40,6 +40,8 @@ def create_streamline(
     """
     Returns a figure for a streamline plot.
 
+    Streamlines stop where the interpolated speed is zero or non-finite.
+
     :param (list|ndarray) x: 1 dimensional, evenly spaced list or array
     :param (list|ndarray) y: 1 dimensional, evenly spaced list or array
     :param (ndarray) u: 2 dimensional array
@@ -129,6 +131,10 @@ def create_streamline(
     return graph_objs.Figure(data=data, layout=layout)
 
 
+class _InvalidSpeed(Exception):
+    """The current streamline has no defined direction at this point."""
+
+
 class _Streamline(object):
     """
     Refer to FigureFactory.create_streamline() for docstring
@@ -157,6 +163,8 @@ class _Streamline(object):
         self.u = self.u / (self.x[-1] - self.x[0])
         self.v = self.v / (self.y[-1] - self.y[0])
         self.speed = np.sqrt(self.u**2 + self.v**2)
+        # Avoid multiplying infinity by zero during bilinear interpolation.
+        self.speed[np.isinf(self.speed)] = np.nan
 
         # Rescale u and v for integrations.
         self.u *= len(self.x)
@@ -202,16 +210,17 @@ class _Streamline(object):
         """
 
         def f(xi, yi):
-            dt_ds = 1.0 / self.value_at(self.speed, xi, yi)
+            speed = self.value_at(self.speed, xi, yi)
+            if speed == 0 or not math.isfinite(speed):
+                raise _InvalidSpeed
+            dt_ds = 1.0 / speed
             ui = self.value_at(self.u, xi, yi)
             vi = self.value_at(self.v, xi, yi)
             return ui * dt_ds, vi * dt_ds
 
         def g(xi, yi):
-            dt_ds = 1.0 / self.value_at(self.speed, xi, yi)
-            ui = self.value_at(self.u, xi, yi)
-            vi = self.value_at(self.v, xi, yi)
-            return -ui * dt_ds, -vi * dt_ds
+            dx, dy = f(xi, yi)
+            return -dx, -dy
 
         def check(xi, yi):
             return (0 <= xi < len(self.x) - 1) and (0 <= yi < len(self.y) - 1)
@@ -235,7 +244,7 @@ class _Streamline(object):
                     k2x, k2y = f(xi + 0.5 * ds * k1x, yi + 0.5 * ds * k1y)
                     k3x, k3y = f(xi + 0.5 * ds * k2x, yi + 0.5 * ds * k2y)
                     k4x, k4y = f(xi + ds * k3x, yi + ds * k3y)
-                except IndexError:
+                except (IndexError, _InvalidSpeed):
                     break
                 xi += ds * (k1x + 2 * k2x + 2 * k3x + k4x) / 6.0
                 yi += ds * (k1y + 2 * k2y + 2 * k3y + k4y) / 6.0

@@ -4,6 +4,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Fixed
+- Fix `create_streamline` failing on vector fields with zero or non-finite speeds [[#1451](https://github.com/plotly/plotly.py/issues/1451)].
 
 ## [7.2.0] - 2026-11-24
 

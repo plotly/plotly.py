@@ -86,6 +86,31 @@ class TestStreamline(TestCaseNoTemplate):
         }
         self.assertRaises(PlotlyError, ff.create_streamline, **kwargs)
 
+    def test_stationary_field(self):
+        axis = np.arange(4)
+        velocity = np.zeros((4, 4))
+        with np.errstate(divide="raise", invalid="raise"):
+            fig = ff.create_streamline(axis, axis, velocity, velocity, density=0.2)
+
+        self.assertEqual(len(fig.data[0].x), 0)
+        self.assertEqual(len(fig.data[0].y), 0)
+
+    def test_streamlines_stop_at_stationary_or_missing_data(self):
+        axis = np.arange(8)
+        v = np.zeros((8, 8))
+        for speed in (0, np.nan, np.inf):
+            with self.subTest(speed=speed):
+                u = np.ones_like(v)
+                u[:, 3:5] = speed
+                with np.errstate(divide="raise", invalid="raise"):
+                    fig = ff.create_streamline(axis, axis, u, v, density=0.2)
+
+                # Keep the moving parts on both sides of the gap.
+                x = np.asarray(fig.data[0].x)
+                self.assertTrue(np.any(x < 3))
+                self.assertTrue(np.any(x > 4))
+                self.assertFalse(np.any((x > 3) & (x < 4)))
+
     def test_simple_streamline(self):
         # Need np to check streamline data,
         # this checks that the first 101 x and y values from streamline are
