@@ -4,6 +4,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Changed
+- Use Python's built-in `json` engine by default when reading and writing JSON. Set `plotly.io.json.config.default_engine = "auto"` to restore automatic selection of `orjson` when installed. [[#5978](https://github.com/plotly/plotly.py/issues/5978)]
 
 ## [7.2.0] - 2026-11-24
 

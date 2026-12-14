@@ -13,7 +13,7 @@ class JsonConfig(object):
     _valid_engines = ("json", "orjson", "auto")
 
     def __init__(self):
-        self._default_engine = "auto"
+        self._default_engine = "json"
 
     @property
     def default_engine(self):
@@ -38,6 +38,20 @@ class JsonConfig(object):
         orjson = get_module("orjson")
         if orjson is None:
             raise ValueError("The orjson engine requires the orjson package")
+        return orjson
+
+    def _get_orjson(self, engine):
+        """Return the selected orjson module, or None for the built-in engine."""
+        if engine is None:
+            engine = self.default_engine
+
+        if engine == "json":
+            return None
+        if engine == "auto":
+            return get_module("orjson")
+        if engine == "orjson":
+            return self.validate_orjson()
+        raise ValueError("Invalid json engine: %s" % engine)
 
 
 config = JsonConfig()
@@ -92,8 +106,8 @@ def to_json_plotly(plotly_object, pretty=False, engine=None):
           - "json" for an engine based on the built-in Python json module
           - "orjson" for a faster engine that requires the orjson package
           - "auto" for the "orjson" engine if available, otherwise "json"
-        If not specified, the default engine is set to the current value of
-        plotly.io.json.config.default_engine.
+        If omitted, this uses plotly.io.json.config.default_engine, which
+        defaults to "json".
 
     Returns
     -------
@@ -104,19 +118,7 @@ def to_json_plotly(plotly_object, pretty=False, engine=None):
     --------
     to_json : Convert a plotly Figure to JSON with validation
     """
-    orjson = get_module("orjson", should_load=True)
-
-    # Determine json engine
-    if engine is None:
-        engine = config.default_engine
-
-    if engine == "auto":
-        if orjson is not None:
-            engine = "orjson"
-        else:
-            engine = "json"
-    elif engine not in ["orjson", "json"]:
-        raise ValueError("Invalid json engine: %s" % engine)
+    orjson = config._get_orjson(engine)
 
     modules = {
         "sage_all": get_module("sage.all", should_load=False),
@@ -127,7 +129,7 @@ def to_json_plotly(plotly_object, pretty=False, engine=None):
 
     # Dump to a JSON string and return
     # --------------------------------
-    if engine == "json":
+    if orjson is None:
         opts = {}
         if pretty:
             opts["indent"] = 2
@@ -140,8 +142,7 @@ def to_json_plotly(plotly_object, pretty=False, engine=None):
         return _safe(
             json.dumps(plotly_object, cls=PlotlyJSONEncoder, **opts), _swap_json
         )
-    elif engine == "orjson":
-        JsonConfig.validate_orjson()
+    else:
         opts = orjson.OPT_NON_STR_KEYS | orjson.OPT_SERIALIZE_NUMPY
 
         if pretty:
@@ -195,8 +196,8 @@ def to_json(fig, validate=True, pretty=False, remove_uids=True, engine=None):
           - "json" for an engine based on the built-in Python json module
           - "orjson" for a faster engine that requires the orjson package
           - "auto" for the "orjson" engine if available, otherwise "json"
-        If not specified, the default engine is set to the current value of
-        plotly.io.json.config.default_engine.
+        If omitted, this uses plotly.io.json.config.default_engine, which
+        defaults to "json".
 
     Returns
     -------
@@ -248,8 +249,8 @@ def write_json(fig, file, validate=True, pretty=False, remove_uids=True, engine=
           - "json" for an engine based on the built-in Python json module
           - "orjson" for a faster engine that requires the orjson package
           - "auto" for the "orjson" engine if available, otherwise "json"
-        If not specified, the default engine is set to the current value of
-        plotly.io.json.config.default_engine.
+        If omitted, this uses plotly.io.json.config.default_engine, which
+        defaults to "json".
     Returns
     -------
     None
@@ -312,8 +313,8 @@ def from_json_plotly(value, engine=None):
             package
           - if "auto" use orjson module if available, otherwise use the json module
 
-        If not specified, the default engine is set to the current value of
-        plotly.io.json.config.default_engine.
+        If omitted, this uses plotly.io.json.config.default_engine, which
+        defaults to "json".
 
     Returns
     -------
@@ -323,8 +324,6 @@ def from_json_plotly(value, engine=None):
     --------
     from_json_plotly : Parse JSON with plotly conventions into a dict
     """
-    orjson = get_module("orjson", should_load=True)
-
     # Validate value
     # --------------
     if not isinstance(value, (str, bytes)):
@@ -334,20 +333,9 @@ from_json_plotly requires a string or bytes argument but received value of type 
     Received value: {value}""".format(typ=type(value), value=value)
         )
 
-    # Determine json engine
-    if engine is None:
-        engine = config.default_engine
+    orjson = config._get_orjson(engine)
 
-    if engine == "auto":
-        if orjson is not None:
-            engine = "orjson"
-        else:
-            engine = "json"
-    elif engine not in ["orjson", "json"]:
-        raise ValueError("Invalid json engine: %s" % engine)
-
-    if engine == "orjson":
-        JsonConfig.validate_orjson()
+    if orjson is not None:
         # orjson handles bytes input natively
         value_dict = orjson.loads(value)
     else:
@@ -383,8 +371,8 @@ def from_json(value, output_type="Figure", skip_invalid=False, engine=None):
             package
           - if "auto" use orjson module if available, otherwise use the json module
 
-        If not specified, the default engine is set to the current value of
-        plotly.io.json.config.default_engine.
+        If omitted, this uses plotly.io.json.config.default_engine, which
+        defaults to "json".
 
     Raises
     ------
@@ -439,8 +427,8 @@ def read_json(file, output_type="Figure", skip_invalid=False, engine=None):
             package
           - if "auto" use orjson module if available, otherwise use the json module
 
-        If not specified, the default engine is set to the current value of
-        plotly.io.json.config.default_engine.
+        If omitted, this uses plotly.io.json.config.default_engine, which
+        defaults to "json".
 
     Returns
     -------

@@ -269,8 +269,8 @@ It is important to note that `FigureWidget` does not use the renderers framework
 
 No matter the approach chosen to display a figure, [the figure data structure](https://plotly.com/python/figure-structure/) is first (automatically, internally) serialized into a JSON string before being transferred from the Python context to the browser (or [to an HTML file first](https://plotly.com/python/interactive-html-export/) or [to Kaleido for static image export](https://plotly.com/python/static-image-export/)).
 
-*New in v5.0*
+Plotly uses Python's built-in `json` module by default, even when [`orjson`](https://github.com/ijl/orjson) is installed. For large figures, `orjson` can speed up serialization. To restore automatic selection, set `plotly.io.json.config.default_engine = "auto"`. Plotly will then use `orjson` if available and fall back to `json` otherwise.
 
-The default JSON serialization mechanism can be slow for figures with many data points or with large `numpy` arrays or data frames. **If [the `orjson` package](https://github.com/ijl/orjson) is installed**, `plotly` will use that instead of the built-in `json` package, which can lead to **5-10x** speedups for large figures.
+To select `orjson` for a single call, use `fig.to_json(engine="orjson")`. This requires the `orjson` package.
 
 Once a figure is serialized to JSON, it must be rendered by a browser, either immediately in the user's browser, at some later point if the figure is exported to HTML, or immediately in Kaleido's internal headless browser for static image export. Rendering time is generally proportional to the total number of data points in the figure, the number of traces and the number of subplots. In situations where rendering performance is slow, we recommend considering [the use of `plotly` WebGL traces](/python/webgl-vs-svg/) to exploit GPU-accelerated rendering in the browser, or [using the Datashader library to do Python-side rendering](/python/datashader/) before using `px.imshow()` to render the figure.

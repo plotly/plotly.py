@@ -1,5 +1,6 @@
 import pytest
 import plotly.io.json as pio
+from plotly.io import _json
 import plotly.graph_objects as go
 import plotly.express as px
 import numpy as np
@@ -131,6 +132,43 @@ def datetime_value(request):
 )
 def datetime_array(request, datetime_value):
     return request.param([datetime_value] * 3)
+
+
+# Engine selection
+def test_default_json_engine():
+    assert pio.config.default_engine == "json"
+
+
+def test_json_overrides_auto_without_loading_orjson(monkeypatch):
+    def check_module(name, should_load=True):
+        assert name != "orjson"
+        return get_module(name, should_load=should_load)
+
+    monkeypatch.setattr(_json, "get_module", check_module)
+    monkeypatch.setattr(pio.config, "default_engine", "auto")
+    check_roundtrip({"label": "café"}, engine="json", pretty=False)
+
+
+def test_missing_orjson(monkeypatch):
+    def without_orjson(name, should_load=True):
+        if name == "orjson":
+            return None
+        return get_module(name, should_load=should_load)
+
+    monkeypatch.setattr(_json, "get_module", without_orjson)
+    check_roundtrip({"label": "café"}, engine="auto", pretty=False)
+    with pytest.raises(ValueError, match="requires the orjson package"):
+        pio.to_json_plotly({}, engine="orjson")
+    with pytest.raises(ValueError, match="requires the orjson package"):
+        pio.from_json_plotly("{}", engine="orjson")
+
+
+@pytest.mark.skipif(orjson is None, reason="requires orjson")
+def test_configured_auto_uses_orjson(monkeypatch):
+    monkeypatch.setattr(pio.config, "default_engine", "auto")
+    value = {"label": "café"}
+    assert pio.to_json_plotly(value) == pio.to_json_plotly(value, engine="orjson")
+    assert pio.to_json_plotly(value) != pio.to_json_plotly(value, engine="json")
 
 
 # Encoding tests

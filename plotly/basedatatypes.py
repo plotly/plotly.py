@@ -3439,9 +3439,10 @@ Invalid property path '{key_path_str}' for layout
         engine: str (default None)
             The JSON encoding engine to use. One of:
               - "json" for an encoder based on the built-in Python json module
-              - "orjson" for a fast encoder the requires the orjson package
-            If not specified, the default encoder is set to the current value of
-            plotly.io.json.config.default_encoder.
+              - "orjson" for a faster encoder that requires the orjson package
+              - "auto" to use "orjson" if available, otherwise "json"
+            If omitted, this uses plotly.io.json.config.default_engine, which
+            defaults to "json".
 
         Returns
         -------
@@ -3499,9 +3500,10 @@ Invalid property path '{key_path_str}' for layout
         engine: str (default None)
             The JSON encoding engine to use. One of:
               - "json" for an encoder based on the built-in Python json module
-              - "orjson" for a fast encoder the requires the orjson package
-            If not specified, the default encoder is set to the current value of
-            plotly.io.json.config.default_encoder.
+              - "orjson" for a faster encoder that requires the orjson package
+              - "auto" to use "orjson" if available, otherwise "json"
+            If omitted, this uses plotly.io.json.config.default_engine, which
+            defaults to "json".
 
         Returns
         -------
@@ -5604,9 +5606,10 @@ on_change callbacks are not supported in this case.
         engine: str (default None)
             The JSON encoding engine to use. One of:
               - "json" for an encoder based on the built-in Python json module
-              - "orjson" for a fast encoder the requires the orjson package
-            If not specified, the default encoder is set to the current value of
-            plotly.io.json.config.default_encoder.
+              - "orjson" for a faster encoder that requires the orjson package
+              - "auto" to use "orjson" if available, otherwise "json"
+            If omitted, this uses plotly.io.json.config.default_engine, which
+            defaults to "json".
 
         Returns
         -------

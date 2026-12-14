@@ -4,18 +4,19 @@ from . import version_skip
 
 @version_skip
 def test_dependencies_not_imported():
-    # Check that creating a figure without using numpy and pandas does not result in
-    # the import of numpy and pandas, even if they are installed.
+    # A figure round trip should not import unused optional dependencies.
     assert "plotly" not in sys.modules
     assert "numpy" not in sys.modules
     assert "pandas" not in sys.modules
 
     import plotly.graph_objects as go
+    import plotly.io as pio
 
     fig = go.Figure().add_scatter(x=[0], y=[1])
-    fig.to_json()
+    pio.from_json(fig.to_json())
 
     assert "plotly" in sys.modules
+    assert "orjson" not in sys.modules
     assert "numpy" not in sys.modules
     assert "pandas" not in sys.modules
 
