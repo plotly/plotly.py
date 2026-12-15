@@ -23,5 +23,3 @@ jobs:
       - uses: plotly/repo-triage/check-issue@687e1ee509a46ec003c58ab63dc3f5aa3df050e3 # v0.1.1
         with:
           github-token: ${{ steps.app-token.outputs.token }}
-          # Remove after you review the logs of the first runs
-          dry-run: true
