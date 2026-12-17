@@ -586,18 +586,17 @@ docs = dict(
         "levels in the hierarchy.",
     ],
     ecdfnorm=[
-        "string or `None` (default `'probability'`)",
-        "One of `'probability'` or `'percent'`",
+        "str or `None` (default `'probability'`)",
+        "One of `'probability'` or `'percent'`.",
         "If `None`, values will be raw counts or sums.",
         "If `'probability', values will be probabilities normalized from 0 to 1.",
         "If `'percent', values will be percentages normalized from 0 to 100.",
     ],
     ecdfmode=[
-        "string (default `'standard'`)",
-        "One of `'standard'`, `'complementary'` or `'reversed'`",
+        "str (default `'standard'`)",
+        "One of `'standard'` or `'complementary'`.",
         "If `'standard'`, the ECDF is plotted such that values represent data at or below the point.",
-        "If `'complementary'`, the CCDF is plotted such that values represent data above the point.",
-        "If `'reversed'`, a variant of the CCDF is plotted such that values represent data at or above the point.",
+        "If `'complementary'`, the ECDF is plotted such that values represent data above the point.",
     ],
     text_auto=[
         "bool or string (default `False`)",

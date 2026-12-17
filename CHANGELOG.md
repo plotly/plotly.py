@@ -4,6 +4,9 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Changed
+- `px.ecdf` now draws horizontal ECDFs (`orientation="h"`) as the mirror image of vertical ones (step direction `"vh"` instead of `"hv"`) and starts every curve at zero (or at the total for `ecdfmode="complementary"`). The `"reversed"` value of `ecdfmode` has been removed, leaving `"standard"` and `"complementary"`.
+
 
 ## [7.2.0] - 2026-11-24
 

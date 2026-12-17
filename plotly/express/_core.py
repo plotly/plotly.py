@@ -2395,7 +2395,7 @@ def infer_config(args, constructor, trace_patch, layout_patch):
         trace_patch["line"] = dict(shape=args["line_shape"])
     elif "ecdfmode" in args:
         trace_patch["line"] = dict(
-            shape="vh" if args["ecdfmode"] == "reversed" else "hv"
+            shape="vh" if args.get("orientation", "v") == "h" else "hv"
         )
 
     if "geojson" in args:
@@ -2709,14 +2709,20 @@ def make_figure(args, constructor, trace_patch=None, layout_patch=None):
             if "ecdfmode" in args:
                 base = args["x"] if args["orientation"] == "v" else args["y"]
                 var = args["x"] if args["orientation"] == "h" else args["y"]
-                ascending = args.get("ecdfmode", "standard") != "reversed"
-                group = group.sort(by=base, descending=not ascending, nulls_last=True)
+                group = group.sort(by=base, nulls_last=True)
+
+                # prepend a copy of the first row with `var` set to zero, such that
+                # the ECDF starts at zero (or at the total for the complementary
+                # mode) at the smallest value of `base`
+                head = group.head(1).with_columns(
+                    nw.lit(0, dtype=group.schema[var]).alias(var)
+                )
+                group = nw.concat([head, group], how="vertical")
+
                 group_sum = group.get_column(
                     var
                 ).sum()  # compute here before next line mutates
                 group = group.with_columns(nw.col(var).cum_sum().alias(var))
-                if not ascending:
-                    group = group.sort(by=base, descending=False, nulls_last=True)
 
                 if args.get("ecdfmode", "standard") == "complementary":
                     group = group.with_columns((group_sum - nw.col(var)).alias(var))
