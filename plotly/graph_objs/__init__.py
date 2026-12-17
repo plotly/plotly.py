@@ -1,4 +1,3 @@
-import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -124,6 +123,131 @@ if TYPE_CHECKING:
     from . import violin
     from . import volume
     from . import waterfall
+
+    __all__ = [
+        "bar",
+        "barpolar",
+        "box",
+        "candlestick",
+        "carpet",
+        "choropleth",
+        "choroplethmap",
+        "cone",
+        "contour",
+        "contourcarpet",
+        "densitymap",
+        "funnel",
+        "funnelarea",
+        "heatmap",
+        "histogram",
+        "histogram2d",
+        "histogram2dcontour",
+        "icicle",
+        "image",
+        "indicator",
+        "isosurface",
+        "layout",
+        "mesh3d",
+        "ohlc",
+        "parcats",
+        "parcoords",
+        "pie",
+        "quiver",
+        "sankey",
+        "scatter",
+        "scatter3d",
+        "scattercarpet",
+        "scattergeo",
+        "scattergl",
+        "scattermap",
+        "scatterpolar",
+        "scatterpolargl",
+        "scattersmith",
+        "scatterternary",
+        "splom",
+        "streamtube",
+        "sunburst",
+        "surface",
+        "table",
+        "treemap",
+        "violin",
+        "volume",
+        "waterfall",
+        "Bar",
+        "Barpolar",
+        "Box",
+        "Candlestick",
+        "Carpet",
+        "Choropleth",
+        "Choroplethmap",
+        "Cone",
+        "Contour",
+        "Contourcarpet",
+        "Densitymap",
+        "AngularAxis",
+        "Annotation",
+        "Annotations",
+        "ColorBar",
+        "Contours",
+        "Data",
+        "ErrorX",
+        "ErrorY",
+        "ErrorZ",
+        "Font",
+        "Frames",
+        "Histogram2dcontour",
+        "Legend",
+        "Line",
+        "Margin",
+        "Marker",
+        "RadialAxis",
+        "Scene",
+        "Trace",
+        "XAxis",
+        "XBins",
+        "YAxis",
+        "YBins",
+        "ZAxis",
+        "Figure",
+        "Frame",
+        "Funnel",
+        "Funnelarea",
+        "Heatmap",
+        "Histogram",
+        "Histogram2d",
+        "Histogram2dContour",
+        "Icicle",
+        "Image",
+        "Indicator",
+        "Isosurface",
+        "Layout",
+        "Mesh3d",
+        "Ohlc",
+        "Parcats",
+        "Parcoords",
+        "Pie",
+        "Quiver",
+        "Sankey",
+        "Scatter",
+        "Scatter3d",
+        "Scattercarpet",
+        "Scattergeo",
+        "Scattergl",
+        "Scattermap",
+        "Scatterpolar",
+        "Scatterpolargl",
+        "Scattersmith",
+        "Scatterternary",
+        "Splom",
+        "Streamtube",
+        "Sunburst",
+        "Surface",
+        "Table",
+        "Treemap",
+        "Violin",
+        "Volume",
+        "Waterfall",
+    ]
 else:
     from _plotly_utils.importers import relative_import
 
@@ -258,7 +382,8 @@ else:
     )
 
 
-if sys.version_info < (3, 7) or TYPE_CHECKING:
+__all__.append("FigureWidget")
+if TYPE_CHECKING:
     try:
         import ipywidgets as _ipywidgets
         from packaging.version import Version as _Version
@@ -270,7 +395,6 @@ if sys.version_info < (3, 7) or TYPE_CHECKING:
     except Exception:
         from ..missing_anywidget import FigureWidget
 else:
-    __all__.append("FigureWidget")
     orig_getattr = __getattr__
 
     def __getattr__(import_name):

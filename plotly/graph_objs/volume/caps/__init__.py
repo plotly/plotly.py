@@ -1,10 +1,11 @@
-import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from ._x import X
     from ._y import Y
     from ._z import Z
+
+    __all__ = ["X", "Y", "Z"]
 else:
     from _plotly_utils.importers import relative_import
 

@@ -1,4 +1,3 @@
-import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -7,6 +6,8 @@ if TYPE_CHECKING:
     from ._domain import Domain
     from ._layer import Layer
     from . import layer
+
+    __all__ = ["layer", "Bounds", "Center", "Domain", "Layer"]
 else:
     from _plotly_utils.importers import relative_import
 

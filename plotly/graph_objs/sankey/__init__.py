@@ -1,4 +1,3 @@
-import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -12,6 +11,19 @@ if TYPE_CHECKING:
     from . import legendgrouptitle
     from . import link
     from . import node
+
+    __all__ = [
+        "hoverlabel",
+        "legendgrouptitle",
+        "link",
+        "node",
+        "Domain",
+        "Hoverlabel",
+        "Legendgrouptitle",
+        "Link",
+        "Node",
+        "Textfont",
+    ]
 else:
     from _plotly_utils.importers import relative_import
 

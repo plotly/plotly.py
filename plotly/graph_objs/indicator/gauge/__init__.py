@@ -1,4 +1,3 @@
-import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -10,6 +9,8 @@ if TYPE_CHECKING:
     from . import bar
     from . import step
     from . import threshold
+
+    __all__ = ["axis", "bar", "step", "threshold", "Axis", "Bar", "Step", "Threshold"]
 else:
     from _plotly_utils.importers import relative_import
 

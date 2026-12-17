@@ -1,4 +1,3 @@
-import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -6,6 +5,8 @@ if TYPE_CHECKING:
     from ._pad import Pad
     from ._subtitle import Subtitle
     from . import subtitle
+
+    __all__ = ["subtitle", "Font", "Pad", "Subtitle"]
 else:
     from _plotly_utils.importers import relative_import
 
