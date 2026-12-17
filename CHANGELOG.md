@@ -4,6 +4,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Deprecated
+- Deprecate the matplotlib converter bundled with plotly.py in favor of the separate [`matplotlylib`](https://github.com/plotly/matplotlylib) package. `plotly.tools.mpl_to_plotly`, and the `plotly.offline` functions that call it, use `matplotlylib.mpl_to_plotly` when `matplotlylib` is installed, and otherwise emit a `FutureWarning` and use the bundled converter.
 
 ## [7.2.0] - 2026-11-24
 
