@@ -553,3 +553,15 @@ def test_imshow_xarray_facet_row_and_col():
     annotations = [a.text for a in fig.layout.annotations]
     assert any("row_dim=R1" in a for a in annotations)
     assert any("col_dim=C1" in a for a in annotations)
+
+
+# uint8 ("B") is left out: with contrast_rescaling="infer" it keeps zmax=None.
+@pytest.mark.parametrize("dtype_char", list("bhHiIlLqQ"))
+def test_imshow_infer_zmax_all_integer_dtypes(dtype_char):
+    # Every NumPy integer dtype must be recognised as an integer type, including
+    # int32/uint32 on Windows with NumPy 2, where their scalar type is
+    # np.long/np.ulong rather than np.intc/np.uintc.
+    dtype = np.dtype(dtype_char)
+    img = np.arange(100, dtype=dtype).reshape((10, 10))
+    fig = px.imshow(img, contrast_rescaling="infer")
+    assert fig.layout.coloraxis.cmax == np.iinfo(dtype).max
