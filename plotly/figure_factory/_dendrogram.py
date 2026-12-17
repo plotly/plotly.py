@@ -86,7 +86,7 @@ def create_dendrogram(
 
     s = X.shape
     if len(s) != 2:
-        exceptions.PlotlyError("X should be 2-dimensional array.")
+        raise exceptions.PlotlyError("X should be 2-dimensional array.")
 
     if distfun is None:
         distfun = scs.distance.pdist
