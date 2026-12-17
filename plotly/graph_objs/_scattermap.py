@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceType as _BaseTraceType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ScattermapDict
 
 
-class Scattermap(_BaseTraceType):
+class Scattermap(_BaseTraceType["ScattermapDict"]):
     _parent_path_str = ""
     _path_str = "scattermap"
     _valid_props = {

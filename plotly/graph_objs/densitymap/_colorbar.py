@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import DensitymapColorBarDict
 
 
-class ColorBar(_BaseTraceHierarchyType):
+class ColorBar(_BaseTraceHierarchyType["DensitymapColorBarDict"]):
     _parent_path_str = "densitymap"
     _path_str = "densitymap.colorbar"
     _valid_props = {

@@ -3,9 +3,15 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import HistogramMarkerColorBarTickformatstopDict
 
 
-class Tickformatstop(_BaseTraceHierarchyType):
+class Tickformatstop(
+    _BaseTraceHierarchyType["HistogramMarkerColorBarTickformatstopDict"]
+):
     _parent_path_str = "histogram.marker.colorbar"
     _path_str = "histogram.marker.colorbar.tickformatstop"
     _valid_props = {"dtickrange", "enabled", "name", "templateitemname", "value"}

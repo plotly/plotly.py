@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import WaterfallTotalsMarkerLineDict
 
 
-class Line(_BaseTraceHierarchyType):
+class Line(_BaseTraceHierarchyType["WaterfallTotalsMarkerLineDict"]):
     _parent_path_str = "waterfall.totals.marker"
     _path_str = "waterfall.totals.marker.line"
     _valid_props = {"color", "width"}

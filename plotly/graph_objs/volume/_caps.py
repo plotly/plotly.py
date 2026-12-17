@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import VolumeCapsDict
 
 
-class Caps(_BaseTraceHierarchyType):
+class Caps(_BaseTraceHierarchyType["VolumeCapsDict"]):
     _parent_path_str = "volume"
     _path_str = "volume.caps"
     _valid_props = {"x", "y", "z"}

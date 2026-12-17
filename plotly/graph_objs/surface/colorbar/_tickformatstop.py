@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import SurfaceColorBarTickformatstopDict
 
 
-class Tickformatstop(_BaseTraceHierarchyType):
+class Tickformatstop(_BaseTraceHierarchyType["SurfaceColorBarTickformatstopDict"]):
     _parent_path_str = "surface.colorbar"
     _path_str = "surface.colorbar.tickformatstop"
     _valid_props = {"dtickrange", "enabled", "name", "templateitemname", "value"}

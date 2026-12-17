@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ChoroplethMarkerLineDict
 
 
-class Line(_BaseTraceHierarchyType):
+class Line(_BaseTraceHierarchyType["ChoroplethMarkerLineDict"]):
     _parent_path_str = "choropleth.marker"
     _path_str = "choropleth.marker.line"
     _valid_props = {"color", "width"}

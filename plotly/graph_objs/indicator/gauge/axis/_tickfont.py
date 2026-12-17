@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import IndicatorGaugeAxisTickfontDict
 
 
-class Tickfont(_BaseTraceHierarchyType):
+class Tickfont(_BaseTraceHierarchyType["IndicatorGaugeAxisTickfontDict"]):
     _parent_path_str = "indicator.gauge.axis"
     _path_str = "indicator.gauge.axis.tickfont"
     _valid_props = {

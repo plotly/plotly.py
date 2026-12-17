@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ScattergeoMarkerColorBarDict
 
 
-class ColorBar(_BaseTraceHierarchyType):
+class ColorBar(_BaseTraceHierarchyType["ScattergeoMarkerColorBarDict"]):
     _parent_path_str = "scattergeo.marker"
     _path_str = "scattergeo.marker.colorbar"
     _valid_props = {

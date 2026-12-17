@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import Mesh3dLightingDict
 
 
-class Lighting(_BaseTraceHierarchyType):
+class Lighting(_BaseTraceHierarchyType["Mesh3dLightingDict"]):
     _parent_path_str = "mesh3d"
     _path_str = "mesh3d.lighting"
     _valid_props = {

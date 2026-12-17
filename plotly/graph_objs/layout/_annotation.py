@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutAnnotationDict
 
 
-class Annotation(_BaseLayoutHierarchyType):
+class Annotation(_BaseLayoutHierarchyType["LayoutAnnotationDict"]):
     _parent_path_str = "layout"
     _path_str = "layout.annotation"
     _valid_props = {

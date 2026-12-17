@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutHoverlabelDict
 
 
-class Hoverlabel(_BaseLayoutHierarchyType):
+class Hoverlabel(_BaseLayoutHierarchyType["LayoutHoverlabelDict"]):
     _parent_path_str = "layout"
     _path_str = "layout.hoverlabel"
     _valid_props = {

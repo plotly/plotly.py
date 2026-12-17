@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutSceneAnnotationHoverlabelDict
 
 
-class Hoverlabel(_BaseLayoutHierarchyType):
+class Hoverlabel(_BaseLayoutHierarchyType["LayoutSceneAnnotationHoverlabelDict"]):
     _parent_path_str = "layout.scene.annotation"
     _path_str = "layout.scene.annotation.hoverlabel"
     _valid_props = {"bgcolor", "bordercolor", "font"}

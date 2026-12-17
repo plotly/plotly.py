@@ -4,6 +4,13 @@ without connecting to a public or private plotly enterprise
 server.
 """
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from collections.abc import Mapping
+
 import os
 import warnings
 import pkgutil
@@ -103,7 +110,7 @@ def _build_mathjax_script(url):
     return '<script src="{url}"></script>'.format(url=url)
 
 
-def _get_jconfig(config=None):
+def _get_jconfig(config: Mapping[str, Any] | None = None) -> dict[str, Any]:
     configkeys = (
         "staticPlot",
         "typesetMath",

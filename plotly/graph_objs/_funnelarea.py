@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceType as _BaseTraceType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import FunnelareaDict
 
 
-class Funnelarea(_BaseTraceType):
+class Funnelarea(_BaseTraceType["FunnelareaDict"]):
     _parent_path_str = ""
     _path_str = "funnelarea"
     _valid_props = {

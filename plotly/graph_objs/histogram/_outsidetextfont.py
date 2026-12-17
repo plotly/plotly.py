@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import HistogramOutsidetextfontDict
 
 
-class Outsidetextfont(_BaseTraceHierarchyType):
+class Outsidetextfont(_BaseTraceHierarchyType["HistogramOutsidetextfontDict"]):
     _parent_path_str = "histogram"
     _path_str = "histogram.outsidetextfont"
     _valid_props = {

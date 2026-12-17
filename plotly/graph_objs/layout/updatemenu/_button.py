@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutUpdatemenuButtonDict
 
 
-class Button(_BaseLayoutHierarchyType):
+class Button(_BaseLayoutHierarchyType["LayoutUpdatemenuButtonDict"]):
     _parent_path_str = "layout.updatemenu"
     _path_str = "layout.updatemenu.button"
     _valid_props = {

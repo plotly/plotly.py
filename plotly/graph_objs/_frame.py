@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseFrameHierarchyType as _BaseFrameHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import FrameDict
 
 
-class Frame(_BaseFrameHierarchyType):
+class Frame(_BaseFrameHierarchyType["FrameDict"]):
     _parent_path_str = ""
     _path_str = "frame"
     _valid_props = {"baseframe", "data", "group", "layout", "name", "traces"}

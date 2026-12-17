@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutSmithImaginaryaxisTickfontDict
 
 
-class Tickfont(_BaseLayoutHierarchyType):
+class Tickfont(_BaseLayoutHierarchyType["LayoutSmithImaginaryaxisTickfontDict"]):
     _parent_path_str = "layout.smith.imaginaryaxis"
     _path_str = "layout.smith.imaginaryaxis.tickfont"
     _valid_props = {

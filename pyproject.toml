@@ -132,6 +132,7 @@ warn_unused_ignores = true
 # Fully annotated modules only. Keep in sync with `include` under [tool.pyright] and [tool.ty.src].
 files = [
     "codegen/types",
+    "plotly/basedatatypes.py",
     "plotly/colors",
     "plotly/types",
 ]
@@ -145,11 +146,13 @@ disable_error_code = ["call-arg"]
 pythonVersion = "3.10"
 typeCheckingMode = "standard"
 reportUnnecessaryTypeIgnoreComment = "error"
+reportPrivateUsage = false
 venvPath = "."
 venv = ".venv"
 # Keep in sync with `files` under [tool.mypy] and `include` under [tool.ty.src].
 include = [
     "codegen/types",
+    "plotly/basedatatypes.py",
     "plotly/colors",
     "plotly/types",
 ]

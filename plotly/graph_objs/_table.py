@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceType as _BaseTraceType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import TableDict
 
 
-class Table(_BaseTraceType):
+class Table(_BaseTraceType["TableDict"]):
     _parent_path_str = ""
     _path_str = "table"
     _valid_props = {

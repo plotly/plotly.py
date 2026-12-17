@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import CandlestickDecreasingDict
 
 
-class Decreasing(_BaseTraceHierarchyType):
+class Decreasing(_BaseTraceHierarchyType["CandlestickDecreasingDict"]):
     _parent_path_str = "candlestick"
     _path_str = "candlestick.decreasing"
     _valid_props = {"fillcolor", "line"}

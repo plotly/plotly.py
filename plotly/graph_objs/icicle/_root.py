@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import IcicleRootDict
 
 
-class Root(_BaseTraceHierarchyType):
+class Root(_BaseTraceHierarchyType["IcicleRootDict"]):
     _parent_path_str = "icicle"
     _path_str = "icicle.root"
     _valid_props = {"color"}

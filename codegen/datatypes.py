@@ -2,6 +2,7 @@ import os.path as opath
 import textwrap
 from io import StringIO
 
+from codegen.types.graph_object_dicts import get_graph_object_dict_name
 from codegen.utils import CAVEAT, write_source_py
 
 
@@ -90,6 +91,10 @@ def build_datatype_py(node):
         f"import {node.name_base_datatype} as _{node.name_base_datatype}\n"
     )
     buffer.write("import copy as _copy\n")
+    buffer.write("from typing import TYPE_CHECKING\n")
+    buffer.write(
+        f"if TYPE_CHECKING:\n    from plotly.types import {get_graph_object_dict_name(node)}\n"
+    )
 
     if node.name_property == "template":
         buffer.write("import warnings\n")
@@ -98,7 +103,7 @@ def build_datatype_py(node):
     buffer.write(
         f"""
 
-class {datatype_class}(_{node.name_base_datatype}):\n"""
+class {datatype_class}(_{node.name_base_datatype}["{get_graph_object_dict_name(node)}"]):\n"""
     )
 
     # Layout subplot properties
