@@ -117,6 +117,70 @@ class TestBackwardsCompat(TestCase):
             {"type": "pie", "title": {"text": "A title 2", "font": {"size": 23}}},
         )
 
+    def test_title_as_string_in_method_args(self):
+        """
+        Button and slider step args are passed to Plotly.restyle/relayout/update
+        as they are, and plotly.js no longer accepts a string for a title,
+        so string titles in them must be moved to title.text as well
+        """
+        relayout_args = {
+            "title": "A title",
+            "xaxis.title": "x title",
+            "yaxis2.title": 2,
+            "scene.zaxis.title": "z title",
+            "yaxis": {"title": "y title", "range": [0, 1]},
+            "xaxis2": {"title": {"text": "already text"}},
+            "xaxis3.title.text": "already text",
+            "yaxis3.title": {"text": "already text"},
+            "xaxis.tickformat": ".2f",
+        }
+        expected = {
+            "title.text": "A title",
+            "xaxis.title.text": "x title",
+            "yaxis2.title.text": 2,
+            "scene.zaxis.title.text": "z title",
+            "yaxis": {"title": {"text": "y title"}, "range": [0, 1]},
+            "xaxis2": {"title": {"text": "already text"}},
+            "xaxis3.title.text": "already text",
+            "yaxis3.title": {"text": "already text"},
+            "xaxis.tickformat": ".2f",
+        }
+        restyle_args = {"visible": [True, False], "marker.colorbar.title": "c"}
+        expected_restyle = {"visible": [True, False], "marker.colorbar.title.text": "c"}
+
+        button = go.layout.updatemenu.Button(
+            method="update",
+            args=[restyle_args, relayout_args, [0, 1]],
+            args2=[{}, {"title": "Off"}],
+        )
+        self.assertEqual(button.args, (expected_restyle, expected, (0, 1)))
+        self.assertEqual(button.args2, ({}, {"title.text": "Off"}))
+
+        step = go.layout.slider.Step(method="relayout", args=[relayout_args])
+        self.assertEqual(step.args, (expected,))
+
+        # Also through a figure, and the caller's dicts are left unchanged
+        fig = go.Figure(
+            layout={
+                "updatemenus": [
+                    {"buttons": [{"method": "relayout", "args": [relayout_args]}]}
+                ],
+                "sliders": [
+                    {"steps": [{"method": "relayout", "args": [relayout_args]}]}
+                ],
+            }
+        )
+        self.assertEqual(fig.layout.updatemenus[0].buttons[0].args, (expected,))
+        self.assertEqual(fig.layout.sliders[0].steps[0].args, (expected,))
+        self.assertEqual(relayout_args["title"], "A title")
+        self.assertEqual(relayout_args["yaxis"], {"title": "y title", "range": [0, 1]})
+
+        # Animate args (frame names and animation options) are not changed
+        button = go.layout.updatemenu.Button(
+            method="animate", args=[["title"], {"frame": {"duration": 0}}]
+        )
+        self.assertEqual(button.args, (("title",), {"frame": {"duration": 0}}))
+
 
 class TestPop(TestCase):
     def setUp(self):
