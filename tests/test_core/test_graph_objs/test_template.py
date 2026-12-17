@@ -229,6 +229,38 @@ class TestToTemplated(TestCaseNoTemplate):
         )
         self.assertEqual(templated_fig, expected_fig)
 
+    def test_move_layout_title_style_properties(self):
+        # Title style properties are moved to the template, but the title
+        # text is not (https://github.com/plotly/plotly.py/issues/3580)
+        fig = go.Figure(
+            layout={
+                "title": {
+                    "text": "Hello",
+                    "font": {"family": "Times New Roman", "size": 24},
+                    "x": 0.5,
+                },
+                "xaxis": {"title": {"text": "X", "font": {"color": "red"}}},
+            }
+        )
+        templated_fig = pio.to_templated(fig)
+
+        expected_fig = go.Figure(
+            layout={
+                "template": {
+                    "layout": {
+                        "title": {
+                            "font": {"family": "Times New Roman", "size": 24},
+                            "x": 0.5,
+                        },
+                        "xaxis": {"title": {"font": {"color": "red"}}},
+                    },
+                },
+                "title": {"text": "Hello"},
+                "xaxis": {"title": {"text": "X"}},
+            }
+        )
+        self.assertEqual(templated_fig, expected_fig)
+
     def test_move_layout_nested_with_existing_template(self):
         fig = go.Figure(
             layout={
