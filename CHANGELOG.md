@@ -4,6 +4,9 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Fixed
+- Respect the template’s color axis scale in Plotly Express, preserving explicit color stop positions [[#3747](https://github.com/plotly/plotly.py/issues/3747)].
+
 
 ## [7.2.0] - 2026-11-24
 

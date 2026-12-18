@@ -995,8 +995,11 @@ def make_trace_spec(args, constructor, attrs, trace_patch):
             ):
                 if "marker" not in trace_spec.trace_patch:
                     trace_spec.trace_patch["marker"] = dict()
-                first_default_color = args["color_continuous_scale"][0]
-                trace_spec.trace_patch["marker"]["color"] = first_default_color
+                colorscale = ColorscaleValidator("colorscale", "make_figure")
+                first_stop = colorscale.validate_coerce(args["color_continuous_scale"])[
+                    0
+                ]
+                trace_spec.trace_patch["marker"]["color"] = first_stop[1]
             result.append(trace_spec)
 
     # Add trendline trace specifications
@@ -1048,15 +1051,15 @@ def apply_default_cascade(args, constructor):
 
     # if colors not set explicitly or in px.defaults, defer to a template
     # if the template doesn't have one, we set some final fallback defaults
-    if "color_continuous_scale" in args:
-        if (
-            args["color_continuous_scale"] is None
-            and args["template"].layout.colorscale.sequential
-        ):
+    if "color_continuous_scale" in args and args["color_continuous_scale"] is None:
+        layout = args["template"].layout
+        if layout.coloraxis.colorscale:
+            args["color_continuous_scale"] = layout.coloraxis.colorscale
+        elif layout.colorscale.sequential:
             args["color_continuous_scale"] = [
-                x[1] for x in args["template"].layout.colorscale.sequential
+                x[1] for x in layout.colorscale.sequential
             ]
-        if args["color_continuous_scale"] is None:
+        else:
             args["color_continuous_scale"] = sequential.Viridis
 
     # if color_discrete_sequence not set explicitly or in px.defaults,
