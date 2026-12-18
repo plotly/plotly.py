@@ -4,6 +4,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Fixed
+- Filter GeoJSON `FeatureCollection` features per trace in Plotly Express map charts (`px.choropleth`, `px.choropleth_map`, `px.scatter_geo`, `px.line_geo`) so categorical, faceted, and animated plots do not duplicate unrelated region polygons across every trace [[#5291](https://github.com/plotly/plotly.py/issues/5291)]
 
 ## [7.2.0] - 2026-11-24
 
