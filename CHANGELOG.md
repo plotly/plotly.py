@@ -4,6 +4,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Fixed
+- Preserve distinct Plotly Express legend entries and groups when grouping columns have the same display label [[#5855](https://github.com/plotly/plotly.py/pull/5855)]
 
 ## [7.2.0] - 2026-11-24
 
