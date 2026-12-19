@@ -799,7 +799,8 @@ const serializers: Record<string, Serializer> = {
  */
 export class FigureView {
   viewID: string;
-  resizeEventListener: () => void;
+  private resizeObserver?: ResizeObserver;
+  private viewSize?: DOMRectReadOnly;
 
   model: FigureModel;
   el: HTMLElement;
@@ -807,14 +808,14 @@ export class FigureView {
   constructor(model: FigureModel, el: HTMLElement) {
     this.model = model;
     this.el = el;
+    this.resizeObserver = new ResizeObserver(([entry]) => {
+      this.viewSize = entry.contentRect;
+      this.autosizeFigure();
+    });
   }
 
   /**
-   * The perform_render method is called by processLuminoMessage
-   * after the widget's DOM element has been attached to the notebook
-   * output cell. This happens after the initialize of the
-   * FigureModel, and it won't happen at all if the Python FigureWidget
-   * is never displayed in a notebook output cell
+   * Render the figure when anywidget creates a view.
    */
   perform_render() {
     var that = this;
@@ -857,6 +858,8 @@ export class FigureView {
 
     Plotly.newPlot(that.el, initialTraces, initialLayout, config).then(
       function () {
+        if (!that.resizeObserver) return;
+
         // ### Send trace deltas ###
         // We create an array of deltas corresponding to the new
         // traces.
@@ -894,6 +897,8 @@ export class FigureView {
           that.handle_plotly_doubleclick(update);
         });
 
+        that.resizeObserver?.observe(that.el);
+
         // Emit event indicating that the widget has finished
         // rendering
         var event = new CustomEvent("plotlywidget-after-render", {
@@ -906,55 +911,29 @@ export class FigureView {
     );
   }
 
-  /**
-   * Respond to Lumino events
-   */
-  _processLuminoMessage(msg: any, _super: any) {
-    _super.apply(this, arguments);
-    var that = this;
-    switch (msg.type) {
-      case "before-attach":
-        // Render an initial empty figure. This establishes with
-        // the page that the element will not be empty, avoiding
-        // some occasions where the dynamic sizing behavior leads
-        // to collapsed figure dimensions.
-        var axisHidden = {
-          showgrid: false,
-          showline: false,
-          tickvals: [] as any[],
-        };
-
-        Plotly.newPlot(that.el, [], {
-          xaxis: axisHidden,
-          yaxis: axisHidden,
-        });
-        this.resizeEventListener = () => {
-          this.autosizeFigure();
-        }
-        window.addEventListener("resize", this.resizeEventListener);
-        break;
-      case "after-attach":
-        // Rendering actual figure in the after-attach event allows
-        // Plotly.js to size the figure to fill the available element
-        this.perform_render();
-        break;
-      case "after-show":
-      case "resize":
-        this.autosizeFigure();
-        break;
+  private autosizeFigure(layoutUpdate?: Partial<Plotly.Layout>) {
+    if (!this.viewSize) return;
+    if (layoutUpdate && !["width", "height", "autosize"].some(key => key in layoutUpdate)) {
+      return;
     }
-  }
-
-  autosizeFigure() {
-    var that = this;
-    var layout = that.model.get("_widget_layout");
-    if (_.isNil(layout) || _.isNil(layout.width)) {
-      // @ts-ignore
-      Plotly.Plots.resize(that.el).then(function () {
-        var layout_edit_id = that.model.get("_last_layout_edit_id");
-        that._sendLayoutDelta(layout_edit_id);
-      });
+    const { width, height } = this.viewSize;
+    const layout = this.model.get("_widget_layout");
+    if (!width || !height || layout.autosize === false || (layout.width && layout.height)) {
+      return;
     }
+    const graph = this.el as Plotly.PlotlyHTMLElement & {
+      autoplay?: boolean;
+      changed?: boolean;
+    };
+    const size = { width: layout.width ?? width, height: layout.height ?? height };
+    if (graph.layout.width === size.width && graph.layout.height === size.height) return;
+
+    // A view resize must not change the shared model or enter the plot's undo history.
+    const changed = graph.changed;
+    graph.autoplay = true;
+    const update = { ...size, autosize: true, _doNotReportToPy: true };
+    Plotly.relayout(graph, update);
+    graph.changed = changed;
   }
 
   /**
@@ -962,8 +941,10 @@ export class FigureView {
    * element when the view is destroyed
    */
   remove() {
+    this.resizeObserver?.disconnect();
+    this.resizeObserver = undefined;
+    this.viewSize = undefined;
     Plotly.purge(this.el);
-    window.removeEventListener("resize", this.resizeEventListener);
   }
 
   /**
@@ -1419,7 +1400,7 @@ export class FigureView {
       if (msgData.source_view_id !== this.viewID) {
         var relayoutData = msgData.relayout_data;
         relayoutData["_doNotReportToPy"] = true;
-        Plotly.relayout(this.el, msgData.relayout_data);
+        Plotly.relayout(this.el, relayoutData).then(() => this.autosizeFigure(relayoutData));
       }
 
       // ### Send layout delta ###
@@ -1443,7 +1424,7 @@ export class FigureView {
       );
 
       style["_doNotReportToPy"] = true;
-      Plotly.update(this.el, style, layout, traceIndexes);
+      Plotly.update(this.el, style, layout, traceIndexes).then(() => this.autosizeFigure(layout));
 
       // ### Send trace deltas ###
       // We create an array of deltas corresponding to the updated
