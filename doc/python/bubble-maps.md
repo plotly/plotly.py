@@ -177,7 +177,7 @@ fig.add_trace(go.Scattergeo(
 fig.update_layout(
     title = go.layout.Title(
         text = 'Ebola cases reported by month in West Africa 2014<br> \
-Source: <a href="https://data.hdx.rwlabs.org/dataset/rowca-ebola-cases">\
+Source: <a href="https://data.humdata.org/dataset/rowca-ebola-cases">\
 HDX</a>'),
     geo = go.layout.Geo(
         resolution = 50,

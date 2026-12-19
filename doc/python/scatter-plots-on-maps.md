@@ -231,7 +231,7 @@ fig.update_layout(
             dtick = 5
         )
     ),
-    title=dict(text='US Precipitation 06-30-2015<br>Source: <a href="http://water.weather.gov/precip/">NOAA</a>'),
+    title=dict(text='US Precipitation 06-30-2015<br>Source: <a href="https://water.noaa.gov/">NOAA</a>'),
 )
 fig.show()
 ```
