@@ -8,7 +8,7 @@ from collections.abc import Sequence
 from datetime import datetime
 from typing import TYPE_CHECKING, Protocol, TypeVar, Union
 
-from typing_extensions import TypeAlias
+from typing_extensions import Never, TypeAlias
 
 if TYPE_CHECKING:
     from narwhals.typing import IntoDataFrame
@@ -55,10 +55,12 @@ class ArrayObject(Protocol[T_co]):
 
     def __getitem__(self, index: int, /) -> T_co: ...
 
-    def __mul__(self, other: int, /) -> object: ...
+    def __mul__(self, other: Never, /) -> object: ...
+
+    def __contains__(self, value: object, /) -> bool: ...
 
 
-ArrayLike: TypeAlias = Union[Sequence[T], ArrayObject[T]]
+ArrayLike: TypeAlias = Union[ArrayObject[T], range]
 """
 A list, a tuple, a range, or an array from a library such as numpy, pandas or polars.
 """

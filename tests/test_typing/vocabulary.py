@@ -19,12 +19,27 @@ def heatmap(z: ArrayLike[ArrayLike[float]], colorscale: Colorscale) -> go.Heatma
     return go.Heatmap(z=z, colorscale=colorscale)
 
 
+class FakeDatetimeIndex:
+    def __len__(self) -> int:
+        return 1
+
+    def __getitem__(self, index: int) -> datetime:
+        return datetime(2024, 1, 1)
+
+    def __mul__(self, other: "FakeDatetimeIndex") -> "FakeDatetimeIndex":
+        return self
+
+    def __contains__(self, value: object) -> bool:
+        return False
+
+
 months: list[Datum] = [datetime(2024, 1, 1), datetime(2024, 2, 1), None]
 revenue = [10.5, 12.0, 9.75]
 
 fig = go.Figure()
 fig.add_trace(line_trace(months, revenue, "rgb(255, 0, 0)"))
 fig.add_trace(line_trace(("Q1", "Q2", "Q3"), (8.0, 11.5, 10.25), "#00ff00"))
+fig.add_trace(line_trace(FakeDatetimeIndex(), revenue, "blue"))
 fig.add_hline(y=mean(revenue))
 fig.add_hline(y=mean(range(3)))
 
@@ -37,3 +52,4 @@ invalid_color_as_number = line_trace(months, revenue, 255)  # type: ignore[arg-t
 invalid_colorscale_as_number = heatmap(grid, 0.5)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
 invalid_mean_of_text = mean("abc")  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
 invalid_mean_of_dict = mean({"a": 1.0})  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+invalid_text_as_array = line_trace("abc", revenue, "red")  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
