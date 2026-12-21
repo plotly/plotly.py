@@ -175,6 +175,38 @@ class TestBackwardsCompat(TestCase):
         self.assertEqual(relayout_args["title"], "A title")
         self.assertEqual(relayout_args["yaxis"], {"title": "y title", "range": [0, 1]})
 
+        # meta is user data, so a title inside it stays a string
+        button = go.layout.updatemenu.Button(
+            method="update",
+            args=[
+                {"meta": {"title": "trace A"}},
+                {
+                    "title": "New",
+                    "meta": {"title": "run A"},
+                    "meta.title": "run B",
+                    "meta[0].title": "run C",
+                },
+            ],
+        )
+        self.assertEqual(
+            button.args,
+            (
+                {"meta": {"title": "trace A"}},
+                {
+                    "title.text": "New",
+                    "meta": {"title": "run A"},
+                    "meta.title": "run B",
+                    "meta[0].title": "run C",
+                },
+            ),
+        )
+        step = go.layout.slider.Step(
+            method="relayout", args=[{"title": "New", "meta": {"title": "run A"}}]
+        )
+        self.assertEqual(
+            step.args, ({"title.text": "New", "meta": {"title": "run A"}},)
+        )
+
         # Animate args (frame names and animation options) are not changed
         button = go.layout.updatemenu.Button(
             method="animate", args=[["title"], {"frame": {"duration": 0}}]

@@ -2516,6 +2516,12 @@ class MethodArgsValidator(InfoArrayValidator):
             return arg
         new_arg = {}
         for key, val in arg.items():
+            if isinstance(key, str) and "meta" in (
+                part.split("[")[0] for part in key.split(".")
+            ):
+                # meta holds user data (e.g. for %{meta[title]}), leave it as is
+                new_arg[key] = val
+                continue
             if isinstance(val, dict):
                 val = MethodArgsValidator._move_titles_to_text(val, nested=True)
             elif isinstance(val, (str, int, float)) and isinstance(key, str):
