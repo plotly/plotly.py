@@ -5,8 +5,8 @@ Types written by hand and used across plotly's type annotations.
 from __future__ import annotations
 
 from collections.abc import Sequence
-from datetime import datetime
-from typing import TYPE_CHECKING, Protocol, TypeVar, Union
+from datetime import date
+from typing import TYPE_CHECKING, Protocol, SupportsFloat, TypeVar, Union
 
 from typing_extensions import Never, TypeAlias
 
@@ -31,9 +31,9 @@ A way to map numbers to colours. Any one of:
 - a list of [position, colour] pairs with positions from 0 to 1: [[0, "red"], [0.5, "white"], [1, "blue"]]
 """
 
-Datum: TypeAlias = str | float | datetime | None
+Datum: TypeAlias = str | SupportsFloat | date | None
 """
-One data point: a string, a number, a datetime, or None for a gap.
+One data point: a string, a number, a date or datetime, or None for a gap.
 """
 
 DataFrame: TypeAlias = "IntoDataFrame"

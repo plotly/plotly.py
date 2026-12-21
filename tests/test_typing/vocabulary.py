@@ -1,6 +1,7 @@
 """Color, Colorscale, Datum, and ArrayLike can annotate a user's own functions."""
 
-from datetime import datetime
+from datetime import date, datetime
+from decimal import Decimal
 
 import plotly.graph_objects as go
 
@@ -40,6 +41,8 @@ fig = go.Figure()
 fig.add_trace(line_trace(months, revenue, "rgb(255, 0, 0)"))
 fig.add_trace(line_trace(("Q1", "Q2", "Q3"), (8.0, 11.5, 10.25), "#00ff00"))
 fig.add_trace(line_trace(FakeDatetimeIndex(), revenue, "blue"))
+fig.add_trace(line_trace([date(2024, 1, 1)], revenue, "blue"))
+fig.add_trace(line_trace([Decimal("1.5")], revenue, "blue"))
 fig.add_hline(y=mean(revenue))
 fig.add_hline(y=mean(range(3)))
 
@@ -53,3 +56,4 @@ invalid_colorscale_as_number = heatmap(grid, 0.5)  # type: ignore[arg-type]  # t
 invalid_mean_of_text = mean("abc")  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
 invalid_mean_of_dict = mean({"a": 1.0})  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
 invalid_text_as_array = line_trace("abc", revenue, "red")  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+invalid_complex_as_datum = line_trace([1 + 2j], revenue, "red")  # type: ignore[list-item]  # ty: ignore[invalid-argument-type]
