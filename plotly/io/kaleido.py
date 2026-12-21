@@ -1,5 +1,4 @@
-# ruff: noqa: F401
 from ._kaleido import (
-    to_image,
-    write_image,
+    to_image as to_image,
+    write_image as write_image,
 )
