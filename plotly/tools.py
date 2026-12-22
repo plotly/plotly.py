@@ -59,6 +59,10 @@ ALTERNATIVE_HISTNORM = "probability"
 def mpl_to_plotly(fig, resize=False, strip_style=False, verbose=False):
     """Convert a matplotlib figure to plotly dictionary and send.
 
+    When the matplotlylib package (https://github.com/plotly/matplotlylib) is
+    installed, this function returns
+    `matplotlylib.mpl_to_plotly(fig, resize, strip_style, verbose)`.
+
     All available information about matplotlib visualizations are stored
     within a matplotlib.figure.Figure object. You can create a plot in python
     using matplotlib, store the figure object, and then pass this object to
@@ -90,6 +94,19 @@ def mpl_to_plotly(fig, resize=False, strip_style=False, verbose=False):
     renderer.layout -- a plotly layout dictionary
     renderer.data -- a list of plotly data dictionaries
     """
+    matplotlylib = optional_imports.get_module("matplotlylib")
+    if matplotlylib:
+        return matplotlylib.mpl_to_plotly(
+            fig, resize=resize, strip_style=strip_style, verbose=verbose
+        )
+    warnings.warn(
+        "plotly.tools.mpl_to_plotly is deprecated and will be removed in the "
+        "future. Install matplotlylib (pip install matplotlylib) and use "
+        "`from matplotlylib import mpl_to_plotly` instead. "
+        "See https://github.com/plotly/matplotlylib",
+        FutureWarning,
+        stacklevel=2,
+    )
     matplotlylib = optional_imports.get_module("plotly.matplotlylib")
     if matplotlylib:
         renderer = matplotlylib.PlotlyRenderer()
