@@ -367,7 +367,7 @@ class BaseFigureWidget(BaseFigure, anywidget.AnyWidget):
         Send Plotly.update message to the frontend
 
         Note: there is no source_view_id parameter because animations
-        triggered by the fontend are not currently supported
+        triggered by the frontend are not currently supported
 
         Parameters
         ----------
