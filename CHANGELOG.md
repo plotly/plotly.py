@@ -4,6 +4,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Fixed
+- Fix `px.imshow` ignoring `zmin`/`zmax` when only one of them is passed and the image contains NaN values, since the missing bound was computed as NaN [[#5778](https://github.com/plotly/plotly.py/pull/5778)], with thanks to @MohammadHijjawi97 for the contribution!
 
 ## [7.2.0] - 2026-11-24
 
