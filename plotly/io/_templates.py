@@ -342,7 +342,7 @@ def walk_push_to_template(fig_obj, template_obj, skip):
                 pass
 
 
-def to_templated(fig, skip=("title", "text")):
+def to_templated(fig, skip=("text",)):
     """
     Return a copy of a figure where all styling properties have been moved
     into the figure's template.  The template property of the resulting figure
@@ -354,9 +354,9 @@ def to_templated(fig, skip=("title", "text")):
         Figure object or dict representing a figure
     skip
         A collection of names of properties to skip when moving properties to
-        the template. Defaults to ('title', 'text') so that the text
-        of figure titles, axis titles, and annotations does not become part of
-        the template
+        the template. Defaults to ('text',) so that the text of figure
+        titles, axis titles, and annotations does not become part of the
+        template, while their other properties (such as the title font) do
 
     Examples
     --------
