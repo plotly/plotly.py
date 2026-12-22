@@ -287,6 +287,15 @@ class BaseValidator(object):
         """
         raise NotImplementedError()
 
+    def type_annotation(self, schema_annotation: str) -> str:
+        """
+        Returns the type annotation for the values that are acceptable
+        to the validator, given the annotation derived from the schema
+
+        Called during code generation only
+        """
+        return schema_annotation
+
     def raise_invalid_val(self, v, inds=None):
         """
         Helper method to raise an informative exception when an invalid
@@ -2359,6 +2368,9 @@ class ImageUriValidator(BaseValidator):
         """.format(plotly_name=self.plotly_name)
         return desc
 
+    def type_annotation(self, schema_annotation: str) -> str:
+        return "str | ImageLike"
+
     def validate_coerce(self, v):
         if v is None:
             pass
@@ -2493,6 +2505,12 @@ class TitleValidator(CompoundValidator):
             v = {"text": v}
         return super(TitleValidator, self).validate_coerce(v, skip_invalid=skip_invalid)
 
+    def type_annotation(self, schema_annotation: str) -> str:
+        return (
+            super(TitleValidator, self).type_annotation(schema_annotation)
+            + " | str | float"
+        )
+
 
 class CompoundArrayValidator(BaseValidator):
     def __init__(self, plotly_name, parent_name, data_class_str, data_docs, **kwargs):
@@ -2580,6 +2598,9 @@ class BaseDataValidator(BaseValidator):
         self.class_strs_map = class_strs_map
         self._class_map = {}
         self.set_uid = set_uid
+
+    def type_annotation(self, schema_annotation: str) -> str:
+        return f"Sequence[{schema_annotation}]"
 
     def description(self):
         trace_types = str(list(self.class_strs_map.keys()))
@@ -2698,6 +2719,12 @@ class BaseTemplateValidator(CompoundValidator):
             data_docs=data_docs,
             **kwargs,
         )
+
+    def type_annotation(self, schema_annotation: str) -> str:
+        compound_annotation = super(BaseTemplateValidator, self).type_annotation(
+            schema_annotation
+        )
+        return compound_annotation + " | str"
 
     def description(self):
         compound_description = super(BaseTemplateValidator, self).description()
