@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import TableDomainDict
 
 
-class Domain(_BaseTraceHierarchyType):
+class Domain(_BaseTraceHierarchyType["TableDomainDict"]):
     _parent_path_str = "table"
     _path_str = "table.domain"
     _valid_props = {"column", "row", "x", "y"}

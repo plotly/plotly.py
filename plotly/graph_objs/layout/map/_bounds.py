@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutMapBoundsDict
 
 
-class Bounds(_BaseLayoutHierarchyType):
+class Bounds(_BaseLayoutHierarchyType["LayoutMapBoundsDict"]):
     _parent_path_str = "layout.map"
     _path_str = "layout.map.bounds"
     _valid_props = {"east", "north", "south", "west"}

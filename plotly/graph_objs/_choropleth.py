@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceType as _BaseTraceType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ChoroplethDict
 
 
-class Choropleth(_BaseTraceType):
+class Choropleth(_BaseTraceType["ChoroplethDict"]):
     _parent_path_str = ""
     _path_str = "choropleth"
     _valid_props = {

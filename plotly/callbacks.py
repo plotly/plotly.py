@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from plotly.utils import _list_repr_elided
 
 
@@ -144,7 +146,7 @@ Points(point_inds={point_inds},
         )
 
     @property
-    def point_inds(self):
+    def point_inds(self) -> list[int]:
         """
         List of selected indexes into the trace's points
 

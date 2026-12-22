@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ScattersmithLegendgrouptitleDict
 
 
-class Legendgrouptitle(_BaseTraceHierarchyType):
+class Legendgrouptitle(_BaseTraceHierarchyType["ScattersmithLegendgrouptitleDict"]):
     _parent_path_str = "scattersmith"
     _path_str = "scattersmith.legendgrouptitle"
     _valid_props = {"font", "text"}

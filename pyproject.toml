@@ -133,6 +133,7 @@ warn_unused_ignores = true
 files = [
     "_plotly_utils/colors",
     "codegen/types",
+    "plotly/basedatatypes.py",
     "plotly/colors",
     "plotly/types",
 ]
@@ -146,6 +147,7 @@ disable_error_code = ["call-arg"]
 pythonVersion = "3.10"
 typeCheckingMode = "standard"
 reportUnnecessaryTypeIgnoreComment = "error"
+reportPrivateUsage = false
 venvPath = "."
 venv = ".venv"
 exclude = ["_plotly_utils/colors/__init__.py"]
@@ -153,6 +155,7 @@ exclude = ["_plotly_utils/colors/__init__.py"]
 include = [
     "_plotly_utils/colors",
     "codegen/types",
+    "plotly/basedatatypes.py",
     "plotly/colors",
     "plotly/types",
 ]

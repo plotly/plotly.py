@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutMapLayerSymbolTextfontDict
 
 
-class Textfont(_BaseLayoutHierarchyType):
+class Textfont(_BaseLayoutHierarchyType["LayoutMapLayerSymbolTextfontDict"]):
     _parent_path_str = "layout.map.layer.symbol"
     _path_str = "layout.map.layer.symbol.textfont"
     _valid_props = {"color", "family", "size", "style", "weight"}

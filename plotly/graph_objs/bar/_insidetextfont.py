@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import BarInsidetextfontDict
 
 
-class Insidetextfont(_BaseTraceHierarchyType):
+class Insidetextfont(_BaseTraceHierarchyType["BarInsidetextfontDict"]):
     _parent_path_str = "bar"
     _path_str = "bar.insidetextfont"
     _valid_props = {

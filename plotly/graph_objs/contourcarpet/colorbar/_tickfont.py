@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ContourcarpetColorBarTickfontDict
 
 
-class Tickfont(_BaseTraceHierarchyType):
+class Tickfont(_BaseTraceHierarchyType["ContourcarpetColorBarTickfontDict"]):
     _parent_path_str = "contourcarpet.colorbar"
     _path_str = "contourcarpet.colorbar.tickfont"
     _valid_props = {

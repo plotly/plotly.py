@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutXAxisRangeselectorFontDict
 
 
-class Font(_BaseLayoutHierarchyType):
+class Font(_BaseLayoutHierarchyType["LayoutXAxisRangeselectorFontDict"]):
     _parent_path_str = "layout.xaxis.rangeselector"
     _path_str = "layout.xaxis.rangeselector.font"
     _valid_props = {

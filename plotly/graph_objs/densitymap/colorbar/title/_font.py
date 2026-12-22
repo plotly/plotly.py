@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import DensitymapColorBarTitleFontDict
 
 
-class Font(_BaseTraceHierarchyType):
+class Font(_BaseTraceHierarchyType["DensitymapColorBarTitleFontDict"]):
     _parent_path_str = "densitymap.colorbar.title"
     _path_str = "densitymap.colorbar.title.font"
     _valid_props = {

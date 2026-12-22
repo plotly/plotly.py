@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import Scatter3dTextfontDict
 
 
-class Textfont(_BaseTraceHierarchyType):
+class Textfont(_BaseTraceHierarchyType["Scatter3dTextfontDict"]):
     _parent_path_str = "scatter3d"
     _path_str = "scatter3d.textfont"
     _valid_props = {"color", "family", "size", "style", "variant", "weight"}

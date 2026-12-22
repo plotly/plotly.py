@@ -1,5 +1,14 @@
 # some functions defined here to avoid numpy import
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from collections.abc import Mapping
+
+    from plotly.types._common import Incomplete
+
 import datetime
 
 
@@ -208,7 +217,9 @@ def annotation_params_for_rect(shape_type, shape_args, position):
     raise ValueError("Invalid annotation position %s" % (pos_str,))
 
 
-def axis_spanning_shape_annotation(annotation, shape_type, shape_args, kwargs):
+def axis_spanning_shape_annotation(
+    annotation: Incomplete, shape_type: str, shape_args: Incomplete, kwargs: Incomplete
+) -> Incomplete:
     """
     annotation: a go.layout.Annotation object, a dict describing an annotation, or None
     shape_type: one of 'vline', 'hline', 'vrect', 'hrect' and determines how the
@@ -272,7 +283,9 @@ def axis_spanning_shape_annotation(annotation, shape_type, shape_args, kwargs):
     return annotation
 
 
-def split_dict_by_key_prefix(d, prefix):
+def split_dict_by_key_prefix(
+    d: Mapping[str, Any], prefix: str
+) -> tuple[dict[str, Any], dict[str, Any]]:
     """
     Returns two dictionaries, one containing all the items whose keys do not
     start with a prefix and another containing all the items whose keys do start

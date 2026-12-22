@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutPolarRadialAxisTickfontDict
 
 
-class Tickfont(_BaseLayoutHierarchyType):
+class Tickfont(_BaseLayoutHierarchyType["LayoutPolarRadialAxisTickfontDict"]):
     _parent_path_str = "layout.polar.radialaxis"
     _path_str = "layout.polar.radialaxis.tickfont"
     _valid_props = {

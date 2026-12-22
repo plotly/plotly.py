@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import VolumeSurfaceDict
 
 
-class Surface(_BaseTraceHierarchyType):
+class Surface(_BaseTraceHierarchyType["VolumeSurfaceDict"]):
     _parent_path_str = "volume"
     _path_str = "volume.surface"
     _valid_props = {"count", "fill", "pattern", "show"}

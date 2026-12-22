@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceType as _BaseTraceType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import OhlcDict
 
 
-class Ohlc(_BaseTraceType):
+class Ohlc(_BaseTraceType["OhlcDict"]):
     _parent_path_str = ""
     _path_str = "ohlc"
     _valid_props = {

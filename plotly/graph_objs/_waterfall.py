@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceType as _BaseTraceType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import WaterfallDict
 
 
-class Waterfall(_BaseTraceType):
+class Waterfall(_BaseTraceType["WaterfallDict"]):
     _parent_path_str = ""
     _path_str = "waterfall"
     _valid_props = {

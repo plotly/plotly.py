@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import Histogram2dContourColorBarDict
 
 
-class ColorBar(_BaseTraceHierarchyType):
+class ColorBar(_BaseTraceHierarchyType["Histogram2dContourColorBarDict"]):
     _parent_path_str = "histogram2dcontour"
     _path_str = "histogram2dcontour.colorbar"
     _valid_props = {

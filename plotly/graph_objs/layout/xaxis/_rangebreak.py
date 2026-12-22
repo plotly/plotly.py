@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutXAxisRangebreakDict
 
 
-class Rangebreak(_BaseLayoutHierarchyType):
+class Rangebreak(_BaseLayoutHierarchyType["LayoutXAxisRangebreakDict"]):
     _parent_path_str = "layout.xaxis"
     _path_str = "layout.xaxis.rangebreak"
     _valid_props = {

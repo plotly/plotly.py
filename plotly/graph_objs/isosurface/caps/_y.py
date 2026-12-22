@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import IsosurfaceCapsYDict
 
 
-class Y(_BaseTraceHierarchyType):
+class Y(_BaseTraceHierarchyType["IsosurfaceCapsYDict"]):
     _parent_path_str = "isosurface.caps"
     _path_str = "isosurface.caps.y"
     _valid_props = {"fill", "show"}

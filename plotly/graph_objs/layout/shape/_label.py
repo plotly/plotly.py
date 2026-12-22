@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutShapeLabelDict
 
 
-class Label(_BaseLayoutHierarchyType):
+class Label(_BaseLayoutHierarchyType["LayoutShapeLabelDict"]):
     _parent_path_str = "layout.shape"
     _path_str = "layout.shape.label"
     _valid_props = {

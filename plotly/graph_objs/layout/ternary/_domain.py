@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutTernaryDomainDict
 
 
-class Domain(_BaseLayoutHierarchyType):
+class Domain(_BaseLayoutHierarchyType["LayoutTernaryDomainDict"]):
     _parent_path_str = "layout.ternary"
     _path_str = "layout.ternary.domain"
     _valid_props = {"column", "row", "x", "y"}

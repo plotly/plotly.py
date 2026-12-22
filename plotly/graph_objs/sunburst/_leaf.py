@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import SunburstLeafDict
 
 
-class Leaf(_BaseTraceHierarchyType):
+class Leaf(_BaseTraceHierarchyType["SunburstLeafDict"]):
     _parent_path_str = "sunburst"
     _path_str = "sunburst.leaf"
     _valid_props = {"opacity"}

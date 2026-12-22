@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceType as _BaseTraceType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import CarpetDict
 
 
-class Carpet(_BaseTraceType):
+class Carpet(_BaseTraceType["CarpetDict"]):
     _parent_path_str = ""
     _path_str = "carpet"
     _valid_props = {

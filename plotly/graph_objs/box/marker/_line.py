@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import BoxMarkerLineDict
 
 
-class Line(_BaseTraceHierarchyType):
+class Line(_BaseTraceHierarchyType["BoxMarkerLineDict"]):
     _parent_path_str = "box.marker"
     _path_str = "box.marker.line"
     _valid_props = {"color", "outliercolor", "outlierwidth", "width"}

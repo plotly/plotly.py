@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import Scatter3dProjectionZDict
 
 
-class Z(_BaseTraceHierarchyType):
+class Z(_BaseTraceHierarchyType["Scatter3dProjectionZDict"]):
     _parent_path_str = "scatter3d.projection"
     _path_str = "scatter3d.projection.z"
     _valid_props = {"opacity", "scale", "show"}

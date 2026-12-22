@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceType as _BaseTraceType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ScattergeoDict
 
 
-class Scattergeo(_BaseTraceType):
+class Scattergeo(_BaseTraceType["ScattergeoDict"]):
     _parent_path_str = ""
     _path_str = "scattergeo"
     _valid_props = {

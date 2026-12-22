@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import TreemapMarkerColorBarTickfontDict
 
 
-class Tickfont(_BaseTraceHierarchyType):
+class Tickfont(_BaseTraceHierarchyType["TreemapMarkerColorBarTickfontDict"]):
     _parent_path_str = "treemap.marker.colorbar"
     _path_str = "treemap.marker.colorbar.tickfont"
     _valid_props = {

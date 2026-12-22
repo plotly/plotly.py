@@ -6,6 +6,16 @@
 # properties.
 # Note that this set does not contain `xaxis`/`yaxis` because these behave a
 # little differently.
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any, Literal
+
+if TYPE_CHECKING:
+    from collections.abc import Mapping, Sequence
+
+    from plotly.basedatatypes import BaseFigure, BaseLayoutType
+    from plotly.types._common import Incomplete
+
 import collections
 
 _single_subplot_types = {"scene", "geo", "polar", "ternary", "map"}
@@ -40,27 +50,27 @@ def _get_initial_max_subplot_ids():
 
 
 def make_subplots(
-    rows=1,
-    cols=1,
-    shared_xaxes=False,
-    shared_yaxes=False,
-    start_cell="top-left",
-    print_grid=False,
-    horizontal_spacing=None,
-    vertical_spacing=None,
-    subplot_titles=None,
-    column_widths=None,
-    row_heights=None,
-    specs=None,
-    insets=None,
-    column_titles=None,
-    row_titles=None,
-    x_title=None,
-    y_title=None,
-    figure=None,
-    font=None,
-    **kwargs,
-):
+    rows: int = 1,
+    cols: int = 1,
+    shared_xaxes: bool | Literal["columns", "rows", "all"] = False,
+    shared_yaxes: bool | Literal["columns", "rows", "all"] = False,
+    start_cell: Literal["bottom-left", "top-left"] = "top-left",
+    print_grid: bool = False,
+    horizontal_spacing: float | None = None,
+    vertical_spacing: float | None = None,
+    subplot_titles: Sequence[str] | None = None,
+    column_widths: Sequence[float] | None = None,
+    row_heights: Sequence[float] | None = None,
+    specs: Sequence[Sequence[Mapping[str, object] | None]] | None = None,
+    insets: Sequence[Mapping[str, object]] | None = None,
+    column_titles: Sequence[str] | None = None,
+    row_titles: Sequence[str] | None = None,
+    x_title: str | None = None,
+    y_title: str | None = None,
+    figure: BaseFigure | None = None,
+    font: Mapping[str, object] | None = None,
+    **kwargs: object,
+) -> BaseFigure:
     """
     Return an instance of plotly.graph_objs.Figure with predefined subplots
     configured in 'layout'.
@@ -1398,7 +1408,14 @@ def _build_grid_str(specs, grid_ref, insets, insets_ref, row_seq):
     return grid_str
 
 
-def _set_trace_grid_reference(trace, layout, grid_ref, row, col, secondary_y=False):
+def _set_trace_grid_reference(
+    trace,
+    layout: BaseLayoutType[Any],
+    grid_ref,
+    row: int,
+    col: int,
+    secondary_y: bool | None = False,
+) -> None:
     if row <= 0:
         raise Exception("Row value is out of range. Note: the starting cell is (1, 1)")
     if col <= 0:
@@ -1451,7 +1468,9 @@ for more information on subplot types""".format(
     trace.update(trace_kwargs)
 
 
-def _get_grid_subplot(fig, row, col, secondary_y=False):
+def _get_grid_subplot(
+    fig: BaseFigure, row: int, col: int, secondary_y: bool = False
+) -> Incomplete | None:
     try:
         grid_ref = fig._grid_ref
     except AttributeError:
@@ -1511,7 +1530,7 @@ Unexpected subplot type with layout_keys of {}""".format(layout_keys)
         )
 
 
-def _get_subplot_ref_for_trace(trace):
+def _get_subplot_ref_for_trace(trace) -> SubplotRef:
     if "domain" in trace:
         return SubplotRef(
             subplot_type="domain",

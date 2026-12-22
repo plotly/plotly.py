@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import ChoroplethmapLegendgrouptitleDict
 
 
-class Legendgrouptitle(_BaseTraceHierarchyType):
+class Legendgrouptitle(_BaseTraceHierarchyType["ChoroplethmapLegendgrouptitleDict"]):
     _parent_path_str = "choroplethmap"
     _path_str = "choroplethmap.legendgrouptitle"
     _valid_props = {"font", "text"}

@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import StreamtubeHoverlabelFontDict
 
 
-class Font(_BaseTraceHierarchyType):
+class Font(_BaseTraceHierarchyType["StreamtubeHoverlabelFontDict"]):
     _parent_path_str = "streamtube.hoverlabel"
     _path_str = "streamtube.hoverlabel.font"
     _valid_props = {

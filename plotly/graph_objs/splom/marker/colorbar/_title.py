@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import SplomMarkerColorBarTitleDict
 
 
-class Title(_BaseTraceHierarchyType):
+class Title(_BaseTraceHierarchyType["SplomMarkerColorBarTitleDict"]):
     _parent_path_str = "splom.marker.colorbar"
     _path_str = "splom.marker.colorbar.title"
     _valid_props = {"font", "side", "text"}

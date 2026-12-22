@@ -3,9 +3,15 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import Histogram2dContourColorBarTickformatstopDict
 
 
-class Tickformatstop(_BaseTraceHierarchyType):
+class Tickformatstop(
+    _BaseTraceHierarchyType["Histogram2dContourColorBarTickformatstopDict"]
+):
     _parent_path_str = "histogram2dcontour.colorbar"
     _path_str = "histogram2dcontour.colorbar.tickformatstop"
     _valid_props = {"dtickrange", "enabled", "name", "templateitemname", "value"}

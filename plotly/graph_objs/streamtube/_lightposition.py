@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import StreamtubeLightpositionDict
 
 
-class Lightposition(_BaseTraceHierarchyType):
+class Lightposition(_BaseTraceHierarchyType["StreamtubeLightpositionDict"]):
     _parent_path_str = "streamtube"
     _path_str = "streamtube.lightposition"
     _valid_props = {"x", "y", "z"}

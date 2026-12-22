@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseLayoutHierarchyType as _BaseLayoutHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import LayoutXAxisTickformatstopDict
 
 
-class Tickformatstop(_BaseLayoutHierarchyType):
+class Tickformatstop(_BaseLayoutHierarchyType["LayoutXAxisTickformatstopDict"]):
     _parent_path_str = "layout.xaxis"
     _path_str = "layout.xaxis.tickformatstop"
     _valid_props = {"dtickrange", "enabled", "name", "templateitemname", "value"}

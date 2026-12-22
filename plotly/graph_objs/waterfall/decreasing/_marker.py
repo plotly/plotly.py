@@ -3,9 +3,13 @@
 
 from plotly.basedatatypes import BaseTraceHierarchyType as _BaseTraceHierarchyType
 import copy as _copy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from plotly.types import WaterfallDecreasingMarkerDict
 
 
-class Marker(_BaseTraceHierarchyType):
+class Marker(_BaseTraceHierarchyType["WaterfallDecreasingMarkerDict"]):
     _parent_path_str = "waterfall.decreasing"
     _path_str = "waterfall.decreasing.marker"
     _valid_props = {"color", "line"}
