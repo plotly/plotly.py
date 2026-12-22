@@ -1354,6 +1354,51 @@
         },
         "superclass": "AnyValidator"
     },
+    "layout.yaxis.domainpad": {
+        "params": {
+            "plotly_name": "domainpad",
+            "parent_name": "layout.yaxis",
+            "data_class_str": "Domainpad",
+            "data_docs": "\n"
+        },
+        "superclass": "CompoundValidator"
+    },
+    "layout.yaxis.domainpad.top": {
+        "params": {
+            "plotly_name": "top",
+            "parent_name": "layout.yaxis.domainpad",
+            "edit_type": "plot",
+            "min": 0
+        },
+        "superclass": "NumberValidator"
+    },
+    "layout.yaxis.domainpad.right": {
+        "params": {
+            "plotly_name": "right",
+            "parent_name": "layout.yaxis.domainpad",
+            "edit_type": "plot",
+            "min": 0
+        },
+        "superclass": "NumberValidator"
+    },
+    "layout.yaxis.domainpad.left": {
+        "params": {
+            "plotly_name": "left",
+            "parent_name": "layout.yaxis.domainpad",
+            "edit_type": "plot",
+            "min": 0
+        },
+        "superclass": "NumberValidator"
+    },
+    "layout.yaxis.domainpad.bottom": {
+        "params": {
+            "plotly_name": "bottom",
+            "parent_name": "layout.yaxis.domainpad",
+            "edit_type": "plot",
+            "min": 0
+        },
+        "superclass": "NumberValidator"
+    },
     "layout.yaxis.domain": {
         "params": {
             "plotly_name": "domain",
@@ -3396,6 +3441,51 @@
         },
         "superclass": "AnyValidator"
     },
+    "layout.xaxis.domainpad": {
+        "params": {
+            "plotly_name": "domainpad",
+            "parent_name": "layout.xaxis",
+            "data_class_str": "Domainpad",
+            "data_docs": "\n"
+        },
+        "superclass": "CompoundValidator"
+    },
+    "layout.xaxis.domainpad.top": {
+        "params": {
+            "plotly_name": "top",
+            "parent_name": "layout.xaxis.domainpad",
+            "edit_type": "plot",
+            "min": 0
+        },
+        "superclass": "NumberValidator"
+    },
+    "layout.xaxis.domainpad.right": {
+        "params": {
+            "plotly_name": "right",
+            "parent_name": "layout.xaxis.domainpad",
+            "edit_type": "plot",
+            "min": 0
+        },
+        "superclass": "NumberValidator"
+    },
+    "layout.xaxis.domainpad.left": {
+        "params": {
+            "plotly_name": "left",
+            "parent_name": "layout.xaxis.domainpad",
+            "edit_type": "plot",
+            "min": 0
+        },
+        "superclass": "NumberValidator"
+    },
+    "layout.xaxis.domainpad.bottom": {
+        "params": {
+            "plotly_name": "bottom",
+            "parent_name": "layout.xaxis.domainpad",
+            "edit_type": "plot",
+            "min": 0
+        },
+        "superclass": "NumberValidator"
+    },
     "layout.xaxis.domain": {
         "params": {
             "plotly_name": "domain",
@@ -5231,6 +5321,64 @@
         },
         "superclass": "AnyValidator"
     },
+    "layout.ternary.caxis.spikethickness": {
+        "params": {
+            "plotly_name": "spikethickness",
+            "parent_name": "layout.ternary.caxis",
+            "edit_type": "plot"
+        },
+        "superclass": "NumberValidator"
+    },
+    "layout.ternary.caxis.spikesnap": {
+        "params": {
+            "plotly_name": "spikesnap",
+            "parent_name": "layout.ternary.caxis",
+            "edit_type": "plot",
+            "values": [
+                "data",
+                "cursor",
+                "hovered data"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "layout.ternary.caxis.spikemode": {
+        "params": {
+            "plotly_name": "spikemode",
+            "parent_name": "layout.ternary.caxis",
+            "edit_type": "plot",
+            "flags": [
+                "toaxis",
+                "across",
+                "marker"
+            ]
+        },
+        "superclass": "FlaglistValidator"
+    },
+    "layout.ternary.caxis.spikedash": {
+        "params": {
+            "plotly_name": "spikedash",
+            "parent_name": "layout.ternary.caxis",
+            "edit_type": "plot",
+            "values": [
+                "solid",
+                "dot",
+                "dash",
+                "longdash",
+                "dashdot",
+                "longdashdot"
+            ]
+        },
+        "superclass": "DashValidator"
+    },
+    "layout.ternary.caxis.spikecolor": {
+        "params": {
+            "plotly_name": "spikecolor",
+            "parent_name": "layout.ternary.caxis",
+            "edit_type": "plot"
+        },
+        "superclass": "ColorValidator"
+    },
     "layout.ternary.caxis.showticksuffix": {
         "params": {
             "plotly_name": "showticksuffix",
@@ -5262,6 +5410,14 @@
     "layout.ternary.caxis.showticklabels": {
         "params": {
             "plotly_name": "showticklabels",
+            "parent_name": "layout.ternary.caxis",
+            "edit_type": "plot"
+        },
+        "superclass": "BooleanValidator"
+    },
+    "layout.ternary.caxis.showspikes": {
+        "params": {
+            "plotly_name": "showspikes",
             "parent_name": "layout.ternary.caxis",
             "edit_type": "plot"
         },
@@ -5909,6 +6065,64 @@
         },
         "superclass": "AnyValidator"
     },
+    "layout.ternary.baxis.spikethickness": {
+        "params": {
+            "plotly_name": "spikethickness",
+            "parent_name": "layout.ternary.baxis",
+            "edit_type": "plot"
+        },
+        "superclass": "NumberValidator"
+    },
+    "layout.ternary.baxis.spikesnap": {
+        "params": {
+            "plotly_name": "spikesnap",
+            "parent_name": "layout.ternary.baxis",
+            "edit_type": "plot",
+            "values": [
+                "data",
+                "cursor",
+                "hovered data"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "layout.ternary.baxis.spikemode": {
+        "params": {
+            "plotly_name": "spikemode",
+            "parent_name": "layout.ternary.baxis",
+            "edit_type": "plot",
+            "flags": [
+                "toaxis",
+                "across",
+                "marker"
+            ]
+        },
+        "superclass": "FlaglistValidator"
+    },
+    "layout.ternary.baxis.spikedash": {
+        "params": {
+            "plotly_name": "spikedash",
+            "parent_name": "layout.ternary.baxis",
+            "edit_type": "plot",
+            "values": [
+                "solid",
+                "dot",
+                "dash",
+                "longdash",
+                "dashdot",
+                "longdashdot"
+            ]
+        },
+        "superclass": "DashValidator"
+    },
+    "layout.ternary.baxis.spikecolor": {
+        "params": {
+            "plotly_name": "spikecolor",
+            "parent_name": "layout.ternary.baxis",
+            "edit_type": "plot"
+        },
+        "superclass": "ColorValidator"
+    },
     "layout.ternary.baxis.showticksuffix": {
         "params": {
             "plotly_name": "showticksuffix",
@@ -5940,6 +6154,14 @@
     "layout.ternary.baxis.showticklabels": {
         "params": {
             "plotly_name": "showticklabels",
+            "parent_name": "layout.ternary.baxis",
+            "edit_type": "plot"
+        },
+        "superclass": "BooleanValidator"
+    },
+    "layout.ternary.baxis.showspikes": {
+        "params": {
+            "plotly_name": "showspikes",
             "parent_name": "layout.ternary.baxis",
             "edit_type": "plot"
         },
@@ -6579,6 +6801,64 @@
         },
         "superclass": "AnyValidator"
     },
+    "layout.ternary.aaxis.spikethickness": {
+        "params": {
+            "plotly_name": "spikethickness",
+            "parent_name": "layout.ternary.aaxis",
+            "edit_type": "plot"
+        },
+        "superclass": "NumberValidator"
+    },
+    "layout.ternary.aaxis.spikesnap": {
+        "params": {
+            "plotly_name": "spikesnap",
+            "parent_name": "layout.ternary.aaxis",
+            "edit_type": "plot",
+            "values": [
+                "data",
+                "cursor",
+                "hovered data"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "layout.ternary.aaxis.spikemode": {
+        "params": {
+            "plotly_name": "spikemode",
+            "parent_name": "layout.ternary.aaxis",
+            "edit_type": "plot",
+            "flags": [
+                "toaxis",
+                "across",
+                "marker"
+            ]
+        },
+        "superclass": "FlaglistValidator"
+    },
+    "layout.ternary.aaxis.spikedash": {
+        "params": {
+            "plotly_name": "spikedash",
+            "parent_name": "layout.ternary.aaxis",
+            "edit_type": "plot",
+            "values": [
+                "solid",
+                "dot",
+                "dash",
+                "longdash",
+                "dashdot",
+                "longdashdot"
+            ]
+        },
+        "superclass": "DashValidator"
+    },
+    "layout.ternary.aaxis.spikecolor": {
+        "params": {
+            "plotly_name": "spikecolor",
+            "parent_name": "layout.ternary.aaxis",
+            "edit_type": "plot"
+        },
+        "superclass": "ColorValidator"
+    },
     "layout.ternary.aaxis.showticksuffix": {
         "params": {
             "plotly_name": "showticksuffix",
@@ -6610,6 +6890,14 @@
     "layout.ternary.aaxis.showticklabels": {
         "params": {
             "plotly_name": "showticklabels",
+            "parent_name": "layout.ternary.aaxis",
+            "edit_type": "plot"
+        },
+        "superclass": "BooleanValidator"
+    },
+    "layout.ternary.aaxis.showspikes": {
+        "params": {
+            "plotly_name": "showspikes",
             "parent_name": "layout.ternary.aaxis",
             "edit_type": "plot"
         },
@@ -6907,6 +7195,15 @@
             "plotly_name": "scatterternary",
             "parent_name": "layout.template.data",
             "data_class_str": "Scatterternary",
+            "data_docs": "\n"
+        },
+        "superclass": "CompoundArrayValidator"
+    },
+    "layout.template.data.scatterternarygl": {
+        "params": {
+            "plotly_name": "scatterternarygl",
+            "parent_name": "layout.template.data",
+            "data_class_str": "Scatterternarygl",
             "data_docs": "\n"
         },
         "superclass": "CompoundArrayValidator"
@@ -16808,6 +17105,15 @@
             ]
         },
         "superclass": "EnumeratedValidator"
+    },
+    "layout.legend.itemheight": {
+        "params": {
+            "plotly_name": "itemheight",
+            "parent_name": "layout.legend",
+            "edit_type": "legend",
+            "min": 6
+        },
+        "superclass": "NumberValidator"
     },
     "layout.legend.itemdoubleclick": {
         "params": {
@@ -37010,6 +37316,2431 @@
         },
         "superclass": "DataArrayValidator"
     },
+    "scatterternarygl": {
+        "params": {
+            "plotly_name": "scatterternarygl",
+            "parent_name": "",
+            "data_class_str": "Scatterternarygl",
+            "data_docs": "\n"
+        },
+        "superclass": "CompoundValidator"
+    },
+    "scatterternarygl.visible": {
+        "params": {
+            "plotly_name": "visible",
+            "parent_name": "scatterternarygl",
+            "edit_type": "calc",
+            "values": [
+                true,
+                false,
+                "legendonly"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.unselected": {
+        "params": {
+            "plotly_name": "unselected",
+            "parent_name": "scatterternarygl",
+            "data_class_str": "Unselected",
+            "data_docs": "\n"
+        },
+        "superclass": "CompoundValidator"
+    },
+    "scatterternarygl.unselected.textfont": {
+        "params": {
+            "plotly_name": "textfont",
+            "parent_name": "scatterternarygl.unselected",
+            "data_class_str": "Textfont",
+            "data_docs": "\n"
+        },
+        "superclass": "CompoundValidator"
+    },
+    "scatterternarygl.unselected.textfont.color": {
+        "params": {
+            "plotly_name": "color",
+            "parent_name": "scatterternarygl.unselected.textfont",
+            "edit_type": "calc"
+        },
+        "superclass": "ColorValidator"
+    },
+    "scatterternarygl.unselected.marker": {
+        "params": {
+            "plotly_name": "marker",
+            "parent_name": "scatterternarygl.unselected",
+            "data_class_str": "Marker",
+            "data_docs": "\n"
+        },
+        "superclass": "CompoundValidator"
+    },
+    "scatterternarygl.unselected.marker.size": {
+        "params": {
+            "plotly_name": "size",
+            "parent_name": "scatterternarygl.unselected.marker",
+            "edit_type": "calc",
+            "min": 0
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.unselected.marker.opacity": {
+        "params": {
+            "plotly_name": "opacity",
+            "parent_name": "scatterternarygl.unselected.marker",
+            "edit_type": "calc",
+            "max": 1,
+            "min": 0
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.unselected.marker.color": {
+        "params": {
+            "plotly_name": "color",
+            "parent_name": "scatterternarygl.unselected.marker",
+            "edit_type": "calc"
+        },
+        "superclass": "ColorValidator"
+    },
+    "scatterternarygl.uirevision": {
+        "params": {
+            "plotly_name": "uirevision",
+            "parent_name": "scatterternarygl",
+            "edit_type": "none"
+        },
+        "superclass": "AnyValidator"
+    },
+    "scatterternarygl.uid": {
+        "params": {
+            "plotly_name": "uid",
+            "parent_name": "scatterternarygl",
+            "edit_type": "plot"
+        },
+        "superclass": "StringValidator"
+    },
+    "scatterternarygl.texttemplatefallback": {
+        "params": {
+            "plotly_name": "texttemplatefallback",
+            "parent_name": "scatterternarygl",
+            "edit_type": "plot"
+        },
+        "superclass": "AnyValidator"
+    },
+    "scatterternarygl.texttemplate": {
+        "params": {
+            "plotly_name": "texttemplate",
+            "parent_name": "scatterternarygl",
+            "array_ok": true,
+            "edit_type": "plot"
+        },
+        "superclass": "StringValidator"
+    },
+    "scatterternarygl.textposition": {
+        "params": {
+            "plotly_name": "textposition",
+            "parent_name": "scatterternarygl",
+            "array_ok": true,
+            "edit_type": "calc",
+            "values": [
+                "top left",
+                "top center",
+                "top right",
+                "middle left",
+                "middle center",
+                "middle right",
+                "bottom left",
+                "bottom center",
+                "bottom right"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.textfont": {
+        "params": {
+            "plotly_name": "textfont",
+            "parent_name": "scatterternarygl",
+            "data_class_str": "Textfont",
+            "data_docs": "\n"
+        },
+        "superclass": "CompoundValidator"
+    },
+    "scatterternarygl.textfont.weight": {
+        "params": {
+            "plotly_name": "weight",
+            "parent_name": "scatterternarygl.textfont",
+            "array_ok": true,
+            "edit_type": "calc",
+            "values": [
+                "normal",
+                "bold"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.textfont.variant": {
+        "params": {
+            "plotly_name": "variant",
+            "parent_name": "scatterternarygl.textfont",
+            "array_ok": true,
+            "edit_type": "calc",
+            "values": [
+                "normal",
+                "small-caps"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.textfont.style": {
+        "params": {
+            "plotly_name": "style",
+            "parent_name": "scatterternarygl.textfont",
+            "array_ok": true,
+            "edit_type": "calc",
+            "values": [
+                "normal",
+                "italic"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.textfont.size": {
+        "params": {
+            "plotly_name": "size",
+            "parent_name": "scatterternarygl.textfont",
+            "array_ok": true,
+            "edit_type": "calc",
+            "min": 1
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.textfont.family": {
+        "params": {
+            "plotly_name": "family",
+            "parent_name": "scatterternarygl.textfont",
+            "array_ok": true,
+            "edit_type": "calc",
+            "no_blank": true,
+            "strict": true
+        },
+        "superclass": "StringValidator"
+    },
+    "scatterternarygl.textfont.color": {
+        "params": {
+            "plotly_name": "color",
+            "parent_name": "scatterternarygl.textfont",
+            "array_ok": true,
+            "edit_type": "calc"
+        },
+        "superclass": "ColorValidator"
+    },
+    "scatterternarygl.text": {
+        "params": {
+            "plotly_name": "text",
+            "parent_name": "scatterternarygl",
+            "array_ok": true,
+            "edit_type": "calc"
+        },
+        "superclass": "StringValidator"
+    },
+    "scatterternarygl.sum": {
+        "params": {
+            "plotly_name": "sum",
+            "parent_name": "scatterternarygl",
+            "edit_type": "calc",
+            "min": 0
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.subplot": {
+        "params": {
+            "plotly_name": "subplot",
+            "parent_name": "scatterternarygl",
+            "dflt": "ternary",
+            "edit_type": "calc"
+        },
+        "superclass": "SubplotidValidator"
+    },
+    "scatterternarygl.showlegend": {
+        "params": {
+            "plotly_name": "showlegend",
+            "parent_name": "scatterternarygl",
+            "edit_type": "style"
+        },
+        "superclass": "BooleanValidator"
+    },
+    "scatterternarygl.selectedpoints": {
+        "params": {
+            "plotly_name": "selectedpoints",
+            "parent_name": "scatterternarygl",
+            "edit_type": "calc"
+        },
+        "superclass": "AnyValidator"
+    },
+    "scatterternarygl.selected": {
+        "params": {
+            "plotly_name": "selected",
+            "parent_name": "scatterternarygl",
+            "data_class_str": "Selected",
+            "data_docs": "\n"
+        },
+        "superclass": "CompoundValidator"
+    },
+    "scatterternarygl.selected.textfont": {
+        "params": {
+            "plotly_name": "textfont",
+            "parent_name": "scatterternarygl.selected",
+            "data_class_str": "Textfont",
+            "data_docs": "\n"
+        },
+        "superclass": "CompoundValidator"
+    },
+    "scatterternarygl.selected.textfont.color": {
+        "params": {
+            "plotly_name": "color",
+            "parent_name": "scatterternarygl.selected.textfont",
+            "edit_type": "calc"
+        },
+        "superclass": "ColorValidator"
+    },
+    "scatterternarygl.selected.marker": {
+        "params": {
+            "plotly_name": "marker",
+            "parent_name": "scatterternarygl.selected",
+            "data_class_str": "Marker",
+            "data_docs": "\n"
+        },
+        "superclass": "CompoundValidator"
+    },
+    "scatterternarygl.selected.marker.size": {
+        "params": {
+            "plotly_name": "size",
+            "parent_name": "scatterternarygl.selected.marker",
+            "edit_type": "calc",
+            "min": 0
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.selected.marker.opacity": {
+        "params": {
+            "plotly_name": "opacity",
+            "parent_name": "scatterternarygl.selected.marker",
+            "edit_type": "calc",
+            "max": 1,
+            "min": 0
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.selected.marker.color": {
+        "params": {
+            "plotly_name": "color",
+            "parent_name": "scatterternarygl.selected.marker",
+            "edit_type": "calc"
+        },
+        "superclass": "ColorValidator"
+    },
+    "scatterternarygl.opacity": {
+        "params": {
+            "plotly_name": "opacity",
+            "parent_name": "scatterternarygl",
+            "edit_type": "calc",
+            "max": 1,
+            "min": 0
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.name": {
+        "params": {
+            "plotly_name": "name",
+            "parent_name": "scatterternarygl",
+            "edit_type": "style"
+        },
+        "superclass": "StringValidator"
+    },
+    "scatterternarygl.mode": {
+        "params": {
+            "plotly_name": "mode",
+            "parent_name": "scatterternarygl",
+            "edit_type": "calc",
+            "extras": [
+                "none"
+            ],
+            "flags": [
+                "lines",
+                "markers",
+                "text"
+            ]
+        },
+        "superclass": "FlaglistValidator"
+    },
+    "scatterternarygl.meta": {
+        "params": {
+            "plotly_name": "meta",
+            "parent_name": "scatterternarygl",
+            "array_ok": true,
+            "edit_type": "plot"
+        },
+        "superclass": "AnyValidator"
+    },
+    "scatterternarygl.marker": {
+        "params": {
+            "plotly_name": "marker",
+            "parent_name": "scatterternarygl",
+            "data_class_str": "Marker",
+            "data_docs": "\n"
+        },
+        "superclass": "CompoundValidator"
+    },
+    "scatterternarygl.marker.symbol": {
+        "params": {
+            "plotly_name": "symbol",
+            "parent_name": "scatterternarygl.marker",
+            "array_ok": true,
+            "edit_type": "calc",
+            "values": [
+                0,
+                "0",
+                "circle",
+                100,
+                "100",
+                "circle-open",
+                200,
+                "200",
+                "circle-dot",
+                300,
+                "300",
+                "circle-open-dot",
+                1,
+                "1",
+                "square",
+                101,
+                "101",
+                "square-open",
+                201,
+                "201",
+                "square-dot",
+                301,
+                "301",
+                "square-open-dot",
+                2,
+                "2",
+                "diamond",
+                102,
+                "102",
+                "diamond-open",
+                202,
+                "202",
+                "diamond-dot",
+                302,
+                "302",
+                "diamond-open-dot",
+                3,
+                "3",
+                "cross",
+                103,
+                "103",
+                "cross-open",
+                203,
+                "203",
+                "cross-dot",
+                303,
+                "303",
+                "cross-open-dot",
+                4,
+                "4",
+                "x",
+                104,
+                "104",
+                "x-open",
+                204,
+                "204",
+                "x-dot",
+                304,
+                "304",
+                "x-open-dot",
+                5,
+                "5",
+                "triangle-up",
+                105,
+                "105",
+                "triangle-up-open",
+                205,
+                "205",
+                "triangle-up-dot",
+                305,
+                "305",
+                "triangle-up-open-dot",
+                6,
+                "6",
+                "triangle-down",
+                106,
+                "106",
+                "triangle-down-open",
+                206,
+                "206",
+                "triangle-down-dot",
+                306,
+                "306",
+                "triangle-down-open-dot",
+                7,
+                "7",
+                "triangle-left",
+                107,
+                "107",
+                "triangle-left-open",
+                207,
+                "207",
+                "triangle-left-dot",
+                307,
+                "307",
+                "triangle-left-open-dot",
+                8,
+                "8",
+                "triangle-right",
+                108,
+                "108",
+                "triangle-right-open",
+                208,
+                "208",
+                "triangle-right-dot",
+                308,
+                "308",
+                "triangle-right-open-dot",
+                9,
+                "9",
+                "triangle-ne",
+                109,
+                "109",
+                "triangle-ne-open",
+                209,
+                "209",
+                "triangle-ne-dot",
+                309,
+                "309",
+                "triangle-ne-open-dot",
+                10,
+                "10",
+                "triangle-se",
+                110,
+                "110",
+                "triangle-se-open",
+                210,
+                "210",
+                "triangle-se-dot",
+                310,
+                "310",
+                "triangle-se-open-dot",
+                11,
+                "11",
+                "triangle-sw",
+                111,
+                "111",
+                "triangle-sw-open",
+                211,
+                "211",
+                "triangle-sw-dot",
+                311,
+                "311",
+                "triangle-sw-open-dot",
+                12,
+                "12",
+                "triangle-nw",
+                112,
+                "112",
+                "triangle-nw-open",
+                212,
+                "212",
+                "triangle-nw-dot",
+                312,
+                "312",
+                "triangle-nw-open-dot",
+                13,
+                "13",
+                "pentagon",
+                113,
+                "113",
+                "pentagon-open",
+                213,
+                "213",
+                "pentagon-dot",
+                313,
+                "313",
+                "pentagon-open-dot",
+                14,
+                "14",
+                "hexagon",
+                114,
+                "114",
+                "hexagon-open",
+                214,
+                "214",
+                "hexagon-dot",
+                314,
+                "314",
+                "hexagon-open-dot",
+                15,
+                "15",
+                "hexagon2",
+                115,
+                "115",
+                "hexagon2-open",
+                215,
+                "215",
+                "hexagon2-dot",
+                315,
+                "315",
+                "hexagon2-open-dot",
+                16,
+                "16",
+                "octagon",
+                116,
+                "116",
+                "octagon-open",
+                216,
+                "216",
+                "octagon-dot",
+                316,
+                "316",
+                "octagon-open-dot",
+                17,
+                "17",
+                "star",
+                117,
+                "117",
+                "star-open",
+                217,
+                "217",
+                "star-dot",
+                317,
+                "317",
+                "star-open-dot",
+                18,
+                "18",
+                "hexagram",
+                118,
+                "118",
+                "hexagram-open",
+                218,
+                "218",
+                "hexagram-dot",
+                318,
+                "318",
+                "hexagram-open-dot",
+                19,
+                "19",
+                "star-triangle-up",
+                119,
+                "119",
+                "star-triangle-up-open",
+                219,
+                "219",
+                "star-triangle-up-dot",
+                319,
+                "319",
+                "star-triangle-up-open-dot",
+                20,
+                "20",
+                "star-triangle-down",
+                120,
+                "120",
+                "star-triangle-down-open",
+                220,
+                "220",
+                "star-triangle-down-dot",
+                320,
+                "320",
+                "star-triangle-down-open-dot",
+                21,
+                "21",
+                "star-square",
+                121,
+                "121",
+                "star-square-open",
+                221,
+                "221",
+                "star-square-dot",
+                321,
+                "321",
+                "star-square-open-dot",
+                22,
+                "22",
+                "star-diamond",
+                122,
+                "122",
+                "star-diamond-open",
+                222,
+                "222",
+                "star-diamond-dot",
+                322,
+                "322",
+                "star-diamond-open-dot",
+                23,
+                "23",
+                "diamond-tall",
+                123,
+                "123",
+                "diamond-tall-open",
+                223,
+                "223",
+                "diamond-tall-dot",
+                323,
+                "323",
+                "diamond-tall-open-dot",
+                24,
+                "24",
+                "diamond-wide",
+                124,
+                "124",
+                "diamond-wide-open",
+                224,
+                "224",
+                "diamond-wide-dot",
+                324,
+                "324",
+                "diamond-wide-open-dot",
+                25,
+                "25",
+                "hourglass",
+                125,
+                "125",
+                "hourglass-open",
+                26,
+                "26",
+                "bowtie",
+                126,
+                "126",
+                "bowtie-open",
+                27,
+                "27",
+                "circle-cross",
+                127,
+                "127",
+                "circle-cross-open",
+                28,
+                "28",
+                "circle-x",
+                128,
+                "128",
+                "circle-x-open",
+                29,
+                "29",
+                "square-cross",
+                129,
+                "129",
+                "square-cross-open",
+                30,
+                "30",
+                "square-x",
+                130,
+                "130",
+                "square-x-open",
+                31,
+                "31",
+                "diamond-cross",
+                131,
+                "131",
+                "diamond-cross-open",
+                32,
+                "32",
+                "diamond-x",
+                132,
+                "132",
+                "diamond-x-open",
+                33,
+                "33",
+                "cross-thin",
+                133,
+                "133",
+                "cross-thin-open",
+                34,
+                "34",
+                "x-thin",
+                134,
+                "134",
+                "x-thin-open",
+                35,
+                "35",
+                "asterisk",
+                135,
+                "135",
+                "asterisk-open",
+                36,
+                "36",
+                "hash",
+                136,
+                "136",
+                "hash-open",
+                236,
+                "236",
+                "hash-dot",
+                336,
+                "336",
+                "hash-open-dot",
+                37,
+                "37",
+                "y-up",
+                137,
+                "137",
+                "y-up-open",
+                38,
+                "38",
+                "y-down",
+                138,
+                "138",
+                "y-down-open",
+                39,
+                "39",
+                "y-left",
+                139,
+                "139",
+                "y-left-open",
+                40,
+                "40",
+                "y-right",
+                140,
+                "140",
+                "y-right-open",
+                41,
+                "41",
+                "line-ew",
+                141,
+                "141",
+                "line-ew-open",
+                42,
+                "42",
+                "line-ns",
+                142,
+                "142",
+                "line-ns-open",
+                43,
+                "43",
+                "line-ne",
+                143,
+                "143",
+                "line-ne-open",
+                44,
+                "44",
+                "line-nw",
+                144,
+                "144",
+                "line-nw-open",
+                45,
+                "45",
+                "arrow-up",
+                145,
+                "145",
+                "arrow-up-open",
+                46,
+                "46",
+                "arrow-down",
+                146,
+                "146",
+                "arrow-down-open",
+                47,
+                "47",
+                "arrow-left",
+                147,
+                "147",
+                "arrow-left-open",
+                48,
+                "48",
+                "arrow-right",
+                148,
+                "148",
+                "arrow-right-open",
+                49,
+                "49",
+                "arrow-bar-up",
+                149,
+                "149",
+                "arrow-bar-up-open",
+                50,
+                "50",
+                "arrow-bar-down",
+                150,
+                "150",
+                "arrow-bar-down-open",
+                51,
+                "51",
+                "arrow-bar-left",
+                151,
+                "151",
+                "arrow-bar-left-open",
+                52,
+                "52",
+                "arrow-bar-right",
+                152,
+                "152",
+                "arrow-bar-right-open",
+                53,
+                "53",
+                "arrow",
+                153,
+                "153",
+                "arrow-open",
+                54,
+                "54",
+                "arrow-wide",
+                154,
+                "154",
+                "arrow-wide-open"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.marker.sizeref": {
+        "params": {
+            "plotly_name": "sizeref",
+            "parent_name": "scatterternarygl.marker",
+            "edit_type": "calc"
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.marker.sizemode": {
+        "params": {
+            "plotly_name": "sizemode",
+            "parent_name": "scatterternarygl.marker",
+            "edit_type": "calc",
+            "values": [
+                "diameter",
+                "area"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.marker.sizemin": {
+        "params": {
+            "plotly_name": "sizemin",
+            "parent_name": "scatterternarygl.marker",
+            "edit_type": "calc",
+            "min": 0
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.marker.size": {
+        "params": {
+            "plotly_name": "size",
+            "parent_name": "scatterternarygl.marker",
+            "array_ok": true,
+            "edit_type": "calc",
+            "min": 0
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.marker.showscale": {
+        "params": {
+            "plotly_name": "showscale",
+            "parent_name": "scatterternarygl.marker",
+            "edit_type": "calc"
+        },
+        "superclass": "BooleanValidator"
+    },
+    "scatterternarygl.marker.reversescale": {
+        "params": {
+            "plotly_name": "reversescale",
+            "parent_name": "scatterternarygl.marker",
+            "edit_type": "calc"
+        },
+        "superclass": "BooleanValidator"
+    },
+    "scatterternarygl.marker.opacity": {
+        "params": {
+            "plotly_name": "opacity",
+            "parent_name": "scatterternarygl.marker",
+            "array_ok": true,
+            "edit_type": "calc",
+            "max": 1,
+            "min": 0
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.marker.line": {
+        "params": {
+            "plotly_name": "line",
+            "parent_name": "scatterternarygl.marker",
+            "data_class_str": "Line",
+            "data_docs": "\n"
+        },
+        "superclass": "CompoundValidator"
+    },
+    "scatterternarygl.marker.line.width": {
+        "params": {
+            "plotly_name": "width",
+            "parent_name": "scatterternarygl.marker.line",
+            "array_ok": true,
+            "edit_type": "calc",
+            "min": 0
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.marker.line.reversescale": {
+        "params": {
+            "plotly_name": "reversescale",
+            "parent_name": "scatterternarygl.marker.line",
+            "edit_type": "calc"
+        },
+        "superclass": "BooleanValidator"
+    },
+    "scatterternarygl.marker.line.colorscale": {
+        "params": {
+            "plotly_name": "colorscale",
+            "parent_name": "scatterternarygl.marker.line",
+            "edit_type": "calc",
+            "implied_edits": {
+                "autocolorscale": false
+            }
+        },
+        "superclass": "ColorscaleValidator"
+    },
+    "scatterternarygl.marker.line.coloraxis": {
+        "params": {
+            "plotly_name": "coloraxis",
+            "parent_name": "scatterternarygl.marker.line",
+            "dflt": null,
+            "edit_type": "calc",
+            "regex": "/^coloraxis([2-9]|[1-9][0-9]+)?$/"
+        },
+        "superclass": "SubplotidValidator"
+    },
+    "scatterternarygl.marker.line.color": {
+        "params": {
+            "plotly_name": "color",
+            "parent_name": "scatterternarygl.marker.line",
+            "array_ok": true,
+            "edit_type": "calc",
+            "colorscale_path": "scatterternarygl.marker.line.colorscale"
+        },
+        "superclass": "ColorValidator"
+    },
+    "scatterternarygl.marker.line.cmin": {
+        "params": {
+            "plotly_name": "cmin",
+            "parent_name": "scatterternarygl.marker.line",
+            "edit_type": "calc",
+            "implied_edits": {
+                "cauto": false
+            }
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.marker.line.cmid": {
+        "params": {
+            "plotly_name": "cmid",
+            "parent_name": "scatterternarygl.marker.line",
+            "edit_type": "calc",
+            "implied_edits": {}
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.marker.line.cmax": {
+        "params": {
+            "plotly_name": "cmax",
+            "parent_name": "scatterternarygl.marker.line",
+            "edit_type": "calc",
+            "implied_edits": {
+                "cauto": false
+            }
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.marker.line.cauto": {
+        "params": {
+            "plotly_name": "cauto",
+            "parent_name": "scatterternarygl.marker.line",
+            "edit_type": "calc",
+            "implied_edits": {}
+        },
+        "superclass": "BooleanValidator"
+    },
+    "scatterternarygl.marker.line.autocolorscale": {
+        "params": {
+            "plotly_name": "autocolorscale",
+            "parent_name": "scatterternarygl.marker.line",
+            "edit_type": "calc",
+            "implied_edits": {}
+        },
+        "superclass": "BooleanValidator"
+    },
+    "scatterternarygl.marker.colorscale": {
+        "params": {
+            "plotly_name": "colorscale",
+            "parent_name": "scatterternarygl.marker",
+            "edit_type": "calc",
+            "implied_edits": {
+                "autocolorscale": false
+            }
+        },
+        "superclass": "ColorscaleValidator"
+    },
+    "scatterternarygl.marker.colorbar": {
+        "params": {
+            "plotly_name": "colorbar",
+            "parent_name": "scatterternarygl.marker",
+            "data_class_str": "ColorBar",
+            "data_docs": "\n"
+        },
+        "superclass": "CompoundValidator"
+    },
+    "scatterternarygl.marker.colorbar.yref": {
+        "params": {
+            "plotly_name": "yref",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc",
+            "values": [
+                "container",
+                "paper"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.marker.colorbar.ypad": {
+        "params": {
+            "plotly_name": "ypad",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc",
+            "min": 0
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.marker.colorbar.yanchor": {
+        "params": {
+            "plotly_name": "yanchor",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc",
+            "values": [
+                "top",
+                "middle",
+                "bottom"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.marker.colorbar.y": {
+        "params": {
+            "plotly_name": "y",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc"
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.marker.colorbar.xref": {
+        "params": {
+            "plotly_name": "xref",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc",
+            "values": [
+                "container",
+                "paper"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.marker.colorbar.xpad": {
+        "params": {
+            "plotly_name": "xpad",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc",
+            "min": 0
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.marker.colorbar.xanchor": {
+        "params": {
+            "plotly_name": "xanchor",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc",
+            "values": [
+                "left",
+                "center",
+                "right"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.marker.colorbar.x": {
+        "params": {
+            "plotly_name": "x",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc"
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.marker.colorbar.title": {
+        "params": {
+            "plotly_name": "title",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "data_class_str": "Title",
+            "data_docs": "\n"
+        },
+        "superclass": "TitleValidator"
+    },
+    "scatterternarygl.marker.colorbar.title.text": {
+        "params": {
+            "plotly_name": "text",
+            "parent_name": "scatterternarygl.marker.colorbar.title",
+            "edit_type": "calc"
+        },
+        "superclass": "StringValidator"
+    },
+    "scatterternarygl.marker.colorbar.title.side": {
+        "params": {
+            "plotly_name": "side",
+            "parent_name": "scatterternarygl.marker.colorbar.title",
+            "edit_type": "calc",
+            "values": [
+                "right",
+                "top",
+                "bottom"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.marker.colorbar.title.font": {
+        "params": {
+            "plotly_name": "font",
+            "parent_name": "scatterternarygl.marker.colorbar.title",
+            "data_class_str": "Font",
+            "data_docs": "\n"
+        },
+        "superclass": "CompoundValidator"
+    },
+    "scatterternarygl.marker.colorbar.title.font.weight": {
+        "params": {
+            "plotly_name": "weight",
+            "parent_name": "scatterternarygl.marker.colorbar.title.font",
+            "edit_type": "calc",
+            "extras": [
+                "normal",
+                "bold"
+            ],
+            "max": 1000,
+            "min": 1
+        },
+        "superclass": "IntegerValidator"
+    },
+    "scatterternarygl.marker.colorbar.title.font.variant": {
+        "params": {
+            "plotly_name": "variant",
+            "parent_name": "scatterternarygl.marker.colorbar.title.font",
+            "edit_type": "calc",
+            "values": [
+                "normal",
+                "small-caps",
+                "all-small-caps",
+                "all-petite-caps",
+                "petite-caps",
+                "unicase"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.marker.colorbar.title.font.textcase": {
+        "params": {
+            "plotly_name": "textcase",
+            "parent_name": "scatterternarygl.marker.colorbar.title.font",
+            "edit_type": "calc",
+            "values": [
+                "normal",
+                "word caps",
+                "upper",
+                "lower"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.marker.colorbar.title.font.style": {
+        "params": {
+            "plotly_name": "style",
+            "parent_name": "scatterternarygl.marker.colorbar.title.font",
+            "edit_type": "calc",
+            "values": [
+                "normal",
+                "italic"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.marker.colorbar.title.font.size": {
+        "params": {
+            "plotly_name": "size",
+            "parent_name": "scatterternarygl.marker.colorbar.title.font",
+            "edit_type": "calc",
+            "min": 1
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.marker.colorbar.title.font.shadow": {
+        "params": {
+            "plotly_name": "shadow",
+            "parent_name": "scatterternarygl.marker.colorbar.title.font",
+            "edit_type": "calc"
+        },
+        "superclass": "StringValidator"
+    },
+    "scatterternarygl.marker.colorbar.title.font.lineposition": {
+        "params": {
+            "plotly_name": "lineposition",
+            "parent_name": "scatterternarygl.marker.colorbar.title.font",
+            "edit_type": "calc",
+            "extras": [
+                "none"
+            ],
+            "flags": [
+                "under",
+                "over",
+                "through"
+            ]
+        },
+        "superclass": "FlaglistValidator"
+    },
+    "scatterternarygl.marker.colorbar.title.font.family": {
+        "params": {
+            "plotly_name": "family",
+            "parent_name": "scatterternarygl.marker.colorbar.title.font",
+            "edit_type": "calc",
+            "no_blank": true,
+            "strict": true
+        },
+        "superclass": "StringValidator"
+    },
+    "scatterternarygl.marker.colorbar.title.font.color": {
+        "params": {
+            "plotly_name": "color",
+            "parent_name": "scatterternarygl.marker.colorbar.title.font",
+            "edit_type": "calc"
+        },
+        "superclass": "ColorValidator"
+    },
+    "scatterternarygl.marker.colorbar.tickwidth": {
+        "params": {
+            "plotly_name": "tickwidth",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc",
+            "min": 0
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.marker.colorbar.tickvals": {
+        "params": {
+            "plotly_name": "tickvals",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc"
+        },
+        "superclass": "DataArrayValidator"
+    },
+    "scatterternarygl.marker.colorbar.ticktext": {
+        "params": {
+            "plotly_name": "ticktext",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc"
+        },
+        "superclass": "DataArrayValidator"
+    },
+    "scatterternarygl.marker.colorbar.ticksuffix": {
+        "params": {
+            "plotly_name": "ticksuffix",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc"
+        },
+        "superclass": "StringValidator"
+    },
+    "scatterternarygl.marker.colorbar.ticks": {
+        "params": {
+            "plotly_name": "ticks",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc",
+            "values": [
+                "outside",
+                "inside",
+                ""
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.marker.colorbar.tickprefix": {
+        "params": {
+            "plotly_name": "tickprefix",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc"
+        },
+        "superclass": "StringValidator"
+    },
+    "scatterternarygl.marker.colorbar.tickmode": {
+        "params": {
+            "plotly_name": "tickmode",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc",
+            "implied_edits": {},
+            "values": [
+                "auto",
+                "linear",
+                "array"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.marker.colorbar.ticklen": {
+        "params": {
+            "plotly_name": "ticklen",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc",
+            "min": 0
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.marker.colorbar.ticklabelstep": {
+        "params": {
+            "plotly_name": "ticklabelstep",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc",
+            "min": 1
+        },
+        "superclass": "IntegerValidator"
+    },
+    "scatterternarygl.marker.colorbar.ticklabelposition": {
+        "params": {
+            "plotly_name": "ticklabelposition",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc",
+            "values": [
+                "outside",
+                "inside",
+                "outside top",
+                "inside top",
+                "outside left",
+                "inside left",
+                "outside right",
+                "inside right",
+                "outside bottom",
+                "inside bottom"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.marker.colorbar.ticklabeloverflow": {
+        "params": {
+            "plotly_name": "ticklabeloverflow",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc",
+            "values": [
+                "allow",
+                "hide past div",
+                "hide past domain"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.marker.colorbar.tickformatstopdefaults": {
+        "params": {
+            "plotly_name": "tickformatstopdefaults",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "data_class_str": "Tickformatstop",
+            "data_docs": "\n"
+        },
+        "superclass": "CompoundValidator"
+    },
+    "scatterternarygl.marker.colorbar.tickformatstops": {
+        "params": {
+            "plotly_name": "tickformatstops",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "data_class_str": "Tickformatstop",
+            "data_docs": "\n"
+        },
+        "superclass": "CompoundArrayValidator"
+    },
+    "scatterternarygl.marker.colorbar.tickformatstop.value": {
+        "params": {
+            "plotly_name": "value",
+            "parent_name": "scatterternarygl.marker.colorbar.tickformatstop",
+            "edit_type": "calc"
+        },
+        "superclass": "StringValidator"
+    },
+    "scatterternarygl.marker.colorbar.tickformatstop.templateitemname": {
+        "params": {
+            "plotly_name": "templateitemname",
+            "parent_name": "scatterternarygl.marker.colorbar.tickformatstop",
+            "edit_type": "calc"
+        },
+        "superclass": "StringValidator"
+    },
+    "scatterternarygl.marker.colorbar.tickformatstop.name": {
+        "params": {
+            "plotly_name": "name",
+            "parent_name": "scatterternarygl.marker.colorbar.tickformatstop",
+            "edit_type": "calc"
+        },
+        "superclass": "StringValidator"
+    },
+    "scatterternarygl.marker.colorbar.tickformatstop.enabled": {
+        "params": {
+            "plotly_name": "enabled",
+            "parent_name": "scatterternarygl.marker.colorbar.tickformatstop",
+            "edit_type": "calc"
+        },
+        "superclass": "BooleanValidator"
+    },
+    "scatterternarygl.marker.colorbar.tickformatstop.dtickrange": {
+        "params": {
+            "plotly_name": "dtickrange",
+            "parent_name": "scatterternarygl.marker.colorbar.tickformatstop",
+            "edit_type": "calc",
+            "items": [
+                {
+                    "editType": "calc",
+                    "valType": "any"
+                },
+                {
+                    "editType": "calc",
+                    "valType": "any"
+                }
+            ]
+        },
+        "superclass": "InfoArrayValidator"
+    },
+    "scatterternarygl.marker.colorbar.tickformat": {
+        "params": {
+            "plotly_name": "tickformat",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc"
+        },
+        "superclass": "StringValidator"
+    },
+    "scatterternarygl.marker.colorbar.tickfont": {
+        "params": {
+            "plotly_name": "tickfont",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "data_class_str": "Tickfont",
+            "data_docs": "\n"
+        },
+        "superclass": "CompoundValidator"
+    },
+    "scatterternarygl.marker.colorbar.tickfont.weight": {
+        "params": {
+            "plotly_name": "weight",
+            "parent_name": "scatterternarygl.marker.colorbar.tickfont",
+            "edit_type": "calc",
+            "extras": [
+                "normal",
+                "bold"
+            ],
+            "max": 1000,
+            "min": 1
+        },
+        "superclass": "IntegerValidator"
+    },
+    "scatterternarygl.marker.colorbar.tickfont.variant": {
+        "params": {
+            "plotly_name": "variant",
+            "parent_name": "scatterternarygl.marker.colorbar.tickfont",
+            "edit_type": "calc",
+            "values": [
+                "normal",
+                "small-caps",
+                "all-small-caps",
+                "all-petite-caps",
+                "petite-caps",
+                "unicase"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.marker.colorbar.tickfont.textcase": {
+        "params": {
+            "plotly_name": "textcase",
+            "parent_name": "scatterternarygl.marker.colorbar.tickfont",
+            "edit_type": "calc",
+            "values": [
+                "normal",
+                "word caps",
+                "upper",
+                "lower"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.marker.colorbar.tickfont.style": {
+        "params": {
+            "plotly_name": "style",
+            "parent_name": "scatterternarygl.marker.colorbar.tickfont",
+            "edit_type": "calc",
+            "values": [
+                "normal",
+                "italic"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.marker.colorbar.tickfont.size": {
+        "params": {
+            "plotly_name": "size",
+            "parent_name": "scatterternarygl.marker.colorbar.tickfont",
+            "edit_type": "calc",
+            "min": 1
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.marker.colorbar.tickfont.shadow": {
+        "params": {
+            "plotly_name": "shadow",
+            "parent_name": "scatterternarygl.marker.colorbar.tickfont",
+            "edit_type": "calc"
+        },
+        "superclass": "StringValidator"
+    },
+    "scatterternarygl.marker.colorbar.tickfont.lineposition": {
+        "params": {
+            "plotly_name": "lineposition",
+            "parent_name": "scatterternarygl.marker.colorbar.tickfont",
+            "edit_type": "calc",
+            "extras": [
+                "none"
+            ],
+            "flags": [
+                "under",
+                "over",
+                "through"
+            ]
+        },
+        "superclass": "FlaglistValidator"
+    },
+    "scatterternarygl.marker.colorbar.tickfont.family": {
+        "params": {
+            "plotly_name": "family",
+            "parent_name": "scatterternarygl.marker.colorbar.tickfont",
+            "edit_type": "calc",
+            "no_blank": true,
+            "strict": true
+        },
+        "superclass": "StringValidator"
+    },
+    "scatterternarygl.marker.colorbar.tickfont.color": {
+        "params": {
+            "plotly_name": "color",
+            "parent_name": "scatterternarygl.marker.colorbar.tickfont",
+            "edit_type": "calc"
+        },
+        "superclass": "ColorValidator"
+    },
+    "scatterternarygl.marker.colorbar.tickcolor": {
+        "params": {
+            "plotly_name": "tickcolor",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc"
+        },
+        "superclass": "ColorValidator"
+    },
+    "scatterternarygl.marker.colorbar.tickangle": {
+        "params": {
+            "plotly_name": "tickangle",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc"
+        },
+        "superclass": "AngleValidator"
+    },
+    "scatterternarygl.marker.colorbar.tick0": {
+        "params": {
+            "plotly_name": "tick0",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc",
+            "implied_edits": {
+                "tickmode": "linear"
+            }
+        },
+        "superclass": "AnyValidator"
+    },
+    "scatterternarygl.marker.colorbar.thicknessmode": {
+        "params": {
+            "plotly_name": "thicknessmode",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc",
+            "values": [
+                "fraction",
+                "pixels"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.marker.colorbar.thickness": {
+        "params": {
+            "plotly_name": "thickness",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc",
+            "min": 0
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.marker.colorbar.showticksuffix": {
+        "params": {
+            "plotly_name": "showticksuffix",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc",
+            "values": [
+                "all",
+                "first",
+                "last",
+                "none"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.marker.colorbar.showtickprefix": {
+        "params": {
+            "plotly_name": "showtickprefix",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc",
+            "values": [
+                "all",
+                "first",
+                "last",
+                "none"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.marker.colorbar.showticklabels": {
+        "params": {
+            "plotly_name": "showticklabels",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc"
+        },
+        "superclass": "BooleanValidator"
+    },
+    "scatterternarygl.marker.colorbar.showexponent": {
+        "params": {
+            "plotly_name": "showexponent",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc",
+            "values": [
+                "all",
+                "first",
+                "last",
+                "none"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.marker.colorbar.separatethousands": {
+        "params": {
+            "plotly_name": "separatethousands",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc"
+        },
+        "superclass": "BooleanValidator"
+    },
+    "scatterternarygl.marker.colorbar.outlinewidth": {
+        "params": {
+            "plotly_name": "outlinewidth",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc",
+            "min": 0
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.marker.colorbar.outlinecolor": {
+        "params": {
+            "plotly_name": "outlinecolor",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc"
+        },
+        "superclass": "ColorValidator"
+    },
+    "scatterternarygl.marker.colorbar.orientation": {
+        "params": {
+            "plotly_name": "orientation",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc",
+            "values": [
+                "h",
+                "v"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.marker.colorbar.nticks": {
+        "params": {
+            "plotly_name": "nticks",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc",
+            "min": 0
+        },
+        "superclass": "IntegerValidator"
+    },
+    "scatterternarygl.marker.colorbar.minexponent": {
+        "params": {
+            "plotly_name": "minexponent",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc",
+            "min": 0
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.marker.colorbar.lenmode": {
+        "params": {
+            "plotly_name": "lenmode",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc",
+            "values": [
+                "fraction",
+                "pixels"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.marker.colorbar.len": {
+        "params": {
+            "plotly_name": "len",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc",
+            "min": 0
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.marker.colorbar.labelalias": {
+        "params": {
+            "plotly_name": "labelalias",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc"
+        },
+        "superclass": "AnyValidator"
+    },
+    "scatterternarygl.marker.colorbar.exponentformat": {
+        "params": {
+            "plotly_name": "exponentformat",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc",
+            "values": [
+                "none",
+                "e",
+                "E",
+                "power",
+                "SI",
+                "B",
+                "SI extended"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.marker.colorbar.dtick": {
+        "params": {
+            "plotly_name": "dtick",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc",
+            "implied_edits": {
+                "tickmode": "linear"
+            }
+        },
+        "superclass": "AnyValidator"
+    },
+    "scatterternarygl.marker.colorbar.borderwidth": {
+        "params": {
+            "plotly_name": "borderwidth",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc",
+            "min": 0
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.marker.colorbar.bordercolor": {
+        "params": {
+            "plotly_name": "bordercolor",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc"
+        },
+        "superclass": "ColorValidator"
+    },
+    "scatterternarygl.marker.colorbar.bgcolor": {
+        "params": {
+            "plotly_name": "bgcolor",
+            "parent_name": "scatterternarygl.marker.colorbar",
+            "edit_type": "calc"
+        },
+        "superclass": "ColorValidator"
+    },
+    "scatterternarygl.marker.coloraxis": {
+        "params": {
+            "plotly_name": "coloraxis",
+            "parent_name": "scatterternarygl.marker",
+            "dflt": null,
+            "edit_type": "calc",
+            "regex": "/^coloraxis([2-9]|[1-9][0-9]+)?$/"
+        },
+        "superclass": "SubplotidValidator"
+    },
+    "scatterternarygl.marker.color": {
+        "params": {
+            "plotly_name": "color",
+            "parent_name": "scatterternarygl.marker",
+            "array_ok": true,
+            "edit_type": "calc",
+            "colorscale_path": "scatterternarygl.marker.colorscale"
+        },
+        "superclass": "ColorValidator"
+    },
+    "scatterternarygl.marker.cmin": {
+        "params": {
+            "plotly_name": "cmin",
+            "parent_name": "scatterternarygl.marker",
+            "edit_type": "calc",
+            "implied_edits": {
+                "cauto": false
+            }
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.marker.cmid": {
+        "params": {
+            "plotly_name": "cmid",
+            "parent_name": "scatterternarygl.marker",
+            "edit_type": "calc",
+            "implied_edits": {}
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.marker.cmax": {
+        "params": {
+            "plotly_name": "cmax",
+            "parent_name": "scatterternarygl.marker",
+            "edit_type": "calc",
+            "implied_edits": {
+                "cauto": false
+            }
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.marker.cauto": {
+        "params": {
+            "plotly_name": "cauto",
+            "parent_name": "scatterternarygl.marker",
+            "edit_type": "calc",
+            "implied_edits": {}
+        },
+        "superclass": "BooleanValidator"
+    },
+    "scatterternarygl.marker.autocolorscale": {
+        "params": {
+            "plotly_name": "autocolorscale",
+            "parent_name": "scatterternarygl.marker",
+            "edit_type": "calc",
+            "implied_edits": {}
+        },
+        "superclass": "BooleanValidator"
+    },
+    "scatterternarygl.marker.angle": {
+        "params": {
+            "plotly_name": "angle",
+            "parent_name": "scatterternarygl.marker",
+            "array_ok": true,
+            "edit_type": "calc"
+        },
+        "superclass": "AngleValidator"
+    },
+    "scatterternarygl.line": {
+        "params": {
+            "plotly_name": "line",
+            "parent_name": "scatterternarygl",
+            "data_class_str": "Line",
+            "data_docs": "\n"
+        },
+        "superclass": "CompoundValidator"
+    },
+    "scatterternarygl.line.width": {
+        "params": {
+            "plotly_name": "width",
+            "parent_name": "scatterternarygl.line",
+            "edit_type": "calc",
+            "min": 0
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.line.dash": {
+        "params": {
+            "plotly_name": "dash",
+            "parent_name": "scatterternarygl.line",
+            "edit_type": "calc",
+            "values": [
+                "dash",
+                "dashdot",
+                "dot",
+                "longdash",
+                "longdashdot",
+                "solid"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.line.color": {
+        "params": {
+            "plotly_name": "color",
+            "parent_name": "scatterternarygl.line",
+            "edit_type": "calc"
+        },
+        "superclass": "ColorValidator"
+    },
+    "scatterternarygl.legendwidth": {
+        "params": {
+            "plotly_name": "legendwidth",
+            "parent_name": "scatterternarygl",
+            "edit_type": "style",
+            "min": 0
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.legendrank": {
+        "params": {
+            "plotly_name": "legendrank",
+            "parent_name": "scatterternarygl",
+            "edit_type": "style"
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.legendgrouptitle": {
+        "params": {
+            "plotly_name": "legendgrouptitle",
+            "parent_name": "scatterternarygl",
+            "data_class_str": "Legendgrouptitle",
+            "data_docs": "\n"
+        },
+        "superclass": "CompoundValidator"
+    },
+    "scatterternarygl.legendgrouptitle.text": {
+        "params": {
+            "plotly_name": "text",
+            "parent_name": "scatterternarygl.legendgrouptitle",
+            "edit_type": "style"
+        },
+        "superclass": "StringValidator"
+    },
+    "scatterternarygl.legendgrouptitle.font": {
+        "params": {
+            "plotly_name": "font",
+            "parent_name": "scatterternarygl.legendgrouptitle",
+            "data_class_str": "Font",
+            "data_docs": "\n"
+        },
+        "superclass": "CompoundValidator"
+    },
+    "scatterternarygl.legendgrouptitle.font.weight": {
+        "params": {
+            "plotly_name": "weight",
+            "parent_name": "scatterternarygl.legendgrouptitle.font",
+            "edit_type": "style",
+            "extras": [
+                "normal",
+                "bold"
+            ],
+            "max": 1000,
+            "min": 1
+        },
+        "superclass": "IntegerValidator"
+    },
+    "scatterternarygl.legendgrouptitle.font.variant": {
+        "params": {
+            "plotly_name": "variant",
+            "parent_name": "scatterternarygl.legendgrouptitle.font",
+            "edit_type": "style",
+            "values": [
+                "normal",
+                "small-caps",
+                "all-small-caps",
+                "all-petite-caps",
+                "petite-caps",
+                "unicase"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.legendgrouptitle.font.textcase": {
+        "params": {
+            "plotly_name": "textcase",
+            "parent_name": "scatterternarygl.legendgrouptitle.font",
+            "edit_type": "style",
+            "values": [
+                "normal",
+                "word caps",
+                "upper",
+                "lower"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.legendgrouptitle.font.style": {
+        "params": {
+            "plotly_name": "style",
+            "parent_name": "scatterternarygl.legendgrouptitle.font",
+            "edit_type": "style",
+            "values": [
+                "normal",
+                "italic"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.legendgrouptitle.font.size": {
+        "params": {
+            "plotly_name": "size",
+            "parent_name": "scatterternarygl.legendgrouptitle.font",
+            "edit_type": "style",
+            "min": 1
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.legendgrouptitle.font.shadow": {
+        "params": {
+            "plotly_name": "shadow",
+            "parent_name": "scatterternarygl.legendgrouptitle.font",
+            "edit_type": "style"
+        },
+        "superclass": "StringValidator"
+    },
+    "scatterternarygl.legendgrouptitle.font.lineposition": {
+        "params": {
+            "plotly_name": "lineposition",
+            "parent_name": "scatterternarygl.legendgrouptitle.font",
+            "edit_type": "style",
+            "extras": [
+                "none"
+            ],
+            "flags": [
+                "under",
+                "over",
+                "through"
+            ]
+        },
+        "superclass": "FlaglistValidator"
+    },
+    "scatterternarygl.legendgrouptitle.font.family": {
+        "params": {
+            "plotly_name": "family",
+            "parent_name": "scatterternarygl.legendgrouptitle.font",
+            "edit_type": "style",
+            "no_blank": true,
+            "strict": true
+        },
+        "superclass": "StringValidator"
+    },
+    "scatterternarygl.legendgrouptitle.font.color": {
+        "params": {
+            "plotly_name": "color",
+            "parent_name": "scatterternarygl.legendgrouptitle.font",
+            "edit_type": "style"
+        },
+        "superclass": "ColorValidator"
+    },
+    "scatterternarygl.legendgroup": {
+        "params": {
+            "plotly_name": "legendgroup",
+            "parent_name": "scatterternarygl",
+            "edit_type": "style"
+        },
+        "superclass": "StringValidator"
+    },
+    "scatterternarygl.legend": {
+        "params": {
+            "plotly_name": "legend",
+            "parent_name": "scatterternarygl",
+            "dflt": "legend",
+            "edit_type": "style"
+        },
+        "superclass": "SubplotidValidator"
+    },
+    "scatterternarygl.ids": {
+        "params": {
+            "plotly_name": "ids",
+            "parent_name": "scatterternarygl",
+            "edit_type": "calc"
+        },
+        "superclass": "DataArrayValidator"
+    },
+    "scatterternarygl.hovertext": {
+        "params": {
+            "plotly_name": "hovertext",
+            "parent_name": "scatterternarygl",
+            "array_ok": true,
+            "edit_type": "style"
+        },
+        "superclass": "StringValidator"
+    },
+    "scatterternarygl.hovertemplatefallback": {
+        "params": {
+            "plotly_name": "hovertemplatefallback",
+            "parent_name": "scatterternarygl",
+            "edit_type": "none"
+        },
+        "superclass": "AnyValidator"
+    },
+    "scatterternarygl.hovertemplate": {
+        "params": {
+            "plotly_name": "hovertemplate",
+            "parent_name": "scatterternarygl",
+            "array_ok": true,
+            "edit_type": "none"
+        },
+        "superclass": "StringValidator"
+    },
+    "scatterternarygl.hoverlabel": {
+        "params": {
+            "plotly_name": "hoverlabel",
+            "parent_name": "scatterternarygl",
+            "data_class_str": "Hoverlabel",
+            "data_docs": "\n"
+        },
+        "superclass": "CompoundValidator"
+    },
+    "scatterternarygl.hoverlabel.showarrow": {
+        "params": {
+            "plotly_name": "showarrow",
+            "parent_name": "scatterternarygl.hoverlabel",
+            "edit_type": "none"
+        },
+        "superclass": "BooleanValidator"
+    },
+    "scatterternarygl.hoverlabel.namelength": {
+        "params": {
+            "plotly_name": "namelength",
+            "parent_name": "scatterternarygl.hoverlabel",
+            "array_ok": true,
+            "edit_type": "none",
+            "min": -1
+        },
+        "superclass": "IntegerValidator"
+    },
+    "scatterternarygl.hoverlabel.font": {
+        "params": {
+            "plotly_name": "font",
+            "parent_name": "scatterternarygl.hoverlabel",
+            "data_class_str": "Font",
+            "data_docs": "\n"
+        },
+        "superclass": "CompoundValidator"
+    },
+    "scatterternarygl.hoverlabel.font.weight": {
+        "params": {
+            "plotly_name": "weight",
+            "parent_name": "scatterternarygl.hoverlabel.font",
+            "array_ok": true,
+            "edit_type": "none",
+            "extras": [
+                "normal",
+                "bold"
+            ],
+            "max": 1000,
+            "min": 1
+        },
+        "superclass": "IntegerValidator"
+    },
+    "scatterternarygl.hoverlabel.font.variant": {
+        "params": {
+            "plotly_name": "variant",
+            "parent_name": "scatterternarygl.hoverlabel.font",
+            "array_ok": true,
+            "edit_type": "none",
+            "values": [
+                "normal",
+                "small-caps",
+                "all-small-caps",
+                "all-petite-caps",
+                "petite-caps",
+                "unicase"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.hoverlabel.font.textcase": {
+        "params": {
+            "plotly_name": "textcase",
+            "parent_name": "scatterternarygl.hoverlabel.font",
+            "array_ok": true,
+            "edit_type": "none",
+            "values": [
+                "normal",
+                "word caps",
+                "upper",
+                "lower"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.hoverlabel.font.style": {
+        "params": {
+            "plotly_name": "style",
+            "parent_name": "scatterternarygl.hoverlabel.font",
+            "array_ok": true,
+            "edit_type": "none",
+            "values": [
+                "normal",
+                "italic"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.hoverlabel.font.size": {
+        "params": {
+            "plotly_name": "size",
+            "parent_name": "scatterternarygl.hoverlabel.font",
+            "array_ok": true,
+            "edit_type": "none",
+            "min": 1
+        },
+        "superclass": "NumberValidator"
+    },
+    "scatterternarygl.hoverlabel.font.shadow": {
+        "params": {
+            "plotly_name": "shadow",
+            "parent_name": "scatterternarygl.hoverlabel.font",
+            "array_ok": true,
+            "edit_type": "none"
+        },
+        "superclass": "StringValidator"
+    },
+    "scatterternarygl.hoverlabel.font.lineposition": {
+        "params": {
+            "plotly_name": "lineposition",
+            "parent_name": "scatterternarygl.hoverlabel.font",
+            "array_ok": true,
+            "edit_type": "none",
+            "extras": [
+                "none"
+            ],
+            "flags": [
+                "under",
+                "over",
+                "through"
+            ]
+        },
+        "superclass": "FlaglistValidator"
+    },
+    "scatterternarygl.hoverlabel.font.family": {
+        "params": {
+            "plotly_name": "family",
+            "parent_name": "scatterternarygl.hoverlabel.font",
+            "array_ok": true,
+            "edit_type": "none",
+            "no_blank": true,
+            "strict": true
+        },
+        "superclass": "StringValidator"
+    },
+    "scatterternarygl.hoverlabel.font.color": {
+        "params": {
+            "plotly_name": "color",
+            "parent_name": "scatterternarygl.hoverlabel.font",
+            "array_ok": true,
+            "edit_type": "none"
+        },
+        "superclass": "ColorValidator"
+    },
+    "scatterternarygl.hoverlabel.bordercolor": {
+        "params": {
+            "plotly_name": "bordercolor",
+            "parent_name": "scatterternarygl.hoverlabel",
+            "array_ok": true,
+            "edit_type": "none"
+        },
+        "superclass": "ColorValidator"
+    },
+    "scatterternarygl.hoverlabel.bgcolor": {
+        "params": {
+            "plotly_name": "bgcolor",
+            "parent_name": "scatterternarygl.hoverlabel",
+            "array_ok": true,
+            "edit_type": "none"
+        },
+        "superclass": "ColorValidator"
+    },
+    "scatterternarygl.hoverlabel.align": {
+        "params": {
+            "plotly_name": "align",
+            "parent_name": "scatterternarygl.hoverlabel",
+            "array_ok": true,
+            "edit_type": "none",
+            "values": [
+                "left",
+                "right",
+                "auto"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.hoverinfo": {
+        "params": {
+            "plotly_name": "hoverinfo",
+            "parent_name": "scatterternarygl",
+            "array_ok": true,
+            "edit_type": "none",
+            "extras": [
+                "all",
+                "none",
+                "skip"
+            ],
+            "flags": [
+                "a",
+                "b",
+                "c",
+                "text",
+                "name"
+            ]
+        },
+        "superclass": "FlaglistValidator"
+    },
+    "scatterternarygl.fillcolor": {
+        "params": {
+            "plotly_name": "fillcolor",
+            "parent_name": "scatterternarygl",
+            "edit_type": "calc"
+        },
+        "superclass": "ColorValidator"
+    },
+    "scatterternarygl.fill": {
+        "params": {
+            "plotly_name": "fill",
+            "parent_name": "scatterternarygl",
+            "edit_type": "calc",
+            "values": [
+                "none",
+                "toself",
+                "tonext"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "scatterternarygl.customdata": {
+        "params": {
+            "plotly_name": "customdata",
+            "parent_name": "scatterternarygl",
+            "edit_type": "calc"
+        },
+        "superclass": "DataArrayValidator"
+    },
+    "scatterternarygl.connectgaps": {
+        "params": {
+            "plotly_name": "connectgaps",
+            "parent_name": "scatterternarygl",
+            "edit_type": "calc"
+        },
+        "superclass": "BooleanValidator"
+    },
+    "scatterternarygl.c": {
+        "params": {
+            "plotly_name": "c",
+            "parent_name": "scatterternarygl",
+            "edit_type": "calc"
+        },
+        "superclass": "DataArrayValidator"
+    },
+    "scatterternarygl.b": {
+        "params": {
+            "plotly_name": "b",
+            "parent_name": "scatterternarygl",
+            "edit_type": "calc"
+        },
+        "superclass": "DataArrayValidator"
+    },
+    "scatterternarygl.a": {
+        "params": {
+            "plotly_name": "a",
+            "parent_name": "scatterternarygl",
+            "edit_type": "calc"
+        },
+        "superclass": "DataArrayValidator"
+    },
     "scatterternary": {
         "params": {
             "plotly_name": "scatterternary",
@@ -37127,6 +39858,15 @@
         },
         "superclass": "StringValidator"
     },
+    "scatterternary.textrank": {
+        "params": {
+            "plotly_name": "textrank",
+            "parent_name": "scatterternary",
+            "array_ok": true,
+            "edit_type": "calc"
+        },
+        "superclass": "NumberValidator"
+    },
     "scatterternary.textposition": {
         "params": {
             "plotly_name": "textposition",
@@ -37142,7 +39882,8 @@
                 "middle right",
                 "bottom left",
                 "bottom center",
-                "bottom right"
+                "bottom right",
+                "auto"
             ]
         },
         "superclass": "EnumeratedValidator"
@@ -39732,6 +42473,15 @@
         },
         "superclass": "StringValidator"
     },
+    "scattersmith.textrank": {
+        "params": {
+            "plotly_name": "textrank",
+            "parent_name": "scattersmith",
+            "array_ok": true,
+            "edit_type": "calc"
+        },
+        "superclass": "NumberValidator"
+    },
     "scattersmith.textposition": {
         "params": {
             "plotly_name": "textposition",
@@ -39747,7 +42497,8 @@
                 "middle right",
                 "bottom left",
                 "bottom center",
-                "bottom right"
+                "bottom right",
+                "auto"
             ]
         },
         "superclass": "EnumeratedValidator"
@@ -44804,6 +47555,15 @@
         },
         "superclass": "StringValidator"
     },
+    "scatterpolar.textrank": {
+        "params": {
+            "plotly_name": "textrank",
+            "parent_name": "scatterpolar",
+            "array_ok": true,
+            "edit_type": "calc"
+        },
+        "superclass": "NumberValidator"
+    },
     "scatterpolar.textposition": {
         "params": {
             "plotly_name": "textposition",
@@ -44819,7 +47579,8 @@
                 "middle right",
                 "bottom left",
                 "bottom center",
-                "bottom right"
+                "bottom right",
+                "auto"
             ]
         },
         "superclass": "EnumeratedValidator"
@@ -54662,6 +57423,15 @@
         },
         "superclass": "StringValidator"
     },
+    "scattercarpet.textrank": {
+        "params": {
+            "plotly_name": "textrank",
+            "parent_name": "scattercarpet",
+            "array_ok": true,
+            "edit_type": "calc"
+        },
+        "superclass": "NumberValidator"
+    },
     "scattercarpet.textposition": {
         "params": {
             "plotly_name": "textposition",
@@ -54677,7 +57447,8 @@
                 "middle right",
                 "bottom left",
                 "bottom center",
-                "bottom right"
+                "bottom right",
+                "auto"
             ]
         },
         "superclass": "EnumeratedValidator"
@@ -60691,6 +63462,15 @@
         },
         "superclass": "StringValidator"
     },
+    "scatter.textrank": {
+        "params": {
+            "plotly_name": "textrank",
+            "parent_name": "scatter",
+            "array_ok": true,
+            "edit_type": "calc"
+        },
+        "superclass": "NumberValidator"
+    },
     "scatter.textposition": {
         "params": {
             "plotly_name": "textposition",
@@ -60706,7 +63486,8 @@
                 "middle right",
                 "bottom left",
                 "bottom center",
-                "bottom right"
+                "bottom right",
+                "auto"
             ]
         },
         "superclass": "EnumeratedValidator"
@@ -64210,6 +66991,154 @@
             "edit_type": "calc"
         },
         "superclass": "DataArrayValidator"
+    },
+    "sankey.link.texttemplatefallback": {
+        "params": {
+            "plotly_name": "texttemplatefallback",
+            "parent_name": "sankey.link",
+            "edit_type": "calc"
+        },
+        "superclass": "AnyValidator"
+    },
+    "sankey.link.texttemplate": {
+        "params": {
+            "plotly_name": "texttemplate",
+            "parent_name": "sankey.link",
+            "array_ok": true,
+            "edit_type": "calc"
+        },
+        "superclass": "StringValidator"
+    },
+    "sankey.link.textinfo": {
+        "params": {
+            "plotly_name": "textinfo",
+            "parent_name": "sankey.link",
+            "edit_type": "calc",
+            "extras": [
+                "none"
+            ],
+            "flags": [
+                "label",
+                "value"
+            ]
+        },
+        "superclass": "FlaglistValidator"
+    },
+    "sankey.link.textfont": {
+        "params": {
+            "plotly_name": "textfont",
+            "parent_name": "sankey.link",
+            "data_class_str": "Textfont",
+            "data_docs": "\n"
+        },
+        "superclass": "CompoundValidator"
+    },
+    "sankey.link.textfont.weight": {
+        "params": {
+            "plotly_name": "weight",
+            "parent_name": "sankey.link.textfont",
+            "edit_type": "calc",
+            "extras": [
+                "normal",
+                "bold"
+            ],
+            "max": 1000,
+            "min": 1
+        },
+        "superclass": "IntegerValidator"
+    },
+    "sankey.link.textfont.variant": {
+        "params": {
+            "plotly_name": "variant",
+            "parent_name": "sankey.link.textfont",
+            "edit_type": "calc",
+            "values": [
+                "normal",
+                "small-caps",
+                "all-small-caps",
+                "all-petite-caps",
+                "petite-caps",
+                "unicase"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "sankey.link.textfont.textcase": {
+        "params": {
+            "plotly_name": "textcase",
+            "parent_name": "sankey.link.textfont",
+            "edit_type": "calc",
+            "values": [
+                "normal",
+                "word caps",
+                "upper",
+                "lower"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "sankey.link.textfont.style": {
+        "params": {
+            "plotly_name": "style",
+            "parent_name": "sankey.link.textfont",
+            "edit_type": "calc",
+            "values": [
+                "normal",
+                "italic"
+            ]
+        },
+        "superclass": "EnumeratedValidator"
+    },
+    "sankey.link.textfont.size": {
+        "params": {
+            "plotly_name": "size",
+            "parent_name": "sankey.link.textfont",
+            "edit_type": "calc",
+            "min": 1
+        },
+        "superclass": "NumberValidator"
+    },
+    "sankey.link.textfont.shadow": {
+        "params": {
+            "plotly_name": "shadow",
+            "parent_name": "sankey.link.textfont",
+            "edit_type": "calc"
+        },
+        "superclass": "StringValidator"
+    },
+    "sankey.link.textfont.lineposition": {
+        "params": {
+            "plotly_name": "lineposition",
+            "parent_name": "sankey.link.textfont",
+            "edit_type": "calc",
+            "extras": [
+                "none"
+            ],
+            "flags": [
+                "under",
+                "over",
+                "through"
+            ]
+        },
+        "superclass": "FlaglistValidator"
+    },
+    "sankey.link.textfont.family": {
+        "params": {
+            "plotly_name": "family",
+            "parent_name": "sankey.link.textfont",
+            "edit_type": "calc",
+            "no_blank": true,
+            "strict": true
+        },
+        "superclass": "StringValidator"
+    },
+    "sankey.link.textfont.color": {
+        "params": {
+            "plotly_name": "color",
+            "parent_name": "sankey.link.textfont",
+            "edit_type": "calc"
+        },
+        "superclass": "ColorValidator"
     },
     "sankey.link.target": {
         "params": {
@@ -111465,6 +114394,7 @@
                 "scatterpolargl": "Scatterpolargl",
                 "scattersmith": "Scattersmith",
                 "scatterternary": "Scatterternary",
+                "scatterternarygl": "Scatterternarygl",
                 "splom": "Splom",
                 "streamtube": "Streamtube",
                 "sunburst": "Sunburst",

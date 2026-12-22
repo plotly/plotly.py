@@ -41,6 +41,7 @@ class Scattersmith(_BaseTraceType):
         "text",
         "textfont",
         "textposition",
+        "textrank",
         "texttemplate",
         "texttemplatefallback",
         "type",
@@ -751,13 +752,23 @@ class Scattersmith(_BaseTraceType):
     def textposition(self):
         """
         Sets the positions of the `text` elements with respects to the
-        (x,y) coordinates.
+        (x,y) coordinates. With "auto", each label takes the first
+        position around its point that overlaps no marker and no other
+        label on the subplot. When the positions next to the point are
+        taken, or another point sits close to the label, the label
+        moves farther out with a leader line back to the point. A label
+        with no free position is hidden. In a trace without markers or
+        lines, a label sits on its point when it can, and moves out the
+        same way when another label is in the way. Labels are placed in
+        the order of `textrank`. Auto placement considers markers, text
+        labels, and the axis labels that sit inside the plot area. It
+        does not avoid annotations, shapes, images, or the legend.
 
         The 'textposition' property is an enumeration that may be specified as:
           - One of the following enumeration values:
                 ['top left', 'top center', 'top right', 'middle left',
                 'middle center', 'middle right', 'bottom left', 'bottom
-                center', 'bottom right']
+                center', 'bottom right', 'auto']
           - A tuple, list, or one-dimensional numpy array of the above
 
         Returns
@@ -769,6 +780,34 @@ class Scattersmith(_BaseTraceType):
     @textposition.setter
     def textposition(self, val):
         self["textposition"] = val
+
+    @property
+    def textrank(self):
+        """
+        Sets the placement rank of the `text` elements with
+        `textposition` "auto", per point or for the whole trace. A
+        label with a smaller rank takes its position before the labels
+        of larger rank on the subplot, so it stays next to its point
+        and is hidden last. The default rank is 1000, so that you can
+        use ranks less than 1000 to place certain labels before all
+        unranked labels, and ranks greater than 1000 to place certain
+        labels after them. A rank can be a fraction, which puts a label
+        between two others. Labels of equal rank are placed in trace
+        and data order.
+
+        The 'textrank' property is a number and may be specified as:
+          - An int or float
+          - A tuple, list, or one-dimensional numpy array of the above
+
+        Returns
+        -------
+        int|float|numpy.ndarray
+        """
+        return self["textrank"]
+
+    @textrank.setter
+    def textrank(self, val):
+        self["textrank"] = val
 
     @property
     def texttemplate(self):
@@ -1113,7 +1152,31 @@ class Scattersmith(_BaseTraceType):
             Sets the text font.
         textposition
             Sets the positions of the `text` elements with respects
-            to the (x,y) coordinates.
+            to the (x,y) coordinates. With "auto", each label takes
+            the first position around its point that overlaps no
+            marker and no other label on the subplot. When the
+            positions next to the point are taken, or another point
+            sits close to the label, the label moves farther out
+            with a leader line back to the point. A label with no
+            free position is hidden. In a trace without markers or
+            lines, a label sits on its point when it can, and moves
+            out the same way when another label is in the way.
+            Labels are placed in the order of `textrank`. Auto
+            placement considers markers, text labels, and the axis
+            labels that sit inside the plot area. It does not avoid
+            annotations, shapes, images, or the legend.
+        textrank
+            Sets the placement rank of the `text` elements with
+            `textposition` "auto", per point or for the whole
+            trace. A label with a smaller rank takes its position
+            before the labels of larger rank on the subplot, so it
+            stays next to its point and is hidden last. The default
+            rank is 1000, so that you can use ranks less than 1000
+            to place certain labels before all unranked labels, and
+            ranks greater than 1000 to place certain labels after
+            them. A rank can be a fraction, which puts a label
+            between two others. Labels of equal rank are placed in
+            trace and data order.
         texttemplate
             Template string used for rendering the information text
             that appears on points. Note that this will override
@@ -1208,6 +1271,7 @@ class Scattersmith(_BaseTraceType):
         text=None,
         textfont=None,
         textposition=None,
+        textrank=None,
         texttemplate=None,
         texttemplatefallback=None,
         uid=None,
@@ -1421,7 +1485,31 @@ class Scattersmith(_BaseTraceType):
             Sets the text font.
         textposition
             Sets the positions of the `text` elements with respects
-            to the (x,y) coordinates.
+            to the (x,y) coordinates. With "auto", each label takes
+            the first position around its point that overlaps no
+            marker and no other label on the subplot. When the
+            positions next to the point are taken, or another point
+            sits close to the label, the label moves farther out
+            with a leader line back to the point. A label with no
+            free position is hidden. In a trace without markers or
+            lines, a label sits on its point when it can, and moves
+            out the same way when another label is in the way.
+            Labels are placed in the order of `textrank`. Auto
+            placement considers markers, text labels, and the axis
+            labels that sit inside the plot area. It does not avoid
+            annotations, shapes, images, or the legend.
+        textrank
+            Sets the placement rank of the `text` elements with
+            `textposition` "auto", per point or for the whole
+            trace. A label with a smaller rank takes its position
+            before the labels of larger rank on the subplot, so it
+            stays next to its point and is hidden last. The default
+            rank is 1000, so that you can use ranks less than 1000
+            to place certain labels before all unranked labels, and
+            ranks greater than 1000 to place certain labels after
+            them. A rank can be a fraction, which puts a label
+            between two others. Labels of equal rank are placed in
+            trace and data order.
         texttemplate
             Template string used for rendering the information text
             that appears on points. Note that this will override
@@ -1536,6 +1624,7 @@ an instance of :class:`plotly.graph_objs.Scattersmith`""")
         self._set_property("text", arg, text)
         self._set_property("textfont", arg, textfont)
         self._set_property("textposition", arg, textposition)
+        self._set_property("textrank", arg, textrank)
         self._set_property("texttemplate", arg, texttemplate)
         self._set_property("texttemplatefallback", arg, texttemplatefallback)
         self._set_property("uid", arg, uid)
