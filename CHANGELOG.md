@@ -4,6 +4,9 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Fixed
+- Fix titles disappearing when an updatemenu button or slider step sets a title to a string, such as `args=[{"title": "New title"}]` or `{"xaxis.title": "x"}`; string and number titles in button and step `args` are now moved to `title.text`, which plotly.js requires since plotly.py 6.0 [[#5974](https://github.com/plotly/plotly.py/pull/5974)]
+
 
 ## [7.2.0] - 2026-11-24
 
