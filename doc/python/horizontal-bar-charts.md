@@ -269,7 +269,6 @@ import pandas as pd
 
 
 df = pd.read_csv('https://raw.githubusercontent.com/plotly/datasets/refs/heads/master/gss_2002_5_pt_likert.csv')
-
 df.rename(columns={'Unnamed: 0':"Category"}, inplace=True)
 
 #achieve the diverging effect by putting a negative sign on the "disagree" answers 
