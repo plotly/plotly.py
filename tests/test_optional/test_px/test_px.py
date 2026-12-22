@@ -473,3 +473,21 @@ def test_no_warn_on_update_template():
     with warnings.catch_warnings():
         warnings.simplefilter("error")
         fig.update_layout(template="plotly_white")
+
+
+@pytest.mark.parametrize(
+    "kwargs,expected",
+    [
+        (dict(x="v"), "hv"),
+        (dict(y="v"), "vh"),
+        (dict(x="v", ecdfmode="reversed"), "vh"),
+        (dict(y="v", ecdfmode="reversed"), "hv"),
+        (dict(x="v", ecdfmode="complementary"), "hv"),
+        (dict(y="v", ecdfmode="complementary"), "vh"),
+    ],
+)
+def test_ecdf_line_shape(kwargs, expected):
+    # https://github.com/plotly/plotly.py/issues/5959
+    df = pd.DataFrame(dict(v=[1, 2, 3]))
+    fig = px.ecdf(df, **kwargs)
+    assert fig.data[0].line.shape == expected
