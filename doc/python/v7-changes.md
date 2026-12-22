@@ -174,7 +174,7 @@ A third attribute, `direction`, controls the flow along the `orientation` axis. 
 
 ### `go.Quiver`
 
-Version 7 adds a `Quiver` trace type for 2D vector fields, which supercedes the `create_quiver` figure factory as the recommended approach for creating quiver plots. See [Quiver Plots](/python/quiver-plots/) for more detail.
+Version 7 adds a `Quiver` trace type for 2D vector fields, which supersedes the `create_quiver` figure factory as the recommended approach for creating quiver plots. See [Quiver Plots](/python/quiver-plots/) for more detail.
 
 ```python
 import plotly.graph_objects as go
