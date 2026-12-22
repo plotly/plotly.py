@@ -181,3 +181,19 @@ def test_select_subplot_coordinates(subplot_fig_fixture, test_input, expected):
     r, c = zip(*t)
     r, c = _sort_row_col_lists(r, c)
     assert (r == er) and (c == ec)
+
+
+def test_add_traces_places_secondary_ys_in_first_subplot_when_rows_are_omitted():
+    fig = make_subplots(specs=[[{"secondary_y": True}]])
+    fig.add_traces([go.Scatter(y=[1]), go.Scatter(y=[2])], secondary_ys=[False, True])
+    primary, secondary = [trace for trace in fig.data if isinstance(trace, go.Scatter)]
+    assert (primary.xaxis, primary.yaxis) == ("x", "y")
+    assert (secondary.xaxis, secondary.yaxis) == ("x", "y2")
+
+
+def test_add_traces_requires_rows_and_cols_together():
+    fig = make_subplots(rows=1, cols=2)
+    with pytest.raises(ValueError, match="rows and cols must be specified together"):
+        fig.add_traces([go.Scatter(y=[1])], rows=[1])
+    with pytest.raises(ValueError, match="rows and cols must be specified together"):
+        fig.add_traces([go.Scatter(y=[1])], cols=[1])
