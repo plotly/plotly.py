@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from datetime import date
-from typing import TYPE_CHECKING, Protocol, SupportsFloat, TypeVar, Union
+from typing import TYPE_CHECKING, Protocol, SupportsFloat, TypeVar
 
 from typing_extensions import Never, TypeAlias
 
@@ -60,7 +60,7 @@ class ArrayObject(Protocol[T_co]):
     def __contains__(self, value: object, /) -> bool: ...
 
 
-ArrayLike: TypeAlias = Union[ArrayObject[T], range]
+ArrayLike: TypeAlias = ArrayObject[T]
 """
-A list, a tuple, a range, or an array from a library such as numpy, pandas or polars.
+A list, a tuple, or an array from a library such as numpy, pandas or polars.
 """

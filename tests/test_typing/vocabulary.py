@@ -44,7 +44,6 @@ fig.add_trace(line_trace(FakeDatetimeIndex(), revenue, "blue"))
 fig.add_trace(line_trace([date(2024, 1, 1)], revenue, "blue"))
 fig.add_trace(line_trace([Decimal("1.5")], revenue, "blue"))
 fig.add_hline(y=mean(revenue))
-fig.add_hline(y=mean(range(3)))
 
 grid = [[1.0, 2.0], [3.0, 4.0]]
 fig.add_trace(heatmap(grid, "Viridis"))
@@ -57,3 +56,4 @@ invalid_mean_of_text = mean("abc")  # type: ignore[arg-type]  # ty: ignore[inval
 invalid_mean_of_dict = mean({"a": 1.0})  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
 invalid_text_as_array = line_trace("abc", revenue, "red")  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
 invalid_complex_as_datum = line_trace([1 + 2j], revenue, "red")  # type: ignore[list-item]  # ty: ignore[invalid-argument-type]
+invalid_mean_of_range = mean(range(3))  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
