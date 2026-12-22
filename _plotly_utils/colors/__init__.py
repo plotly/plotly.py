@@ -85,15 +85,17 @@ from _plotly_utils import exceptions
 # diverging and cyclical color scales.
 #
 # Initially ported over from plotly_express
-from . import (  # noqa: F401
-    qualitative,
-    sequential,
-    diverging,
-    cyclical,
-    cmocean,
-    colorbrewer,
-    carto,
-    plotlyjs,
+#
+# `x as x` tells type checkers that the import is a public re-export
+from . import (
+    qualitative as qualitative,
+    sequential as sequential,
+    diverging as diverging,
+    cyclical as cyclical,
+    cmocean as cmocean,
+    colorbrewer as colorbrewer,
+    carto as carto,
+    plotlyjs as plotlyjs,
 )
 
 DEFAULT_PLOTLY_COLORS = [

@@ -1,4 +1,3 @@
-import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -6,6 +5,8 @@ if TYPE_CHECKING:
     from ._eye import Eye
     from ._projection import Projection
     from ._up import Up
+
+    __all__ = ["Center", "Eye", "Projection", "Up"]
 else:
     from _plotly_utils.importers import relative_import
 

@@ -1,4 +1,3 @@
-import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -49,6 +48,56 @@ if TYPE_CHECKING:
     from ._violin import Violin
     from ._volume import Volume
     from ._waterfall import Waterfall
+
+    __all__ = [
+        "Bar",
+        "Barpolar",
+        "Box",
+        "Candlestick",
+        "Carpet",
+        "Choropleth",
+        "Choroplethmap",
+        "Cone",
+        "Contour",
+        "Contourcarpet",
+        "Densitymap",
+        "Funnel",
+        "Funnelarea",
+        "Heatmap",
+        "Histogram",
+        "Histogram2d",
+        "Histogram2dContour",
+        "Icicle",
+        "Image",
+        "Indicator",
+        "Isosurface",
+        "Mesh3d",
+        "Ohlc",
+        "Parcats",
+        "Parcoords",
+        "Pie",
+        "Quiver",
+        "Sankey",
+        "Scatter",
+        "Scatter3d",
+        "Scattercarpet",
+        "Scattergeo",
+        "Scattergl",
+        "Scattermap",
+        "Scatterpolar",
+        "Scatterpolargl",
+        "Scattersmith",
+        "Scatterternary",
+        "Splom",
+        "Streamtube",
+        "Sunburst",
+        "Surface",
+        "Table",
+        "Treemap",
+        "Violin",
+        "Volume",
+        "Waterfall",
+    ]
 else:
     from _plotly_utils.importers import relative_import
 
