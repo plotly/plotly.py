@@ -618,6 +618,7 @@ def presentation():
     template.data.scatterpolar = [opts]
     template.data.scatterpolargl = [opts]
     template.data.scatterternary = [opts]
+    template.data.scatterternarygl = [opts]
     template.data.scattergeo = [opts]
 
     # Increase default height of table cells
