@@ -13,6 +13,10 @@ This project adheres to [Semantic Versioning](http://semver.org/).
   - Fix the `geo` base maps so that each country code has one feature; a choropleth now colors all parts of PRT, ESP, ECU, PSE, MUS and BES [[#8188](https://github.com/plotly/plotly.js/pull/8188)]
   - Fix XSS via `javascript:` URLs in MathJax `\href` macros by sanitizing links in MathJax-rendered text [[#8051](https://github.com/plotly/plotly.js/pull/8051)]
 
+### Fixed
+- Fix the built-in templates `plotly`, `plotly_white`, `plotly_dark`, and `simple_white` not setting a base map style for `layout.map`, so map figures now match the template's light or dark theme [[#5996](https://github.com/plotly/plotly.py/issues/5996)]
+- Fix the built-in templates not styling the colorbar of `quiver` traces like other traces with colorbars [[#5996](https://github.com/plotly/plotly.py/issues/5996)]
+
 ## [7.2.0] - 2026-11-24
 
 ### Added
