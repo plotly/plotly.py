@@ -4,6 +4,9 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Fixed
+- Fix the duplicate optional `FigureWidget` import block in the generated `plotly.graph_objects` module [[#5850](https://github.com/plotly/plotly.py/pull/5850)]
+
 
 ## [7.2.0] - 2026-11-24
 
