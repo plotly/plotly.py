@@ -4,6 +4,9 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+
+## [7.3.0] - 2026-12-23
+
 ### Changed
 - Update plotly.js from version 4.1.1 to version 4.4.0 [[#5994](https://github.com/plotly/plotly.py/pull/5994)]. See the plotly.js release notes for [v4.2.0](https://github.com/plotly/plotly.js/releases/tag/v4.2.0), [v4.3.0](https://github.com/plotly/plotly.js/releases/tag/v4.3.0), [v4.3.1](https://github.com/plotly/plotly.js/releases/tag/v4.3.1) and [v4.4.0](https://github.com/plotly/plotly.js/releases/tag/v4.4.0) for details. Notable changes include:
   - Add the `scatterternarygl` trace for ternary plots with WebGL [[#8083](https://github.com/plotly/plotly.js/pull/8083)]
