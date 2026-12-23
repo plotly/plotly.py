@@ -308,13 +308,16 @@ def imshow(
             _ = dims.pop(index)
         y_label, x_label = dims[0], dims[1]
         # np.datetime64 is not handled correctly by go.Heatmap
-        for ax in [x_label, y_label]:
-            if np.issubdtype(img.coords[ax].dtype, np.datetime64):
-                img.coords[ax] = img.coords[ax].astype(str)
         if x is None:
-            x = img.coords[x_label].values
+            x_coord = img.coords[x_label]
+            if np.issubdtype(x_coord.dtype, np.datetime64):
+                x_coord = x_coord.astype(str)
+            x = x_coord.values
         if y is None:
-            y = img.coords[y_label].values
+            y_coord = img.coords[y_label]
+            if np.issubdtype(y_coord.dtype, np.datetime64):
+                y_coord = y_coord.astype(str)
+            y = y_coord.values
         if aspect is None:
             aspect = "auto"
         if labels.get("x", None) is None:

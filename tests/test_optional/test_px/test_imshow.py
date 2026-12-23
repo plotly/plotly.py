@@ -246,6 +246,39 @@ def test_imshow_xarray_animation_facet_slicethrough():
     assert np.all(np.array(fig.data[0].x) == np.array(da.coords["dim_3"]))
 
 
+def test_imshow_xarray_datetime_coords_not_mutated_in_place():
+    row_dates = np.array(["2025-01-01", "2025-01-02"], dtype="datetime64[D]")
+    col_dates = np.array(["2025-02-01", "2025-02-02"], dtype="datetime64[D]")
+    da = xr.DataArray(
+        [[1, 2], [3, 4]],
+        dims=["row_time", "col_time"],
+        coords={"row_time": row_dates, "col_time": col_dates},
+    )
+    expected_y = tuple(da.coords["row_time"].astype(str).values)
+    expected_x = tuple(da.coords["col_time"].astype(str).values)
+    original_row_dtype = da.coords["row_time"].dtype
+    original_col_dtype = da.coords["col_time"].dtype
+
+    fig = px.imshow(da)
+
+    # Caller's xarray coordinates and dtypes must remain unchanged.
+    assert da.coords["row_time"].dtype == original_row_dtype
+    assert da.coords["col_time"].dtype == original_col_dtype
+    assert np.issubdtype(da.coords["row_time"].dtype, np.datetime64)
+    assert np.issubdtype(da.coords["col_time"].dtype, np.datetime64)
+    assert np.array_equal(da.coords["row_time"].values, row_dates)
+    assert np.array_equal(da.coords["col_time"].values, col_dates)
+
+    # Heatmap trace still receives string-formatted datetime coordinates.
+    assert tuple(fig.data[0].y) == expected_y
+    assert tuple(fig.data[0].x) == expected_x
+
+    # Explicit x override also leaves caller's coordinates untouched.
+    fig_override = px.imshow(da, x=[10, 20])
+    assert da.coords["col_time"].dtype == original_col_dtype
+    assert tuple(fig_override.data[0].x) == (10, 20)
+
+
 def test_imshow_labels_and_ranges():
     fig = px.imshow(
         [[1, 2], [3, 4], [5, 6]],
