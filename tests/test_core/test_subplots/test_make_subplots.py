@@ -2038,3 +2038,11 @@ def test_make_subplots_spacing_error():
         ValueError, match=r"^Vertical spacing must be between 0 and 1\.$"
     ):
         subplots.make_subplots(1, 1, vertical_spacing=1.01)
+
+
+def test_make_subplots_does_not_mutate_caller_configs():
+    spec = {"is_3d": True}
+    inset = {"is_3d": True, "cell": (1, 1)}
+    subplots.make_subplots(specs=[[spec]], insets=[inset])
+    assert spec == {"is_3d": True}
+    assert inset == {"is_3d": True, "cell": (1, 1)}

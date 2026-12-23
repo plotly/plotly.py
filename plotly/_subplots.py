@@ -448,6 +448,11 @@ dimensions ({rows} x {cols}).
             )
         )
 
+    # Copy caller-owned dictionaries before normalization.
+    specs = [
+        [dict(spec) if spec is not None else None for spec in row] for row in specs
+    ]
+
     for row in specs:
         for spec in row:
             # For backward compatibility,
@@ -487,6 +492,7 @@ The 'insets' argument to make_subplots must be a list of dictionaries.
         )
 
     if insets:
+        insets = [dict(inset) for inset in insets]
         for inset in insets:
             if inset and inset.pop("is_3d", None):
                 inset["type"] = "scene"
