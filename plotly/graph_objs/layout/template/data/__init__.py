@@ -40,6 +40,7 @@ if TYPE_CHECKING:
     from ._scatterpolargl import Scatterpolargl
     from ._scattersmith import Scattersmith
     from ._scatterternary import Scatterternary
+    from ._scatterternarygl import Scatterternarygl
     from ._splom import Splom
     from ._streamtube import Streamtube
     from ._sunburst import Sunburst
@@ -94,6 +95,7 @@ else:
             "._scatterpolargl.Scatterpolargl",
             "._scattersmith.Scattersmith",
             "._scatterternary.Scatterternary",
+            "._scatterternarygl.Scatterternarygl",
             "._splom.Splom",
             "._streamtube.Streamtube",
             "._sunburst.Sunburst",

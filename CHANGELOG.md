@@ -4,6 +4,15 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Changed
+- Update plotly.js from version 4.1.1 to version 4.4.0 [[#5994](https://github.com/plotly/plotly.py/pull/5994)]. See the plotly.js release notes for [v4.2.0](https://github.com/plotly/plotly.js/releases/tag/v4.2.0), [v4.3.0](https://github.com/plotly/plotly.js/releases/tag/v4.3.0), [v4.3.1](https://github.com/plotly/plotly.js/releases/tag/v4.3.1) and [v4.4.0](https://github.com/plotly/plotly.js/releases/tag/v4.4.0) for details. Notable changes include:
+  - Add the `scatterternarygl` trace for ternary plots with WebGL [[#8083](https://github.com/plotly/plotly.js/pull/8083)]
+  - Add *auto* to the `textposition` of `scatter`, `scatterpolar`, `scatterternary`, `scattercarpet` and `scattersmith` traces, to place text labels without overlaps, and `textrank` to set the order in which labels take their positions [[#8065](https://github.com/plotly/plotly.js/pull/8065)]
+  - Add labels on Sankey links with `link.textinfo`, `link.texttemplate`, `link.textfont` and `link.texttemplatefallback` [[#7888](https://github.com/plotly/plotly.js/pull/7888)]
+  - Add `domainpad` to cartesian axes to reserve space in pixels inside the edges of `domain` [[#7965](https://github.com/plotly/plotly.js/pull/7965)]
+  - Fix the `geo` base maps so that each country code has one feature; a choropleth now colors all parts of PRT, ESP, ECU, PSE, MUS and BES [[#8188](https://github.com/plotly/plotly.js/pull/8188)]
+  - Fix XSS via `javascript:` URLs in MathJax `\href` macros by sanitizing links in MathJax-rendered text [[#8051](https://github.com/plotly/plotly.js/pull/8051)]
+
 ### Fixed
 - Fix the built-in templates `plotly`, `plotly_white`, `plotly_dark`, and `simple_white` not setting a base map style for `layout.map`, so map figures now match the template's light or dark theme [[#5996](https://github.com/plotly/plotly.py/issues/5996)]
 - Fix the built-in templates not styling the colorbar of `quiver` traces like other traces with colorbars [[#5996](https://github.com/plotly/plotly.py/issues/5996)]

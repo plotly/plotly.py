@@ -22,8 +22,8 @@ class Hoverlabel(_BaseTraceHierarchyType):
     def align(self):
         """
         Sets the horizontal alignment of the text content within hover
-        label box. Has an effect only if the hover label text spans
-        more two or more lines
+        label box. Has an effect only if the hover label text spans two
+        or more lines
 
         The 'align' property is an enumeration that may be specified as:
           - One of the following enumeration values:
@@ -189,7 +189,7 @@ class Hoverlabel(_BaseTraceHierarchyType):
         align
             Sets the horizontal alignment of the text content
             within hover label box. Has an effect only if the hover
-            label text spans more two or more lines
+            label text spans two or more lines
         bgcolor
             Sets the background color of the hover labels for this
             trace
@@ -240,7 +240,7 @@ class Hoverlabel(_BaseTraceHierarchyType):
         align
             Sets the horizontal alignment of the text content
             within hover label box. Has an effect only if the hover
-            label text spans more two or more lines
+            label text spans two or more lines
         bgcolor
             Sets the background color of the hover labels for this
             trace

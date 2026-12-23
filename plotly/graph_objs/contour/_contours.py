@@ -116,7 +116,7 @@ class Contours(_BaseTraceHierarchyType):
         `value` "<" and "<=" keep regions less than `value` ">" and
         ">=" keep regions greater than `value` "[]", "()", "[)", and
         "(]" keep regions inside `value[0]` to `value[1]` "][", ")(",
-        "](", ")[" keep regions outside `value[0]` to value[1]` Open
+        "](", ")[" keep regions outside `value[0]` to `value[1]` Open
         vs. closed intervals make no difference to constraint display,
         but all versions are allowed.
 
@@ -283,7 +283,7 @@ class Contours(_BaseTraceHierarchyType):
             ">" and ">=" keep regions greater than `value` "[]",
             "()", "[)", and "(]" keep regions inside `value[0]` to
             `value[1]` "][", ")(", "](", ")[" keep regions outside
-            `value[0]` to value[1]` Open vs. closed intervals make
+            `value[0]` to `value[1]` Open vs. closed intervals make
             no difference to constraint display, but all versions
             are allowed.
         showlabels
@@ -365,7 +365,7 @@ class Contours(_BaseTraceHierarchyType):
             ">" and ">=" keep regions greater than `value` "[]",
             "()", "[)", and "(]" keep regions inside `value[0]` to
             `value[1]` "][", ")(", "](", ")[" keep regions outside
-            `value[0]` to value[1]` Open vs. closed intervals make
+            `value[0]` to `value[1]` Open vs. closed intervals make
             no difference to constraint display, but all versions
             are allowed.
         showlabels
