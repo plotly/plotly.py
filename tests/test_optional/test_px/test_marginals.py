@@ -204,3 +204,15 @@ def test_unsupported_marginal_raises_clear_error():  # issue 4654
         px.scatter(x=[1, 2, 3], y=[2, 3, 4], marginal_y="density")
     with pytest.raises(ValueError, match="Supported marginal plot types"):
         px.histogram(x=[1, 2, 3], marginal="density")
+
+
+@pytest.mark.parametrize("histnorm", ["percent", "probability"])
+def test_marginal_heatmap_propagates_histnorm(histnorm):
+    fig = px.density_heatmap(
+        x=[0, 0, 1],
+        y=[0, 1, 1],
+        histnorm=histnorm,
+        marginal_x="heatmap",
+        marginal_y="heatmap",
+    )
+    assert [trace.histnorm for trace in fig.data] == [histnorm, histnorm, histnorm]
