@@ -19,6 +19,7 @@ Ensure you have the following installed:
 * `git status`: ensure your working tree is clean
 * `uv pip install -e . --group dev_optional`
 * `cd js && npm ci && cd ..`
+* Check that the `plotly.js` version in `js/package.json` matches the latest release from `gh release list --repo plotly/plotly.js --limit 1`. If a newer release exists, update plotly.js in its own pull request before you continue. See [Updating to a New Version of plotly.js](CONTRIBUTING.md#updating-to-a-new-version-of-plotlyjs).
 
 ### Finalize changelog
 

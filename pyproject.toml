@@ -32,7 +32,7 @@ classifiers = [
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE.txt"]
-version = "7.2.0"
+version = "7.3.0"
 dependencies = [
     "narwhals>=1.15.1",
     "packaging"
@@ -63,6 +63,7 @@ dev_build = [
 ]
 dev_codegen = [             # Dependencies for running Python codegen
     {include-group = "dev_core"},
+    "colorcet",
     "inflect"
 ]
 dev_optional = [
@@ -70,7 +71,6 @@ dev_optional = [
     {include-group = "dev_codegen"},
     "plotly[express,kaleido]",
     "anywidget",
-    "colorcet",
     "geopandas",
     "jupyterlab",
     "orjson",
