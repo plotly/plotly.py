@@ -1,6 +1,7 @@
 import pytest
 import numpy as np
 import re
+import uuid
 from html.parser import HTMLParser
 
 
@@ -225,6 +226,34 @@ def test_div_id_with_special_characters_is_preserved(fig1):
         if attrs.get("class") == "plotly-graph-div"
     ]
     assert [attrs["id"] for attrs in graph_divs] == [ATTRIBUTE_BREAKOUT]
+
+
+@pytest.mark.parametrize("argument", ["include_plotlyjs", "include_mathjax"])
+@pytest.mark.parametrize(
+    "url",
+    [
+        f'x">{SCRIPT_BREAKOUT}.js',
+        f"{ATTRIBUTE_BREAKOUT}.js",
+        "https://example.com/lib.js?a=1&b=2.js",
+    ],
+    ids=["script_breakout", "attribute_breakout", "query_string"],
+)
+def test_script_urls_are_escaped_and_preserved(fig1, argument, url):
+    html = pio.to_html(fig1, **{"include_plotlyjs": False, argument: url})
+
+    assert _event_handlers(html) == []
+    elements = _parse_elements(html)
+    assert "img" not in [tag for tag, _ in elements]
+    assert [attrs["src"] for tag, attrs in elements if "src" in attrs] == [url]
+
+
+@pytest.mark.parametrize("div_id", [5, uuid.UUID(int=1)], ids=["int", "uuid"])
+def test_non_string_div_id_is_converted_to_string(fig1, div_id):
+    html = pio.to_html(fig1, div_id=div_id, post_script="use('{plot_id}');")
+
+    assert f'<div id="{div_id}" class="plotly-graph-div"' in html
+    assert f'document.getElementById("{div_id}")' in html
+    assert f"use('{div_id}');" in html
 
 
 @pytest.mark.parametrize("dimension", ["image_width", "image_height"])

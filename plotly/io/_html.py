@@ -142,7 +142,7 @@ def to_html(
     fig_dict = validate_coerce_fig_to_dict(fig, validate)
 
     # ## Generate div id ##
-    plotdivid = div_id or str(uuid.uuid4())
+    plotdivid = str(div_id or uuid.uuid4())
     js_plotdivid = _js_string_content(plotdivid)
 
     # ## Serialize figure ##
@@ -273,7 +273,7 @@ def to_html(
         load_plotlyjs = """\
         {win_config}
         <script charset="utf-8" src="{url}"></script>\
-    """.format(win_config=_window_plotly_config, url=include_plotlyjs_orig)
+    """.format(win_config=_window_plotly_config, url=html.escape(include_plotlyjs_orig))
 
     elif include_plotlyjs:
         load_plotlyjs = """\
@@ -301,7 +301,8 @@ def to_html(
 
     elif isinstance(include_mathjax, str) and include_mathjax.endswith(".js"):
         mathjax_script = (
-            mathjax_template.format(url=include_mathjax_orig) + _mathjax_config
+            mathjax_template.format(url=html.escape(include_mathjax_orig))
+            + _mathjax_config
         )
     elif not include_mathjax:
         mathjax_script = ""
