@@ -70,7 +70,6 @@ dev_optional = [
     "plotly[express]",
     "plotly[kaleido]",
     "anywidget",
-    "colorcet",
     "geopandas",
     "jupyterlab",
     "orjson",
