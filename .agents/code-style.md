@@ -4,7 +4,7 @@ ruff owns the formatting of Python code. This document covers the judgment calls
 
 ## Formatting
 
-`pyproject.toml` pins the ruff version in the `dev_core` extra. Use that version, because a different version can format the same code differently.
+`pyproject.toml` pins the ruff version in the `dev_core` dependency group. Use that version, because a different version can format the same code differently.
 
 Run the formatter on every Python file that you add or change:
 

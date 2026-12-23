@@ -9,7 +9,7 @@ plotly.py supports every Python version in `requires-python` in `pyproject.toml`
 ```bash
 uv venv --python 3.12
 source .venv/bin/activate
-uv sync --extra dev
+uv sync --group dev
 ```
 
 `uv sync` also makes an editable install, so a test run uses your current code. If `uv sync` changes `uv.lock` and you did not change a dependency, discard the change to `uv.lock`.
