@@ -1,13 +1,47 @@
 import pytest
 import numpy as np
 import re
+from html.parser import HTMLParser
 
 
 import plotly.graph_objs as go
 import plotly.io as pio
 from plotly.io._utils import plotly_cdn_url
+from plotly.offline import plot
 from plotly.offline.offline import get_plotlyjs
 from plotly.io._html import _generate_sri_hash
+
+SCRIPT_BREAKOUT = "</script><img src=x onerror=alert(1)>"
+ATTRIBUTE_BREAKOUT = 'x" onmouseover="alert(1)'
+JS_STRING_BREAKOUT = "x');alert(1);('"
+
+
+class _ElementCollector(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.elements = []
+
+    def handle_starttag(self, tag, attrs):
+        self.elements.append((tag, dict(attrs)))
+
+
+def _parse_elements(html):
+    collector = _ElementCollector()
+    collector.feed(html)
+    return collector.elements
+
+
+def _event_handlers(html):
+    return [
+        (tag, name)
+        for tag, attrs in _parse_elements(html)
+        for name in attrs
+        if name.startswith("on")
+    ]
+
+
+def _script_bodies(html):
+    return re.findall(r"<script>(.*?)</script>", html, flags=re.DOTALL)
 
 
 @pytest.fixture
@@ -118,3 +152,82 @@ def test_cdn_integrity_hash_matches_bundled_content(fig1):
     assert extracted_hash == expected_hash, (
         f"Hash mismatch: expected {expected_hash}, got {extracted_hash}"
     )
+
+
+@pytest.fixture
+def animated_fig():
+    return go.Figure(
+        data=[go.Scatter(y=[1, 2])], frames=[go.Frame(data=[go.Scatter(y=[2, 1])])]
+    )
+
+
+@pytest.mark.parametrize("payload", [SCRIPT_BREAKOUT, ATTRIBUTE_BREAKOUT])
+@pytest.mark.parametrize(
+    "render",
+    [
+        lambda fig, _, payload: pio.to_html(
+            fig, config={"toImageButtonOptions": {"filename": payload}}
+        ),
+        lambda _, animated_fig, payload: pio.to_html(
+            animated_fig, animation_opts={"frame": {"redraw": payload}}
+        ),
+        lambda fig, _, payload: pio.to_html(fig, div_id=payload),
+        lambda fig, _, payload: pio.to_html(fig, default_width=payload),
+        lambda fig, _, payload: pio.to_html(
+            {"data": [], "layout": {"height": payload}}, validate=False
+        ),
+        lambda fig, _, payload: plot(
+            fig, output_type="div", image="png", image_filename=payload
+        ),
+    ],
+    ids=[
+        "config",
+        "animation_opts",
+        "div_id",
+        "default_width",
+        "layout_height",
+        "image_filename",
+    ],
+)
+def test_untrusted_strings_do_not_inject_html(fig1, animated_fig, render, payload):
+    html = render(fig1, animated_fig, payload)
+
+    assert _event_handlers(html) == []
+    assert "img" not in [tag for tag, _ in _parse_elements(html)]
+
+
+@pytest.mark.parametrize(
+    "render",
+    [
+        lambda fig, payload: pio.to_html(
+            fig,
+            div_id=payload,
+            post_script="document.getElementById('{plot_id}');",
+        ),
+        lambda fig, payload: plot(
+            fig, output_type="div", image="png", image_filename=payload
+        ),
+    ],
+    ids=["div_id", "image_filename"],
+)
+def test_untrusted_strings_do_not_break_out_of_js_strings(fig1, render):
+    html = render(fig1, JS_STRING_BREAKOUT)
+
+    assert not any(JS_STRING_BREAKOUT in body for body in _script_bodies(html))
+
+
+def test_div_id_with_special_characters_is_preserved(fig1):
+    html = pio.to_html(fig1, div_id=ATTRIBUTE_BREAKOUT)
+
+    graph_divs = [
+        attrs
+        for tag, attrs in _parse_elements(html)
+        if attrs.get("class") == "plotly-graph-div"
+    ]
+    assert [attrs["id"] for attrs in graph_divs] == [ATTRIBUTE_BREAKOUT]
+
+
+@pytest.mark.parametrize("dimension", ["image_width", "image_height"])
+def test_non_numeric_image_dimensions_are_rejected(fig1, dimension):
+    with pytest.raises(ValueError):
+        plot(fig1, output_type="div", image="png", **{dimension: "1);alert(1);//"})
