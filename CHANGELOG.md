@@ -4,6 +4,9 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Fixed
+- Fix the built-in templates `plotly`, `plotly_white`, `plotly_dark`, and `simple_white` not setting a base map style for `layout.map`, so map figures now match the template's light or dark theme [[#5996](https://github.com/plotly/plotly.py/issues/5996)]
+- Fix the built-in templates not styling the colorbar of `quiver` traces like other traces with colorbars [[#5996](https://github.com/plotly/plotly.py/issues/5996)]
 
 ## [7.2.0] - 2026-11-24
 

@@ -61,6 +61,7 @@ dev_build = [
 ]
 dev_codegen = [             # Dependencies for running Python codegen
     "plotly[dev_core]",
+    "colorcet",
     "inflect"
 ]
 dev_optional = [
@@ -69,7 +70,6 @@ dev_optional = [
     "plotly[express]",
     "plotly[kaleido]",
     "anywidget",
-    "colorcet",
     "geopandas",
     "jupyterlab",
     "orjson",
