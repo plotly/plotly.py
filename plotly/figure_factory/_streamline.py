@@ -38,14 +38,14 @@ def create_streamline(
     x, y, u, v, density=1, angle=math.pi / 9, arrow_scale=0.09, **kwargs
 ):
     """
-    Returns data for a streamline plot.
+    Returns a figure for a streamline plot.
 
     :param (list|ndarray) x: 1 dimensional, evenly spaced list or array
     :param (list|ndarray) y: 1 dimensional, evenly spaced list or array
     :param (ndarray) u: 2 dimensional array
     :param (ndarray) v: 2 dimensional array
     :param (float|int) density: controls the density of streamlines in
-        plot. This is multiplied by 30 to scale similiarly to other
+        plot. This is multiplied by 30 to scale similarly to other
         available streamline functions such as matplotlib.
         Default = 1
     :param (angle in radians) angle: angle of arrowhead. Default = pi/9
@@ -55,7 +55,7 @@ def create_streamline(
         for more information on valid kwargs call
         help(plotly.graph_objs.Scatter)
 
-    :rtype (dict): returns a representation of streamline figure.
+    :rtype (plotly.graph_objects.Figure): returns a representation of streamline figure.
 
     Example 1: Plot simple streamline and increase arrow size
 

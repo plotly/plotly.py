@@ -263,8 +263,8 @@ class Textfont(_BaseTraceHierarchyType):
         """
         Construct a new Textfont object
 
-        For this trace it only has an effect if `coloring` is set to
-        "heatmap". Sets the text font.
+        For this trace it only has an effect if `contours.coloring` is
+        set to "heatmap". Sets the text font.
 
         Parameters
         ----------
