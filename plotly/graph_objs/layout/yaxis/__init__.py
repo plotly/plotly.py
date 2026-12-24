@@ -1,4 +1,3 @@
-import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -11,6 +10,18 @@ if TYPE_CHECKING:
     from ._title import Title
     from ._unifiedhovertitle import Unifiedhovertitle
     from . import title
+
+    __all__ = [
+        "title",
+        "Autorangeoptions",
+        "Domainpad",
+        "Minor",
+        "Rangebreak",
+        "Tickfont",
+        "Tickformatstop",
+        "Title",
+        "Unifiedhovertitle",
+    ]
 else:
     from _plotly_utils.importers import relative_import
 

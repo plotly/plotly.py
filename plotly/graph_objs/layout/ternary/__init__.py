@@ -1,4 +1,3 @@
-import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -9,6 +8,8 @@ if TYPE_CHECKING:
     from . import aaxis
     from . import baxis
     from . import caxis
+
+    __all__ = ["aaxis", "baxis", "caxis", "Aaxis", "Baxis", "Caxis", "Domain"]
 else:
     from _plotly_utils.importers import relative_import
 

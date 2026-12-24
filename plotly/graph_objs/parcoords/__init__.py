@@ -1,4 +1,3 @@
-import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -13,6 +12,20 @@ if TYPE_CHECKING:
     from . import legendgrouptitle
     from . import line
     from . import unselected
+
+    __all__ = [
+        "legendgrouptitle",
+        "line",
+        "unselected",
+        "Dimension",
+        "Domain",
+        "Labelfont",
+        "Legendgrouptitle",
+        "Line",
+        "Rangefont",
+        "Tickfont",
+        "Unselected",
+    ]
 else:
     from _plotly_utils.importers import relative_import
 

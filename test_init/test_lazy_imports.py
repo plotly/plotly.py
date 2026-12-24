@@ -14,7 +14,7 @@ def test_lazy_imports():
 
     # Check that submodules are not auto-imported, but can be accessed using
     # attribute syntax
-    submodules = ["graph_objs", "io"]
+    submodules = ["graph_objs", "io", "types"]
     for m in submodules:
         module_str = "plotly." + m
         assert module_str not in sys.modules
@@ -36,3 +36,10 @@ def test_lazy_imports():
             module = getattr(module, m)
 
         assert module_str in sys.modules
+
+    # Check that the generated types load only when one is first accessed
+    assert "plotly.types._generated" not in sys.modules
+    assert plotly.types.Color is str
+    assert "plotly.types._generated" not in sys.modules
+    assert "linear" in plotly.types.AxisType.__args__
+    assert "plotly.types._generated" in sys.modules

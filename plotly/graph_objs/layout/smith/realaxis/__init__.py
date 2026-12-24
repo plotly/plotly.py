@@ -1,8 +1,9 @@
-import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from ._tickfont import Tickfont
+
+    __all__ = ["Tickfont"]
 else:
     from _plotly_utils.importers import relative_import
 

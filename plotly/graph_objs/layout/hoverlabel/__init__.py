@@ -1,9 +1,10 @@
-import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from ._font import Font
     from ._grouptitlefont import Grouptitlefont
+
+    __all__ = ["Font", "Grouptitlefont"]
 else:
     from _plotly_utils.importers import relative_import
 
