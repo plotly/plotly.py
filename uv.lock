@@ -7,11 +7,16 @@ resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
@@ -46,8 +51,49 @@ plotly = false
 
 [[package]]
 name = "alabaster"
+version = "0.7.16"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version == '3.12.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version >= '3.11' and python_full_version < '3.11.5' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version >= '3.11' and python_full_version < '3.11.5' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version >= '3.11' and python_full_version < '3.11.5' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version >= '3.11' and python_full_version < '3.11.5' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version >= '3.11' and python_full_version < '3.11.5' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version < '3.11' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version < '3.11' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version < '3.11' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+]
+sdist = { url = "https://files.pythonhosted.org/packages/c9/3e/13dd8e5ed9094e734ac430b5d0eb4f2bb001708a8b7856cbf8e084e001ba/alabaster-0.7.16.tar.gz", hash = "sha256:75a8b99c28a5dad50dd7f8ccdd447a121ddb3892da9e53d1ca5cca3106d58d65", size = 23776, upload-time = "2024-01-10T00:56:10.189Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/32/34/d4e1c02d3bee589efb5dfa17f88ea08bdb3e3eac12bc475462aec52ed223/alabaster-0.7.16-py3-none-any.whl", hash = "sha256:b46733c07dce03ae4e150330b975c75737fa60f0a7c591b6c8bf4928a28e2c92", size = 13511, upload-time = "2024-01-10T00:56:08.388Z" },
+]
+
+[[package]]
+name = "alabaster"
 version = "1.0.0"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.14' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version >= '3.14' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+]
 sdist = { url = "https://files.pythonhosted.org/packages/a6/f8/d9c74d0daf3f742840fd818d69cfae176fa332022fd44e3469487d5a9420/alabaster-1.0.0.tar.gz", hash = "sha256:c00dca57bca26fa62a6d7d0a9fcce65f3e026e9bfe33e9c538fd3fbb2144fd9e", size = 24210, upload-time = "2024-07-26T18:15:03.762Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/7e/b3/6b4067be973ae96ba0d615946e314c5ae35f9f993eca561b356540bb0c2b/alabaster-1.0.0-py3-none-any.whl", hash = "sha256:fc6786402dc3fcb2de3cabd5fe455a2db534b371124f1f21de8731783dec828b", size = 13929, upload-time = "2024-07-26T18:15:02.05Z" },
@@ -479,7 +525,8 @@ name = "contourpy"
 version = "1.3.2"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
@@ -653,10 +700,14 @@ resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
 ]
 dependencies = [
     { name = "numpy", version = "2.4.4", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra != 'group-6-plotly-dev-pandas1') or (extra == 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2') or (extra == 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas3') or (extra == 'group-6-plotly-dev-pandas2' and extra == 'group-6-plotly-dev-pandas3')" },
@@ -792,45 +843,11 @@ wheels = [
 
 [[package]]
 name = "docutils"
-version = "0.21.2"
+version = "0.23.1"
 source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version < '3.11'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/ae/ed/aefcc8cd0ba62a0560c3c18c33925362d46c6075480bfa4df87b28e169a9/docutils-0.21.2.tar.gz", hash = "sha256:3a6b18732edf182daa3cd12775bbb338cf5691468f91eeeb109deff6ebfa986f", size = 2204444, upload-time = "2024-04-23T18:57:18.24Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/aa/ff/f2b6db8d41a56842f480de6ee43f5112f5b40981d99327d3733731b1c376/docutils-0.23.1.tar.gz", hash = "sha256:8a83ac8810e41228b6f20e96a183abd2460a1757f78e2603e3d4b31fe7d29622", size = 2304939, upload-time = "2026-12-01T15:56:28.485Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/8f/d7/9322c609343d929e75e7e5e6255e614fcc67572cfd083959cdef3b7aad79/docutils-0.21.2-py3-none-any.whl", hash = "sha256:dafca5b9e384f0e419294eb4d2ff9fa826435bf15f15b7bd45723e8ad76811b2", size = 587408, upload-time = "2024-04-23T18:57:14.835Z" },
-]
-
-[[package]]
-name = "docutils"
-version = "0.22.4"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.14' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.14' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.11' and python_full_version < '3.11.5' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.11' and python_full_version < '3.11.5' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.11' and python_full_version < '3.11.5' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.11' and python_full_version < '3.11.5' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.11' and python_full_version < '3.11.5' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/ae/b6/03bb70946330e88ffec97aefd3ea75ba575cb2e762061e0e62a213befee8/docutils-0.22.4.tar.gz", hash = "sha256:4db53b1fde9abecbb74d91230d32ab626d94f6badfc575d6db9194a49df29968", size = 2291750, upload-time = "2025-12-18T19:00:26.443Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/02/10/5da547df7a391dcde17f59520a231527b8571e6f46fc8efb02ccb370ab12/docutils-0.22.4-py3-none-any.whl", hash = "sha256:d0013f540772d1420576855455d050a2180186c91c15779301ac2ccb3eeb68de", size = 633196, upload-time = "2025-12-18T19:00:18.077Z" },
+    { url = "https://files.pythonhosted.org/packages/be/fd/feddc9e9b09e73ae49bca0e684b3ac24527e8d14b19acdebb5d9ca25599d/docutils-0.23.1-py3-none-any.whl", hash = "sha256:08633ce67a7bf227823a363043f0b0e7b6d731e473276349f3a44f5cba39b0e4", size = 634982, upload-time = "2026-12-01T15:56:22.876Z" },
 ]
 
 [[package]]
@@ -935,7 +952,8 @@ version = "1.0.1"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.14'",
-    "python_full_version >= '3.12' and python_full_version < '3.14'",
+    "python_full_version == '3.13.*'",
+    "python_full_version == '3.12.*'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12'",
     "python_full_version >= '3.11' and python_full_version < '3.11.5'",
     "python_full_version < '3.11'",
@@ -964,10 +982,14 @@ resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
@@ -1197,11 +1219,16 @@ resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
 ]
 dependencies = [
     { name = "colorama", marker = "sys_platform == 'win32'" },
@@ -1809,7 +1836,8 @@ name = "matplotlib"
 version = "3.10.9"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "python_full_version >= '3.12' and python_full_version < '3.14'",
+    "python_full_version == '3.13.*'",
+    "python_full_version == '3.12.*'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12'",
     "python_full_version >= '3.11' and python_full_version < '3.11.5'",
     "python_full_version < '3.11'",
@@ -1895,10 +1923,14 @@ resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
@@ -2106,11 +2138,16 @@ resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
@@ -2144,7 +2181,8 @@ name = "numpy"
 version = "1.24.4"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "python_full_version >= '3.12' and python_full_version < '3.14'",
+    "python_full_version == '3.13.*'",
+    "python_full_version == '3.12.*'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12'",
     "python_full_version >= '3.11' and python_full_version < '3.11.5'",
     "python_full_version < '3.11'",
@@ -2274,10 +2312,14 @@ resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
@@ -2452,7 +2494,8 @@ version = "1.5.3"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.14'",
-    "python_full_version >= '3.12' and python_full_version < '3.14'",
+    "python_full_version == '3.13.*'",
+    "python_full_version == '3.12.*'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12'",
     "python_full_version >= '3.11' and python_full_version < '3.11.5'",
     "python_full_version < '3.11'",
@@ -2485,7 +2528,8 @@ version = "2.3.3"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.14'",
-    "python_full_version >= '3.12' and python_full_version < '3.14'",
+    "python_full_version == '3.13.*'",
+    "python_full_version == '3.12.*'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12'",
     "python_full_version >= '3.11' and python_full_version < '3.11.5'",
     "python_full_version < '3.11'",
@@ -2556,9 +2600,12 @@ resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32'",
+    "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
+    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'emscripten'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32'",
@@ -2783,11 +2830,16 @@ resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
@@ -2943,7 +2995,8 @@ dev = [
     { name = "scikit-image", version = "0.26.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "scipy", version = "1.15.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11' or (python_full_version >= '3.11' and python_full_version < '3.14' and extra == 'group-6-plotly-dev-pandas1') or (extra == 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2') or (extra == 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas3') or (extra == 'group-6-plotly-dev-pandas2' and extra == 'group-6-plotly-dev-pandas3')" },
     { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.14' or (python_full_version >= '3.11' and python_full_version < '3.14' and extra != 'group-6-plotly-dev-pandas1') or (extra == 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2') or (extra == 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas3') or (extra == 'group-6-plotly-dev-pandas2' and extra == 'group-6-plotly-dev-pandas3')" },
-    { name = "sphinx-gallery" },
+    { name = "sphinx-gallery", version = "0.12.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
+    { name = "sphinx-gallery", version = "0.21.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
     { name = "statsmodels" },
     { name = "xarray", version = "2023.1.0", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-6-plotly-dev-pandas1' or (extra == 'group-6-plotly-dev-pandas2' and extra == 'group-6-plotly-dev-pandas3')" },
     { name = "xarray", version = "2025.6.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.11' and extra != 'group-6-plotly-dev-pandas1') or (extra == 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2') or (extra == 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas3') or (extra == 'group-6-plotly-dev-pandas2' and extra == 'group-6-plotly-dev-pandas3')" },
@@ -3005,7 +3058,8 @@ dev-optional = [
     { name = "scikit-image", version = "0.26.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "scipy", version = "1.15.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11' or (python_full_version >= '3.11' and python_full_version < '3.14' and extra == 'group-6-plotly-dev-pandas1') or (extra == 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2') or (extra == 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas3') or (extra == 'group-6-plotly-dev-pandas2' and extra == 'group-6-plotly-dev-pandas3')" },
     { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.14' or (python_full_version >= '3.11' and python_full_version < '3.14' and extra != 'group-6-plotly-dev-pandas1') or (extra == 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2') or (extra == 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas3') or (extra == 'group-6-plotly-dev-pandas2' and extra == 'group-6-plotly-dev-pandas3')" },
-    { name = "sphinx-gallery" },
+    { name = "sphinx-gallery", version = "0.12.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
+    { name = "sphinx-gallery", version = "0.21.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
     { name = "statsmodels" },
     { name = "xarray", version = "2023.1.0", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-6-plotly-dev-pandas1' or (extra == 'group-6-plotly-dev-pandas2' and extra == 'group-6-plotly-dev-pandas3')" },
     { name = "xarray", version = "2025.6.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.11' and extra != 'group-6-plotly-dev-pandas1') or (extra == 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2') or (extra == 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas3') or (extra == 'group-6-plotly-dev-pandas2' and extra == 'group-6-plotly-dev-pandas3')" },
@@ -3460,11 +3514,16 @@ resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
@@ -4024,11 +4083,16 @@ resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
@@ -4110,7 +4174,8 @@ name = "scipy"
 version = "1.15.3"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "python_full_version >= '3.12' and python_full_version < '3.14'",
+    "python_full_version == '3.13.*'",
+    "python_full_version == '3.12.*'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12'",
     "python_full_version >= '3.11' and python_full_version < '3.11.5'",
     "python_full_version < '3.11'",
@@ -4178,10 +4243,14 @@ resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
@@ -4455,11 +4524,16 @@ resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
@@ -4473,40 +4547,14 @@ wheels = [
 
 [[package]]
 name = "sphinx"
-version = "8.1.3"
+version = "3.5.3"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "python_full_version < '3.11'",
-]
-dependencies = [
-    { name = "alabaster" },
-    { name = "babel" },
-    { name = "colorama", marker = "sys_platform == 'win32'" },
-    { name = "docutils", version = "0.21.2", source = { registry = "https://pypi.org/simple" } },
-    { name = "imagesize" },
-    { name = "jinja2" },
-    { name = "packaging" },
-    { name = "pygments" },
-    { name = "requests" },
-    { name = "snowballstemmer" },
-    { name = "sphinxcontrib-applehelp" },
-    { name = "sphinxcontrib-devhelp" },
-    { name = "sphinxcontrib-htmlhelp" },
-    { name = "sphinxcontrib-jsmath" },
-    { name = "sphinxcontrib-qthelp" },
-    { name = "sphinxcontrib-serializinghtml" },
-    { name = "tomli" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/6f/6d/be0b61178fe2cdcb67e2a92fc9ebb488e3c51c4f74a36a7824c0adf23425/sphinx-8.1.3.tar.gz", hash = "sha256:43c1911eecb0d3e161ad78611bc905d1ad0e523e4ddc202a58a821773dc4c927", size = 8184611, upload-time = "2024-10-13T20:27:13.93Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/26/60/1ddff83a56d33aaf6f10ec8ce84b4c007d9368b21008876fceda7e7381ef/sphinx-8.1.3-py3-none-any.whl", hash = "sha256:09719015511837b76bf6e03e42eb7595ac8c2e41eeb9c29c5b755c6b677992a2", size = 3487125, upload-time = "2024-10-13T20:27:10.448Z" },
-]
-
-[[package]]
-name = "sphinx"
-version = "9.0.4"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
+    "python_full_version == '3.12.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
@@ -4517,18 +4565,21 @@ resolution-markers = [
     "python_full_version >= '3.11' and python_full_version < '3.11.5' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.11' and python_full_version < '3.11.5' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.11' and python_full_version < '3.11.5' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version < '3.11' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version < '3.11' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version < '3.11' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
 ]
 dependencies = [
-    { name = "alabaster" },
+    { name = "alabaster", version = "0.7.16", source = { registry = "https://pypi.org/simple" } },
     { name = "babel" },
     { name = "colorama", marker = "sys_platform == 'win32'" },
-    { name = "docutils", version = "0.22.4", source = { registry = "https://pypi.org/simple" } },
+    { name = "docutils" },
     { name = "imagesize" },
     { name = "jinja2" },
     { name = "packaging" },
     { name = "pygments" },
     { name = "requests" },
-    { name = "roman-numerals" },
+    { name = "setuptools" },
     { name = "snowballstemmer" },
     { name = "sphinxcontrib-applehelp" },
     { name = "sphinxcontrib-devhelp" },
@@ -4537,14 +4588,14 @@ dependencies = [
     { name = "sphinxcontrib-qthelp" },
     { name = "sphinxcontrib-serializinghtml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/42/50/a8c6ccc36d5eacdfd7913ddccd15a9cee03ecafc5ee2bc40e1f168d85022/sphinx-9.0.4.tar.gz", hash = "sha256:594ef59d042972abbc581d8baa577404abe4e6c3b04ef61bd7fc2acbd51f3fa3", size = 8710502, upload-time = "2025-12-04T07:45:27.343Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/47/8c/b8edf8b293613057355d45365201d9e98560a484a9c177934a6f25115826/Sphinx-3.5.3.tar.gz", hash = "sha256:ce9c228456131bab09a3d7d10ae58474de562a6f79abb3dc811ae401cf8c1abc", size = 5907994, upload-time = "2021-03-20T14:03:51.613Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c6/3f/4bbd76424c393caead2e1eb89777f575dee5c8653e2d4b6afd7a564f5974/sphinx-9.0.4-py3-none-any.whl", hash = "sha256:5bebc595a5e943ea248b99c13814c1c5e10b3ece718976824ffa7959ff95fffb", size = 3917713, upload-time = "2025-12-04T07:45:24.944Z" },
+    { url = "https://files.pythonhosted.org/packages/47/df/e29b7ea618ed58fd358dd298a48f7e8e89df66715ffa1151d99ddd772b0d/Sphinx-3.5.3-py3-none-any.whl", hash = "sha256:3f01732296465648da43dec8fb40dc451ba79eb3e2cc5c6d79005fd98197107d", size = 2777095, upload-time = "2021-03-20T14:03:48.875Z" },
 ]
 
 [[package]]
 name = "sphinx"
-version = "9.1.0"
+version = "9.2.0"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.14' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
@@ -4552,17 +4603,17 @@ resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
 ]
 dependencies = [
-    { name = "alabaster" },
+    { name = "alabaster", version = "1.0.0", source = { registry = "https://pypi.org/simple" } },
     { name = "babel" },
     { name = "colorama", marker = "sys_platform == 'win32'" },
-    { name = "docutils", version = "0.22.4", source = { registry = "https://pypi.org/simple" } },
+    { name = "docutils" },
     { name = "imagesize" },
     { name = "jinja2" },
     { name = "packaging" },
@@ -4577,21 +4628,62 @@ dependencies = [
     { name = "sphinxcontrib-qthelp" },
     { name = "sphinxcontrib-serializinghtml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/cd/bd/f08eb0f4eed5c83f1ba2a3bd18f7745a2b1525fad70660a1c00224ec468a/sphinx-9.1.0.tar.gz", hash = "sha256:7741722357dd75f8190766926071fed3bdc211c74dd2d7d4df5404da95930ddb", size = 8718324, upload-time = "2025-12-31T15:09:27.646Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/64/d4/413466f0be8b1cb0e3e43893a148b96d7462d0923d82b4166b21afc5f30c/sphinx-9.2.0.tar.gz", hash = "sha256:90470459f3cab15d9dfed146c71cf77694b0445df17b2e0e69059cb9f7fc9ee4", size = 8782438, upload-time = "2026-10-21T00:05:15.019Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/73/f7/b1884cb3188ab181fc81fa00c266699dab600f927a964df02ec3d5d1916a/sphinx-9.1.0-py3-none-any.whl", hash = "sha256:c84fdd4e782504495fe4f2c0b3413d6c2bf388589bb352d439b2a3bb99991978", size = 3921742, upload-time = "2025-12-31T15:09:25.561Z" },
+    { url = "https://files.pythonhosted.org/packages/c4/28/a0c50761cd215b7042f4bc617a6bc5c0cd7be62f75bc908e169e28a4d21e/sphinx-9.2.0-py3-none-any.whl", hash = "sha256:4c3ec13b612712c0d3ce4cbdd9e3eb91e68577e07a8e31f32f21cf178453578c", size = 3925388, upload-time = "2026-10-21T00:05:12.241Z" },
+]
+
+[[package]]
+name = "sphinx-gallery"
+version = "0.12.2"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version == '3.12.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version >= '3.11' and python_full_version < '3.11.5' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version >= '3.11' and python_full_version < '3.11.5' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version >= '3.11' and python_full_version < '3.11.5' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version >= '3.11' and python_full_version < '3.11.5' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version >= '3.11' and python_full_version < '3.11.5' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version < '3.11' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version < '3.11' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version < '3.11' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+]
+dependencies = [
+    { name = "sphinx", version = "3.5.3", source = { registry = "https://pypi.org/simple" } },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/b5/19/dbc4997a8c1ad2ce88a723aebdd923da37aaf24ad3a4a4cfe7bd5c057259/sphinx-gallery-0.12.2.tar.gz", hash = "sha256:3aaffb3a9491e3380ee269e05eaa384b7ae9f47b1071a34d2610d4e5ceb34b8b", size = 402524, upload-time = "2023-03-10T15:47:05.081Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/91/4f/cca108ea0bd61cfbfb9b57a0386c5a8cacc9246c5dbae4e33245345faf1c/sphinx_gallery-0.12.2-py3-none-any.whl", hash = "sha256:eb8afa1f3d0b1d53bb82829559adb2aa14455493d70b025569edb084a0d14ee5", size = 147603, upload-time = "2023-03-10T15:47:02.989Z" },
 ]
 
 [[package]]
 name = "sphinx-gallery"
 version = "0.21.0"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.14' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version >= '3.14' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+]
 dependencies = [
-    { name = "pillow", version = "12.3.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "pillow", version = "13.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
-    { name = "sphinx", version = "8.1.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "sphinx", version = "9.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
-    { name = "sphinx", version = "9.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "pillow", version = "13.0.0", source = { registry = "https://pypi.org/simple" } },
+    { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/fb/9d/91334ba9370de74564c8a1e0c54ce1bc638b35e00177cc02cb25c9c14348/sphinx_gallery-0.21.0.tar.gz", hash = "sha256:72a7734ad9100878345b8b65c249148cc0f1cd0e274adf3e3900214e4c2c5bee", size = 483616, upload-time = "2026-04-24T03:09:28.173Z" }
 wheels = [
@@ -4758,11 +4850,16 @@ resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
@@ -4880,11 +4977,16 @@ resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra == 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
@@ -5050,7 +5152,8 @@ version = "2023.1.0"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.14'",
-    "python_full_version >= '3.12' and python_full_version < '3.14'",
+    "python_full_version == '3.13.*'",
+    "python_full_version == '3.12.*'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12'",
     "python_full_version >= '3.11' and python_full_version < '3.11.5'",
     "python_full_version < '3.11'",
@@ -5092,10 +5195,14 @@ resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.12.*' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
+    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and extra != 'group-6-plotly-dev-pandas1' and extra == 'group-6-plotly-dev-pandas2' and extra != 'group-6-plotly-dev-pandas3'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'emscripten' and extra != 'group-6-plotly-dev-pandas1' and extra != 'group-6-plotly-dev-pandas2'",
