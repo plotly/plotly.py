@@ -30,7 +30,7 @@ jobs:
         run: |
           uv venv
           source .venv/bin/activate
-          uv sync --locked --extra dev_codegen
+          uv sync --locked --group dev_codegen
       - name: Check types
         run: |
           source .venv/bin/activate
