@@ -34,7 +34,7 @@ jobs:
         run: |
           uv venv
           source .venv/bin/activate
-          uv sync --locked --extra dev_optional
+          uv sync --locked --group dev_optional
       - name: Download plot-schema.json from plotly.js
         # plotly.js CI keeps test/plot-schema.json identical to the built schema
         env:

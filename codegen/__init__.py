@@ -338,6 +338,10 @@ else:
     else:
         reformat_code(outdir)
 
+    # Regenerate the built-in templates. A new process makes templategen validate
+    # against the graph_objs written above, not against the modules loaded here.
+    subprocess.run([sys.executable, "-m", "templategen"], cwd=project_root, check=True)
+
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:

@@ -2,6 +2,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from ._autorangeoptions import Autorangeoptions
+    from ._domainpad import Domainpad
     from ._minor import Minor
     from ._rangebreak import Rangebreak
     from ._rangeselector import Rangeselector
@@ -36,6 +37,7 @@ else:
         [".rangeselector", ".rangeslider", ".title"],
         [
             "._autorangeoptions.Autorangeoptions",
+            "._domainpad.Domainpad",
             "._minor.Minor",
             "._rangebreak.Rangebreak",
             "._rangeselector.Rangeselector",

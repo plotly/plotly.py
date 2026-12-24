@@ -47,6 +47,7 @@ class Data(_BaseLayoutHierarchyType):
         "scatterpolargl",
         "scattersmith",
         "scatterternary",
+        "scatterternarygl",
         "splom",
         "streamtube",
         "sunburst",
@@ -762,6 +763,25 @@ class Data(_BaseLayoutHierarchyType):
         self["scattersmith"] = val
 
     @property
+    def scatterternarygl(self):
+        """
+        The 'scatterternarygl' property is a tuple of instances of
+        Scatterternarygl that may be specified as:
+          - A list or tuple of instances of plotly.graph_objs.layout.template.data.Scatterternarygl
+          - A list or tuple of dicts of string/value properties that
+            will be passed to the Scatterternarygl constructor
+
+        Returns
+        -------
+        tuple[plotly.graph_objs.layout.template.data.Scatterternarygl]
+        """
+        return self["scatterternarygl"]
+
+    @scatterternarygl.setter
+    def scatterternarygl(self, val):
+        self["scatterternarygl"] = val
+
+    @property
     def scatterternary(self):
         """
         The 'scatterternary' property is a tuple of instances of
@@ -1066,6 +1086,10 @@ class Data(_BaseLayoutHierarchyType):
         scattersmith
             A tuple of :class:`plotly.graph_objects.Scattersmith`
             instances or dicts with compatible properties
+        scatterternarygl
+            A tuple of
+            :class:`plotly.graph_objects.Scatterternarygl`
+            instances or dicts with compatible properties
         scatterternary
             A tuple of :class:`plotly.graph_objects.Scatterternary`
             instances or dicts with compatible properties
@@ -1138,6 +1162,7 @@ class Data(_BaseLayoutHierarchyType):
         scatterpolar=None,
         scatter=None,
         scattersmith=None,
+        scatterternarygl=None,
         scatterternary=None,
         splom=None,
         streamtube=None,
@@ -1271,6 +1296,10 @@ class Data(_BaseLayoutHierarchyType):
         scattersmith
             A tuple of :class:`plotly.graph_objects.Scattersmith`
             instances or dicts with compatible properties
+        scatterternarygl
+            A tuple of
+            :class:`plotly.graph_objects.Scatterternarygl`
+            instances or dicts with compatible properties
         scatterternary
             A tuple of :class:`plotly.graph_objects.Scatterternary`
             instances or dicts with compatible properties
@@ -1363,6 +1392,7 @@ an instance of :class:`plotly.graph_objs.layout.template.Data`""")
         self._set_property("scatterpolar", arg, scatterpolar)
         self._set_property("scatter", arg, scatter)
         self._set_property("scattersmith", arg, scattersmith)
+        self._set_property("scatterternarygl", arg, scatterternarygl)
         self._set_property("scatterternary", arg, scatterternary)
         self._set_property("splom", arg, splom)
         self._set_property("streamtube", arg, streamtube)

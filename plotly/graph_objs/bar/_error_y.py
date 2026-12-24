@@ -171,7 +171,10 @@ class ErrorY(_BaseTraceHierarchyType):
         to a percentage of underlying data. Set this percentage in
         `value`. If "sqrt", the bar lengths correspond to the square of
         the underlying data. If "data", the bar lengths are set with
-        data set `array`.
+        data set `array`. If the axis `type` is "date", set the bar
+        lengths in milliseconds. For example, to set one-hour bars, set
+        `value` to 3600000. "percent" and "sqrt" have no effect if the
+        axis `type` is "date".
 
         The 'type' property is an enumeration that may be specified as:
           - One of the following enumeration values:
@@ -297,7 +300,10 @@ class ErrorY(_BaseTraceHierarchyType):
             Set this percentage in `value`. If "sqrt", the bar
             lengths correspond to the square of the underlying
             data. If "data", the bar lengths are set with data set
-            `array`.
+            `array`. If the axis `type` is "date", set the bar
+            lengths in milliseconds. For example, to set one-hour
+            bars, set `value` to 3600000. "percent" and "sqrt" have
+            no effect if the axis `type` is "date".
         value
             Sets the value of either the percentage (if `type` is
             set to "percent") or the constant (if `type` is set to
@@ -371,7 +377,10 @@ class ErrorY(_BaseTraceHierarchyType):
             Set this percentage in `value`. If "sqrt", the bar
             lengths correspond to the square of the underlying
             data. If "data", the bar lengths are set with data set
-            `array`.
+            `array`. If the axis `type` is "date", set the bar
+            lengths in milliseconds. For example, to set one-hour
+            bars, set `value` to 3600000. "percent" and "sqrt" have
+            no effect if the axis `type` is "date".
         value
             Sets the value of either the percentage (if `type` is
             set to "percent") or the constant (if `type` is set to

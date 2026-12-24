@@ -21,6 +21,8 @@ colorscale_parent_paths = [
     ("scatter3d", "marker"),
     ("scattermap", "marker"),
     ("scatterternary", "marker"),
+    ("scatterternarygl", "marker"),
+    ("quiver", "marker"),
     ("scattercarpet", "marker"),
     ("scatter", "marker", "line"),
     ("scatterpolargl", "marker", "line"),
