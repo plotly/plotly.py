@@ -20,6 +20,7 @@ if TYPE_CHECKING:
         "rangeslider",
         "title",
         "Autorangeoptions",
+        "Domainpad",
         "Minor",
         "Rangebreak",
         "Rangeselector",

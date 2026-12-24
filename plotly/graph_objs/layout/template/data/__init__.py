@@ -89,6 +89,7 @@ if TYPE_CHECKING:
         "Scatterpolargl",
         "Scattersmith",
         "Scatterternary",
+        "Scatterternarygl",
         "Splom",
         "Streamtube",
         "Sunburst",

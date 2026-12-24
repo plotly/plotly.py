@@ -14,6 +14,7 @@ if TYPE_CHECKING:
     __all__ = [
         "title",
         "Autorangeoptions",
+        "Domainpad",
         "Minor",
         "Rangebreak",
         "Tickfont",

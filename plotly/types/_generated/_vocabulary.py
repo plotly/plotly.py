@@ -47,6 +47,7 @@ if TYPE_CHECKING:
         Scatterpolargl,
         Scattersmith,
         Scatterternary,
+        Scatterternarygl,
         Splom,
         Streamtube,
         Sunburst,
@@ -170,6 +171,7 @@ TraceType: TypeAlias = Literal[
     "scatterpolargl",
     "scattersmith",
     "scatterternary",
+    "scatterternarygl",
     "splom",
     "streamtube",
     "sunburst",
@@ -181,4 +183,4 @@ TraceType: TypeAlias = Literal[
     "waterfall",
 ]
 
-Trace: TypeAlias = "Bar | Barpolar | Box | Candlestick | Carpet | Choropleth | Choroplethmap | Cone | Contour | Contourcarpet | Densitymap | Funnel | Funnelarea | Heatmap | Histogram | Histogram2d | Histogram2dContour | Icicle | Image | Indicator | Isosurface | Mesh3d | Ohlc | Parcats | Parcoords | Pie | Quiver | Sankey | Scatter | Scatter3d | Scattercarpet | Scattergeo | Scattergl | Scattermap | Scatterpolar | Scatterpolargl | Scattersmith | Scatterternary | Splom | Streamtube | Sunburst | Surface | Table | Treemap | Violin | Volume | Waterfall"
+Trace: TypeAlias = "Bar | Barpolar | Box | Candlestick | Carpet | Choropleth | Choroplethmap | Cone | Contour | Contourcarpet | Densitymap | Funnel | Funnelarea | Heatmap | Histogram | Histogram2d | Histogram2dContour | Icicle | Image | Indicator | Isosurface | Mesh3d | Ohlc | Parcats | Parcoords | Pie | Quiver | Sankey | Scatter | Scatter3d | Scattercarpet | Scattergeo | Scattergl | Scattermap | Scatterpolar | Scatterpolargl | Scattersmith | Scatterternary | Scatterternarygl | Splom | Streamtube | Sunburst | Surface | Table | Treemap | Violin | Volume | Waterfall"
