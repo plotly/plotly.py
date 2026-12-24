@@ -29,7 +29,7 @@ jupyter:
     language: python
     layout: base
     name: Styling Plotly Express Figures
-    order: 31
+    order: 32
     page_type: u-guide
     permalink: python/styling-plotly-express/
     thumbnail: thumbnail/plotly-express.png

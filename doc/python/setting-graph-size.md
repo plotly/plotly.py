@@ -27,7 +27,7 @@ jupyter:
     language: python
     layout: base
     name: Setting Graph Size
-    order: 12
+    order: 13
     permalink: python/setting-graph-size/
     thumbnail: thumbnail/sizing.png
 ---

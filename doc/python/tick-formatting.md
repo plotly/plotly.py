@@ -27,7 +27,7 @@ jupyter:
     language: python
     layout: base
     name: Formatting Ticks
-    order: 13
+    order: 14
     permalink: python/tick-formatting/
     thumbnail: thumbnail/tick-formatting.gif
 ---

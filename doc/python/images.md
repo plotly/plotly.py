@@ -27,7 +27,7 @@ jupyter:
     language: python
     layout: base
     name: Images
-    order: 25
+    order: 26
     permalink: python/images/
     thumbnail: thumbnail/images.png
     v4upgrade: true

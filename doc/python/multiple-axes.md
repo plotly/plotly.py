@@ -28,7 +28,7 @@ jupyter:
     language: python
     layout: base
     name: Multiple Axes
-    order: 17
+    order: 18
     permalink: python/multiple-axes/
     thumbnail: thumbnail/multiple-axes.jpg
 ---

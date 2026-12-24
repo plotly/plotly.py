@@ -27,7 +27,7 @@ jupyter:
     language: python
     layout: base
     name: Supported CSS Colors
-    order: 42
+    order: 43
     page_type: example_index
     permalink: python/css-colors/
     thumbnail: thumbnail/shape.jpg
