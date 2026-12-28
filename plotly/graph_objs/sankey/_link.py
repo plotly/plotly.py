@@ -24,6 +24,10 @@ class Link(_BaseTraceHierarchyType):
         "sort",
         "source",
         "target",
+        "textfont",
+        "textinfo",
+        "texttemplate",
+        "texttemplatefallback",
         "value",
     }
 
@@ -376,6 +380,107 @@ class Link(_BaseTraceHierarchyType):
         self["target"] = val
 
     @property
+    def textfont(self):
+        """
+        Sets the font for the permanent link labels.
+
+        The 'textfont' property is an instance of Textfont
+        that may be specified as:
+          - An instance of :class:`plotly.graph_objs.sankey.link.Textfont`
+          - A dict of string/value properties that will be passed
+            to the Textfont constructor
+
+        Returns
+        -------
+        plotly.graph_objs.sankey.link.Textfont
+        """
+        return self["textfont"]
+
+    @textfont.setter
+    def textfont(self, val):
+        self["textfont"] = val
+
+    @property
+    def textinfo(self):
+        """
+        Determines which trace information appears permanently on the
+        links. Any combination of "label" and "value" joined with a "+"
+        OR "none".
+
+        The 'textinfo' property is a flaglist and may be specified
+        as a string containing:
+          - Any combination of ['label', 'value'] joined with '+' characters
+            (e.g. 'label+value')
+            OR exactly one of ['none'] (e.g. 'none')
+
+        Returns
+        -------
+        Any
+        """
+        return self["textinfo"]
+
+    @textinfo.setter
+    def textinfo(self, val):
+        self["textinfo"] = val
+
+    @property
+    def texttemplate(self):
+        """
+        Template string used for rendering the information text that
+        appears on points. Note that this will override `textinfo`.
+        Variables are inserted using %{variable}, for example "y:
+        %{y}". Numbers are formatted using d3-format's syntax
+        %{variable:d3-format}, for example "Price: %{y:$.2f}".
+        https://github.com/d3/d3-format/tree/v1.4.5#d3-format for
+        details on the formatting syntax. Dates are formatted using
+        d3-time-format's syntax %{variable|d3-time-format}, for example
+        "Day: %{2019-01-01|%A}". https://github.com/d3/d3-time-
+        format/tree/v2.2.3#locale_format for details on the date
+        formatting syntax. Variables that can't be found will be
+        replaced with the specifier. For example, a template of "data:
+        %{x}, %{y}" will result in a value of "data: 1, %{y}" if x is 1
+        and y is missing. Variables with an undefined value will be
+        replaced with the fallback value. All attributes that can be
+        specified per-point (the ones that are `arrayOk: true`) are
+        available.  Finally, the template string has access to
+        variables `label`, `value`, `valueLabel`, `source`, `target`,
+        `customdata` and `meta`.
+
+        The 'texttemplate' property is a string and must be specified as:
+          - A string
+          - A number that will be converted to a string
+          - A tuple, list, or one-dimensional numpy array of the above
+
+        Returns
+        -------
+        str|numpy.ndarray
+        """
+        return self["texttemplate"]
+
+    @texttemplate.setter
+    def texttemplate(self, val):
+        self["texttemplate"] = val
+
+    @property
+    def texttemplatefallback(self):
+        """
+        Fallback string that's displayed when a variable referenced in
+        a template is missing. If the boolean value 'false' is passed
+        in, the specifier with the missing variable will be displayed.
+
+        The 'texttemplatefallback' property accepts values of any type
+
+        Returns
+        -------
+        Any
+        """
+        return self["texttemplatefallback"]
+
+    @texttemplatefallback.setter
+    def texttemplatefallback(self, val):
+        self["texttemplatefallback"] = val
+
+    @property
     def value(self):
         """
         A numeric value representing the flow volume value.
@@ -485,6 +590,40 @@ class Link(_BaseTraceHierarchyType):
         target
             An integer number `[0..nodes.length - 1]` that
             represents the target node.
+        textfont
+            Sets the font for the permanent link labels.
+        textinfo
+            Determines which trace information appears permanently
+            on the links. Any combination of "label" and "value"
+            joined with a "+" OR "none".
+        texttemplate
+            Template string used for rendering the information text
+            that appears on points. Note that this will override
+            `textinfo`. Variables are inserted using %{variable},
+            for example "y: %{y}". Numbers are formatted using
+            d3-format's syntax %{variable:d3-format}, for example
+            "Price: %{y:$.2f}".
+            https://github.com/d3/d3-format/tree/v1.4.5#d3-format
+            for details on the formatting syntax. Dates are
+            formatted using d3-time-format's syntax
+            %{variable|d3-time-format}, for example "Day:
+            %{2019-01-01|%A}". https://github.com/d3/d3-time-
+            format/tree/v2.2.3#locale_format for details on the
+            date formatting syntax. Variables that can't be found
+            will be replaced with the specifier. For example, a
+            template of "data: %{x}, %{y}" will result in a value
+            of "data: 1, %{y}" if x is 1 and y is missing.
+            Variables with an undefined value will be replaced with
+            the fallback value. All attributes that can be
+            specified per-point (the ones that are `arrayOk: true`)
+            are available.  Finally, the template string has access
+            to variables `label`, `value`, `valueLabel`, `source`,
+            `target`, `customdata` and `meta`.
+        texttemplatefallback
+            Fallback string that's displayed when a variable
+            referenced in a template is missing. If the boolean
+            value 'false' is passed in, the specifier with the
+            missing variable will be displayed.
         value
             A numeric value representing the flow volume value.
         """
@@ -507,6 +646,10 @@ class Link(_BaseTraceHierarchyType):
         sort=None,
         source=None,
         target=None,
+        textfont=None,
+        textinfo=None,
+        texttemplate=None,
+        texttemplatefallback=None,
         value=None,
         **kwargs,
     ):
@@ -609,6 +752,40 @@ class Link(_BaseTraceHierarchyType):
         target
             An integer number `[0..nodes.length - 1]` that
             represents the target node.
+        textfont
+            Sets the font for the permanent link labels.
+        textinfo
+            Determines which trace information appears permanently
+            on the links. Any combination of "label" and "value"
+            joined with a "+" OR "none".
+        texttemplate
+            Template string used for rendering the information text
+            that appears on points. Note that this will override
+            `textinfo`. Variables are inserted using %{variable},
+            for example "y: %{y}". Numbers are formatted using
+            d3-format's syntax %{variable:d3-format}, for example
+            "Price: %{y:$.2f}".
+            https://github.com/d3/d3-format/tree/v1.4.5#d3-format
+            for details on the formatting syntax. Dates are
+            formatted using d3-time-format's syntax
+            %{variable|d3-time-format}, for example "Day:
+            %{2019-01-01|%A}". https://github.com/d3/d3-time-
+            format/tree/v2.2.3#locale_format for details on the
+            date formatting syntax. Variables that can't be found
+            will be replaced with the specifier. For example, a
+            template of "data: %{x}, %{y}" will result in a value
+            of "data: 1, %{y}" if x is 1 and y is missing.
+            Variables with an undefined value will be replaced with
+            the fallback value. All attributes that can be
+            specified per-point (the ones that are `arrayOk: true`)
+            are available.  Finally, the template string has access
+            to variables `label`, `value`, `valueLabel`, `source`,
+            `target`, `customdata` and `meta`.
+        texttemplatefallback
+            Fallback string that's displayed when a variable
+            referenced in a template is missing. If the boolean
+            value 'false' is passed in, the specifier with the
+            missing variable will be displayed.
         value
             A numeric value representing the flow volume value.
 
@@ -651,6 +828,10 @@ an instance of :class:`plotly.graph_objs.sankey.Link`""")
         self._set_property("sort", arg, sort)
         self._set_property("source", arg, source)
         self._set_property("target", arg, target)
+        self._set_property("textfont", arg, textfont)
+        self._set_property("textinfo", arg, textinfo)
+        self._set_property("texttemplate", arg, texttemplate)
+        self._set_property("texttemplatefallback", arg, texttemplatefallback)
         self._set_property("value", arg, value)
         self._process_kwargs(**dict(arg, **kwargs))
         self._skip_invalid = False

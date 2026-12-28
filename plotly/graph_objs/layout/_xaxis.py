@@ -24,6 +24,7 @@ class XAxis(_BaseLayoutHierarchyType):
         "dividercolor",
         "dividerwidth",
         "domain",
+        "domainpad",
         "dtick",
         "exponentformat",
         "fixedrange",
@@ -476,6 +477,37 @@ class XAxis(_BaseLayoutHierarchyType):
     @domain.setter
     def domain(self, val):
         self["domain"] = val
+
+    @property
+    def domainpad(self):
+        """
+        Sets the space in pixels to reserve inside the edges of
+        `domain`. Because `domain` is a fraction of the plot area, the
+        gap between subplots changes with the figure size. `domainpad`
+        keeps the same size in pixels at all figure sizes, so it can
+        hold content with a fixed size, such as a subplot title. x axes
+        use `left` and `right`. y axes use `top` and `bottom`. If the
+        padding needs more room than the domain has, the two pads
+        shrink by the same factor, and the plot area keeps a length of
+        at least 2 pixels. An axis that sets `overlaying` ignores its
+        own `domainpad` and uses the `domainpad` of the axis it
+        overlays, so that both axes share the same plot area.
+
+        The 'domainpad' property is an instance of Domainpad
+        that may be specified as:
+          - An instance of :class:`plotly.graph_objs.layout.xaxis.Domainpad`
+          - A dict of string/value properties that will be passed
+            to the Domainpad constructor
+
+        Returns
+        -------
+        plotly.graph_objs.layout.xaxis.Domainpad
+        """
+        return self["domainpad"]
+
+    @domainpad.setter
+    def domainpad(self, val):
+        self["domainpad"] = val
 
     @property
     def dtick(self):
@@ -2324,6 +2356,20 @@ class XAxis(_BaseLayoutHierarchyType):
             effect on "multicategory" axes.
         domain
             Sets the domain of this axis (in plot fraction).
+        domainpad
+            Sets the space in pixels to reserve inside the edges of
+            `domain`. Because `domain` is a fraction of the plot
+            area, the gap between subplots changes with the figure
+            size. `domainpad` keeps the same size in pixels at all
+            figure sizes, so it can hold content with a fixed size,
+            such as a subplot title. x axes use `left` and `right`.
+            y axes use `top` and `bottom`. If the padding needs
+            more room than the domain has, the two pads shrink by
+            the same factor, and the plot area keeps a length of at
+            least 2 pixels. An axis that sets `overlaying` ignores
+            its own `domainpad` and uses the `domainpad` of the
+            axis it overlays, so that both axes share the same plot
+            area.
         dtick
             Sets the step in-between ticks on this axis. Use with
             `tick0`. Must be a positive number, or special strings
@@ -2781,6 +2827,7 @@ class XAxis(_BaseLayoutHierarchyType):
         dividercolor=None,
         dividerwidth=None,
         domain=None,
+        domainpad=None,
         dtick=None,
         exponentformat=None,
         fixedrange=None,
@@ -2956,6 +3003,20 @@ class XAxis(_BaseLayoutHierarchyType):
             effect on "multicategory" axes.
         domain
             Sets the domain of this axis (in plot fraction).
+        domainpad
+            Sets the space in pixels to reserve inside the edges of
+            `domain`. Because `domain` is a fraction of the plot
+            area, the gap between subplots changes with the figure
+            size. `domainpad` keeps the same size in pixels at all
+            figure sizes, so it can hold content with a fixed size,
+            such as a subplot title. x axes use `left` and `right`.
+            y axes use `top` and `bottom`. If the padding needs
+            more room than the domain has, the two pads shrink by
+            the same factor, and the plot area keeps a length of at
+            least 2 pixels. An axis that sets `overlaying` ignores
+            its own `domainpad` and uses the `domainpad` of the
+            axis it overlays, so that both axes share the same plot
+            area.
         dtick
             Sets the step in-between ticks on this axis. Use with
             `tick0`. Must be a positive number, or special strings
@@ -3433,6 +3494,7 @@ an instance of :class:`plotly.graph_objs.layout.XAxis`""")
         self._set_property("dividercolor", arg, dividercolor)
         self._set_property("dividerwidth", arg, dividerwidth)
         self._set_property("domain", arg, domain)
+        self._set_property("domainpad", arg, domainpad)
         self._set_property("dtick", arg, dtick)
         self._set_property("exponentformat", arg, exponentformat)
         self._set_property("fixedrange", arg, fixedrange)

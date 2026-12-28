@@ -170,6 +170,14 @@ def to_json_plotly(plotly_object, pretty=False, engine=None):
         return _safe(orjson.dumps(cleaned, option=opts).decode("utf8"), _swap_orjson)
 
 
+def _js_string_content(value):
+    """
+    Escape a string for use between the quotes of a JavaScript string
+    literal inside an inline <script> block
+    """
+    return to_json_plotly(value)[1:-1].replace("'", "\\u0027")
+
+
 def to_json(fig, validate=True, pretty=False, remove_uids=True, engine=None):
     """
     Convert a figure to a JSON string representation

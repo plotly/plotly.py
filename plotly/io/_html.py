@@ -1,3 +1,4 @@
+import html
 import uuid
 from pathlib import Path
 import webbrowser
@@ -135,12 +136,14 @@ def to_html(
         Representation of figure as an HTML div string
     """
     from plotly.io.json import to_json_plotly
+    from plotly.io._json import _js_string_content, _safe, _swap_json
 
     # ## Validate figure ##
     fig_dict = validate_coerce_fig_to_dict(fig, validate)
 
     # ## Generate div id ##
-    plotdivid = div_id or str(uuid.uuid4())
+    plotdivid = str(div_id or uuid.uuid4())
+    js_plotdivid = _js_string_content(plotdivid)
 
     # ## Serialize figure ##
     jdata = to_json_plotly(fig_dict.get("data", []))
@@ -195,26 +198,30 @@ def to_html(
         for ps in post_script:
             then_post_script += """.then(function(){{
                             {post_script}
-                        }})""".format(post_script=ps.replace("{plot_id}", plotdivid))
+                        }})""".format(post_script=ps.replace("{plot_id}", js_plotdivid))
 
     then_addframes = ""
     then_animate = ""
     if jframes:
         then_addframes = """.then(function(){{
                             Plotly.addFrames('{id}', {frames});
-                        }})""".format(id=plotdivid, frames=jframes)
+                        }})""".format(id=js_plotdivid, frames=jframes)
 
         if auto_play:
             if animation_opts:
-                animation_opts_arg = ", " + _json.dumps(animation_opts)
+                animation_opts_arg = ", " + _safe(
+                    _json.dumps(animation_opts), _swap_json
+                )
             else:
                 animation_opts_arg = ""
             then_animate = """.then(function(){{
                             Plotly.animate('{id}', null{animation_opts});
-                        }})""".format(id=plotdivid, animation_opts=animation_opts_arg)
+                        }})""".format(
+                id=js_plotdivid, animation_opts=animation_opts_arg
+            )
 
     # Serialize config dict to JSON
-    jconfig = _json.dumps(config)
+    jconfig = _safe(_json.dumps(config), _swap_json)
 
     script = """\
                 if (document.getElementById("{id}")) {{\
@@ -225,7 +232,7 @@ def to_html(
                         {config}\
                     ){then_addframes}{then_animate}{then_post_script}\
                 }}""".format(
-        id=plotdivid,
+        id=js_plotdivid,
         data=jdata,
         layout=jlayout,
         config=jconfig,
@@ -266,7 +273,7 @@ def to_html(
         load_plotlyjs = """\
         {win_config}
         <script charset="utf-8" src="{url}"></script>\
-    """.format(win_config=_window_plotly_config, url=include_plotlyjs_orig)
+    """.format(win_config=_window_plotly_config, url=html.escape(include_plotlyjs_orig))
 
     elif include_plotlyjs:
         load_plotlyjs = """\
@@ -294,7 +301,8 @@ def to_html(
 
     elif isinstance(include_mathjax, str) and include_mathjax.endswith(".js"):
         mathjax_script = (
-            mathjax_template.format(url=include_mathjax_orig) + _mathjax_config
+            mathjax_template.format(url=html.escape(include_mathjax_orig))
+            + _mathjax_config
         )
     elif not include_mathjax:
         mathjax_script = ""
@@ -321,9 +329,9 @@ style="height:100%; width:100%;"></div>\
         </div>""".format(
         mathjax_script=mathjax_script,
         load_plotlyjs=load_plotlyjs,
-        id=plotdivid,
-        width=div_width,
-        height=div_height,
+        id=html.escape(plotdivid),
+        width=html.escape(str(div_width)),
+        height=html.escape(str(div_height)),
         script=script,
     ).strip()
 
