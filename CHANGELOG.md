@@ -4,6 +4,9 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Fixed
+- Center `px.scatter_map()`, `px.line_map()` and `px.density_map()` on the data when `zoom` is set and `center` is not [[#PR_NUMBER](https://github.com/plotly/plotly.py/pull/PR_NUMBER)], with thanks to @kbzx4 for the contribution!
+
 ### Changed
 - Replace the development extras (`dev` and those prefixed with `dev_`) with [dependency groups](https://packaging.python.org/en/latest/specifications/dependency-groups/) of the same names [[#5923](https://github.com/plotly/plotly.py/pull/5923)]
   - Contributors now install them with `uv sync --group dev` or `pip install -e . --group dev` (pip 25.1.1 or later)

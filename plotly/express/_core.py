@@ -799,8 +799,22 @@ def configure_3d_axes(args, fig, orders):
 
 
 def configure_map(args, fig, orders):
+    center = args["center"]
+    # plotly.js fits the view to the data only when both `center` and `zoom`
+    # are unset. When only `zoom` is set, center the map on the data.
+    if (
+        not center
+        and args["zoom"] is not None
+        and args.get("lat") is not None
+        and args.get("lon") is not None
+    ):
+        df = args["data_frame"]
+        center = dict(
+            lat=df.get_column(args["lat"]).mean(),
+            lon=df.get_column(args["lon"]).mean(),
+        )
     fig.update_maps(
-        center=args["center"],
+        center=center,
         zoom=args["zoom"],
         style=args["map_style"],
     )

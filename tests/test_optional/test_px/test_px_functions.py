@@ -688,3 +688,25 @@ def test_empty_histogram():
     fig = px.histogram()
     assert len(fig.data) == 1
     assert fig.data[0].type == "histogram"
+
+
+@pytest.mark.parametrize("px_fn", [px.scatter_map, px.line_map, px.density_map])
+def test_map_center_with_zoom_only(constructor, px_fn):
+    # https://github.com/plotly/plotly.py/issues/6005
+    df = constructor(dict(lat=[-40.0, -42.0], lon=[-72.0, -74.0]))
+
+    # With only `zoom`, px centers the map on the data.
+    fig = px_fn(df, lat="lat", lon="lon", zoom=4)
+    assert fig.layout.map.center.lat == pytest.approx(-41.0)
+    assert fig.layout.map.center.lon == pytest.approx(-73.0)
+    assert fig.layout.map.zoom == 4
+
+    # An explicit `center` is kept.
+    fig = px_fn(df, lat="lat", lon="lon", zoom=4, center=dict(lat=10, lon=20))
+    assert fig.layout.map.center.lat == 10
+    assert fig.layout.map.center.lon == 20
+
+    # With neither, plotly.js fits the view, so px sets no center.
+    fig = px_fn(df, lat="lat", lon="lon")
+    assert fig.layout.map.center.lat is None
+    assert fig.layout.map.zoom is None
