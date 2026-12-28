@@ -220,6 +220,48 @@ fig.update_layout(title_text="Basic Sankey Diagram", font_size=10)
 fig.show()
 ```
 
+### Link Labels
+
+*New in 7.3*
+
+Set `link.textinfo` to show text on the links. It accepts `"label"`, `"value"`, `"label+value"`, or `"none"` (the default).
+
+```python
+import plotly.graph_objects as go
+
+fig = go.Figure(go.Sankey(
+    node=dict(label=["Solar", "Wind", "Grid", "Homes", "Industry"], pad=30, thickness=20),
+    link=dict(
+        source=[0, 1, 2, 2],
+        target=[2, 2, 3, 4],
+        value=[8, 6, 9, 5],
+        label=["Daytime", "All day", "Heating", "Machines"],
+        textinfo="label+value"
+    )
+))
+
+fig.show()
+```
+
+For custom text, use `link.texttemplate`, which overrides `link.textinfo`. The template can use the variables `label`, `value`, `valueLabel`, `source`, `target`, `customdata`, and `meta`. Style the text with `link.textfont`.
+
+```python
+import plotly.graph_objects as go
+
+fig = go.Figure(go.Sankey(
+    node=dict(label=["Solar", "Wind", "Grid", "Homes", "Industry"], pad=30, thickness=20),
+    link=dict(
+        source=[0, 1, 2, 2],
+        target=[2, 2, 3, 4],
+        value=[8, 6, 9, 5],
+        texttemplate="%{source.label}: %{value:.1f} GWh",
+        textfont=dict(size=14, color="darkblue")
+    )
+))
+
+fig.show()
+```
+
 ### Define Node Position
 
 The following example sets [node.x](https://plotly.com/python/reference/sankey/#sankey-node-x) and `node.y` to place nodes in the specified locations, except in the `snap arrangement` (default behaviour when `node.x` and `node.y` are not defined) to avoid overlapping of the nodes, therefore, an automatic snapping of elements will be set to define the padding between nodes via [nodepad](https://plotly.com/python/reference/sankey/#sankey-node-pad). The other possible arrangements are:<font color='blue'> 1)</font> perpendicular <font color='blue'>2)</font> freeform <font color='blue'>3)</font> fixed
@@ -241,6 +283,8 @@ fig = go.Figure(go.Sankey(
 
 fig.show()
 ```
+
+`node.x` and `node.y` are normalized positions of the center of each node. `node.x` runs along the direction of flow, from the source end, and `node.y` runs across it. In a vertical diagram (`orientation="v"`), `node.x` thus sets the vertical position.
 
 ### Sankey Diagram with Arrow Links
 

@@ -93,6 +93,11 @@ The accepted values for `layout.map.style` are one of:
 Note: Style values beginning with `"stamen-"` are no longer supported following the [transition to MapLibre](/python/mapbox-to-maplibre/). The large number of aliases for `'carto-voyager'` are included for backwards-compatibility with previously-supported style values.
 
 
+If you don't set `layout.map.style`, the figure's [template](/python/templates/) sets the base map. The `plotly`, `plotly_white`, and `simple_white` templates use `"light"`, and `plotly_dark` uses `"dark"`. If the template sets no style, the base map is `"basic"`.
+
+*Changed in 7.3*: earlier 7.x versions used `"basic"` with these templates. To keep that base map, set `map_style="basic"`.
+
+
 #### OpenStreetMap tiles
 
 Here is a simple map rendered with OpenStreetMap tiles.

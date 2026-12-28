@@ -538,8 +538,9 @@ docs = dict(
         "Sets the center point of the map.",
     ],
     map_style=[
-        "str (default `'basic'`)",
+        "str",
         "Identifier of base map style.",
+        "Defaults to the `layout.map.style` of the figure's template, or `'basic'` if the template sets no style.",
         "Allowed values are `'basic'`, `'carto-darkmatter'`, `'carto-darkmatter-nolabels'`, `'carto-positron'`, `'carto-positron-nolabels'`, `'carto-voyager'`, `'carto-voyager-nolabels'`, `'dark'`, `'light'`, `'open-street-map'`, `'outdoors'`, `'satellite'`, `'satellite-streets'`, `'streets'`, `'white-bg'`.",
     ],
     points=[

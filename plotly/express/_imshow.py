@@ -144,7 +144,7 @@ def imshow(
 
     facet_row_spacing: float between 0 and 1
         Spacing between facet rows created when ``facet_col_wrap`` is used, in
-        paper units. Default is 0.0.7.
+        paper units. Default is 0.07.
 
     color_continuous_scale : str or list of str
         colormap used to map scalar data to colors (for a 2D image). This parameter is

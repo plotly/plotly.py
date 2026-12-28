@@ -173,7 +173,7 @@ The following trace types are compatible with polar subplots via the `polar` att
 
 The following trace types are compatible with ternary subplots via the `ternary` attribute:
 
-* [`scatterternary`](/python/ternary-plots/), which can be used to draw individual markers, [curves and filled areas](/python/ternary-contour/)
+* scatter-like trace types: [`scatterternary` and `scatterternarygl`](/python/ternary-plots/), which can be used to draw individual markers, [curves and filled areas](/python/ternary-contour/)
 
 The following trace types are compatible with smith subplots via the `smith` attribute:
 

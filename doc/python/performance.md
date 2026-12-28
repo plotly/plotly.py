@@ -130,7 +130,7 @@ fig.show()
 
 Each `plotly` trace type is rendered with either SVG or WebGL. The following trace types use WebGL for rendering:
 
-* Accelerated versions of SVG trace types: `scattergl`, `scatterpolargl`,
+* Accelerated versions of SVG trace types: `scattergl`, `scatterpolargl`, `scatterternarygl`
 * High-performance multidimensional trace types: `splom`, or `parcoords`
 * 3D trace types `scatter3d`, `surface`, `mesh3d`, `cone`, `streamtube`, `isosurface`, `volume`
 * MapLibre GL JS-powered trace types: `scattermap`, `choroplethmap`, `densitymap`

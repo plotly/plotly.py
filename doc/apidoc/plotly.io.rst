@@ -11,6 +11,7 @@
 
     to_image
     write_image
+    write_images
     to_json
     from_json
     read_json

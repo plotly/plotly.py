@@ -143,12 +143,16 @@ def to_image(
     width: int
         (optional) The width of the exported image in layout pixels. If the
         `scale` property is 1.0, this will also be the width of the exported image
-        in physical pixels. Defaults to `plotly.io.defaults.default_width`.
+        in physical pixels. Defaults to the figure's `layout.width`, then the
+        `layout.width` of the figure's template, then
+        `plotly.io.defaults.default_width`.
 
     height: int
         (optional) The height of the exported image in layout pixels. If the
         `scale` property is 1.0, this will also be the height of the exported image
-        in physical pixels. Defaults to `plotly.io.defaults.default_height`.
+        in physical pixels. Defaults to the figure's `layout.height`, then the
+        `layout.height` of the figure's template, then
+        `plotly.io.defaults.default_height`.
 
     scale: int or float
         (optional) The scale factor to use when exporting the figure. A scale
@@ -242,12 +246,16 @@ def write_image(
     width: int
         (optional) The width of the exported image in layout pixels. If the
         `scale` property is 1.0, this will also be the width of the exported image
-        in physical pixels. Defaults to `plotly.io.defaults.default_width`.
+        in physical pixels. Defaults to the figure's `layout.width`, then the
+        `layout.width` of the figure's template, then
+        `plotly.io.defaults.default_width`.
 
     height: int
         (optional) The height of the exported image in layout pixels. If the
         `scale` property is 1.0, this will also be the height of the exported image
-        in physical pixels. Defaults to `plotly.io.defaults.default_height`.
+        in physical pixels. Defaults to the figure's `layout.height`, then the
+        `layout.height` of the figure's template, then
+        `plotly.io.defaults.default_height`.
 
     scale: int or float
         (optional) The scale factor to use when exporting the figure. A scale
@@ -353,7 +361,9 @@ def write_images(
     width: int or list of (int or None)
         (optional) The width of the exported image in layout pixels. If the `scale`
         property is 1.0, this will also be the width of the exported image
-        in physical pixels. Defaults to `plotly.io.defaults.default_width`.
+        in physical pixels. Defaults to the figure's `layout.width`, then the
+        `layout.width` of the figure's template, then
+        `plotly.io.defaults.default_width`.
 
         Pass a list to specify widths for each figure in the list passed to `fig`.
         Pass an int to apply the same width to all exported images.
@@ -361,7 +371,9 @@ def write_images(
     height: int or list of (int or None)
         (optional) The height of the exported image in layout pixels. If the `scale`
         property is 1.0, this will also be the height of the exported image
-        in physical pixels. Defaults to `plotly.io.defaults.default_height`.
+        in physical pixels. Defaults to the figure's `layout.height`, then the
+        `layout.height` of the figure's template, then
+        `plotly.io.defaults.default_height`.
 
         Pass a list to specify heights for each figure in the list passed to `fig`.
         Pass an int to apply the same height to all exported images.

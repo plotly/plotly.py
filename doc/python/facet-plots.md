@@ -214,6 +214,8 @@ The `facet_row_spacing` and `facet_col_spacing` arguments can be used to control
 
 The defaults work well with 1-4 rows or columns at the default figure size with the default font size, but need to be reduced to around 0.01 for very large figures or figures with many rows or columns. Conversely, if activating tick labels on all facets, the spacing will need to be increased.
 
+Set `facet_row_spacing` or `facet_col_spacing` to `0` to remove the space between facets.
+
 ```python
 import plotly.express as px
 
@@ -221,7 +223,7 @@ df = px.data.gapminder().query("continent == 'Africa'")
 
 fig = px.line(df, x="year", y="lifeExp", facet_col="country", facet_col_wrap=7,
               facet_row_spacing=0.04, # default is 0.07 when facet_col_wrap is used
-              facet_col_spacing=0.04, # default is 0.03
+              facet_col_spacing=0.04, # default is 0.02
               height=600, width=800,
               title="Life Expectancy in Africa")
 fig.for_each_annotation(lambda a: a.update(text=a.text.split("=")[-1]))

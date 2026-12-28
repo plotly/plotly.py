@@ -277,7 +277,7 @@ fig.show()
 
 *New in 6.3*
 
-By default, a legend can expand to fill up to half of the layout area height for a horizontal legend and the full height for a vertical legend. You can change this by specifying a `maxheight` for the legend. `maxheight` is interpreted as a ratio if it is 1 or less, and as an exact pixel value if it is greater than 1. In the following plot with many legend items, we set `maxheight` to a ratio of 0.10, giving the plot more space.
+By default, a vertical legend beside or inside the plot can expand to fill the full height of the plot. A horizontal legend, or a legend above or below the plot, can expand to fill up to half of the layout height. You can change this by specifying a `maxheight` for the legend. `maxheight` is interpreted as a ratio if it is 1 or less, and as an exact pixel value if it is greater than 1. In the following plot with many legend items, we set `maxheight` to a ratio of 0.10, giving the plot more space.
 
 ```python
 import plotly.express as px
@@ -500,6 +500,32 @@ fig.add_trace(go.Scatter(
 ))
 
 fig.update_layout(legend= {'itemsizing': 'constant'})
+
+fig.show()
+```
+
+#### Height of Legend Fill Swatches
+
+*New in 7.3*
+
+Use `itemheight` to set the height in pixels of the swatch that a legend shows for a trace with a fill. The default is 6. A taller swatch shows more of a [fill pattern](/python/pattern-hatching-texture/).
+
+```python
+import plotly.graph_objects as go
+
+fig = go.Figure()
+
+fig.add_trace(go.Scatter(
+    x=[1, 2, 3, 4], y=[2, 3, 2, 4], name="Plan",
+    fill="tozeroy", fillpattern=dict(shape="/")
+))
+
+fig.add_trace(go.Scatter(
+    x=[1, 2, 3, 4], y=[1, 2, 1, 2], name="Actual",
+    fill="tozeroy", fillpattern=dict(shape="x")
+))
+
+fig.update_layout(legend=dict(itemheight=24))
 
 fig.show()
 ```
