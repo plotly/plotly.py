@@ -34,7 +34,7 @@ scikit-image==0.20.0
 scikit-learn
 scipy==1.9.1
 setuptools<=81
-sphinx==3.5.4
+sphinx==4.5.0
 sphinx_bootstrap_theme
 sphinxcontrib-applehelp==1.0.2
 sphinxcontrib-devhelp==1.0.2
