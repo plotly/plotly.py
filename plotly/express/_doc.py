@@ -596,7 +596,8 @@ docs = dict(
         "str (default `'standard'`)",
         "One of `'standard'` or `'complementary'`.",
         "If `'standard'`, the ECDF is plotted such that values represent data at or below the point.",
-        "If `'complementary'`, the ECDF is plotted such that values represent data above the point.",
+        "If `'complementary'`, the CCDF is plotted such that values represent data above the point.",
+        "`'reversed'` is deprecated and behaves like `'complementary'`.",
     ],
     text_auto=[
         "bool or string (default `False`)",

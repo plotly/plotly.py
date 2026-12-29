@@ -101,7 +101,7 @@ fig = px.ecdf(df, x=[1,2,3,4], markers=True, ecdfmode="standard",
 fig.show()
 ```
 
-In `complementary` mode, the curve starts at 1 (or the total count/sum) at the smallest X value and the right-most point is at 0.
+In `complementary` mode, the curve starts at 1 (or the total count/sum) at the smallest X value and the right-most point is at 0. The `reversed` mode is deprecated and behaves like `complementary`.
 
 ```python
 import plotly.express as px

@@ -7,6 +7,7 @@ from .trendline_functions import ols, lowess, rolling, expanding, ewm
 from _plotly_utils.basevalidators import ColorscaleValidator
 from plotly.colors import qualitative, sequential
 import math
+import warnings
 
 from plotly._subplots import (
     make_subplots,
@@ -2450,6 +2451,22 @@ def infer_config(args, constructor, trace_patch, layout_patch):
             )
         args["histnorm"] = args["ecdfnorm"]
 
+    if "ecdfmode" in args:
+        if args["ecdfmode"] == "reversed":
+            warnings.warn(
+                "`ecdfmode='reversed'` is deprecated and now behaves like "
+                "'complementary': values represent data above the point, "
+                "not at or above it. Use 'complementary' instead.",
+                DeprecationWarning,
+                stacklevel=4,
+            )
+            args["ecdfmode"] = "complementary"
+        elif args["ecdfmode"] not in ["standard", "complementary"]:
+            raise ValueError(
+                "`ecdfmode` must be one of 'standard' or 'complementary'. "
+                f"'{args['ecdfmode']}' was provided."
+            )
+
     # Compute applicable grouping attributes
     grouped_attrs.extend([k for k in group_attrables if k in args])
 
@@ -2706,36 +2723,49 @@ def make_figure(args, constructor, trace_patch=None, layout_patch=None):
             ):
                 trace.update(marker=dict(color=trace.line.color))
 
-            if "ecdfmode" in args:
+            trace_data = group
+            is_ecdf_trace = "ecdfmode" in args and not trace_spec.marginal
+            if is_ecdf_trace:
                 base = args["x"] if args["orientation"] == "v" else args["y"]
                 var = args["x"] if args["orientation"] == "h" else args["y"]
-                group = group.sort(by=base, nulls_last=True)
+                trace_data = trace_data.sort(by=base, nulls_last=True)
 
                 # prepend a copy of the first row with `var` set to zero, such that
                 # the ECDF starts at zero (or at the total for the complementary
                 # mode) at the smallest value of `base`
-                head = group.head(1).with_columns(
-                    nw.lit(0, dtype=group.schema[var]).alias(var)
+                head = trace_data.head(1).with_columns(
+                    nw.lit(0, dtype=trace_data.schema[var]).alias(var)
                 )
-                group = nw.concat([head, group], how="vertical")
+                trace_data = nw.concat([head, trace_data], how="vertical")
 
-                group_sum = group.get_column(
+                group_sum = trace_data.get_column(
                     var
                 ).sum()  # compute here before next line mutates
-                group = group.with_columns(nw.col(var).cum_sum().alias(var))
+                trace_data = trace_data.with_columns(nw.col(var).cum_sum().alias(var))
 
-                if args.get("ecdfmode", "standard") == "complementary":
-                    group = group.with_columns((group_sum - nw.col(var)).alias(var))
+                if args["ecdfmode"] == "complementary":
+                    trace_data = trace_data.with_columns(
+                        (group_sum - nw.col(var)).alias(var)
+                    )
 
                 if args["ecdfnorm"] == "probability":
-                    group = group.with_columns(nw.col(var) / group_sum)
+                    trace_data = trace_data.with_columns(nw.col(var) / group_sum)
                 elif args["ecdfnorm"] == "percent":
-                    group = group.with_columns((nw.col(var) / group_sum) * 100.0)
+                    trace_data = trace_data.with_columns(
+                        (nw.col(var) / group_sum) * 100.0
+                    )
 
             patch, fit_results = make_trace_kwargs(
-                args, trace_spec, group, mapping_labels.copy(), sizeref
+                args, trace_spec, trace_data, mapping_labels.copy(), sizeref
             )
             trace.update(patch)
+            if is_ecdf_trace and trace.text is not None:
+                # The prepended row is not an observation, so it gets no label.
+                # Clear the label here because `text` can share its column with
+                # `x`, `y` or the hover data.
+                text = trace.text.astype(object)
+                text[:1] = ""
+                trace.text = text
             if fit_results is not None:
                 trendline_rows.append(mapping_labels.copy())
                 trendline_rows[-1]["px_fit_results"] = fit_results

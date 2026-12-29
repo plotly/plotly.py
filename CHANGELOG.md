@@ -8,7 +8,12 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - Replace the development extras (`dev` and those prefixed with `dev_`) with [dependency groups](https://packaging.python.org/en/latest/specifications/dependency-groups/) of the same names [[#5923](https://github.com/plotly/plotly.py/pull/5923)]
   - Contributors now install them with `uv sync --group dev` or `pip install -e . --group dev` (pip 25.1.1 or later)
   - The `express` and `kaleido` extras do not change
-- `px.ecdf` now draws horizontal ECDFs (`orientation="h"`) as the mirror image of vertical ones (step direction `"vh"` instead of `"hv"`) and starts every curve at zero (or at the total for `ecdfmode="complementary"`). The `"reversed"` value of `ecdfmode` has been removed, leaving `"standard"` and `"complementary"`.
+
+### Deprecated
+- Deprecate `ecdfmode="reversed"` in `px.ecdf`, which now behaves like `"complementary"` [[#3407](https://github.com/plotly/plotly.py/pull/3407)], with thanks to @eisenlohr for the contribution!
+
+### Fixed
+- Fix `px.ecdf` drawing steps in the wrong direction when the data is on the y axis, and start every curve at zero (or at the total for `ecdfmode="complementary"`) [[#3407](https://github.com/plotly/plotly.py/pull/3407)], with thanks to @eisenlohr for the contribution!
 
 ## [7.3.0] - 2026-12-23
 
