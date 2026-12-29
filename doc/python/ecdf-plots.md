@@ -92,7 +92,7 @@ fig.show()
 
 By default, the Y value represents the fraction of the data that is *at or below* the value on the X axis. Setting `ecdfmode` to `"complementary"` plots `1-ECDF`, meaning that the Y values represent the fraction of the data *above* the X value.
 
-In `standard` mode (the default), the curve starts at 0 (at the smallest X value) and the right-most point is at 1 (or the total count/sum, depending on `ecdfnorm`).
+In `standard` mode (the default), the curve rises from 0 to 1 (or to the total count/sum, depending on `ecdfnorm`). The first point, at the smallest X value and Y=0, is not an observation. It is added so that the curve starts at 0.
 
 ```python
 import plotly.express as px
@@ -101,7 +101,7 @@ fig = px.ecdf(df, x=[1,2,3,4], markers=True, ecdfmode="standard",
 fig.show()
 ```
 
-In `complementary` mode, the curve starts at 1 (or the total count/sum) at the smallest X value and the right-most point is at 0. The `reversed` mode is deprecated and behaves like `complementary`.
+In `complementary` mode, the curve falls from 1 (or the total count/sum) to 0. The added first point is at the smallest X value and Y=1 (or the total count/sum).
 
 ```python
 import plotly.express as px
@@ -109,6 +109,8 @@ fig = px.ecdf(df, x=[1,2,3,4], markers=True, ecdfmode="complementary",
               title="ecdfmode='complementary' (Y=fraction above X value)")
 fig.show()
 ```
+
+The `reversed` mode is deprecated and behaves like `complementary`. Its Y values used to represent the fraction of the data *at or above* the X value.
 
 ### Orientation
 
