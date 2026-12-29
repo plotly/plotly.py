@@ -30,7 +30,7 @@ jobs:
           client-id: ${{ vars.TRIAGE_APP_ID }}
           private-key: ${{ secrets.TRIAGE_APP_PRIVATE_KEY }}
           permission-issues: write
-      - uses: plotly/repo-triage/stale-issues@687e1ee509a46ec003c58ab63dc3f5aa3df050e3 # v0.1.1
+      - uses: plotly/repo-triage/stale-issues@e078151a53fac6c4c76333d85dd8d9c63a361203 # v0.2.0
         with:
           github-token: ${{ steps.app-token.outputs.token }}
           start-date: ${{ vars.ISSUE_CHECK_START_DATE }}

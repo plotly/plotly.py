@@ -164,15 +164,15 @@ If you are using `uv`,
 you can install all of the packages needed for developing and testing plotly.py with this command:
 
 ```bash
-uv sync --extra dev
+uv sync --group dev
 ```
 
 If you are using `conda` or `virtualenv`,
 or if `uv sync` does not work as you expect,
-you can install all packages with:
+you can install all packages with pip 25.1.1 or later:
 
 ```bash
-pip install -e '.[dev]'
+pip install -e . --group dev
 ```
 
 If you're testing local changes in Jupyter Lab or Jupyter Notebook, you'll want to run these commands when you're setting up your development environment:
@@ -343,6 +343,7 @@ Steps to update plotly.js:
 and places them in `codegen/resources/` and `plotly/package_data/`, respectively.
     - Updates `plotly/offline/_plotlyjs_version.py` with the new version
     - Regenerates all of the classes under `graph_objs/` (`go.Figure`, `go.Layout`, etc.), and `plotly/validators/_validators.json`, based on the new schema 
+    - Regenerates the built-in themes in `plotly/package_data/templates/` with `templategen`
     - Runs `npm install` in `js/` to update `js/package-lock.json`
     - Runs `npm run build` in `js/` to rebuild the JupyterLab extension and FigureWidget bundles, which updates the artifacts in `plotly/labextension` and `plotly/package_data/widgetbundle.js`.
 
@@ -353,6 +354,11 @@ and places them in `codegen/resources/` and `plotly/package_data/`, respectively
     > ```
     >
     > However, before proceeding further, you'll still need to somehow run `npm install && npm run build` in `js/` before committing, so that the lockfile and build artifacts stay in sync with `js/package.json`.
+
+    If the new plotly.js version adds a trace type, add it to the built-in themes, then run `python commands.py codegen`:
+
+    - If the trace has a colorbar, add its path to `colorscale_parent_paths` in `templategen/utils/__init__.py`
+    - If the trace has markers and lines like `scatter`, add it to `presentation()` in `templategen/definitions.py`
 
 4. Commit the updated files under:
     - `codegen/resources/`
@@ -400,7 +406,7 @@ Usage: `python commands.py <subcommand> <args>`
 
 | Subcommand | Purpose |
 |------------|---------|
-| `codegen [--noformat]` | Regenerate Python files according to `plot-schema.json`.`--noformat` skips formatter step. |
+| `codegen [--noformat]` | Regenerate Python files according to `plot-schema.json`, then regenerate the built-in themes with `templategen`. `--noformat` skips formatter step. |
 | `lint` | Lint all Python code in `plotly/`. |
 | `format` | Format all Python code in `plotly/`. |
 | `updateplotlyjs` | Update `plotly.min.js` and `plot-schema.json` to match the `plotly.js` version specified in `js/package.json`, run codegen to regenerate the Python files, then run `npm install` in `js/` to refresh `js/package-lock.json`. Set `SKIP_NPM=1` to skip the npm step. |

@@ -6,10 +6,10 @@ pytest runs every Python test. Percy compares screenshots of a fixed set of figu
 
 | Folder | Covers | Needs |
 |---|---|---|
-| `tests/test_core/` | `graph_objects`, figure methods, subplots, the widget backend | the `dev_core` extra |
-| `tests/test_optional/` | `px`, figure factories, `mpl_to_plotly`, Kaleido | the `dev` extra. `test_kaleido/` also needs Chrome. |
-| `tests/test_io/` | `plotly.io` | the `dev` extra |
-| `tests/test_plotly_utils/` | `_plotly_utils/`, including the validators | the `dev` extra |
+| `tests/test_core/` | `graph_objects`, figure methods, subplots, the widget backend | the `dev_core` dependency group |
+| `tests/test_optional/` | `px`, figure factories, `mpl_to_plotly`, Kaleido | the `dev` dependency group. `test_kaleido/` also needs Chrome. |
+| `tests/test_io/` | `plotly.io` | the `dev` dependency group |
+| `tests/test_plotly_utils/` | `_plotly_utils/`, including the validators | the `dev` dependency group |
 | `test_init/` | lazy imports, and that a plain figure imports no numpy or pandas | run each file alone with `-x` |
 | `tests/percy/` | screenshots of fixed `px` figures | CI only |
 
