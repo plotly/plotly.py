@@ -6,18 +6,13 @@ import numpy as np
 
 from warnings import warn
 
-_integer_types = (
-    np.byte,
-    np.ubyte,  # 8 bits
-    np.short,
-    np.ushort,  # 16 bits
-    np.intc,
-    np.uintc,  # 16 or 32 or 64 bits
-    np.int_,
-    np.uint,  # 32 or 64 bits
-    np.longlong,
-    np.ulonglong,
-)  # 64 bits
+# Build the integer scalar types from their dtype characters rather than
+# from named aliases: on Windows with NumPy 2, int32/uint32 arrays have
+# ``np.long``/``np.ulong`` as their scalar type, which is distinct from
+# ``np.intc``/``np.uintc`` and is not covered by ``np.int_`` (int64 there).
+_integer_types = tuple(
+    dict.fromkeys(np.dtype(char).type for char in "bBhHiIlLqQ")
+)  # 8, 16, 32 and 64 bits, signed and unsigned
 _integer_ranges = {t: (np.iinfo(t).min, np.iinfo(t).max) for t in _integer_types}
 dtype_range = {
     np.bool_: (False, True),
