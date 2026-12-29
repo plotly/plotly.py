@@ -50,7 +50,7 @@ fig = px.ecdf(df, x="total_bill")
 fig.show()
 ```
 
-Providing multiple columns leverage's Plotly Express' [wide-form data support](https://plotly.com/python/wide-form/) to show multiple variables on the same plot.
+Providing multiple columns leverages Plotly Express' [wide-form data support](https://plotly.com/python/wide-form/) to show multiple variables on the same plot.
 
 ```python
 import plotly.express as px
@@ -96,8 +96,8 @@ In `standard` mode (the default), the curve rises from 0 to 1 (or to the total c
 
 ```python
 import plotly.express as px
-fig = px.ecdf(df, x=[1,2,3,4], markers=True, ecdfmode="standard",
-              title="ecdfmode='standard' (Y=fraction at or below X value, this the default)")
+fig = px.ecdf(x=[1,2,3,4], markers=True, ecdfmode="standard",
+              title="ecdfmode='standard' (Y=fraction at or below X value, this is the default)")
 fig.show()
 ```
 
@@ -105,7 +105,7 @@ In `complementary` mode, the curve falls from 1 (or the total count/sum) to 0. T
 
 ```python
 import plotly.express as px
-fig = px.ecdf(df, x=[1,2,3,4], markers=True, ecdfmode="complementary",
+fig = px.ecdf(x=[1,2,3,4], markers=True, ecdfmode="complementary",
               title="ecdfmode='complementary' (Y=fraction above X value)")
 fig.show()
 ```
