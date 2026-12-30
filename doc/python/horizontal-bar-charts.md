@@ -313,15 +313,15 @@ fig.update_layout(
     plot_bgcolor="white",
 )
 
+
 fig.update_xaxes(
-        title="Percent of Responses",
         zeroline=True,  # Ensure there's a zero line for divergence
         zerolinecolor="black",
         # use array tick mode to show that the counts to the left of zero are still positive.
         # this is hard coded; generalize this if you plan to create a function that takes unknown or widely varying data
         tickmode = 'array',     
-        tickvals = [-50, 0, 50, 100],
-        ticktext = [50, 0, 50, 100]
+        tickvals = [-25, 0, 25, 50, 75, 100],
+        ticktext = [25, 0, 25, 50, 75, 100]
 )
 
 fig.show()
@@ -416,19 +416,33 @@ max_right = max(df[["Agree","Strongly Agree"]].sum(axis=1))
 max_width_signed = abs(max_left)+max_right
 max_width_neither = max(df["Neither Agree nor Disagree"])
 
+# this specifies the ticks manually to display the positive number of the disagree responses which appear to the left of zero
+tick_start = (int(max_left) // 20) * 20
+tick_end = ((int(max_right) + 19) // 20) * 20
+tickvals = list(range(tick_start, tick_end + 1, 20))
+ticktext = [str(abs(v)) for v in tickvals]
+
+
 fig.update_xaxes(
         zeroline=True, #the zero line distinguishes between positive and negative segments
         zerolinecolor="black",
         #starting here, we set domain and range to create a shared x-axis scale
         # multiply by .98 to add space between the two columns
         range=[max_left, max_right],  
-        domain=[0, 0.98*(max_width_signed/(max_width_signed+max_width_neither))]  
+        domain=[0, 0.98*(max_width_signed/(max_width_signed+max_width_neither))],
+        # we display absolutely values on the axis because the axis to the left of zero 
+        # measures positive numbers of disagree responses
+        tickmode="array",
+        tickvals=tickvals,
+        ticktext=ticktext,        
 )
     
+# specify the axis for the neutral category
 fig.update_layout(
     xaxis2=dict(
         range=[0, max_width_neither],  
         domain=[(1-.98*(1-max_width_signed/(max_width_signed+max_width_neither))), 1.0],
+        dtick=20
     )
 )
 
