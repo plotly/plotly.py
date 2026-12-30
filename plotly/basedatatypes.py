@@ -3726,12 +3726,16 @@ Invalid property path '{key_path_str}' for layout
         width: int
             (optional) The width of the exported image in layout pixels. If the
             `scale` property is 1.0, this will also be the width of the exported image
-            in physical pixels. Defaults to `plotly.io.defaults.default_width`.
+            in physical pixels. Defaults to the figure's `layout.width`, then the
+            `layout.width` of the figure's template, then
+            `plotly.io.defaults.default_width`.
 
         height: int
             (optional) The height of the exported image in layout pixels. If the
             `scale` property is 1.0, this will also be the height of the exported image
-            in physical pixels. Defaults to `plotly.io.defaults.default_height`.
+            in physical pixels. Defaults to the figure's `layout.height`, then the
+            `layout.height` of the figure's template, then
+            `plotly.io.defaults.default_height`.
 
         scale: int or float
             (optional) The scale factor to use when exporting the figure. A scale
@@ -3778,12 +3782,16 @@ Invalid property path '{key_path_str}' for layout
         width: int
             (optional) The width of the exported image in layout pixels. If the
             `scale` property is 1.0, this will also be the width of the exported image
-            in physical pixels. Defaults to `plotly.io.defaults.default_width`.
+            in physical pixels. Defaults to the figure's `layout.width`, then the
+            `layout.width` of the figure's template, then
+            `plotly.io.defaults.default_width`.
 
         height: int
             (optional) The height of the exported image in layout pixels. If the
             `scale` property is 1.0, this will also be the height of the exported image
-            in physical pixels. Defaults to `plotly.io.defaults.default_height`.
+            in physical pixels. Defaults to the figure's `layout.height`, then the
+            `layout.height` of the figure's template, then
+            `plotly.io.defaults.default_height`.
 
         scale: int or float
             (optional) The scale factor to use when exporting the figure. A scale

@@ -17,7 +17,7 @@ Python packages required to build the docs are listed in
 Before building the documentation locally, you need to set up a dedicated
 environment with the doc-specific dependencies.
 
-> You will need the [`gdal`](https://gdal.org/) system library installed (it's a build dependency of `geopandas`, a required dependency). The `uv pip install` step below will fail without it.
+> `geopandas` depends on the [`gdal`](https://gdal.org/) library. On Linux, the prebuilt packages include `gdal`. If the `uv pip install` step below tries to build `pyogrio` from source, install `gdal` on your system first.
 
 ```bash
 cd doc

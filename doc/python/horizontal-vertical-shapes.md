@@ -126,6 +126,9 @@ fig.show()
 #### Adding to Multiple Facets / Subplots
 
 The same line or box can be added to multiple [subplots](/python/subplots/) or [facets](/python/facet-plots/) by setting the `row` and/or `col` to `"all"`. The default `row` and `col` values are `"all"`.
+
+With `"all"`, the shape is not added to subplots that have no data. To include those subplots, set `exclude_empty_subplots=False`. If `row` and `col` select a single subplot, the shape is added even when that subplot is empty.
+
 ```python
 import plotly.express as px
 

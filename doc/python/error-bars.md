@@ -161,6 +161,28 @@ fig.update_layout(barmode='group')
 fig.show()
 ```
 
+#### Error Bars on Date Axes
+
+*New in 7.3*
+
+On a date axis, set the lengths of error bars in milliseconds. The `percent` and `sqrt` types have no effect on date axes.
+
+```python
+import plotly.graph_objects as go
+
+day = 24 * 60 * 60 * 1000  # one day in milliseconds
+
+fig = go.Figure(data=go.Scatter(
+        x=["2026-01-05", "2026-01-19", "2026-02-02"],
+        y=["Design", "Build", "Test"],
+        mode="markers",
+        error_x=dict(
+            type="data",
+            array=[2 * day, 5 * day, 3 * day])
+    ))
+fig.show()
+```
+
 #### Colored and Styled Error Bars
 
 ```python

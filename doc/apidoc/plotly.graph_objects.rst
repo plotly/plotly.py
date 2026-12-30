@@ -113,6 +113,9 @@ Specialized Traces
    Scatterpolargl
    Barpolar
    Scatterternary
+   Scatterternarygl
+   Scattersmith
+   Quiver
    Sunburst
    Treemap
    Icicle

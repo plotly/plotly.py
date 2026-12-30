@@ -124,5 +124,27 @@ fig.update_layout({
 fig.show()
 ```
 
+### Ternary Scatter Plot with WebGL
+
+*New in 7.3*
+
+For plots with many points, use `go.Scatterternarygl`, which draws the points with [WebGL](/python/performance/#webgl). Plotly Express doesn't create this trace type.
+
+```python
+import plotly.graph_objects as go
+import numpy as np
+
+rng = np.random.default_rng(0)
+a, b, c = rng.dirichlet([4, 2, 3], size=20000).T
+
+fig = go.Figure(go.Scatterternarygl(
+    a=a, b=b, c=c,
+    mode="markers",
+    marker=dict(size=3, opacity=0.4, color=a, colorscale="Viridis", showscale=True)
+))
+
+fig.show()
+```
+
 #### Reference
 See [function reference for `px.(scatter_ternary)`](https://plotly.com/python-api-reference/generated/plotly.express.scatter_ternary) or https://plotly.com/python/reference/scatterternary/ for more information and chart attribute options!

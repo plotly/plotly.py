@@ -928,6 +928,28 @@ fig.update_yaxes(domain=(0.25, 0.75))
 fig.show()
 ```
 
+#### Adding Padding Inside the Domain
+
+*New in 7.3*
+
+An axis `domain` is a fraction of the plotting area, so a gap between two domains grows and shrinks with the figure. Use `domainpad` to reserve a fixed number of pixels inside the edges of a domain instead. Set `left` and `right` on x axes, and `top` and `bottom` on y axes.
+
+In this example, the gap between the subplots is 40 pixels at any figure size:
+
+```python
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
+
+fig = make_subplots(rows=1, cols=2, shared_yaxes=True, horizontal_spacing=0)
+fig.add_trace(go.Bar(x=["a", "b", "c"], y=[1, 3, 2]), row=1, col=1)
+fig.add_trace(go.Bar(x=["a", "b", "c"], y=[2, 1, 3]), row=1, col=2)
+
+fig.update_xaxes(domainpad_right=20, col=1)
+fig.update_xaxes(domainpad_left=20, col=2)
+
+fig.show()
+```
+
 #### Synchronizing Axes in Subplots with `matches`
 
 Using `facet_col` from `plotly.express` let [zoom](https://help.plotly.com/zoom-pan-hover-controls/#step-3-zoom-in-and-zoom-out-autoscale-the-plot) and [pan](https://help.plotly.com/zoom-pan-hover-controls/#step-6-pan-along-axes) each facet to the same range implicitly. However, if the subplots are created with `make_subplots`, the axis needs to be updated with `matches` parameter to update all the subplots accordingly.

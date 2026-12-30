@@ -288,6 +288,8 @@ fig.update_layout(title_text="Customizing Subplot Axes", height=700)
 fig.show()
 ```
 
+To set the gap between subplots in pixels instead of as a fraction of the figure, use [`domainpad`](/python/axes/#adding-padding-inside-the-domain).
+
 #### Subplots with Shared X-Axes
 The `shared_xaxes` argument to `make_subplots` can be used to link the x axes of subplots in the resulting figure. The `vertical_spacing` argument is used to control the vertical spacing between rows in the subplot grid.
 

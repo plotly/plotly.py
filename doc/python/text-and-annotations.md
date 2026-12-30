@@ -103,6 +103,39 @@ fig.add_trace(go.Scatter(
 fig.show()
 ```
 
+### Placing Text Labels Automatically
+
+*New in 7.3*
+
+Set `textposition="auto"` to place text labels so that they don't overlap markers or each other. If there is no room next to a point, the label moves farther away and a line connects it to the point. A label with no free position is hidden.
+
+Automatic placement works with `scatter`, `scatterpolar`, `scatterternary`, `scattercarpet`, and `scattersmith` traces. It is not available for WebGL traces such as `scattergl`, so this example sets `render_mode="svg"`. Labels can still overlap annotations, shapes, images, and the legend.
+
+```python
+import plotly.express as px
+
+df = px.data.gapminder().query("year==2007 and continent=='Europe'")
+
+fig = px.scatter(df, x="gdpPercap", y="lifeExp", text="country", render_mode="svg", height=600)
+fig.update_traces(textposition="auto")
+
+fig.show()
+```
+
+Use `textrank` to choose which labels are placed first. Labels with a smaller rank stay closer to their points and are hidden last. The default rank is 1000. This example gives the most populous countries the smallest ranks:
+
+```python
+import plotly.express as px
+
+df = px.data.gapminder().query("year==2007 and continent=='Europe'")
+df = df.sort_values("pop", ascending=False)
+
+fig = px.scatter(df, x="gdpPercap", y="lifeExp", text="country", render_mode="svg", height=400, width=600)
+fig.update_traces(textposition="auto", textrank=list(range(len(df))))
+
+fig.show()
+```
+
 ### Text Positioning in Dash
 
 [Dash](https://plotly.com/dash/) is the best way to build analytical apps in Python using Plotly figures. To run the app below, run `pip install dash`, click "Download" to get the code and run `python app.py`.

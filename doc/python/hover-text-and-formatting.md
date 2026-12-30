@@ -620,6 +620,21 @@ fig.update_layout(spikedistance=1000, hoverdistance=100)
 fig.show()
 ```
 
+*New in 7.3*
+
+[Ternary plots](/python/ternary-plots/) also support spike lines on each of their three axes.
+
+```python
+import plotly.express as px
+
+df = px.data.election()
+
+fig = px.scatter_ternary(df, a="Joly", b="Coderre", c="Bergeron", title="Ternary Spike Lines")
+fig.update_ternaries(aaxis_showspikes=True, baxis_showspikes=True, caxis_showspikes=True)
+
+fig.show()
+```
+
 #### Reference
 
 See https://plotly.com/python/reference/ for more information and chart attribute options!
