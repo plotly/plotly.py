@@ -155,7 +155,7 @@ fig.show()
 
 ### Color Palette for Bar Chart
 
-This bar chart uses a sequential palette to show gradations of responses.  Additional color options for sequential palettes are available at [The Urban Institute](https://urbaninstitute.github.io/graphics-styleguide/#color) and [Colorbrewer](https://colorbrewer2.org/#type=sequential)
+This bar chart uses a sequential palette to show gradations of responses. Additional color options for sequential palettes are available at [The Urban Institute](https://urbaninstitute.github.io/graphics-styleguide/#color) and [Colorbrewer](https://colorbrewer2.org/#type=sequential)
 
 ```python
 import plotly.graph_objects as go
@@ -315,6 +315,7 @@ fig.update_layout(
 
 
 fig.update_xaxes(
+        title="Percent of Responses",
         zeroline=True,  # Ensure there's a zero line for divergence
         zerolinecolor="black",
         # use array tick mode to show that the counts to the left of zero are still positive.
@@ -424,13 +425,14 @@ ticktext = [str(abs(v)) for v in tickvals]
 
 
 fig.update_xaxes(
+        title="Percent of Responses",
         zeroline=True, #the zero line distinguishes between positive and negative segments
         zerolinecolor="black",
         #starting here, we set domain and range to create a shared x-axis scale
         # multiply by .98 to add space between the two columns
         range=[max_left, max_right],  
         domain=[0, 0.98*(max_width_signed/(max_width_signed+max_width_neither))],
-        # we display absolutely values on the axis because the axis to the left of zero 
+        # we display absolute values on the axis because the axis to the left of zero
         # measures positive numbers of disagree responses
         tickmode="array",
         tickvals=tickvals,
@@ -440,6 +442,7 @@ fig.update_xaxes(
 # specify the axis for the neutral category
 fig.update_layout(
     xaxis2=dict(
+        title="Neutral",
         range=[0, max_width_neither],  
         domain=[(1-.98*(1-max_width_signed/(max_width_signed+max_width_neither))), 1.0],
         dtick=20
