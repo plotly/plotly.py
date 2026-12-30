@@ -27,9 +27,15 @@ class Aaxis(_BaseLayoutHierarchyType):
         "showexponent",
         "showgrid",
         "showline",
+        "showspikes",
         "showticklabels",
         "showtickprefix",
         "showticksuffix",
+        "spikecolor",
+        "spikedash",
+        "spikemode",
+        "spikesnap",
+        "spikethickness",
         "tick0",
         "tickangle",
         "tickcolor",
@@ -477,6 +483,26 @@ class Aaxis(_BaseLayoutHierarchyType):
         self["showline"] = val
 
     @property
+    def showspikes(self):
+        """
+        Determines whether or not spikes (aka droplines) are drawn for
+        this axis. Ternary spikes are accompanied by axis value labels
+        formatted according to `hoverformat`.
+
+        The 'showspikes' property is a boolean and must be specified as:
+          - A boolean value: True or False
+
+        Returns
+        -------
+        bool
+        """
+        return self["showspikes"]
+
+    @showspikes.setter
+    def showspikes(self, val):
+        self["showspikes"] = val
+
+    @property
     def showticklabels(self):
         """
         Determines whether or not the tick labels are drawn.
@@ -534,6 +560,120 @@ class Aaxis(_BaseLayoutHierarchyType):
     @showticksuffix.setter
     def showticksuffix(self, val):
         self["showticksuffix"] = val
+
+    @property
+    def spikecolor(self):
+        """
+        Sets the spike color. If undefined, will use the series color
+
+        The 'spikecolor' property is a color and may be specified as a string in the following formats:
+          - hex or short hex (e.g. '#d3d3d3', '#d3d')
+          - hex or short hex with alpha (e.g. '#d3d3d380', '#d3d8')
+          - rgb (e.g. 'rgb(255, 0, 0)', 'rgb(255 0 0)')
+          - rgba (e.g. 'rgba(255, 0, 0, 0.5)', 'rgba(255 0 0 / 0.5)')
+          - hsl (e.g. 'hsl(0, 100%, 50%)', 'hsl(0deg 100% 50%)')
+          - hsla (e.g. 'hsla(0, 100%, 50%, 0.5)', 'hsla(0deg 100% 50% / 0.5)')
+          - hwb (e.g. 'hwb(0 0% 100%)')
+          - lab/lch/oklab/oklch (e.g. 'oklch(0.7 0.15 180)')
+          - color (e.g. 'color(display-p3 1 0 0)')
+          - named colors (full list: https://www.w3.org/TR/css-color-4/#named-color)
+          - Any other supported CSS 4 color format: https://www.w3.org/TR/css-color-4/
+
+        Returns
+        -------
+        str
+        """
+        return self["spikecolor"]
+
+    @spikecolor.setter
+    def spikecolor(self, val):
+        self["spikecolor"] = val
+
+    @property
+    def spikedash(self):
+        """
+        Sets the dash style of lines. Set to a dash type string
+        ("solid", "dot", "dash", "longdash", "dashdot", or
+        "longdashdot") or a dash length list in px (eg
+        "5px,10px,2px,2px").
+
+        The 'spikedash' property is an enumeration that may be specified as:
+          - One of the following dash styles:
+                ['solid', 'dot', 'dash', 'longdash', 'dashdot', 'longdashdot']
+          - A string containing a dash length list in pixels or percentages
+                (e.g. '5px 10px 2px 2px', '5, 10, 2, 2', '10% 20% 40%', etc.)
+
+        Returns
+        -------
+        str
+        """
+        return self["spikedash"]
+
+    @spikedash.setter
+    def spikedash(self, val):
+        self["spikedash"] = val
+
+    @property
+    def spikemode(self):
+        """
+        Determines the drawing mode for the spike line If "toaxis", the
+        line is drawn from the data point to the axis the series is
+        plotted on. If "across", the line is drawn across the entire
+        plot area, and supercedes "toaxis". If "marker", then a marker
+        dot is drawn on the axis the series is plotted on
+
+        The 'spikemode' property is a flaglist and may be specified
+        as a string containing:
+          - Any combination of ['toaxis', 'across', 'marker'] joined with '+' characters
+            (e.g. 'toaxis+across')
+
+        Returns
+        -------
+        Any
+        """
+        return self["spikemode"]
+
+    @spikemode.setter
+    def spikemode(self, val):
+        self["spikemode"] = val
+
+    @property
+    def spikesnap(self):
+        """
+        Determines whether spikelines are stuck to the cursor or to the
+        closest datapoints.
+
+        The 'spikesnap' property is an enumeration that may be specified as:
+          - One of the following enumeration values:
+                ['data', 'cursor', 'hovered data']
+
+        Returns
+        -------
+        Any
+        """
+        return self["spikesnap"]
+
+    @spikesnap.setter
+    def spikesnap(self, val):
+        self["spikesnap"] = val
+
+    @property
+    def spikethickness(self):
+        """
+        Sets the spike line width in pixels.
+
+        The 'spikethickness' property is a number and may be specified as:
+          - An int or float
+
+        Returns
+        -------
+        int|float
+        """
+        return self["spikethickness"]
+
+    @spikethickness.setter
+    def spikethickness(self, val):
+        self["spikethickness"] = val
 
     @property
     def tick0(self):
@@ -1039,6 +1179,10 @@ class Aaxis(_BaseLayoutHierarchyType):
         showline
             Determines whether or not a line bounding this axis is
             drawn.
+        showspikes
+            Determines whether or not spikes (aka droplines) are
+            drawn for this axis. Ternary spikes are accompanied by
+            axis value labels formatted according to `hoverformat`.
         showticklabels
             Determines whether or not the tick labels are drawn.
         showtickprefix
@@ -1048,6 +1192,26 @@ class Aaxis(_BaseLayoutHierarchyType):
             a suffix. If "none", tick prefixes are hidden.
         showticksuffix
             Same as `showtickprefix` but for tick suffixes.
+        spikecolor
+            Sets the spike color. If undefined, will use the series
+            color
+        spikedash
+            Sets the dash style of lines. Set to a dash type string
+            ("solid", "dot", "dash", "longdash", "dashdot", or
+            "longdashdot") or a dash length list in px (eg
+            "5px,10px,2px,2px").
+        spikemode
+            Determines the drawing mode for the spike line If
+            "toaxis", the line is drawn from the data point to the
+            axis the series is plotted on. If "across", the line is
+            drawn across the entire plot area, and supercedes
+            "toaxis". If "marker", then a marker dot is drawn on
+            the axis the series is plotted on
+        spikesnap
+            Determines whether spikelines are stuck to the cursor
+            or to the closest datapoints.
+        spikethickness
+            Sets the spike line width in pixels.
         tick0
             Sets the placement of the first tick on this axis. Use
             with `dtick`. If the axis `type` is "log", then you
@@ -1155,9 +1319,15 @@ class Aaxis(_BaseLayoutHierarchyType):
         showexponent=None,
         showgrid=None,
         showline=None,
+        showspikes=None,
         showticklabels=None,
         showtickprefix=None,
         showticksuffix=None,
+        spikecolor=None,
+        spikedash=None,
+        spikemode=None,
+        spikesnap=None,
+        spikethickness=None,
         tick0=None,
         tickangle=None,
         tickcolor=None,
@@ -1300,6 +1470,10 @@ class Aaxis(_BaseLayoutHierarchyType):
         showline
             Determines whether or not a line bounding this axis is
             drawn.
+        showspikes
+            Determines whether or not spikes (aka droplines) are
+            drawn for this axis. Ternary spikes are accompanied by
+            axis value labels formatted according to `hoverformat`.
         showticklabels
             Determines whether or not the tick labels are drawn.
         showtickprefix
@@ -1309,6 +1483,26 @@ class Aaxis(_BaseLayoutHierarchyType):
             a suffix. If "none", tick prefixes are hidden.
         showticksuffix
             Same as `showtickprefix` but for tick suffixes.
+        spikecolor
+            Sets the spike color. If undefined, will use the series
+            color
+        spikedash
+            Sets the dash style of lines. Set to a dash type string
+            ("solid", "dot", "dash", "longdash", "dashdot", or
+            "longdashdot") or a dash length list in px (eg
+            "5px,10px,2px,2px").
+        spikemode
+            Determines the drawing mode for the spike line If
+            "toaxis", the line is drawn from the data point to the
+            axis the series is plotted on. If "across", the line is
+            drawn across the entire plot area, and supercedes
+            "toaxis". If "marker", then a marker dot is drawn on
+            the axis the series is plotted on
+        spikesnap
+            Determines whether spikelines are stuck to the cursor
+            or to the closest datapoints.
+        spikethickness
+            Sets the spike line width in pixels.
         tick0
             Sets the placement of the first tick on this axis. Use
             with `dtick`. If the axis `type` is "log", then you
@@ -1436,9 +1630,15 @@ an instance of :class:`plotly.graph_objs.layout.ternary.Aaxis`""")
         self._set_property("showexponent", arg, showexponent)
         self._set_property("showgrid", arg, showgrid)
         self._set_property("showline", arg, showline)
+        self._set_property("showspikes", arg, showspikes)
         self._set_property("showticklabels", arg, showticklabels)
         self._set_property("showtickprefix", arg, showtickprefix)
         self._set_property("showticksuffix", arg, showticksuffix)
+        self._set_property("spikecolor", arg, spikecolor)
+        self._set_property("spikedash", arg, spikedash)
+        self._set_property("spikemode", arg, spikemode)
+        self._set_property("spikesnap", arg, spikesnap)
+        self._set_property("spikethickness", arg, spikethickness)
         self._set_property("tick0", arg, tick0)
         self._set_property("tickangle", arg, tickangle)
         self._set_property("tickcolor", arg, tickcolor)

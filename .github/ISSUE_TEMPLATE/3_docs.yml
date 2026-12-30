@@ -1,0 +1,35 @@
+name: Documentation
+description: Report a wrong or incomplete page in the plotly.py documentation
+title: "[DOCS]: "
+labels: documentation
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template for the [plotly.py tutorials](https://plotly.com/python/) and the [API reference](https://plotly.com/python-api-reference/). The source of these pages is in this repository.
+
+        - The attribute descriptions in the [figure reference](https://plotly.com/python/reference/) and in the `plotly.graph_objects` docstrings come from plotly.js. Report a problem in those descriptions with the [plotly.js Documentation template](https://github.com/plotly/plotly.js/issues/new?template=3_docs.yml).
+        - Do not open a pull request for this issue until a maintainer adds the `ready-for-pr` label. A pull request for an issue without that label will be closed.
+
+  - type: input
+    attributes:
+      label: Page
+      description: Give the link to the page or the section.
+      placeholder: "https://plotly.com/python/line-charts/"
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: Description
+      description: Describe what is wrong or missing. Suggest the correct text if you can.
+    validations:
+      required: true
+
+  - type: checkboxes
+    attributes:
+      label: Contribution
+      description: A maintainer must add the `ready-for-pr` label before anyone opens a pull request.
+      options:
+        - label: I want to open a pull request for this issue after it gets the `ready-for-pr` label

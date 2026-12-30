@@ -50,7 +50,7 @@ fig = px.ecdf(df, x="total_bill")
 fig.show()
 ```
 
-Providing multiple columns leverage's Plotly Express' [wide-form data support](https://plotly.com/python/wide-form/) to show multiple variables on the same plot.
+Providing multiple columns leverages Plotly Express' [wide-form data support](https://plotly.com/python/wide-form/) to show multiple variables on the same plot.
 
 ```python
 import plotly.express as px
@@ -88,36 +88,29 @@ fig = px.ecdf(df, x="total_bill", y="tip", color="sex", ecdfnorm=None)
 fig.show()
 ```
 
-### Reversed and Complementary CDF plots
+### Complementary CDF plots
 
-By default, the Y value represents the fraction of the data that is *at or below* the value on the X axis. Setting `ecdfmode` to `"reversed"` reverses this, with the Y axis representing the fraction of the data *at or above* the X value. Setting `ecdfmode` to `"complementary"` plots `1-ECDF`, meaning that the Y values represent the fraction of the data *above* the X value.
+By default, the Y value represents the fraction of the data that is *at or below* the value on the X axis. Setting `ecdfmode` to `"complementary"` plots `1-ECDF`, meaning that the Y values represent the fraction of the data *above* the X value.
 
-In `standard` mode (the default), the right-most point is at 1 (or the total count/sum, depending on `ecdfnorm`) and the right-most point is above 0.
+In `standard` mode (the default), the curve rises from 0 to 1 (or to the total count/sum, depending on `ecdfnorm`). The first point, at the smallest X value and Y=0, is not an observation. It is added so that the curve starts at 0.
 
 ```python
 import plotly.express as px
-fig = px.ecdf(df, x=[1,2,3,4], markers=True, ecdfmode="standard",
-              title="ecdfmode='standard' (Y=fraction at or below X value, this the default)")
+fig = px.ecdf(x=[1,2,3,4], markers=True, ecdfmode="standard",
+              title="ecdfmode='standard' (Y=fraction at or below X value, this is the default)")
 fig.show()
 ```
 
-In `reversed` mode, the right-most point is at 1 (or the total count/sum, depending on `ecdfnorm`) and the left-most point is above 0.
+In `complementary` mode, the curve falls from 1 (or the total count/sum) to 0. The added first point is at the smallest X value and Y=1 (or the total count/sum).
 
 ```python
 import plotly.express as px
-fig = px.ecdf(df, x=[1,2,3,4], markers=True, ecdfmode="reversed",
-              title="ecdfmode='reversed' (Y=fraction at or above X value)")
-fig.show()
-```
-
-In `complementary` mode, the right-most point is at 0 and no points are at 1 (or the total count/sum) per the definition of the CCDF as 1-ECDF, which has no point at 0.
-
-```python
-import plotly.express as px
-fig = px.ecdf(df, x=[1,2,3,4], markers=True, ecdfmode="complementary",
+fig = px.ecdf(x=[1,2,3,4], markers=True, ecdfmode="complementary",
               title="ecdfmode='complementary' (Y=fraction above X value)")
 fig.show()
 ```
+
+The `reversed` mode is deprecated and behaves like `complementary`. Its Y values used to represent the fraction of the data *at or above* the X value.
 
 ### Orientation
 

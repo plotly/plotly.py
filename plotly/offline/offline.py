@@ -203,12 +203,14 @@ def build_save_image_post_script(
                 )
             )
 
+        from plotly.io._json import _js_string_content
+
         script = get_image_download_script(caller)
         post_script = script.format(
             format=image,
-            width=image_width,
-            height=image_height,
-            filename=image_filename,
+            width=int(image_width),
+            height=int(image_height),
+            filename=_js_string_content(image_filename),
         )
     else:
         post_script = None

@@ -21,6 +21,7 @@ class Legend(_BaseLayoutHierarchyType):
         "indentation",
         "itemclick",
         "itemdoubleclick",
+        "itemheight",
         "itemsizing",
         "itemwidth",
         "maxheight",
@@ -308,6 +309,27 @@ class Legend(_BaseLayoutHierarchyType):
         self["itemdoubleclick"] = val
 
     @property
+    def itemheight(self):
+        """
+        Sets the height (in px) of the legend item fill swatch. A
+        taller swatch shows more of a trace "fill" or "fillpattern".
+        Only traces with a "fill" use this value. Every legend item
+        grows to fit, so a larger value makes every row taller.
+
+        The 'itemheight' property is a number and may be specified as:
+          - An int or float in the interval [6, inf]
+
+        Returns
+        -------
+        int|float
+        """
+        return self["itemheight"]
+
+    @itemheight.setter
+    def itemheight(self, val):
+        self["itemheight"] = val
+
+    @property
     def itemsizing(self):
         """
         Determines if the legend items symbols scale with their
@@ -352,13 +374,17 @@ class Legend(_BaseLayoutHierarchyType):
         """
         Sets the max height (in px) of the legend, or max height ratio
         (reference height * ratio) if less than or equal to 1. Default
-        value is: 0.5 for horizontal legends; 1 for vertical legends.
-        The minimum allowed height is 30px. For a ratio of 0.5, the
-        legend will take up to 50% of the reference height before
-        displaying a scrollbar. The reference height is the full layout
-        height with the following exception: vertically oriented
-        legends with a `yref` of `"paper", located to the side of the
+        value is: 1 for vertically oriented legends with a `yref` of
+        `"paper"`, located to the side of the plot; 0.5 for all other
+        legends. The minimum allowed height is 30px. For a ratio of
+        0.5, the legend will take up to 50% of the reference height
+        before displaying a scrollbar. The reference height is the full
+        layout height with the following exception: vertically oriented
+        legends with a `yref` of `"paper"`, located to the side of the
         plot. In this case, the reference height is the plot height.
+        For a legend with a `yref` of `"container"`, the max height is
+        also limited to the space between the legend anchor and the
+        container edge.
 
         The 'maxheight' property is a number and may be specified as:
           - An int or float in the interval [0, inf]
@@ -750,6 +776,12 @@ class Legend(_BaseLayoutHierarchyType):
             the graph. "toggleothers" makes the clicked item the
             sole visible item on the graph. False disables legend
             item double-click interactions.
+        itemheight
+            Sets the height (in px) of the legend item fill swatch.
+            A taller swatch shows more of a trace "fill" or
+            "fillpattern". Only traces with a "fill" use this
+            value. Every legend item grows to fit, so a larger
+            value makes every row taller.
         itemsizing
             Determines if the legend items symbols scale with their
             corresponding "trace" attributes or remain "constant"
@@ -760,15 +792,19 @@ class Legend(_BaseLayoutHierarchyType):
         maxheight
             Sets the max height (in px) of the legend, or max
             height ratio (reference height * ratio) if less than or
-            equal to 1. Default value is: 0.5 for horizontal
-            legends; 1 for vertical legends. The minimum allowed
-            height is 30px. For a ratio of 0.5, the legend will
-            take up to 50% of the reference height before
+            equal to 1. Default value is: 1 for vertically oriented
+            legends with a `yref` of `"paper"`, located to the side
+            of the plot; 0.5 for all other legends. The minimum
+            allowed height is 30px. For a ratio of 0.5, the legend
+            will take up to 50% of the reference height before
             displaying a scrollbar. The reference height is the
             full layout height with the following exception:
-            vertically oriented legends with a `yref` of `"paper",
+            vertically oriented legends with a `yref` of `"paper"`,
             located to the side of the plot. In this case, the
-            reference height is the plot height.
+            reference height is the plot height. For a legend with
+            a `yref` of `"container"`, the max height is also
+            limited to the space between the legend anchor and the
+            container edge.
         orientation
             Sets the orientation of the legend.
         title
@@ -871,6 +907,7 @@ class Legend(_BaseLayoutHierarchyType):
         indentation=None,
         itemclick=None,
         itemdoubleclick=None,
+        itemheight=None,
         itemsizing=None,
         itemwidth=None,
         maxheight=None,
@@ -945,6 +982,12 @@ class Legend(_BaseLayoutHierarchyType):
             the graph. "toggleothers" makes the clicked item the
             sole visible item on the graph. False disables legend
             item double-click interactions.
+        itemheight
+            Sets the height (in px) of the legend item fill swatch.
+            A taller swatch shows more of a trace "fill" or
+            "fillpattern". Only traces with a "fill" use this
+            value. Every legend item grows to fit, so a larger
+            value makes every row taller.
         itemsizing
             Determines if the legend items symbols scale with their
             corresponding "trace" attributes or remain "constant"
@@ -955,15 +998,19 @@ class Legend(_BaseLayoutHierarchyType):
         maxheight
             Sets the max height (in px) of the legend, or max
             height ratio (reference height * ratio) if less than or
-            equal to 1. Default value is: 0.5 for horizontal
-            legends; 1 for vertical legends. The minimum allowed
-            height is 30px. For a ratio of 0.5, the legend will
-            take up to 50% of the reference height before
+            equal to 1. Default value is: 1 for vertically oriented
+            legends with a `yref` of `"paper"`, located to the side
+            of the plot; 0.5 for all other legends. The minimum
+            allowed height is 30px. For a ratio of 0.5, the legend
+            will take up to 50% of the reference height before
             displaying a scrollbar. The reference height is the
             full layout height with the following exception:
-            vertically oriented legends with a `yref` of `"paper",
+            vertically oriented legends with a `yref` of `"paper"`,
             located to the side of the plot. In this case, the
-            reference height is the plot height.
+            reference height is the plot height. For a legend with
+            a `yref` of `"container"`, the max height is also
+            limited to the space between the legend anchor and the
+            container edge.
         orientation
             Sets the orientation of the legend.
         title
@@ -1086,6 +1133,7 @@ an instance of :class:`plotly.graph_objs.layout.Legend`""")
         self._set_property("indentation", arg, indentation)
         self._set_property("itemclick", arg, itemclick)
         self._set_property("itemdoubleclick", arg, itemdoubleclick)
+        self._set_property("itemheight", arg, itemheight)
         self._set_property("itemsizing", arg, itemsizing)
         self._set_property("itemwidth", arg, itemwidth)
         self._set_property("maxheight", arg, maxheight)

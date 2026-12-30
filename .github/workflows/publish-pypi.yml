@@ -86,7 +86,7 @@ jobs:
         run: |
           uv venv
           source .venv/bin/activate
-          uv sync --locked --extra dev_build
+          uv sync --locked --group dev_build
           cd js
           npm ci
           npm run build
