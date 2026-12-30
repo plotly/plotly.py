@@ -155,7 +155,7 @@ fig.show()
 
 ### Color Palette for Bar Chart
 
-This bar chart uses a sequential palette to show gradations of responses.  Additional color options for sequential palettes are available at [The Urban Institute](https://urbaninstitute.github.io/graphics-styleguide/#color) and [Colorbrewer](https://colorbrewer2.org/#type=sequential)
+This bar chart uses a sequential palette to show gradations of responses. Additional color options for sequential palettes are available at [The Urban Institute](https://urbaninstitute.github.io/graphics-styleguide/#color) and [Colorbrewer](https://colorbrewer2.org/#type=sequential)
 
 ```python
 import plotly.graph_objects as go
@@ -261,7 +261,7 @@ fig.show()
 
 ### Diverging Bar (or Butterfly) Chart
 
-Diverging bar charts show counts of positive outcomes or sentiments to the right of zero and counts of negative outcomes to the left of zero, allowing the reader to easily spot areas of excellence and concern.  This example allows the reader of the graph to infer the number of people offering a neutral response because the neutral category, which is left implicit, would make the responses add to 100%.
+Diverging bar charts show counts of positive outcomes or sentiments to the right of zero and counts of negative outcomes to the left of zero, allowing the reader to easily spot areas of excellence and concern. The reader can infer the number of people offering a neutral response because the implicit neutral category makes the responses add to 100%. The [next example has an explicit neutral category](#diverging-bar-or-butterfly-chart-with-neutral-category).
 
 ```python
 import plotly.graph_objects as go
@@ -269,7 +269,6 @@ import pandas as pd
 
 
 df = pd.read_csv('https://raw.githubusercontent.com/plotly/datasets/refs/heads/master/gss_2002_5_pt_likert.csv')
-
 df.rename(columns={'Unnamed: 0':"Category"}, inplace=True)
 
 #achieve the diverging effect by putting a negative sign on the "disagree" answers 
@@ -314,6 +313,7 @@ fig.update_layout(
     plot_bgcolor="white",
 )
 
+
 fig.update_xaxes(
         title="Percent of Responses",
         zeroline=True,  # Ensure there's a zero line for divergence
@@ -321,12 +321,135 @@ fig.update_xaxes(
         # use array tick mode to show that the counts to the left of zero are still positive.
         # this is hard coded; generalize this if you plan to create a function that takes unknown or widely varying data
         tickmode = 'array',     
-        tickvals = [-50, 0, 50, 100],
-        ticktext = [50, 0, 50, 100]
+        tickvals = [-25, 0, 25, 50, 75, 100],
+        ticktext = [25, 0, 25, 50, 75, 100]
 )
 
 fig.show()
 
+```
+
+### Diverging Bar (or Butterfly) Chart with Neutral Category
+
+The [other diverging bar chart example](#diverging-bar-or-butterfly-chart) excludes neutral responses. This variation includes them in a separate column. Jonathan Schwabish discusses tradeoffs between these options in his book _Better Data Visualizations_.
+
+```python
+import pandas as pd
+import plotly.graph_objects as go
+
+
+df = pd.read_csv('https://raw.githubusercontent.com/plotly/datasets/refs/heads/master/gss_2002_5_pt_likert.csv')
+df.rename(columns={'Unnamed: 0':"Category"}, inplace=True)
+#achieve the diverging effect by putting a negative sign on the "disagree" answers 
+for v in ["Disagree","Strongly Disagree"]:
+    df[v]=df[v]*-1
+
+fig = go.Figure(layout=go.Layout(
+    title="Reactions to statements from the 2002 General Social Survey:",
+    plot_bgcolor="white",
+    barmode='relative',  # Allows bars to diverge from the center
+    legend=dict(
+        orientation="h",  # a horizontal legend matches the horizontal bars
+        yref="container",
+        yanchor="bottom",      # Put the legend at the bottom center of the figure
+        y=0.02,
+        xanchor="center",
+        x=0.5),
+    # the y-axis lists specific questions and does not need a title
+    yaxis=dict(
+        title=""  
+    ),
+    )
+)
+
+
+# this color palette conveys meaning:  
+#    blues for agreement,
+#    reds and oranges for disagreement, 
+#    gray for Neither agree nor disagree
+color_by_category={
+    "Strongly Agree":'darkblue',
+    "Agree":'lightblue',
+    "Disagree":'orange',
+    "Strongly Disagree":'red',
+    "Neither Agree nor Disagree":'gray',
+}
+
+
+# We want the legend to have the same order that the categories appear, left to right --
+# which is different from the order in which we have to add the traces to the figure.
+# since we need to create the "somewhat" traces before the "strongly" traces to display
+# the segments in the desired order
+
+legend_rank_by_category={
+    "Strongly Disagree":1,
+    "Disagree":2,
+    "Agree":3,
+    "Strongly Agree":4,
+    "Neither Agree nor Disagree":5
+}
+
+# Add bars
+for col in ["Disagree","Strongly Disagree","Agree","Strongly Agree","Neither Agree nor Disagree"]:
+    fig.add_trace(go.Bar(
+        y=df["Category"],
+        x=df[col],
+        name=col,
+        orientation='h',
+        marker=dict(color=color_by_category[col]),
+        legendrank=legend_rank_by_category[col],
+        xaxis=f"x{1+(col=='Neither Agree nor Disagree')}", # in this context, putting "Neither Agree nor Disagree" on a secondary x-axis on a different domain 
+                       # yields results equivalent to subplots with far less code
+    )
+)
+
+# Make calculations to split the plot into two columns with a shared x axis scale
+# by setting the domain and range of the x axes appropriately.
+
+# Find the maximum width of the bars to the left and right sides of the origin. The width of 
+# the plot is the sum of the longest negative bar and the longest positive bar even if they 
+# are on separate rows.
+max_left = min(df[["Disagree","Strongly Disagree"]].sum(axis=1))
+max_right = max(df[["Agree","Strongly Agree"]].sum(axis=1))
+
+# We are working in percent, but coded the negative reactions as negative numbers;
+# so we need to take the absolute value.
+max_width_signed = abs(max_left)+max_right
+max_width_neither = max(df["Neither Agree nor Disagree"])
+
+# this specifies the ticks manually to display the positive number of the disagree responses which appear to the left of zero
+tick_start = (int(max_left) // 20) * 20
+tick_end = ((int(max_right) + 19) // 20) * 20
+tickvals = list(range(tick_start, tick_end + 1, 20))
+ticktext = [str(abs(v)) for v in tickvals]
+
+
+fig.update_xaxes(
+        title="Percent of Responses",
+        zeroline=True, #the zero line distinguishes between positive and negative segments
+        zerolinecolor="black",
+        #starting here, we set domain and range to create a shared x-axis scale
+        # multiply by .98 to add space between the two columns
+        range=[max_left, max_right],  
+        domain=[0, 0.98*(max_width_signed/(max_width_signed+max_width_neither))],
+        # we display absolute values on the axis because the axis to the left of zero
+        # measures positive numbers of disagree responses
+        tickmode="array",
+        tickvals=tickvals,
+        ticktext=ticktext,        
+)
+    
+# specify the axis for the neutral category
+fig.update_layout(
+    xaxis2=dict(
+        title="Neutral",
+        range=[0, max_width_neither],  
+        domain=[(1-.98*(1-max_width_signed/(max_width_signed+max_width_neither))), 1.0],
+        dtick=20
+    )
+)
+
+fig.show()
 ```
 
 ### Bar Chart with Line Plot
