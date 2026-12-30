@@ -261,7 +261,7 @@ fig.show()
 
 ### Diverging Bar (or Butterfly) Chart
 
-Diverging bar charts show counts of positive outcomes or sentiments to the right of zero and counts of negative outcomes to the left of zero, allowing the reader to easily spot areas of excellence and concern.  This reader can infer the number of people offering a neutral response because the implicit neutral category makes the responses add to 100%.  The [next example has an explicit neutral category](#diverging-bar-or-butterfly-chart-with-neutral-category)
+Diverging bar charts show counts of positive outcomes or sentiments to the right of zero and counts of negative outcomes to the left of zero, allowing the reader to easily spot areas of excellence and concern. The reader can infer the number of people offering a neutral response because the implicit neutral category makes the responses add to 100%. The [next example has an explicit neutral category](#diverging-bar-or-butterfly-chart-with-neutral-category).
 
 ```python
 import plotly.graph_objects as go
@@ -330,7 +330,7 @@ fig.show()
 
 ### Diverging Bar (or Butterfly) Chart with Neutral Category
 
-The [other diverging bar chart example](#diverging-bar-or-butterfly-chart) excludes neutral responses. This variation includes them in a separate column.  Jonathan Schwabish discusses tradeoffs between these options on page 92-97 of _Better Data Visualizations_.
+The [other diverging bar chart example](#diverging-bar-or-butterfly-chart) excludes neutral responses. This variation includes them in a separate column. Jonathan Schwabish discusses tradeoffs between these options in his book _Better Data Visualizations_.
 
 ```python
 import pandas as pd
