@@ -694,12 +694,14 @@ def n_colors(lowcolor, highcolor, n_colors, colortype="tuple"):
         lowcolor = unlabel_rgb(lowcolor)
         highcolor = unlabel_rgb(highcolor)
 
+    # A single requested color is the low color: there is no interval to
+    # step through, and dividing by (n_colors - 1) would divide by zero.
     diff_0 = float(highcolor[0] - lowcolor[0])
-    incr_0 = diff_0 / (n_colors - 1)
+    incr_0 = diff_0 / (n_colors - 1) if n_colors > 1 else 0.0
     diff_1 = float(highcolor[1] - lowcolor[1])
-    incr_1 = diff_1 / (n_colors - 1)
+    incr_1 = diff_1 / (n_colors - 1) if n_colors > 1 else 0.0
     diff_2 = float(highcolor[2] - lowcolor[2])
-    incr_2 = diff_2 / (n_colors - 1)
+    incr_2 = diff_2 / (n_colors - 1) if n_colors > 1 else 0.0
     list_of_colors = []
 
     def _constrain_color(c):
@@ -906,9 +908,15 @@ def sample_colorscale(colorscale, samplepoints, low=0.0, high=1.0, colortype="rg
     colors = validate_colors(colors, colortype="tuple")
 
     if isinstance(samplepoints, int):
-        samplepoints = [
-            low + idx / (samplepoints - 1) * (high - low) for idx in range(samplepoints)
-        ]
+        if samplepoints == 1:
+            # A single sample is taken at the low end of the interval;
+            # dividing by (samplepoints - 1) would divide by zero.
+            samplepoints = [low]
+        else:
+            samplepoints = [
+                low + idx / (samplepoints - 1) * (high - low)
+                for idx in range(samplepoints)
+            ]
     elif isinstance(samplepoints, float):
         samplepoints = [samplepoints]
 
