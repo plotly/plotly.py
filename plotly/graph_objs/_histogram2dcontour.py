@@ -833,8 +833,8 @@ class Histogram2dContour(_BaseTraceType):
     @property
     def textfont(self):
         """
-        For this trace it only has an effect if `coloring` is set to
-        "heatmap". Sets the text font.
+        For this trace it only has an effect if `contours.coloring` is
+        set to "heatmap". Sets the text font.
 
         The 'textfont' property is an instance of Textfont
         that may be specified as:
@@ -855,11 +855,11 @@ class Histogram2dContour(_BaseTraceType):
     @property
     def texttemplate(self):
         """
-        For this trace it only has an effect if `coloring` is set to
-        "heatmap". Template string used for rendering the information
-        text that appears on points. Note that this will override
-        `textinfo`. Variables are inserted using %{variable}, for
-        example "y: %{y}". Numbers are formatted using d3-format's
+        For this trace it only has an effect if `contours.coloring` is
+        set to "heatmap". Template string used for rendering the
+        information text that appears on points. Note that this will
+        override `textinfo`. Variables are inserted using %{variable},
+        for example "y: %{y}". Numbers are formatted using d3-format's
         syntax %{variable:d3-format}, for example "Price: %{y:$.2f}".
         https://github.com/d3/d3-format/tree/v1.4.5#d3-format for
         details on the formatting syntax. Dates are formatted using
@@ -1591,16 +1591,18 @@ class Histogram2dContour(_BaseTraceType):
             Determines whether or not a colorbar is displayed for
             this trace.
         textfont
-            For this trace it only has an effect if `coloring` is
-            set to "heatmap". Sets the text font.
+            For this trace it only has an effect if
+            `contours.coloring` is set to "heatmap". Sets the text
+            font.
         texttemplate
-            For this trace it only has an effect if `coloring` is
-            set to "heatmap". Template string used for rendering
-            the information text that appears on points. Note that
-            this will override `textinfo`. Variables are inserted
-            using %{variable}, for example "y: %{y}". Numbers are
-            formatted using d3-format's syntax
-            %{variable:d3-format}, for example "Price: %{y:$.2f}".
+            For this trace it only has an effect if
+            `contours.coloring` is set to "heatmap". Template
+            string used for rendering the information text that
+            appears on points. Note that this will override
+            `textinfo`. Variables are inserted using %{variable},
+            for example "y: %{y}". Numbers are formatted using
+            d3-format's syntax %{variable:d3-format}, for example
+            "Price: %{y:$.2f}".
             https://github.com/d3/d3-format/tree/v1.4.5#d3-format
             for details on the formatting syntax. Dates are
             formatted using d3-time-format's syntax
@@ -2034,16 +2036,18 @@ class Histogram2dContour(_BaseTraceType):
             Determines whether or not a colorbar is displayed for
             this trace.
         textfont
-            For this trace it only has an effect if `coloring` is
-            set to "heatmap". Sets the text font.
+            For this trace it only has an effect if
+            `contours.coloring` is set to "heatmap". Sets the text
+            font.
         texttemplate
-            For this trace it only has an effect if `coloring` is
-            set to "heatmap". Template string used for rendering
-            the information text that appears on points. Note that
-            this will override `textinfo`. Variables are inserted
-            using %{variable}, for example "y: %{y}". Numbers are
-            formatted using d3-format's syntax
-            %{variable:d3-format}, for example "Price: %{y:$.2f}".
+            For this trace it only has an effect if
+            `contours.coloring` is set to "heatmap". Template
+            string used for rendering the information text that
+            appears on points. Note that this will override
+            `textinfo`. Variables are inserted using %{variable},
+            for example "y: %{y}". Numbers are formatted using
+            d3-format's syntax %{variable:d3-format}, for example
+            "Price: %{y:$.2f}".
             https://github.com/d3/d3-format/tree/v1.4.5#d3-format
             for details on the formatting syntax. Dates are
             formatted using d3-time-format's syntax

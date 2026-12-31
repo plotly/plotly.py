@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "How do I do ... ?"
+    url: https://community.plotly.com/c/plotly-python/5
+    about: Ask usage questions on the Plotly Community Forum
+  - name: Stack Overflow
+    url: https://stackoverflow.com/questions/tagged/plotly
+    about: Ask usage questions on Stack Overflow with the `plotly` tag

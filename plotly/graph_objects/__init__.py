@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     from ..graph_objs import Sunburst
     from ..graph_objs import Streamtube
     from ..graph_objs import Splom
+    from ..graph_objs import Scatterternarygl
     from ..graph_objs import Scatterternary
     from ..graph_objs import Scattersmith
     from ..graph_objs import Scatterpolargl
@@ -86,6 +87,7 @@ if TYPE_CHECKING:
     from ..graph_objs import sunburst
     from ..graph_objs import streamtube
     from ..graph_objs import splom
+    from ..graph_objs import scatterternarygl
     from ..graph_objs import scatterternary
     from ..graph_objs import scattersmith
     from ..graph_objs import scatterpolargl
@@ -140,6 +142,7 @@ else:
             "..graph_objs.sunburst",
             "..graph_objs.streamtube",
             "..graph_objs.splom",
+            "..graph_objs.scatterternarygl",
             "..graph_objs.scatterternary",
             "..graph_objs.scattersmith",
             "..graph_objs.scatterpolargl",
@@ -190,6 +193,7 @@ else:
             "..graph_objs.Sunburst",
             "..graph_objs.Streamtube",
             "..graph_objs.Splom",
+            "..graph_objs.Scatterternarygl",
             "..graph_objs.Scatterternary",
             "..graph_objs.Scattersmith",
             "..graph_objs.Scatterpolargl",
