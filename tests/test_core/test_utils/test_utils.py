@@ -46,3 +46,18 @@ class TestNodeGenerator(TestCase):
         ]
         for i, item in enumerate(node_generator(node0)):
             self.assertEqual(item, expected_node_path_tuples[i])
+
+    def test_node_generator_descends_into_lists(self):
+        marker = {"color": "red"}
+        trace = {"marker": marker}
+        node = {"data": [trace], "layout": {}}
+
+        self.assertEqual(
+            list(node_generator(node)),
+            [
+                (node, ()),
+                (trace, ("data", 0)),
+                (marker, ("data", 0, "marker")),
+                ({}, ("layout",)),
+            ],
+        )

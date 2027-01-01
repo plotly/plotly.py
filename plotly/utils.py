@@ -155,11 +155,17 @@ def node_generator(node, path=()):
     """
     if not isinstance(node, dict):
         return  # in case it's called with a non-dict node at top level
-    yield node, path
-    for key, val in node.items():
-        if isinstance(val, dict):
-            for item in node_generator(val, path + (key,)):
-                yield item
+
+    def _walk(value, current_path):
+        if isinstance(value, dict):
+            yield value, current_path
+            for key, val in value.items():
+                yield from _walk(val, current_path + (key,))
+        elif isinstance(value, (list, tuple)):
+            for index, item in enumerate(value):
+                yield from _walk(item, current_path + (index,))
+
+    yield from _walk(node, path)
 
 
 def get_by_path(obj, path):
