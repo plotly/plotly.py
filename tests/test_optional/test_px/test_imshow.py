@@ -1,3 +1,5 @@
+import warnings
+
 import plotly.express as px
 import numpy as np
 import pytest
@@ -192,6 +194,15 @@ def test_zmin_zmax_nan_data():
     fig = px.imshow(img, zmin=2)
     assert fig.layout.coloraxis.cmin == 2.0
     assert fig.layout.coloraxis.cmax == 3.0
+
+
+@pytest.mark.parametrize("bound, inferred", [("zmin", "cmax"), ("zmax", "cmin")])
+def test_zmin_zmax_all_nan_data(bound, inferred):
+    # There is nothing to infer the other bound from, and no warning about it
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        fig = px.imshow(np.full((2, 2), np.nan), **{bound: 2})
+    assert np.isnan(fig.layout.coloraxis[inferred])
 
 
 def test_zmin_zmax_range_color_source():

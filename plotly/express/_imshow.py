@@ -411,10 +411,11 @@ def imshow(
     # We try to set zmin and zmax only if necessary, because traces have good defaults
     if contrast_rescaling == "minmax":
         # When using binary_string and minmax we need to set zmin and zmax to rescale the image
+        # Unlike nanmin and nanmax, fmin and fmax give no warning for an all-NaN image
         if (zmin is not None or binary_string) and zmax is None:
-            zmax = np.nanmax(img)
+            zmax = np.fmax.reduce(img, axis=None)
         if (zmax is not None or binary_string) and zmin is None:
-            zmin = np.nanmin(img)
+            zmin = np.fmin.reduce(img, axis=None)
     else:
         # For uint8 data and infer we let zmin and zmax to be None if passed as None
         if zmax is None and img.dtype != np.uint8:
