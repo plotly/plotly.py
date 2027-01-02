@@ -67,6 +67,7 @@ if TYPE_CHECKING:
     from ._scatterpolargl import Scatterpolargl
     from ._scattersmith import Scattersmith
     from ._scatterternary import Scatterternary
+    from ._scatterternarygl import Scatterternarygl
     from ._splom import Splom
     from ._streamtube import Streamtube
     from ._sunburst import Sunburst
@@ -115,6 +116,7 @@ if TYPE_CHECKING:
     from . import scatterpolargl
     from . import scattersmith
     from . import scatterternary
+    from . import scatterternarygl
     from . import splom
     from . import streamtube
     from . import sunburst
@@ -169,6 +171,7 @@ else:
             ".scatterpolargl",
             ".scattersmith",
             ".scatterternary",
+            ".scatterternarygl",
             ".splom",
             ".streamtube",
             ".sunburst",
@@ -245,6 +248,7 @@ else:
             "._scatterpolargl.Scatterpolargl",
             "._scattersmith.Scattersmith",
             "._scatterternary.Scatterternary",
+            "._scatterternarygl.Scatterternarygl",
             "._splom.Splom",
             "._streamtube.Streamtube",
             "._sunburst.Sunburst",

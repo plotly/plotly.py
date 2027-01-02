@@ -2,7 +2,7 @@ from plotly.graph_objs.layout import Template
 from templategen.utils import initialize_template
 from .utils.colors import colors
 import colorcet as cc
-import plotly.express as px
+from plotly.colors import diverging, qualitative, sequential
 
 # dict of template builder functions
 # This way we can loop over definitions in __init__.py
@@ -107,10 +107,10 @@ def simple_white():
         table_cell_clr=colors["gray93"],
         table_header_clr=colors["gray85"],
         table_line_clr="white",
-        colorway=px.colors.qualitative.D3,
+        colorway=qualitative.D3,
         colorbar_common=colorbar_common,
-        colorscale=px.colors.sequential.Viridis,
-        colorscale_diverging=px.colors.diverging.RdBu,
+        colorscale=sequential.Viridis,
+        colorscale_diverging=diverging.RdBu,
         axis_common=axis_common,
         annotation_defaults=annotation_defaults,
         shape_defaults=shape_defaults,
@@ -618,6 +618,7 @@ def presentation():
     template.data.scatterpolar = [opts]
     template.data.scatterpolargl = [opts]
     template.data.scatterternary = [opts]
+    template.data.scatterternarygl = [opts]
     template.data.scattergeo = [opts]
 
     # Increase default height of table cells

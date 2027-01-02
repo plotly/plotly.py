@@ -326,7 +326,11 @@ class Node(_BaseTraceHierarchyType):
     @property
     def x(self):
         """
-        The normalized horizontal position of the node.
+        The normalized position of the node center along the flow axis,
+        measured from the source end. For `orientation` "h" the flow
+        axis is horizontal. For `orientation` "v" the flow axis is
+        vertical. With `direction` "reversed" the source end is the
+        right or bottom edge.
 
         The 'x' property is an array that may be specified as a tuple,
         list, numpy array, or pandas Series
@@ -344,7 +348,13 @@ class Node(_BaseTraceHierarchyType):
     @property
     def y(self):
         """
-        The normalized vertical position of the node.
+        The normalized position of the node center across the flow
+        axis. For `orientation` "h" the value counts down from the top
+        edge. For `orientation` "v" the value counts from the left
+        edge. The value does not depend on `direction`. If the node
+        would extend past the domain edge, the node moves inside the
+        domain. With `arrangement` "snap", overlapping nodes also move
+        to stay inside the domain.
 
         The 'y' property is an array that may be specified as a tuple,
         list, numpy array, or pandas Series
@@ -441,9 +451,21 @@ class Node(_BaseTraceHierarchyType):
         thickness
             Sets the thickness (in px) of the `nodes`.
         x
-            The normalized horizontal position of the node.
+            The normalized position of the node center along the
+            flow axis, measured from the source end. For
+            `orientation` "h" the flow axis is horizontal. For
+            `orientation` "v" the flow axis is vertical. With
+            `direction` "reversed" the source end is the right or
+            bottom edge.
         y
-            The normalized vertical position of the node.
+            The normalized position of the node center across the
+            flow axis. For `orientation` "h" the value counts down
+            from the top edge. For `orientation` "v" the value
+            counts from the left edge. The value does not depend on
+            `direction`. If the node would extend past the domain
+            edge, the node moves inside the domain. With
+            `arrangement` "snap", overlapping nodes also move to
+            stay inside the domain.
         """
 
     def __init__(
@@ -555,9 +577,21 @@ class Node(_BaseTraceHierarchyType):
         thickness
             Sets the thickness (in px) of the `nodes`.
         x
-            The normalized horizontal position of the node.
+            The normalized position of the node center along the
+            flow axis, measured from the source end. For
+            `orientation` "h" the flow axis is horizontal. For
+            `orientation` "v" the flow axis is vertical. With
+            `direction` "reversed" the source end is the right or
+            bottom edge.
         y
-            The normalized vertical position of the node.
+            The normalized position of the node center across the
+            flow axis. For `orientation` "h" the value counts down
+            from the top edge. For `orientation` "v" the value
+            counts from the left edge. The value does not depend on
+            `direction`. If the node would extend past the domain
+            edge, the node moves inside the domain. With
+            `arrangement` "snap", overlapping nodes also move to
+            stay inside the domain.
 
         Returns
         -------
