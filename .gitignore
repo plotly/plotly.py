@@ -35,6 +35,7 @@ plotly/presentation_objs/
 node_modules/
 
 .pytest_cache
+.mypy_cache
 
 # virtual envs
 vv

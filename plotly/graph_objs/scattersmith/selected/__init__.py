@@ -1,9 +1,10 @@
-import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from ._marker import Marker
     from ._textfont import Textfont
+
+    __all__ = ["Marker", "Textfont"]
 else:
     from _plotly_utils.importers import relative_import
 

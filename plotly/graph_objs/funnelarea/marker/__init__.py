@@ -1,9 +1,10 @@
-import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from ._line import Line
     from ._pattern import Pattern
+
+    __all__ = ["Line", "Pattern"]
 else:
     from _plotly_utils.importers import relative_import
 

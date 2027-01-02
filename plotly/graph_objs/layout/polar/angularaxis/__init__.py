@@ -1,9 +1,10 @@
-import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from ._tickfont import Tickfont
     from ._tickformatstop import Tickformatstop
+
+    __all__ = ["Tickfont", "Tickformatstop"]
 else:
     from _plotly_utils.importers import relative_import
 

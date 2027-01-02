@@ -1,4 +1,3 @@
-import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -11,6 +10,18 @@ if TYPE_CHECKING:
     from . import colorbar
     from . import hoverlabel
     from . import legendgrouptitle
+
+    __all__ = [
+        "colorbar",
+        "hoverlabel",
+        "legendgrouptitle",
+        "ColorBar",
+        "Hoverlabel",
+        "Legendgrouptitle",
+        "Lighting",
+        "Lightposition",
+        "Starts",
+    ]
 else:
     from _plotly_utils.importers import relative_import
 

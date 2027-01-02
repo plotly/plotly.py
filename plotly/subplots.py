@@ -1,6 +1,10 @@
 import plotly.graph_objects as go
 from . import _subplots as _sub
-from ._subplots import SubplotXY, SubplotDomain, SubplotRef  # noqa: F401
+from ._subplots import (
+    SubplotXY as SubplotXY,
+    SubplotDomain as SubplotDomain,
+    SubplotRef as SubplotRef,
+)
 
 
 def make_subplots(

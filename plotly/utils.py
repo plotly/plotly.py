@@ -1,8 +1,14 @@
 import textwrap
 from pprint import PrettyPrinter
 
-from _plotly_utils.utils import NotEncodable, PlotlyJSONEncoder, get_module  # noqa: F401
-from _plotly_utils.data_utils import image_array_to_data_uri  # noqa: F401
+from _plotly_utils.utils import (
+    NotEncodable as NotEncodable,
+    PlotlyJSONEncoder as PlotlyJSONEncoder,
+    get_module as get_module,
+)
+from _plotly_utils.data_utils import (
+    image_array_to_data_uri as image_array_to_data_uri,
+)
 
 
 # Pretty printing

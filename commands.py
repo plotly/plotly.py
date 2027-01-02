@@ -2,6 +2,7 @@
 
 import argparse
 import base64
+import glob
 import hashlib
 import io
 import logging
@@ -15,6 +16,7 @@ import subprocess
 from subprocess import check_call
 import sys
 import tarfile
+import tempfile
 import time
 
 from codegen import perform_codegen, lint_code, reformat_code
@@ -425,6 +427,54 @@ def bump_version(args):
     )
 
 
+def typecheck_internal_code():
+    """Type-check plotly's own source files in place."""
+
+    check_call(["mypy"], cwd=PROJECT_ROOT)
+    check_call(["pyright"], cwd=PROJECT_ROOT)
+    check_call(["ty", "check"], cwd=PROJECT_ROOT)
+
+
+def typecheck_example_apps():
+    """Type-check the test_typing example apps against an installed build of plotly."""
+
+    examples_dir = os.path.join(PROJECT_ROOT, "tests", "test_typing")
+    examples = sorted(glob.glob(os.path.join(examples_dir, "*.py")))
+    with tempfile.TemporaryDirectory() as workdir:
+        check_call(["uv", "build", "--wheel", "--out-dir", workdir], cwd=PROJECT_ROOT)
+        (wheel,) = glob.glob(os.path.join(workdir, "*.whl"))
+        venv = os.path.join(workdir, "venv")
+        check_call(["uv", "venv", "--python", sys.executable, venv])
+        python = os.path.join(venv, "Scripts" if os.name == "nt" else "bin", "python")
+        check_call(["uv", "pip", "install", "--python", python, wheel])
+
+        # Checked from outside the repository so that only the installed copy is found
+        user_project = os.path.join(workdir, "user_project")
+        os.mkdir(user_project)
+        scripts = [shutil.copy(path, user_project) for path in examples]
+        with open(os.path.join(user_project, "pyrightconfig.json"), "w") as f:
+            json.dump({"reportUnnecessaryTypeIgnoreComment": "error"}, f)
+        check_call(["pyright", "--pythonpath", python, *scripts], cwd=user_project)
+        check_call(
+            ["mypy", "--strict", "--disable-error-code", "no-untyped-call"]
+            + ["--python-executable", python, *scripts],
+            cwd=user_project,
+        )
+        with open(os.path.join(user_project, "ty.toml"), "w") as f:
+            f.write(
+                '[rules]\nunused-ignore-comment = "error"\n'
+                'unused-type-ignore-comment = "error"\n'
+            )
+        check_call(["ty", "check", "--python", venv, *scripts], cwd=user_project)
+
+
+def typecheck():
+    """Type-check both the internal codebase and the test_typing example apps."""
+
+    typecheck_internal_code()
+    typecheck_example_apps()
+
+
 def make_parser():
     """Make argument parser."""
 
@@ -439,6 +489,8 @@ def make_parser():
     subparsers.add_parser("lint", help="lint code")
 
     subparsers.add_parser("format", help="reformat code")
+
+    subparsers.add_parser("typecheck", help="check types")
 
     p_update_dev = subparsers.add_parser(
         "updateplotlyjsdev", help="update plotly.js for development"
@@ -478,6 +530,9 @@ def main():
 
     elif args.cmd == "lint":
         lint_code(outdir)
+
+    elif args.cmd == "typecheck":
+        typecheck()
 
     elif args.cmd == "updateplotlyjsdev":
         update_plotlyjs_dev(args, outdir)

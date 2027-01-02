@@ -4,7 +4,13 @@ as categories, colors, names, countries etc. The color sequences in this module 
 mostly meant to be passed in as the `color_discrete_sequence` argument to various functions.
 """
 
+from __future__ import annotations as _annotations
+from typing import TYPE_CHECKING as _TYPE_CHECKING
+
 from ._swatches import _swatches
+
+if _TYPE_CHECKING:
+    from plotly.types import Color
 
 
 def swatches(template=None):
@@ -13,7 +19,7 @@ def swatches(template=None):
 
 swatches.__doc__ = _swatches.__doc__
 
-Plotly = [
+Plotly: list[Color] = [
     "#636EFA",
     "#EF553B",
     "#00CC96",
@@ -26,7 +32,7 @@ Plotly = [
     "#FECB52",
 ]
 
-D3 = [
+D3: list[Color] = [
     "#1F77B4",
     "#FF7F0E",
     "#2CA02C",
@@ -38,7 +44,7 @@ D3 = [
     "#BCBD22",
     "#17BECF",
 ]
-G10 = [
+G10: list[Color] = [
     "#3366CC",
     "#DC3912",
     "#FF9900",
@@ -50,7 +56,7 @@ G10 = [
     "#B82E2E",
     "#316395",
 ]
-T10 = [
+T10: list[Color] = [
     "#4C78A8",
     "#F58518",
     "#E45756",
@@ -62,7 +68,7 @@ T10 = [
     "#9D755D",
     "#BAB0AC",
 ]
-Alphabet = [
+Alphabet: list[Color] = [
     "#AA0DFE",
     "#3283FE",
     "#85660D",
@@ -90,7 +96,7 @@ Alphabet = [
     "#FBE426",
     "#FA0087",
 ]
-Dark24 = [
+Dark24: list[Color] = [
     "#2E91E5",
     "#E15F99",
     "#1CA71C",
@@ -116,7 +122,7 @@ Dark24 = [
     "#0D2A63",
     "#AF0038",
 ]
-Light24 = [
+Light24: list[Color] = [
     "#FD3216",
     "#00FE35",
     "#6A76FC",
@@ -151,33 +157,33 @@ Light24_r = Light24[::-1]
 Plotly_r = Plotly[::-1]
 T10_r = T10[::-1]
 
-from .colorbrewer import (  # noqa: E402 F401
-    Set1,
-    Pastel1,
-    Dark2,
-    Set2,
-    Pastel2,
-    Set3,
-    Set1_r,
-    Pastel1_r,
-    Dark2_r,
-    Set2_r,
-    Pastel2_r,
-    Set3_r,
+from .colorbrewer import (  # noqa: E402
+    Set1 as Set1,
+    Pastel1 as Pastel1,
+    Dark2 as Dark2,
+    Set2 as Set2,
+    Pastel2 as Pastel2,
+    Set3 as Set3,
+    Set1_r as Set1_r,
+    Pastel1_r as Pastel1_r,
+    Dark2_r as Dark2_r,
+    Set2_r as Set2_r,
+    Pastel2_r as Pastel2_r,
+    Set3_r as Set3_r,
 )
-from .carto import (  # noqa: E402 F401
-    Antique,
-    Bold,
-    Pastel,
-    Prism,
-    Safe,
-    Vivid,
-    Antique_r,
-    Bold_r,
-    Pastel_r,
-    Prism_r,
-    Safe_r,
-    Vivid_r,
+from .carto import (  # noqa: E402
+    Antique as Antique,
+    Bold as Bold,
+    Pastel as Pastel,
+    Prism as Prism,
+    Safe as Safe,
+    Vivid as Vivid,
+    Antique_r as Antique_r,
+    Bold_r as Bold_r,
+    Pastel_r as Pastel_r,
+    Prism_r as Prism_r,
+    Safe_r as Safe_r,
+    Vivid_r as Vivid_r,
 )
 
 
