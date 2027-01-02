@@ -135,9 +135,15 @@ warn_unused_ignores = true
 # Fully annotated modules only. Keep in sync with `include` under [tool.pyright] and [tool.ty.src].
 files = [
     "_plotly_utils/colors",
+    "codegen/types",
     "plotly/colors",
     "plotly/types",
 ]
+
+[[tool.mypy.overrides]]
+# mypy does not yet support the `extra_items` argument of TypedDict (python/mypy#18176).
+module = "plotly.types._generated._graph_object_dicts"
+disable_error_code = ["call-arg"]
 
 [tool.pyright]
 pythonVersion = "3.10"
@@ -149,6 +155,7 @@ exclude = ["_plotly_utils/colors/__init__.py"]
 # Keep in sync with `files` under [tool.mypy] and `include` under [tool.ty.src].
 include = [
     "_plotly_utils/colors",
+    "codegen/types",
     "plotly/colors",
     "plotly/types",
 ]
@@ -160,6 +167,7 @@ python-version = "3.10"
 # Keep in sync with `files` under [tool.mypy] and `include` under [tool.pyright].
 include = [
     "_plotly_utils/colors",
+    "codegen/types",
     "plotly/colors",
     "plotly/types",
 ]

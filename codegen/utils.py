@@ -2,6 +2,7 @@ import os
 import os.path as opath
 import textwrap
 from collections import ChainMap
+from collections.abc import Sequence
 from importlib import import_module
 from io import StringIO
 from typing import List
@@ -17,7 +18,7 @@ CAVEAT = """
 
 # Source code utilities
 # =====================
-def write_source_py(py_source, filepath, leading_newlines=0):
+def write_source_py(py_source: str, filepath: str, leading_newlines: int = 0) -> None:
     """
     Format Python source code and write to a file, creating parent
     directories as needed.
@@ -96,7 +97,13 @@ else:
     return result
 
 
-def write_init_py(pkg_root, path_parts, rel_modules=(), rel_classes=(), init_extra=""):
+def write_init_py(
+    pkg_root: str,
+    path_parts: Sequence[str],
+    rel_modules: Sequence[str] = (),
+    rel_classes: Sequence[str] = (),
+    init_extra: str = "",
+) -> None:
     """
     Build __init__.py source code and write to a file
 
