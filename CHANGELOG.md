@@ -14,6 +14,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 - Fix `px.ecdf` drawing steps in the wrong direction when the data is on the y axis, and start every curve at zero (or at the total for `ecdfmode="complementary"`) [[#3407](https://github.com/plotly/plotly.py/pull/3407)], with thanks to @eisenlohr for the contribution!
+- Fix `px.imshow` ignoring `zmin`/`zmax` when only one of them is passed and the image contains NaN values, since the missing bound was computed as NaN [[#5778](https://github.com/plotly/plotly.py/pull/5778)], with thanks to @MohammadHijjawi97 for the contribution!
 
 ## [7.3.0] - 2026-12-23
 
